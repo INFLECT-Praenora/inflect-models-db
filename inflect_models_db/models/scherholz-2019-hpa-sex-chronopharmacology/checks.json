@@ -1,0 +1,426 @@
+[
+ {
+  "check": "Table S1 values in the model",
+  "figure": "Supplementary Table 1",
+  "kind": "exact",
+  "paper_value": "all 24 printed values",
+  "model_value": "24/24 equal",
+  "old_margin": "exact",
+  "old_result": "PASS",
+  "new_margin": "exact (rule 5, unchanged)",
+  "difference": "0 of 24 differ",
+  "new_result": "PASS",
+  "note": "Exact comparison of parameter values; unchanged."
+ },
+ {
+  "check": "Fig 3 fast oral Cmax",
+  "figure": "Fig 3 (text, Results)",
+  "kind": "text",
+  "paper_value": "Cmax ≈ 40% of the initial dose",
+  "model_value": "41.30% (Cmax 0.4130 of dose; closed form of Eq 15-16 with printed ka, ke also 0.4130)",
+  "old_margin": "+-5 points",
+  "old_result": "PASS",
+  "new_margin": "+-0.5 points (rule 1: half a unit of the last printed digit; \"≈\" adds no leeway)",
+  "difference": "+1.30 points",
+  "new_result": "FAIL",
+  "note": "Model value printed to 0.01 point, finer than the margin. The model equals the closed-form value for the printed ka=0.42, ke=0.33, so the paper's rounded statement and its own printed constants differ by 1.3 points. Rule 9 tested: the printed rounding of the paper's estimates does not bring the model value to the paper value (as printed 41.302, all moved toward the paper 40.79 % of dose, paper 40, margin 0.5). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Model value printed to 0.01 point, finer than the margin. The model equals the closed-form value for the printed ka=0.42, ke=0.33, so the paper's rounded statement and its own printed constants differ by 1.3 points."
+  },
+  "rule9": {
+   "result": "FAIL",
+   "single_shift_share": 0.007255233093755109,
+   "single_shift_over_limit": false,
+   "max_single_shift": 0.05,
+   "model_as_printed": 41.301933340618,
+   "paper": 40.0,
+   "margin": 0.5,
+   "miss": 1.3019333406179996,
+   "largest_single_shift": 0.29020932375020436,
+   "largest_single_shift_by": "ke",
+   "all_moved_toward_paper": {
+    "ka": 0.415,
+    "ke": 0.335
+   },
+   "model_all_moved": 40.78953219074017,
+   "shift_all_moved": -0.5124011498778316,
+   "moves_more_than_margin": true,
+   "reaches_paper": false,
+   "passes_paper": false,
+   "met_at_fraction": null,
+   "model_met": null,
+   "bisection_runs": 0,
+   "varied": [
+    "ka",
+    "ke"
+   ],
+   "held": {},
+   "max_variation": 0.05,
+   "widest_variation": 0.015151515151515152,
+   "widest_variation_by": "ke",
+   "applies": true,
+   "tested": true,
+   "gate": {
+    "passes": true,
+    "limit": 0.05,
+    "worst": 0.04285714285714274,
+    "worst_by": "Fig 3 fast oral tmax",
+    "members": [
+     [
+      "this check",
+      0.03249999999999993
+     ],
+     [
+      "Fig 3 fast oral tmax",
+      0.04285714285714274
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "Fig 3 fast oral tmax",
+  "figure": "Fig 3 (text, Results)",
+  "kind": "text",
+  "paper_value": "tmax = 2.8 hours",
+  "model_value": "2.68 h (0.01 h output step; closed form 2.680 h)",
+  "old_margin": "+-0.1 h",
+  "old_result": "FAIL",
+  "new_margin": "+-0.05 h (rule 1)",
+  "difference": "-0.12 h",
+  "new_result": "FAIL",
+  "note": "Closed-form tmax for the printed ka and ke is 2.680 h; the miss lies between the paper's statement and its printed constants. Rule 9 tested: the printed rounding of the paper's estimates moves the model value by less than the margin (as printed 2.6796, all moved toward the paper 2.7161 h, paper 2.8, margin 0.05). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Closed-form tmax for the printed ka and ke is 2.680 h; the miss lies between the paper's statement and its printed constants."
+  },
+  "rule9": {
+   "result": "FAIL",
+   "single_shift_share": 0.0070284965616754635,
+   "single_shift_over_limit": false,
+   "max_single_shift": 0.05,
+   "model_as_printed": 2.6795784090765347,
+   "paper": 2.8,
+   "margin": 0.05,
+   "miss": -0.12042159092346516,
+   "largest_single_shift": 0.019679790372691297,
+   "largest_single_shift_by": "ke",
+   "all_moved_toward_paper": {
+    "ka": 0.415,
+    "ke": 0.325
+   },
+   "model_all_moved": 2.716148198899565,
+   "shift_all_moved": 0.03656978982303016,
+   "moves_more_than_margin": false,
+   "reaches_paper": false,
+   "passes_paper": false,
+   "met_at_fraction": null,
+   "model_met": null,
+   "bisection_runs": 0,
+   "varied": [
+    "ka",
+    "ke"
+   ],
+   "held": {},
+   "max_variation": 0.05,
+   "widest_variation": 0.015151515151515152,
+   "widest_variation_by": "ke",
+   "applies": true,
+   "tested": true,
+   "gate": {
+    "passes": true,
+    "limit": 0.05,
+    "worst": 0.04285714285714274,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.04285714285714274
+     ],
+     [
+      "Fig 3 fast oral Cmax",
+      0.03249999999999993
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "Fig 3 slow oral Cmax",
+  "figure": "Fig 3 (text, Results)",
+  "kind": "text",
+  "paper_value": "Cmax ≈ 30% of the initial dose",
+  "model_value": "31.05% (Cmax 0.3105 of dose)",
+  "old_margin": "+-5 points",
+  "old_result": "PASS",
+  "new_margin": "+-0.5 points (rule 1)",
+  "difference": "+1.05 points",
+  "new_result": "FAIL",
+  "note": "Model value printed to 0.01 point (log line \"slow Cmax 0.3105\"; the check line rounds it to 31.1%). Rule 9 tested: the printed rounding of the paper's estimates moves the model value by less than the margin (as printed 31.055, all moved toward the paper 30.65 % of dose, paper 30, margin 0.5). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Model value printed to 0.01 point (log line \"slow Cmax 0.3105\"; the check line rounds it to 31.1%)."
+  },
+  "rule9": {
+   "result": "FAIL",
+   "single_shift_share": 0.010317819072913419,
+   "single_shift_over_limit": false,
+   "max_single_shift": 0.05,
+   "model_as_printed": 31.05491852802454,
+   "paper": 30.0,
+   "margin": 0.5,
+   "miss": 1.0549185280245403,
+   "largest_single_shift": 0.30953457218740255,
+   "largest_single_shift_by": "ke",
+   "all_moved_toward_paper": {
+    "ka": 0.415,
+    "ke": 0.335
+   },
+   "model_all_moved": 30.650460383562645,
+   "shift_all_moved": -0.4044581444618949,
+   "moves_more_than_margin": false,
+   "reaches_paper": false,
+   "passes_paper": false,
+   "met_at_fraction": null,
+   "model_met": null,
+   "bisection_runs": 0,
+   "varied": [
+    "ka",
+    "ke"
+   ],
+   "held": {},
+   "max_variation": 0.05,
+   "widest_variation": 0.015151515151515152,
+   "widest_variation_by": "ke",
+   "applies": true,
+   "tested": true,
+   "gate": {
+    "passes": true,
+    "limit": 0.05,
+    "worst": 0.035000000000000024,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.035000000000000024
+     ],
+     [
+      "Fig 3 slow oral tmax",
+      0.008333333333333366
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "Fig 3 slow oral tmax",
+  "figure": "Fig 3 (text, Results)",
+  "kind": "text",
+  "paper_value": "tmax = 8.4 hours",
+  "model_value": "8.33 h (0.01 h output step)",
+  "old_margin": "+-0.1 h",
+  "old_result": "PASS",
+  "new_margin": "+-0.05 h (rule 1)",
+  "difference": "-0.07 h",
+  "new_result": "FAIL",
+  "note": "Output step 0.01 h is finer than the margin; 8.33 h rounds to 8.3, not 8.4. Rule 9 tested: the printed rounding of the paper's estimates moves the model value by less than the margin (0.0429 against 0.05), although that brings it within the margin of the paper value (as printed 8.3286, all moved toward the paper 8.3714 h, paper 8.4, margin 0.05). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Output step 0.01 h is finer than the margin; 8.33 h rounds to 8.3, not 8.4."
+  },
+  "rule9": {
+   "result": "FAIL",
+   "single_shift_share": 0.0028651694203001604,
+   "single_shift_over_limit": false,
+   "max_single_shift": 0.05,
+   "model_as_printed": 8.32855145259428,
+   "paper": 8.4,
+   "margin": 0.05,
+   "miss": -0.07144854740572093,
+   "largest_single_shift": 0.024067423130521348,
+   "largest_single_shift_by": "ke",
+   "all_moved_toward_paper": {
+    "ka": 0.415,
+    "ke": 0.325
+   },
+   "model_all_moved": 8.371439756631332,
+   "shift_all_moved": 0.042888304037052905,
+   "moves_more_than_margin": false,
+   "reaches_paper": true,
+   "passes_paper": false,
+   "met_at_fraction": 1.0,
+   "model_met": 8.371439756631332,
+   "bisection_runs": 0,
+   "varied": [
+    "ka",
+    "ke"
+   ],
+   "held": {},
+   "max_variation": 0.05,
+   "widest_variation": 0.015151515151515152,
+   "widest_variation_by": "ke",
+   "applies": true,
+   "tested": true,
+   "gate": {
+    "passes": true,
+    "limit": 0.05,
+    "worst": 0.035000000000000024,
+    "worst_by": "Fig 3 slow oral Cmax",
+    "members": [
+     [
+      "this check",
+      0.008333333333333366
+     ],
+     [
+      "Fig 3 slow oral Cmax",
+      0.035000000000000024
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "Fig 3 AUC_IV ~ AUC_fast ~ AUC_slow",
+  "figure": "Fig 3 (text, Results)",
+  "kind": "qualitative",
+  "paper_value": "AUC_IV ≈ AUC_fast ≈ AUC_slow (no number printed)",
+  "model_value": "iv 3.0303, fast 3.0303, slow 3.0303 (= 1/ke)",
+  "old_margin": "2%",
+  "old_result": "PASS",
+  "new_margin": "none (rule 4: equality statement with no printed number, scored as before)",
+  "difference": "0 at the 4 printed decimals (< 0.004%)",
+  "new_result": "PASS",
+  "note": "Qualitative. The three values are identical to every printed digit, so the result does not depend on the old 2% allowance."
+ },
+ {
+  "check": "basal rhythm repeats every 24 h (B3)",
+  "figure": "Fig 2 (text)",
+  "kind": "qualitative",
+  "paper_value": "entrained 24 h rhythm",
+  "model_value": "day-39 to day-40 difference 9.8e-10 of the range",
+  "old_margin": "day-to-day difference < 1% of range",
+  "old_result": "PASS",
+  "new_margin": "none (rule 4, scored as before)",
+  "difference": "n/a",
+  "new_result": "PASS",
+  "note": "Qualitative (\"exists\"); closure is seven orders of magnitude inside the old criterion."
+ },
+ {
+  "check": "basal CORT daily maximum (B3)",
+  "figure": "Fig 2 (text, Results)",
+  "kind": "text",
+  "paper_value": "~9:00 PM (normal daily maxima)",
+  "model_value": "20:09.3 (re-run at 0.005 h output; log at 0.05 h gave 20:09)",
+  "old_margin": "+-1 h",
+  "old_result": "PASS",
+  "new_margin": "+-0.5 min (rule 1: printed to the minute as \"~9:00 PM\"; \"~\" adds no leeway)",
+  "difference": "-50.7 min (-0.85 h)",
+  "new_result": "NOT_SCORED",
+  "note": "Rule 8 (2026-12-16): the paper value belongs to populations of 50 male and 50 female parameter sets, the model value to the one supplied set, so the difference is shown but not scored (was FAIL). Rule 6: the log's 0.05 h (3 min) step was coarser than the margin, so only the basal B3 run was repeated at 0.005 h (0.3 min) from the already generated model; Tellurium-COPASI 8.8e-07. The result is the same under the rule file's own \"~9 PM -> +-0.5 h\" reading (miss 0.85 h). B4 variant (not a scored check in the old log): 21:27, +27 min, also outside both readings. Single parameter set against the paper's population statement."
+ },
+ {
+  "check": "basal CORT daily minimum (B3)",
+  "figure": "Fig 2 (text, Results)",
+  "kind": "text",
+  "paper_value": "~8:00 AM (normal daily minima)",
+  "model_value": "05:33.0 (re-run at 0.005 h output; log 05:33)",
+  "old_margin": "+-1 h",
+  "old_result": "FAIL",
+  "new_margin": "+-0.5 min (rule 1: printed to the minute as \"~8:00 AM\")",
+  "difference": "-147.0 min (-2.45 h)",
+  "new_result": "NOT_SCORED",
+  "note": "Rule 8 (2026-12-16): the paper value belongs to populations of 50 male and 50 female parameter sets, the model value to the one supplied set, so the difference is shown but not scored (was FAIL). Same fine re-run as the maximum. Fails under the +-0.5 h reading too. B4 variant (not a scored check): 06:54, -66 min."
+ },
+ {
+  "check": "Fig 4 new stable 24 h oscillation under daily dosing (all runs above)",
+  "figure": "Fig 4 (text)",
+  "kind": "qualitative",
+  "paper_value": "evolves to new stable oscillations",
+  "model_value": "largest day-to-day difference 1.8e-06 of the range over all dosing runs",
+  "old_margin": "day-to-day difference < 1% of range",
+  "old_result": "PASS",
+  "new_margin": "none (rule 4, scored as before)",
+  "difference": "n/a",
+  "new_result": "PASS",
+  "note": "Qualitative (\"exists\")."
+ },
+ {
+  "check": "Fig 5 IV 1x: dosing time of maximal suppression",
+  "figure": "Fig 5 (text, Results)",
+  "kind": "exact",
+  "paper_value": "4:00 AM (both sexes)",
+  "model_value": "00:00 (-37.5%; 04:00 gives -31.3%)",
+  "old_margin": "same point of the 4-h grid, and amplitude reduced",
+  "old_result": "FAIL",
+  "new_margin": "exact match of the dosing slot (member of the paper's own 4-hourly set 12 AM, 4 AM, ..., 8 PM); no margin",
+  "difference": "one slot (4 h) earlier",
+  "new_result": "NOT_SCORED",
+  "note": "Rule 8 (2026-12-16): the paper value belongs to populations of 50 male and 50 female parameter sets, the model value to the one supplied set, so the difference is shown but not scored (was FAIL). Unchanged: slot comparison. B4 variant (reported, not a scored check in the old log): 04:00 (-36.4%), the paper's slot."
+ },
+ {
+  "check": "Fig 5 IV 1x: dosing time of maximal induction",
+  "figure": "Fig 5 (text, Results)",
+  "kind": "exact",
+  "paper_value": "4:00 PM (both sexes)",
+  "model_value": "12:00 (+6.5%; 16:00 gives +3.7%)",
+  "old_margin": "same point of the 4-h grid, and amplitude increased",
+  "old_result": "FAIL",
+  "new_margin": "exact match of the dosing slot (member of the paper's own 4-hourly set 12 AM, 4 AM, ..., 8 PM); no margin",
+  "difference": "one slot (4 h) earlier",
+  "new_result": "NOT_SCORED",
+  "note": "Rule 8 (2026-12-16): the paper value belongs to populations of 50 male and 50 female parameter sets, the model value to the one supplied set, so the difference is shown but not scored (was FAIL). Unchanged: slot comparison. B4 variant (reported, not a scored check): 16:00 (+7.3%), the paper's slot."
+ },
+ {
+  "check": "Fig 5 IV 1x: induction only at select dosing times, during the light phase",
+  "figure": "Fig 5 (text, Results)",
+  "kind": "qualitative",
+  "paper_value": "induction at select dosing times, \"largely\" when dosed during the simulated day (07:00-21:00)",
+  "model_value": "induction at 12:00 and 16:00 only",
+  "old_margin": "non-empty subset of 08,12,16,20",
+  "old_result": "PASS",
+  "new_margin": "none (rule 4, scored as before)",
+  "difference": "n/a",
+  "new_result": "PASS",
+  "note": "Qualitative."
+ },
+ {
+  "check": "Fig 5 fast oral 1x: dosing time of maximal suppression",
+  "figure": "Fig 5 (text, Results)",
+  "kind": "exact",
+  "paper_value": "12:00 AM (males) / 4:00 AM (females)",
+  "model_value": "00:00 (-58.5%)",
+  "old_margin": "either grid point",
+  "old_result": "PASS",
+  "new_margin": "exact match of the dosing slot (member of the paper's own 4-hourly set 12 AM, 4 AM, ..., 8 PM); no margin; either sex's slot, as before, because the model's single parameter set has no stated sex",
+  "difference": "same slot as males",
+  "new_result": "NOT_SCORED",
+  "note": "Rule 8 (2026-12-16): the paper value belongs to populations of 50 male and 50 female parameter sets, the model value to the one supplied set, so the difference is shown but not scored (was PASS). Unchanged: slot comparison. Matches the male slot only."
+ },
+ {
+  "check": "Fig 5 slow oral 1x: dosing time of maximal suppression",
+  "figure": "Fig 5 and Fig S2 (text, Results)",
+  "kind": "exact",
+  "paper_value": "8:00 PM (males; both sexes per the Fig S2 text) / 12:00 AM (females)",
+  "model_value": "20:00 (-68.6%)",
+  "old_margin": "either grid point",
+  "old_result": "PASS",
+  "new_margin": "exact match of the dosing slot (member of the paper's own 4-hourly set 12 AM, 4 AM, ..., 8 PM); no margin; either sex's slot, as before",
+  "difference": "same slot as males",
+  "new_result": "NOT_SCORED",
+  "note": "Rule 8 (2026-12-16): the paper value belongs to populations of 50 male and 50 female parameter sets, the model value to the one supplied set, so the difference is shown but not scored (was PASS). Unchanged: slot comparison."
+ },
+ {
+  "check": "Fig S2 text, slow oral 1x: dosing time of maximal induction",
+  "figure": "Fig S2 (text, Results)",
+  "kind": "exact",
+  "paper_value": "8:00 AM, with induction (amplitude increased)",
+  "model_value": "08:00 is the least suppressed slot but at -7.7%; no induction at any slot",
+  "old_margin": "same grid point, and amplitude increased",
+  "old_result": "FAIL",
+  "new_margin": "exact match of the dosing slot (member of the paper's own 4-hourly set 12 AM, 4 AM, ..., 8 PM); no margin, and amplitude increased (qualitative condition, as before)",
+  "difference": "slot matches; sign of the effect does not",
+  "new_result": "NOT_SCORED",
+  "note": "Rule 8 (2026-12-16): the paper value belongs to populations of 50 male and 50 female parameter sets, the model value to the one supplied set, so the difference is shown but not scored (was FAIL). Unchanged. The slot is right but the slow form never raises the amplitude in the model."
+ }
+]

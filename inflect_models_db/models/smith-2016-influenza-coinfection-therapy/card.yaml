@@ -1,0 +1,291 @@
+slug: smith-2016-influenza-coinfection-therapy
+title: MODEL1812040005 (Smith 2016)
+source:
+  authors:
+  - Amber M. Smith
+  year: 2016
+  title: Quantifying the therapeutic requirements and potential for combination therapy to prevent bacterial coinfection during
+    influenza
+  journal: Journal of Pharmacokinetics and Pharmacodynamics
+  volume: 44(2)
+  pages: 81-93
+  doi: 10.1007/s10928-016-9494-9
+  pubmed: '27679506'
+  biomodels: MODEL1812040005
+model:
+  file: model.ant
+  format: antimony
+  species:
+  - T
+  - I1
+  - I2
+  - V
+  - P
+  provenance: 'Model file from a public repository; run as supplied. Source: BioModels MODEL1812040005 (non-curated).'
+  origin: PUBLIC_REPOSITORY
+  conversion: NONE
+  source: BioModels MODEL1812040005 (non-curated)
+  taken_from: validation/sbml/MODEL1812040005.xml
+  sha256: 0476976554a37432128b0d199b68e1d61120168171047608ecc7e5192459ab99
+  licence:
+    basis: model source biomodels_MODEL1812040005
+    stated: CC0-1.0
+    reuse: OPEN_LICENCE
+  antimony:
+    basis: translated here from reference/model.xml with libAntimony 3.3.0
+    reference: reference/model.xml
+    reference_sha256: c8128aefa8e6552533aa5fe174441731d5920826db33c014ec39ae7cff985244
+    note: Tellurium's solver could not run the Antimony file, though it ran the other, over 0 to 10 from the file's own start
+      values, so the curves were not compared; the Antimony is accepted on the rates of change, which are the same in both
+      files at every state tried. The two files list the equations in a different order, and with a start value of exactly
+      zero under a fractional power the solver is sensitive to that.
+    check:
+      states: 5
+      same_state_names: true
+      only_in_sbml: []
+      only_in_antimony: []
+      rates_of_change:
+        random_states: 50
+        largest_relative_difference: 0.0
+      curves:
+        ran: false
+        window:
+        - 0
+        - 10
+        solver_failed:
+          antimony: 'CVODE Error: CV_CONV_FAILURE: Convergence test failures occurred too many times (= MXNCF = 10) during
+            one internal timestep or occurred with |h| = hmin.; In ?in'
+      accepted: true
+    checked_with: libAntimony 3.3.0, Tellurium 2.2.13.1, libRoadRunner 2.11.0
+validation:
+  description: 'INFLECT validation: Partly reproduced. Partly reproduced: the dose threshold, the macrophage requirement and
+    the limits of the Fig 2c band pass; the Fig 3c baseline curve fails; the two 3 h percentages are mouse data and not scored.
+    Re-scored 2026-12-13, rule 8 applied 2026-12-16: 5 pass / 1 fail / 2 not scored (1 of the passes qualitative).'
+  time:
+    start: 0
+    end: 10
+    units: days
+    basis: targets_biomodels.py:38
+  scenarios:
+  - name: Fig 1a
+    description: 'baseline set (Table 1), virus-only Eqs. (1-4): beta 2.8e-6, k 4.0, delta 0.89, p 25.1, c 28.4 /day, T(0)
+      1e7, V(0) 2.0 TCID50, P = 0. Fit to mice given 100 TCID50 PR8; image axis 0-10 d, curve peaks near 6.8 log10 TCID50
+      at about day 3 (image reading, approximate). Simulated as: SBML as supplied (P(0)=0, V(0)=2), 10 d, validation/targets_biomodels.py:38;
+      also validation/figure_data.py:49 Result: Simulated but not compared with this figure. Log: virus peak 5.35e+06 @ 3.00
+      d, V(7d) 1.95e+05 (validation/figures/logs/biomodels.txt:22). No paper number is recorded against it in results.json.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.1007_s10928-016-9494-9_86b39a6b85/PMC5376398.1/0000_xml.xml#figure=1
+    suggested_check: 'Optional: compare the 10 d virus-only curve with the printed curve (peak about 6.7-6.8 log10 at about
+      day 3, about 5.3 log10 at day 7; image readings, approximate).'
+    checks: []
+  - name: Fig 2b
+    description: 'Threshold solution Eq. (10) (unstable steady state of Eqs. 5-9) against AM depletion phi_hat 0-100%, Table
+      1. Text: at phi_hat = 64.6 +/- 13.2% the threshold is 4.4 +/- 2.1 x 10^3 CFU; dose 200 CFU marked for no therapy (about
+      62-65%) and rGM-CSF (about 50%). Image: threshold about 1e4 CFU at 0% falling to 0 near 80%. Simulated as: One point
+      only: bisection on dose with phi = 0.646, state taken from the virus-only run at day 3, 0.02 d runs, validation/targets_biomodels.py:42-47
+      Result: Reproduced for the one point (re-scored 2026-12-13): dose threshold at phi 0.646 = 4390.6 CFU against the printed
+      4.4e3 (margin 50 CFU) PASS. Rest of the curve not simulated. Open point: Only the mean depletion was checked; the curve
+      end points (1e4 CFU at phi_hat = 0, zero at phi_crit = 1 - r/(gamma_MA*MA) = 0.80 from Eq. 11 with Table 1) and the
+      +/-13.2% range (51.4% and 77.8%) that gives the paper''s +/-2.1e3 were not. Checks: 1 pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.1007_s10928-016-9494-9_86b39a6b85/PMC5376398.1/0000_xml.xml#figure=2
+    suggested_check: Repeat the threshold bisection at phi = 0.514 and 0.778 (expect roughly 4.4e3 +/- 2.1e3, i.e. about 6.5e3
+      and 2.3e3) and confirm no positive threshold above phi = 0.80.
+    checks:
+    - figure: Fig 2b (text)
+      check: dose threshold at 64.6% AM depletion (CFU)
+      kind: text
+      paper: 4400
+      model: 4390.6
+      margin: 50.0
+      difference: -9.35288
+      result: PASS
+  - name: Fig 2c
+    description: 'Eqs. (5-9), Table 1, 200 CFU given at 3 d pii, 0-3 h pbi, bacteria in log10 CFU. No therapy: phi_hat swept
+      over 51.4-77.8% (black band). rGM-CSF: phi_hat*(1-eps_g), eps_g = 18.7 +/- 15.7%, stated band phi_hat 33.7-75.5% (grey).
+      Text: 33% decrease in AUC with therapy; lower green line (phi_hat 33.7%) resolves as early as 2 h pbi. Mouse data: about
+      24% of inoculum left at 3 h untreated, about 8% treated. Simulated as: Virus-only run to day 3, then P = 200 and phi
+      set to 0.646, 0.646*(1-0.187) = 0.525, 0.514, 0.778, 0.49; 0.125 d; percent of 200 CFU left. validation/targets_biomodels.py:39-41.
+      Plot scan phi 0.4-0.8 in 41 steps, validation/figure_data.py:50 Result: Partly reproduced (re-scored 2026-12-13). Percent
+      of 200 CFU left at 3 h: phi 0.646 7.42% against the printed "~24 %" NOT_SCORED (rule 8, mouse data); phi 0.525 0.97%
+      against "~8 %" NOT_SCORED (rule 8); band for phi 0.514-0.778 0.80% to 69.0%, which covers the measured 24% as the paper
+      states (qualitative PASS). Limits of the black band at 3 h measured on the image: upper 2.1432 log10 CFU, model 2.1397
+      (0.33 px, margin 1.23 px) PASS; lower 0.2081, model 0.2043 (0.35 px) PASS. Open point: The rGM-CSF band the paper states
+      (phi_hat 33.7% to 75.5%) was not run; the script used only the mean 0.525. The 33% AUC decrease and the 2 h resolution
+      time were not checked. The 24% and 8% are mouse measurements, not model output; at the mean depletion the model is far
+      below them. Minor: the file applies phi through phi*V/(K_PV+V); at day 3 this factor is about 0.9997 so the override
+      is equivalent. Checks: 3 pass, 0 fail, 2 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.1007_s10928-016-9494-9_86b39a6b85/PMC5376398.1/0000_xml.xml#figure=2
+    suggested_check: 'Same set-up with phi = 0.337 and 0.755, 3 h: expect P to reach 1 CFU (0 log10) at about 2 h for 0.337.
+      Then trapezoid AUC of P(t) over 0-3 h for no therapy vs therapy and compare with the stated 33% decrease (which pair
+      of curves the paper integrated is not stated; mean 0.646 vs 0.525 is the natural reading).'
+    checks:
+    - figure: Fig 2c (text)
+      check: inoculum left at 3 h, mean depletion phi 0.646 (%)
+      kind: text
+      paper: 24
+      model: 7.42
+      margin: 0.5
+      difference: -16.5771
+      result: NOT_SCORED
+    - figure: Fig 2c (text)
+      check: model band for phi 51.4-77.8% covers the measured 24% at 3 h
+      kind: qualitative
+      paper: data captured across the depletion range
+      model: 0.80% to 69.0%
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 2c (text)
+      check: inoculum left at 3 h with rGM-CSF, mean phi 0.525 (%)
+      kind: text
+      paper: 8
+      model: 0.97
+      margin: 0.5
+      difference: -7.03316
+      result: NOT_SCORED
+    - figure: Fig 2c
+      check: upper limit of the black band at 3 h, phi 77.8% (log10 CFU)
+      kind: image_measured
+      paper: 2.1432
+      model: 2.1397
+      margin: 0.0130582
+      difference: -0.00350271
+      result: PASS
+    - figure: Fig 2c
+      check: lower limit of the black band at 3 h, phi 51.4% (log10 CFU)
+      kind: image_measured
+      paper: 0.2081
+      model: 0.2043
+      margin: 0.0130582
+      difference: -0.00373691
+      result: PASS
+  - name: Fig 3a-b
+    description: 'Eqs. (5-9), Table 1. Minimum AM fraction (1 - phi_hat) for log10(P) = 0 by 3 h pbi, for doses 200, 1000,
+      5000 CFU and coinfection at 3 d pii (baseline phi_hat 64.6%) or 7 d pii (baseline 87%). Text: at least 51% AMs for 200
+      CFU, i.e. eps_g = 24% (64.6 -> 49%); the AM requirement is the same at 3 d and 7 d. Image readings (approximate): panel
+      a 51 / 61 / 75% for 200 / 1000 / 5000 CFU; panel b eps_g about 24, 39, 61% at 3 d and about 43, 55, 71% at 7 d. Simulated
+      as: Only 200 CFU at 3 d pii: phi = 0.49 (51% AMs), 0.125 d, validation/targets_biomodels.py:40-41 Result: Reproduced
+      for that case (re-scored 2026-12-13): the smallest AM fraction for P = 1 CFU at 3 h is 51.39% (phi 0.4861, bisected)
+      against the printed "at least 51 %" (margin 0.5 points) PASS; at exactly 51% the model leaves 1.07 CFU. 1000 and 5000
+      CFU and the 7 d pii cases not simulated. Open point: Doses 1000 and 5000 CFU and coinfection at 7 d pii (virus state
+      at day 7, baseline phi 0.87, which is the file''s own default) were never run. The script tested one phi value rather
+      than searching for the minimum. Checks: 1 pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.1007_s10928-016-9494-9_86b39a6b85/PMC5376398.1/0000_xml.xml#figure=3
+    suggested_check: For P0 = 200, 1000, 5000 CFU placed at day 3 and at day 7 of the virus-only run, bisect phi so that P(3
+      h) = 1 CFU. Expect 1 - phi about 0.51, 0.61, 0.75 at both timings (bar heights are image readings); efficacy = 1 - phi/0.646
+      (3 d) or 1 - phi/0.87 (7 d).
+    checks:
+    - figure: Fig 3a (text)
+      check: smallest AM fraction that clears 200 CFU (P = 1 CFU) by 3 h (%)
+      kind: text
+      paper: 51
+      model: 51.39
+      margin: 0.5
+      difference: 0.388808
+      result: PASS
+  - name: Fig 3c
+    description: 'Eqs. (5-9), 200 CFU at 3 d pii, baseline phi_hat 64.6%, curves for -20%, baseline, +20%, +40%, +60% ''percentage
+      increases in AMs calculated from baseline'', 0-3 h. What the percentage is applied to is not stated. Image readings
+      (approximate) at 3 h: baseline about 1.1-1.2 log10 CFU, +20% about 0.2, +40% reaches 0 at about 2.2 h, +60% at about
+      1.65 h, -20% about 2.1. Simulated as: Baseline curve only, as a by-product of the Fig 2c run: phi = 0.646, P = 200 at
+      day 3, 0.125 d, validation/targets_biomodels.py:40-41 Result: Baseline curve only, not reproduced within the margin
+      (re-scored 2026-12-13): at 3 h the model gives 1.1716 log10 CFU (14.85 CFU, 7.42%), the printed curve 1.1307 (13.5 CFU),
+      4.1 px against a margin of 1.33 px (half the line thickness) FAIL. The other curves were not run. Open point: The +/-%
+      curves were not run. Ambiguity: a hand estimate (net rate r - gamma_MA*MA*(1-phi), ignoring f and crowding) fits the
+      printed curves when +X% means phi_hat*(1 - X/100), i.e. X = eps_g, not X added to the AM percentage; this reading is
+      my inference from the image, not stated in the paper. Checks: 0 pass, 1 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.1007_s10928-016-9494-9_86b39a6b85/PMC5376398.1/0000_xml.xml#figure=3
+    suggested_check: P0 = 200 at day 3, phi = 0.646*(1-X) for X = -0.2, 0.2, 0.4, 0.6 (phi 0.775, 0.517, 0.388, 0.258), 3
+      h, log10 P. Compare with the image readings above.
+    checks:
+    - figure: Fig 3c
+      check: baseline curve at 3 h, phi 0.646 (log10 CFU)
+      kind: image_measured
+      paper: 1.1307
+      model: 1.1716
+      margin: 0.0131593
+      difference: 0.0408711
+      result: FAIL
+  status: partly_reproduced
+  status_label: Partly reproduced
+  result:
+    pass: 5
+    partial: 0
+    fail: 1
+    not_scored: 2
+  details: 'Re-scored under validation/RESCORE_RULES.md; model values re-run with full digits. Printed values: dose threshold
+    at 64.6% depletion 4390.6 CFU against 4.4e3 (margin 50) PASS; smallest macrophage fraction that clears 200 CFU by 3 h
+    51.39% against "at least 51 %" (margin 0.5 points; phi bisected, at 51% the model leaves 1.07 CFU) PASS, a close call;
+    inoculum left at 3 h at the mean depletion 7.42% against "~24 %" and with rGM-CSF (phi 0.525) 0.97% against "~8 %", both
+    not scored. Rule 8 (2026-12-16): the paper value is mouse data, the model value is one fitted curve (both were fails;
+    the paper claims only that the band for 51.4-77.8% depletion covers the data, which the model band 0.80% to 69.0% does:
+    qualitative PASS). Measured on the PDF images (tick residuals at most 0.27 px; margin half a line thickness): Fig 2c black
+    band at 3 h, upper limit model 2.1397 log10 CFU, image 2.1432 (0.33 px, margin 1.23 px) PASS; lower limit model 0.2043,
+    image 0.2081 (0.35 px) PASS. Fig 3c baseline curve at 3 h: model 1.1716, image 1.1307 (4.1 px, margin 1.33 px) FAIL: the
+    printed curve falls 3.6% faster than the model at phi 0.646 (13.5 against 14.8 CFU at 3 h). The file has no therapy terms;
+    the therapy and 7-day figures are still not simulated. Tables and method: validation/rescore/smith2016.txt, smith2016_rescore.py.
+    Rule 9 (2026-12-18) tested on the Fig 3c check (the model is 3.6% from the curve, inside the gate of 5%) with the 14 fitted
+    values of Table 1 inside their printed digits: stays FAIL; the rounding moves the model value to 1.1555 at most, short
+    of the image value 1.1307 (margin 0.0132). validation/rescore/rule9/smith2016.txt.'
+  engines: Agree within 0.1%
+  scoring: validation/RESCORE_RULES.md
+  checks_file: checks.json
+  not_simulated:
+  - figure: Fig 1b-d
+    change: 'Eqs. (1-4), Table 1, one process at a time changed with efficacy eps_v = 60%: beta (cyan), k (magenta), p (blue,
+      p(1-eps_v)), c (green), delta (orange; text says a therapy that increases infected-cell clearance). Therapy from 0 d
+      pii (panels b virus, c target cells) or from 5 d pii (panel d). 0-10 d. How 60% is applied to c and delta (increase
+      vs decrease) is not stated explicitly.'
+  - figure: Fig 1e
+    change: Eqs. (1-4) with Eq. (14) dT/dt = -beta*T*V - eps_t*T, eps_t = 0.68 /day, plus p(1-eps_v) with eps_v = 10%; therapy
+      from 0 d pii (green) or 5 d pii (black). Other values Table 1.
+  - figure: Fig 3d
+    change: 'As Fig 3c but coinfection at 7 d pii, baseline phi_hat 87%. Image readings (approximate) at 3 h: baseline rises
+      to about 2.75 log10 CFU, -20% to about 4.0, +20% falls to about 1.5, +40% to about 0.3, +60% reaches 0 at about 2 h.'
+  - figure: Fig 3e-f
+    change: 'Change in AUC (trapezoid, numerical solution of Eqs. 5-9) against additional AMs (%) (panel e, about -20 to +90)
+      and against additional dose (panel f, 0 to 6000 CFU above 200), for coinfection at 3 d pii (squares) and 7 d pii (circles).
+      Integration window not stated (0-3 h pbi presumed, uncertain). Image: panel e saturates near +75% (3 d) and near +95%
+      (7 d); panel f falls to about -150% (3 d) and about -260% (7 d) at +6000 CFU (readings, approximate).'
+  - figure: Fig 4a
+    change: 'Eqs. (5-8) with Eq. (15): dP/dt = (1-eps_c)*r*P*(1-P/K_P) - gamma_MA*f*P*MA*(1-phi_hat(V)) - eps_a*P. 200 CFU
+      at 7 d pii (methods; mice had 37 TCID50 PR8, model uses Table 1). No therapy: Table 1 (r = 27 /day). Mock (PBS): r =
+      6.5 /day from 10 h pbi. Ampicillin: r = 6.5 /day and eps_a = 11.35 /day, start 91 min after the mock start. Clindamycin:
+      r = 6.5 /day, eps_c = 1 and extra clearance eps_i = 3 /day (in place of eps_a), start 48 min after the mock start, until
+      about 8 d pii (12 h post-treatment), then eps_c = eps_i = 0. Output converted with Eq. (13): log10 RLU = 0.448*log10
+      CFU + 2.1068. Axis 7-11 d pii.'
+  - figure: Fig 4b-c
+    change: 'Eqs. (5-8) and (15), eps_a = 0, growth r*(1-eps_c) with eps_c = 0 (baseline), 20, 30, 40, 50%; 200 CFU at 7 d
+      pii (curves start at 2.3 log10 CFU at 7.0 d); treatment from 0 d pbi (panel b) or from 5 h pbi (panel c; the caption
+      says ''Panel b'' twice, a typo in the paper). 7-11 d pii. Text: prophylaxis needs eps_c = 33.7% (doubling time 37 ->
+      56 min) for immediate clearance; delayed 5 h needs 40% (61.5 min). Image: in b, 20% and 30% grow to carrying capacity,
+      40% and 50% clear; in c, 40% declines slowly and 50% clears.'
+  - figure: Fig 4d
+    change: 'Minimum eps_c giving a clearance phenotype, Eqs. (5-8) and (15), treatment start delayed 0-10 h pbi, 200 CFU
+      at 7 d pii (dose and timing inferred from panels b-c, not restated). Text: 33.7% at 0 h, 40% at 5 h, 100% at 10 h. Image
+      readings (approximate): 34, 34.5, 35, 35.5, 37, 40, 47, 63, 87, 98, 100% for 0..10 h.'
+  - figure: Fig 4e-f
+    change: 'Threshold solution Eq. (10) (algebraic, not a time course). Panel e: threshold vs r from 0 to 1.0 per hour, other
+      parameters Table 1; text gives r_crit = 0.74 per hour (doubling time 56.2 min). Which phi_hat is used is not stated;
+      0.74 per hour corresponds to phi_hat about 0.868 by Eq. (12), i.e. the 7-day value (0.87 exactly gives 0.731 per hour
+      by my arithmetic). Panel f: threshold vs phi_hat for baseline and eps_c = 40, 60, 80% (r scaled); text: threshold AUC
+      increases by 49%, 95%, 194%.'
+figures:
+- name: validation
+  kind: validation-page
+  file: figures/validation.png
+  caption: 'MODEL1812040005 (Smith 2016): model against the paper, and every scored check. Partly reproduced. Drawn by validation/figures.py.'

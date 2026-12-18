@@ -1,0 +1,2025 @@
+[
+ {
+  "check": "6 mg/kg single dose: outcome",
+  "figure": "Fig 1a",
+  "kind": "qualitative",
+  "paper_value": "healthy (all mediators return to baseline)",
+  "model_value": "healthy; D at 1500 h 7.1e-13",
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": null,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. "
+ },
+ {
+  "check": "6 mg/kg: N* peak",
+  "figure": "Fig 1a",
+  "kind": "image_measured",
+  "paper_value": 0.174496,
+  "model_value": 0.174972,
+  "old_margin": "+-0.01 (card)",
+  "old_result": "PASS",
+  "new_margin": 0.00094905,
+  "new_margin_px": 5.51199,
+  "stroke_px": 11.024,
+  "difference": 0.000476338,
+  "difference_px": 2.76652,
+  "new_result": "PASS",
+  "note": "Rule 2: measured in the image embedded in the PDF (solid; stroke 11.02 px over 283 places; margin half the thickness; 1 px = 0.000172; worst axis tick residual 1.23 px). Eye reading was about 0.175. Peak of the curve taken from a quartic through its centre line between 10 and 45 h (lowest single-column centre 277.5 px, fitted 277.9 px)."
+ },
+ {
+  "check": "6 mg/kg: D peak",
+  "figure": "Fig 1a",
+  "kind": "image_measured",
+  "paper_value": 2.82309,
+  "model_value": 2.83394,
+  "old_margin": "+-0.15 (card)",
+  "old_result": "PASS",
+  "new_margin": 0.0141489,
+  "new_margin_px": 5.48292,
+  "stroke_px": 10.9658,
+  "difference": 0.010844,
+  "difference_px": 4.20222,
+  "new_result": "PASS",
+  "note": "Rule 2: measured in the image embedded in the PDF (solid; stroke 10.97 px over 240 places; margin half the thickness; 1 px = 0.00258; worst axis tick residual 1.06 px). Eye reading was about 2.8. Quartic through the centre line between 10 and 40 h (lowest single-column centre 1624.0 px, fitted 1622.6 px)."
+ },
+ {
+  "check": "healthy end state after 6 mg/kg (card: PE, N*, D -> 0, CA -> 0.125)",
+  "figure": "p. 240 background state (0,0,0,CA0); Table 1 s_c 0.0125, mu_c 0.1",
+  "kind": "exact",
+  "paper_value": "0, 0, 0, 0.125",
+  "model_value": "PE -5.1e-20, N* 3.2e-13, D 7.1e-13, CA 0.125000000 at 1500 h",
+  "old_margin": "PE 0.001, N* 0.005, D 0.05, CA 0.005 (card)",
+  "old_result": "PASS",
+  "new_margin": null,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 5: the background state is the fixed point of the printed equations, CA0 = s_c/mu_c = 0.125 exactly; the run returns to it."
+ },
+ {
+  "check": "17 mg/kg single dose: outcome",
+  "figure": "Fig 1b",
+  "kind": "qualitative",
+  "paper_value": "unhealthy (mediators stay elevated)",
+  "model_value": "unhealthy; D at 1500 h 17.40",
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": null,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. "
+ },
+ {
+  "check": "17 mg/kg: N* at 200 h",
+  "figure": "Fig 1b",
+  "kind": "image_measured",
+  "paper_value": 0.255636,
+  "model_value": 0.294945,
+  "old_margin": "judgement",
+  "old_result": "FAIL",
+  "new_margin": 0.00143007,
+  "new_margin_px": 5.55746,
+  "stroke_px": 11.1149,
+  "difference": 0.0393092,
+  "difference_px": 152.761,
+  "new_result": "FAIL",
+  "note": "Rule 2: measured in the image embedded in the PDF (solid; stroke 11.11 px over 66 places; margin half the thickness; 1 px = 0.000257; worst axis tick residual 1.10 px). Eye reading was about 0.256. Curve end at 200 h from a quadratic through the centre line over the last 80 px. Rule 9 does not apply: Table 1 gives the values as those \"used in simulations\"; the nine marked \"Estimated\" are round numbers chosen by hand, not the output of a fit, so the print is not a rounding; five of the nine have one significant digit and are over the bound on variation. Test run for information: values inside their printed digits move the model value from 0.29495 to 0.022821 (paper 0.25564, margin 0.00143); the largest effect of one value is 0.308 (cN). Held at the printed value, because half a unit of the last printed digit is more than 5% of the value: knpe (9), knn (0.01), snr (0.08), xdn (0.06), kcn (0.04). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: measured in the image embedded in the PDF (solid; stroke 11.11 px over 66 places; margin half the thickness; 1 px = 0.000257; worst axis tick residual 1.10 px). Eye reading was about 0.256. Curve end at 200 h from a quadratic through the centre line over the last 80 px."
+  },
+  "rule9": {
+   "result": "FAIL",
+   "single_shift_share": 1.2049114806452856,
+   "single_shift_over_limit": true,
+   "max_single_shift": 0.05,
+   "model_as_printed": 0.2949453463339472,
+   "paper": 0.255636,
+   "margin": 0.00143007,
+   "miss": 0.039309346333947226,
+   "largest_single_shift": 0.30801875126623823,
+   "largest_single_shift_by": "cN",
+   "all_moved_toward_paper": {
+    "kdn": 0.345,
+    "cN": 0.275,
+    "sc": 0.01255,
+    "kcnd": 48.5
+   },
+   "model_all_moved": 0.022820591815278693,
+   "shift_all_moved": -0.2721247545186685,
+   "moves_more_than_margin": true,
+   "reaches_paper": true,
+   "passes_paper": true,
+   "met_at_fraction": 0.009765625,
+   "model_met": 0.2564036607103465,
+   "bisection_runs": 9,
+   "varied": [
+    "kdn",
+    "cN",
+    "sc",
+    "kcnd"
+   ],
+   "held": {
+    "knpe": {
+     "printed": "9",
+     "variation": 0.05555555555555555
+    },
+    "knn": {
+     "printed": "0.01",
+     "variation": 0.5
+    },
+    "snr": {
+     "printed": "0.08",
+     "variation": 0.0625
+    },
+    "xdn": {
+     "printed": "0.06",
+     "variation": 0.08333333333333333
+    },
+    "kcn": {
+     "printed": "0.04",
+     "variation": 0.125
+    }
+   },
+   "max_variation": 0.05,
+   "widest_variation": 0.017857142857142856,
+   "widest_variation_by": "cN",
+   "applies": false,
+   "tested": true,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.1537694221471156,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.1537694221471156
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "17 mg/kg: D at 200 h",
+  "figure": "Fig 1b",
+  "kind": "image_measured",
+  "paper_value": 5.488,
+  "model_value": 7.02193,
+  "old_margin": "judgement",
+  "old_result": "FAIL",
+  "new_margin": 0.028441,
+  "new_margin_px": 5.64433,
+  "stroke_px": 11.2887,
+  "difference": 1.53392,
+  "difference_px": 304.418,
+  "new_result": "FAIL",
+  "note": "Rule 2: measured in the image embedded in the PDF (solid; stroke 11.29 px over 66 places; margin half the thickness; 1 px = 0.00504; worst axis tick residual 0.95 px). Eye reading was about 5.5. Curve end at 200 h from a quadratic through the centre line over the last 80 px. Rule 9 does not apply: Table 1 gives the values as those \"used in simulations\"; the nine marked \"Estimated\" are round numbers chosen by hand, not the output of a fit, so the print is not a rounding; five of the nine have one significant digit and are over the bound on variation. Test run for information: values inside their printed digits move the model value from 7.0219 to 0.18858 (paper 5.488, margin 0.0284); the largest effect of one value is 9.24 (cN). Held at the printed value, because half a unit of the last printed digit is more than 5% of the value: knpe (9), knn (0.01), snr (0.08), xdn (0.06), kcn (0.04). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: measured in the image embedded in the PDF (solid; stroke 11.29 px over 66 places; margin half the thickness; 1 px = 0.00504; worst axis tick residual 0.95 px). Eye reading was about 5.5. Curve end at 200 h from a quadratic through the centre line over the last 80 px."
+  },
+  "rule9": {
+   "result": "FAIL",
+   "single_shift_share": 1.6843575901073584,
+   "single_shift_over_limit": true,
+   "max_single_shift": 0.05,
+   "model_as_printed": 7.021925997863037,
+   "paper": 5.488,
+   "margin": 0.028441,
+   "miss": 1.5339259978630366,
+   "largest_single_shift": 9.243754454509183,
+   "largest_single_shift_by": "cN",
+   "all_moved_toward_paper": {
+    "kdn": 0.345,
+    "cN": 0.275,
+    "sc": 0.01255,
+    "kcnd": 48.5
+   },
+   "model_all_moved": 0.1885822222374623,
+   "shift_all_moved": -6.833343775625575,
+   "moves_more_than_margin": true,
+   "reaches_paper": true,
+   "passes_paper": true,
+   "met_at_fraction": 0.009765625,
+   "model_met": 5.5133698844411665,
+   "bisection_runs": 9,
+   "varied": [
+    "kdn",
+    "cN",
+    "sc",
+    "kcnd"
+   ],
+   "held": {
+    "knpe": {
+     "printed": "9",
+     "variation": 0.05555555555555555
+    },
+    "knn": {
+     "printed": "0.01",
+     "variation": 0.5
+    },
+    "snr": {
+     "printed": "0.08",
+     "variation": 0.0625
+    },
+    "xdn": {
+     "printed": "0.06",
+     "variation": 0.08333333333333333
+    },
+    "kcn": {
+     "printed": "0.04",
+     "variation": 0.125
+    }
+   },
+   "max_variation": 0.05,
+   "widest_variation": 0.017857142857142856,
+   "widest_variation_by": "cN",
+   "applies": false,
+   "tested": true,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.27950619533527693,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.27950619533527693
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "17 mg/kg: N* at 100 h",
+  "figure": "Fig 1b",
+  "kind": "image_measured",
+  "paper_value": 0.217565,
+  "model_value": 0.21977,
+  "old_margin": "+-0.015 (card)",
+  "old_result": "PASS",
+  "new_margin": 0.00128662,
+  "new_margin_px": 5.0,
+  "stroke_px": 10.0,
+  "difference": 0.0022049,
+  "difference_px": 8.56858,
+  "new_result": "FAIL",
+  "note": "Rule 2: measured in the image embedded in the PDF (solid; stroke 10.00 px over 152 places; margin half the thickness; 1 px = 0.000257; worst axis tick residual 1.10 px). Eye reading was 0.21.  Rule 9 does not apply: Table 1 gives the values as those \"used in simulations\"; the nine marked \"Estimated\" are round numbers chosen by hand, not the output of a fit, so the print is not a rounding; five of the nine have one significant digit and are over the bound on variation. Test run for information: values inside their printed digits move the model value from 0.21977 to 0.11132 (paper 0.21757, margin 0.00129); the largest effect of one value is 0.16 (cN). Held at the printed value, because half a unit of the last printed digit is more than 5% of the value: knpe (9), knn (0.01), snr (0.08), xdn (0.06), kcn (0.04). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: measured in the image embedded in the PDF (solid; stroke 10.00 px over 152 places; margin half the thickness; 1 px = 0.000257; worst axis tick residual 1.10 px). Eye reading was 0.21. "
+  },
+  "rule9": {
+   "result": "FAIL",
+   "single_shift_share": 0.7375618685162528,
+   "single_shift_over_limit": true,
+   "max_single_shift": 0.05,
+   "model_as_printed": 0.21977025483434928,
+   "paper": 0.217565,
+   "margin": 0.00128662,
+   "miss": 0.002205254834349274,
+   "largest_single_shift": 0.16046764792373855,
+   "largest_single_shift_by": "cN",
+   "all_moved_toward_paper": {
+    "kdn": 0.345,
+    "cN": 0.275,
+    "sc": 0.01255,
+    "kcnd": 48.5
+   },
+   "model_all_moved": 0.1113153661674002,
+   "shift_all_moved": -0.10845488866694908,
+   "moves_more_than_margin": true,
+   "reaches_paper": true,
+   "passes_paper": true,
+   "met_at_fraction": 0.015625,
+   "model_met": 0.21658103846471113,
+   "bisection_runs": 6,
+   "varied": [
+    "kdn",
+    "cN",
+    "sc",
+    "kcnd"
+   ],
+   "held": {
+    "knpe": {
+     "printed": "9",
+     "variation": 0.05555555555555555
+    },
+    "knn": {
+     "printed": "0.01",
+     "variation": 0.5
+    },
+    "snr": {
+     "printed": "0.08",
+     "variation": 0.0625
+    },
+    "xdn": {
+     "printed": "0.06",
+     "variation": 0.08333333333333333
+    },
+    "kcn": {
+     "printed": "0.04",
+     "variation": 0.125
+    }
+   },
+   "max_variation": 0.05,
+   "widest_variation": 0.017857142857142856,
+   "widest_variation_by": "cN",
+   "applies": false,
+   "tested": true,
+   "gate": {
+    "passes": true,
+    "limit": 0.05,
+    "worst": 0.010134902213131637,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.010134902213131637
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "17 mg/kg: D at 100 h",
+  "figure": "Fig 1b",
+  "kind": "image_measured",
+  "paper_value": 4.07192,
+  "model_value": 4.14971,
+  "old_margin": "+-0.25 (card)",
+  "old_result": "PASS",
+  "new_margin": 0.0251943,
+  "new_margin_px": 5.0,
+  "stroke_px": 10.0,
+  "difference": 0.0777917,
+  "difference_px": 15.4383,
+  "new_result": "FAIL",
+  "note": "Rule 2: measured in the image embedded in the PDF (solid; stroke 10.00 px over 152 places; margin half the thickness; 1 px = 0.00504; worst axis tick residual 0.95 px). Eye reading was 4.0.  Rule 9 does not apply: Table 1 gives the values as those \"used in simulations\"; the nine marked \"Estimated\" are round numbers chosen by hand, not the output of a fit, so the print is not a rounding; five of the nine have one significant digit and are over the bound on variation. Test run for information: values inside their printed digits move the model value from 4.1497 to 1.3587 (paper 4.0719, margin 0.0252); the largest effect of one value is 5.9 (cN). Held at the printed value, because half a unit of the last printed digit is more than 5% of the value: knpe (9), knn (0.01), snr (0.08), xdn (0.06), kcn (0.04). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: measured in the image embedded in the PDF (solid; stroke 10.00 px over 152 places; margin half the thickness; 1 px = 0.00504; worst axis tick residual 0.95 px). Eye reading was 4.0. "
+  },
+  "rule9": {
+   "result": "FAIL",
+   "single_shift_share": 1.4500126088988337,
+   "single_shift_over_limit": true,
+   "max_single_shift": 0.05,
+   "model_as_printed": 4.149709608383693,
+   "paper": 4.07192,
+   "margin": 0.0251943,
+   "miss": 0.07778960838369287,
+   "largest_single_shift": 5.9043353424273395,
+   "largest_single_shift_by": "cN",
+   "all_moved_toward_paper": {
+    "kdn": 0.345,
+    "cN": 0.275,
+    "sc": 0.01255,
+    "kcnd": 48.5
+   },
+   "model_all_moved": 1.3586551818808028,
+   "shift_all_moved": -2.7910544265028907,
+   "moves_more_than_margin": true,
+   "reaches_paper": true,
+   "passes_paper": true,
+   "met_at_fraction": 0.0078125,
+   "model_met": 4.0933439052462255,
+   "bisection_runs": 7,
+   "varied": [
+    "kdn",
+    "cN",
+    "sc",
+    "kcnd"
+   ],
+   "held": {
+    "knpe": {
+     "printed": "9",
+     "variation": 0.05555555555555555
+    },
+    "knn": {
+     "printed": "0.01",
+     "variation": 0.5
+    },
+    "snr": {
+     "printed": "0.08",
+     "variation": 0.0625
+    },
+    "xdn": {
+     "printed": "0.06",
+     "variation": 0.08333333333333333
+    },
+    "kcn": {
+     "printed": "0.04",
+     "variation": 0.125
+    }
+   },
+   "max_variation": 0.05,
+   "widest_variation": 0.017857142857142856,
+   "widest_variation_by": "cN",
+   "applies": false,
+   "tested": true,
+   "gate": {
+    "passes": true,
+    "limit": 0.05,
+    "worst": 0.01910400990196255,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.01910400990196255
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "lethal single dose (smallest dose giving the unhealthy state)",
+  "figure": "p. 243 text \"lethal dose in our model is centered at 17 mg/kg\"; Fig 1 caption",
+  "kind": "text",
+  "paper_value": 17.0,
+  "model_value": 16.6597,
+  "old_margin": "+-0.5 (card: between 16.5 and 17.0)",
+  "old_result": "PASS",
+  "new_margin": 0.5,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": -0.340332,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 1: printed number, margin half a unit of its last digit. Bisection of the SciPy model to 0.01 mg/kg: healthy at 16.650, unhealthy at 16.660 (inflect-models-db build: 16.658). The caption says doses below 17 are healthy; in the model doses from 16.66 to 17 are already unhealthy."
+ },
+ {
+  "check": "17 mg/kg: D at the unhealthy steady state (card expectation 17 +- 1)",
+  "figure": "Fig 9d (another run: 3 mg/kg over 24 h, value at 200 h)",
+  "kind": "image_by_eye",
+  "paper_value": 17.0,
+  "model_value": 17.399,
+  "old_margin": "+-1.0 (card)",
+  "old_result": "PASS",
+  "new_margin": null,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": 0.398956,
+  "difference_px": null,
+  "new_result": "NOT_SCORED",
+  "note": "Rule 3: the paper neither prints nor plots the steady-state D of the 17 mg/kg run; the card value was read by eye from the infusion curve of Fig 9d at 200 h, where it is still rising. Not measured, so it cannot pass; miss below 10% of the axis range (0-20)."
+ },
+ {
+  "check": "scenario 1 (1 mg/kg at 0 h, 10 mg/kg at 24 h): outcomes",
+  "figure": "Fig 2a",
+  "kind": "qualitative",
+  "paper_value": "both return to baseline",
+  "model_value": "healthy -> healthy",
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": null,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. "
+ },
+ {
+  "check": "scenario 1: maximum N* reduction (script: relative drop where the absolute drop is largest)",
+  "figure": "Fig 2 caption and arrow label \"60% reduction\"",
+  "kind": "text",
+  "paper_value": 60.0,
+  "model_value": 59.3,
+  "old_margin": "judgement (59% printed against 60%)",
+  "old_result": "PASS",
+  "new_margin": 0.5,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": -0.700004,
+  "difference_px": null,
+  "new_result": "FAIL",
+  "note": "Rule 1: printed number, margin half a unit of its last digit. Taken at 98.4 h; unit percentage points. The largest relative drop over the whole run is 71.3% at 179 h, so the printed figure is not that quantity. Rule 9 does not apply: Table 1 gives the values as those \"used in simulations\"; the nine marked \"Estimated\" are round numbers chosen by hand, not the output of a fit, so the print is not a rounding; five of the nine have one significant digit and are over the bound on variation. Test run for information: values inside their printed digits move the model value from 59.3 to 96.607 points (paper 60, margin 0.5); the largest effect of one value is 37.3 points (cN). Held at the printed value, because half a unit of the last printed digit is more than 5% of the value: knpe (9), knn (0.01), snr (0.08), xdn (0.06), kcn (0.04). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 1: printed number, margin half a unit of its last digit. Taken at 98.4 h; unit percentage points. The largest relative drop over the whole run is 71.3% at 179 h, so the printed figure is not that quantity."
+  },
+  "rule9": {
+   "result": "FAIL",
+   "single_shift_share": 0.6209393736642596,
+   "single_shift_over_limit": true,
+   "max_single_shift": 0.05,
+   "model_as_printed": 59.29999591146697,
+   "paper": 60.0,
+   "margin": 0.5,
+   "miss": -0.7000040885330279,
+   "largest_single_shift": 37.25636241985557,
+   "largest_single_shift_by": "cN",
+   "all_moved_toward_paper": {
+    "kdn": 0.355,
+    "cN": 0.285,
+    "sc": 0.01245,
+    "kcnd": 47.5
+   },
+   "model_all_moved": 96.6072476958265,
+   "shift_all_moved": 37.30725178435953,
+   "moves_more_than_margin": true,
+   "reaches_paper": true,
+   "passes_paper": true,
+   "met_at_fraction": 0.03125,
+   "model_met": 59.943487233095794,
+   "bisection_runs": 5,
+   "varied": [
+    "kdn",
+    "cN",
+    "sc",
+    "kcnd"
+   ],
+   "held": {
+    "knpe": {
+     "printed": "9",
+     "variation": 0.05555555555555555
+    },
+    "knn": {
+     "printed": "0.01",
+     "variation": 0.5
+    },
+    "snr": {
+     "printed": "0.08",
+     "variation": 0.0625
+    },
+    "xdn": {
+     "printed": "0.06",
+     "variation": 0.08333333333333333
+    },
+    "kcn": {
+     "printed": "0.04",
+     "variation": 0.125
+    }
+   },
+   "max_variation": 0.05,
+   "widest_variation": 0.017857142857142856,
+   "widest_variation_by": "cN",
+   "applies": false,
+   "tested": true,
+   "gate": {
+    "passes": true,
+    "limit": 0.05,
+    "worst": 0.011666666666666714,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.011666666666666714
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "scenario 1: N* reduction at 90 h (models-db target scenario1-tolerance-reduction)",
+  "figure": "Fig 2 caption \"maximum reduction of 60%\", arrow near 90 h",
+  "kind": "text",
+  "paper_value": 60.0,
+  "model_value": 55.6673,
+  "old_margin": "+-5 (extraction.yaml)",
+  "old_result": "PASS",
+  "new_margin": 0.5,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": -4.33275,
+  "difference_px": null,
+  "new_result": "FAIL",
+  "note": "Rule 1: printed number, margin half a unit of its last digit. inflect-models-db build gives 55.67. Rule 9 does not apply: Table 1 gives the values as those \"used in simulations\"; the nine marked \"Estimated\" are round numbers chosen by hand, not the output of a fit, so the print is not a rounding; five of the nine have one significant digit and are over the bound on variation. Test run for information: values inside their printed digits move the model value from 55.667 to 57.241 points (paper 60, margin 0.5); the largest effect of one value is 0.823 points (cN). Held at the printed value, because half a unit of the last printed digit is more than 5% of the value: knpe (9), knn (0.01), snr (0.08), xdn (0.06), kcn (0.04). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 1: printed number, margin half a unit of its last digit. inflect-models-db build gives 55.67."
+  },
+  "rule9": {
+   "result": "FAIL",
+   "single_shift_share": 0.013719296938474202,
+   "single_shift_over_limit": false,
+   "max_single_shift": 0.05,
+   "model_as_printed": 55.66725348965862,
+   "paper": 60.0,
+   "margin": 0.5,
+   "miss": -4.33274651034138,
+   "largest_single_shift": 0.8231578163084521,
+   "largest_single_shift_by": "cN",
+   "all_moved_toward_paper": {
+    "kdn": 0.355,
+    "cN": 0.285,
+    "sc": 0.01255,
+    "kcnd": 48.5
+   },
+   "model_all_moved": 57.241435211980054,
+   "shift_all_moved": 1.574181722321434,
+   "moves_more_than_margin": true,
+   "reaches_paper": false,
+   "passes_paper": false,
+   "met_at_fraction": null,
+   "model_met": null,
+   "bisection_runs": 0,
+   "varied": [
+    "kdn",
+    "cN",
+    "sc",
+    "kcnd"
+   ],
+   "held": {
+    "knpe": {
+     "printed": "9",
+     "variation": 0.05555555555555555
+    },
+    "knn": {
+     "printed": "0.01",
+     "variation": 0.5
+    },
+    "snr": {
+     "printed": "0.08",
+     "variation": 0.0625
+    },
+    "xdn": {
+     "printed": "0.06",
+     "variation": 0.08333333333333333
+    },
+    "kcn": {
+     "printed": "0.04",
+     "variation": 0.125
+    }
+   },
+   "max_variation": 0.05,
+   "widest_variation": 0.017857142857142856,
+   "widest_variation_by": "cN",
+   "applies": false,
+   "tested": true,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.07221166666666672,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.07221166666666672
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "scenario 1: N* bar at 90 h, non-preconditioned",
+  "figure": "Fig 2b",
+  "kind": "image_measured",
+  "paper_value": 0.164376,
+  "model_value": 0.173506,
+  "old_margin": "+-0.01 (extraction.yaml)",
+  "old_result": "PASS",
+  "new_margin": 0.000343902,
+  "new_margin_px": 1.0,
+  "stroke_px": 0.87451,
+  "difference": 0.00912906,
+  "difference_px": 26.5455,
+  "new_result": "FAIL",
+  "note": "Rule 2: measured in the image embedded in the PDF (bar; stroke 0.87 px over 18 places; margin half the thickness, raised to the 1 px floor; 1 px = 0.000344; worst axis tick residual 0.20 px). Eye reading was 0.164. Black bar: 50% edge of the black area plus half the outline thickness seen on the grey bars. Read at absolute time, as the script did. Rule 9 does not apply: Table 1 gives the values as those \"used in simulations\"; the nine marked \"Estimated\" are round numbers chosen by hand, not the output of a fit, so the print is not a rounding; five of the nine have one significant digit and are over the bound on variation. Test run for information: values inside their printed digits move the model value from 0.17351 to 0.13264 (paper 0.16438, margin 0.000344); the largest effect of one value is 0.0519 (cN). Held at the printed value, because half a unit of the last printed digit is more than 5% of the value: knpe (9), knn (0.01), snr (0.08), xdn (0.06), kcn (0.04). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: measured in the image embedded in the PDF (bar; stroke 0.87 px over 18 places; margin half the thickness, raised to the 1 px floor; 1 px = 0.000344; worst axis tick residual 0.20 px). Eye reading was 0.164. Black bar: 50% edge of the black area plus half the outline thickness seen on the grey bars. Read at absolute time, as the script did."
+  },
+  "rule9": {
+   "result": "FAIL",
+   "single_shift_share": 0.31595645838951336,
+   "single_shift_over_limit": true,
+   "max_single_shift": 0.05,
+   "model_as_printed": 0.17350554109432906,
+   "paper": 0.164376,
+   "margin": 0.000343902,
+   "miss": 0.009129541094329063,
+   "largest_single_shift": 0.05193565880423465,
+   "largest_single_shift_by": "cN",
+   "all_moved_toward_paper": {
+    "kdn": 0.345,
+    "cN": 0.275,
+    "sc": 0.01255,
+    "kcnd": 48.5
+   },
+   "model_all_moved": 0.13263919859448337,
+   "shift_all_moved": -0.04086634249984569,
+   "moves_more_than_margin": true,
+   "reaches_paper": true,
+   "passes_paper": true,
+   "met_at_fraction": 0.171875,
+   "model_met": 0.16471703426980422,
+   "bisection_runs": 6,
+   "varied": [
+    "kdn",
+    "cN",
+    "sc",
+    "kcnd"
+   ],
+   "held": {
+    "knpe": {
+     "printed": "9",
+     "variation": 0.05555555555555555
+    },
+    "knn": {
+     "printed": "0.01",
+     "variation": 0.5
+    },
+    "snr": {
+     "printed": "0.08",
+     "variation": 0.0625
+    },
+    "xdn": {
+     "printed": "0.06",
+     "variation": 0.08333333333333333
+    },
+    "kcn": {
+     "printed": "0.04",
+     "variation": 0.125
+    }
+   },
+   "max_variation": 0.05,
+   "widest_variation": 0.017857142857142856,
+   "widest_variation_by": "cN",
+   "applies": false,
+   "tested": true,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.055543388329196475,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.055543388329196475
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "scenario 1: N* bar at 90 h, preconditioned",
+  "figure": "Fig 2b",
+  "kind": "image_measured",
+  "paper_value": 0.0665288,
+  "model_value": 0.0769198,
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": 0.000343902,
+  "new_margin_px": 1.0,
+  "stroke_px": 0.87451,
+  "difference": 0.010391,
+  "difference_px": 30.2149,
+  "new_result": "FAIL",
+  "note": "Rule 2: measured in the image embedded in the PDF (bar; stroke 0.87 px over 18 places; margin half the thickness, raised to the 1 px floor; 1 px = 0.000344; worst axis tick residual 0.20 px). Eye reading was 0.066. Grey bar: centre of the dark outline along its top. Rule 9 does not apply: Table 1 gives the values as those \"used in simulations\"; the nine marked \"Estimated\" are round numbers chosen by hand, not the output of a fit, so the print is not a rounding; five of the nine have one significant digit and are over the bound on variation. Test run for information: values inside their printed digits move the model value from 0.07692 to 0.060522 (paper 0.066529, margin 0.000344); the largest effect of one value is 0.0215 (cN). Held at the printed value, because half a unit of the last printed digit is more than 5% of the value: knpe (9), knn (0.01), snr (0.08), xdn (0.06), kcn (0.04). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: measured in the image embedded in the PDF (bar; stroke 0.87 px over 18 places; margin half the thickness, raised to the 1 px floor; 1 px = 0.000344; worst axis tick residual 0.20 px). Eye reading was 0.066. Grey bar: centre of the dark outline along its top."
+  },
+  "rule9": {
+   "result": "FAIL",
+   "single_shift_share": 0.32246682324210046,
+   "single_shift_over_limit": true,
+   "max_single_shift": 0.05,
+   "model_as_printed": 0.07691977171474511,
+   "paper": 0.0665288,
+   "margin": 0.000343902,
+   "miss": 0.01039097171474511,
+   "largest_single_shift": 0.021453330790109054,
+   "largest_single_shift_by": "cN",
+   "all_moved_toward_paper": {
+    "kdn": 0.345,
+    "cN": 0.275,
+    "sc": 0.01255,
+    "kcnd": 48.5
+   },
+   "model_all_moved": 0.060521888800685375,
+   "shift_all_moved": -0.016397882914059733,
+   "moves_more_than_margin": true,
+   "reaches_paper": true,
+   "passes_paper": true,
+   "met_at_fraction": 0.5625,
+   "model_met": 0.06676358258662468,
+   "bisection_runs": 4,
+   "varied": [
+    "kdn",
+    "cN",
+    "sc",
+    "kcnd"
+   ],
+   "held": {
+    "knpe": {
+     "printed": "9",
+     "variation": 0.05555555555555555
+    },
+    "knn": {
+     "printed": "0.01",
+     "variation": 0.5
+    },
+    "snr": {
+     "printed": "0.08",
+     "variation": 0.0625
+    },
+    "xdn": {
+     "printed": "0.06",
+     "variation": 0.08333333333333333
+    },
+    "kcn": {
+     "printed": "0.04",
+     "variation": 0.125
+    }
+   },
+   "max_variation": 0.05,
+   "widest_variation": 0.017857142857142856,
+   "widest_variation_by": "cN",
+   "applies": false,
+   "tested": true,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.1561879967773355,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.1561879967773355
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "scenario 1: N* bar at 150 h, non-preconditioned",
+  "figure": "Fig 2b",
+  "kind": "image_measured",
+  "paper_value": 0.0952972,
+  "model_value": 0.0958752,
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": 0.000343902,
+  "new_margin_px": 1.0,
+  "stroke_px": 0.87451,
+  "difference": 0.000578002,
+  "difference_px": 1.68071,
+  "new_result": "FAIL",
+  "note": "Rule 2: measured in the image embedded in the PDF (bar; stroke 0.87 px over 18 places; margin half the thickness, raised to the 1 px floor; 1 px = 0.000344; worst axis tick residual 0.20 px). Eye reading was 0.095. Black bar: 50% edge of the black area plus half the outline thickness seen on the grey bars. Read at absolute time, as the script did. Rule 9 does not apply: Table 1 gives the values as those \"used in simulations\"; the nine marked \"Estimated\" are round numbers chosen by hand, not the output of a fit, so the print is not a rounding; five of the nine have one significant digit and are over the bound on variation. Test run for information: values inside their printed digits move the model value from 0.095875 to 0.055844 (paper 0.095297, margin 0.000344); the largest effect of one value is 0.231 (cN). Held at the printed value, because half a unit of the last printed digit is more than 5% of the value: knpe (9), knn (0.01), snr (0.08), xdn (0.06), kcn (0.04). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: measured in the image embedded in the PDF (bar; stroke 0.87 px over 18 places; margin half the thickness, raised to the 1 px floor; 1 px = 0.000344; worst axis tick residual 0.20 px). Eye reading was 0.095. Black bar: 50% edge of the black area plus half the outline thickness seen on the grey bars. Read at absolute time, as the script did."
+  },
+  "rule9": {
+   "result": "FAIL",
+   "single_shift_share": 2.4283309832360422,
+   "single_shift_over_limit": true,
+   "max_single_shift": 0.05,
+   "model_as_printed": 0.09587518129800712,
+   "paper": 0.0952972,
+   "margin": 0.000343902,
+   "miss": 0.0005779812980071242,
+   "largest_single_shift": 0.23141314337564176,
+   "largest_single_shift_by": "cN",
+   "all_moved_toward_paper": {
+    "kdn": 0.345,
+    "cN": 0.275,
+    "sc": 0.01255,
+    "kcnd": 48.5
+   },
+   "model_all_moved": 0.05584383695078922,
+   "shift_all_moved": -0.040031344347217904,
+   "moves_more_than_margin": true,
+   "reaches_paper": true,
+   "passes_paper": true,
+   "met_at_fraction": 0.0078125,
+   "model_met": 0.09524198873683024,
+   "bisection_runs": 7,
+   "varied": [
+    "kdn",
+    "cN",
+    "sc",
+    "kcnd"
+   ],
+   "held": {
+    "knpe": {
+     "printed": "9",
+     "variation": 0.05555555555555555
+    },
+    "knn": {
+     "printed": "0.01",
+     "variation": 0.5
+    },
+    "snr": {
+     "printed": "0.08",
+     "variation": 0.0625
+    },
+    "xdn": {
+     "printed": "0.06",
+     "variation": 0.08333333333333333
+    },
+    "kcn": {
+     "printed": "0.04",
+     "variation": 0.125
+    }
+   },
+   "max_variation": 0.05,
+   "widest_variation": 0.017857142857142856,
+   "widest_variation_by": "cN",
+   "applies": false,
+   "tested": true,
+   "gate": {
+    "passes": true,
+    "limit": 0.05,
+    "worst": 0.0060652359145913545,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.0060652359145913545
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "scenario 1: N* bar at 150 h, preconditioned",
+  "figure": "Fig 2b",
+  "kind": "image_measured",
+  "paper_value": 0.028237,
+  "model_value": 0.028429,
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": 0.000343902,
+  "new_margin_px": 1.0,
+  "stroke_px": 0.87451,
+  "difference": 0.000192049,
+  "difference_px": 0.558441,
+  "new_result": "PASS",
+  "note": "Rule 2: measured in the image embedded in the PDF (bar; stroke 0.87 px over 18 places; margin half the thickness, raised to the 1 px floor; 1 px = 0.000344; worst axis tick residual 0.20 px). Eye reading was 0.028. Grey bar: centre of the dark outline along its top."
+ },
+ {
+  "check": "scenario 1: N* bar at 200 h, non-preconditioned",
+  "figure": "Fig 2b",
+  "kind": "image_measured",
+  "paper_value": 0.0435769,
+  "model_value": 0.0439545,
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": 0.000343902,
+  "new_margin_px": 1.0,
+  "stroke_px": 0.87451,
+  "difference": 0.000377583,
+  "difference_px": 1.09794,
+  "new_result": "FAIL",
+  "note": "Rule 2: measured in the image embedded in the PDF (bar; stroke 0.87 px over 18 places; margin half the thickness, raised to the 1 px floor; 1 px = 0.000344; worst axis tick residual 0.20 px). Eye reading was 0.043. Black bar: 50% edge of the black area plus half the outline thickness seen on the grey bars. Read at absolute time, as the script did. Rule 9 does not apply: Table 1 gives the values as those \"used in simulations\"; the nine marked \"Estimated\" are round numbers chosen by hand, not the output of a fit, so the print is not a rounding; five of the nine have one significant digit and are over the bound on variation. Test run for information: values inside their printed digits move the model value from 0.043955 to 0.024466 (paper 0.043577, margin 0.000344); the largest effect of one value is 0.45 (cN). Held at the printed value, because half a unit of the last printed digit is more than 5% of the value: knpe (9), knn (0.01), snr (0.08), xdn (0.06), kcn (0.04). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: measured in the image embedded in the PDF (bar; stroke 0.87 px over 18 places; margin half the thickness, raised to the 1 px floor; 1 px = 0.000344; worst axis tick residual 0.20 px). Eye reading was 0.043. Black bar: 50% edge of the black area plus half the outline thickness seen on the grey bars. Read at absolute time, as the script did."
+  },
+  "rule9": {
+   "result": "FAIL",
+   "single_shift_share": 10.320984868826729,
+   "single_shift_over_limit": true,
+   "max_single_shift": 0.05,
+   "model_as_printed": 0.04395452687576101,
+   "paper": 0.0435769,
+   "margin": 0.000343902,
+   "miss": 0.0003776268757610113,
+   "largest_single_shift": 0.4497565255303755,
+   "largest_single_shift_by": "cN",
+   "all_moved_toward_paper": {
+    "kdn": 0.345,
+    "cN": 0.275,
+    "sc": 0.01255,
+    "kcnd": 48.5
+   },
+   "model_all_moved": 0.024466114975955796,
+   "shift_all_moved": -0.019488411899805217,
+   "moves_more_than_margin": true,
+   "reaches_paper": true,
+   "passes_paper": true,
+   "met_at_fraction": 0.015625,
+   "model_met": 0.04327023132112102,
+   "bisection_runs": 6,
+   "varied": [
+    "kdn",
+    "cN",
+    "sc",
+    "kcnd"
+   ],
+   "held": {
+    "knpe": {
+     "printed": "9",
+     "variation": 0.05555555555555555
+    },
+    "knn": {
+     "printed": "0.01",
+     "variation": 0.5
+    },
+    "snr": {
+     "printed": "0.08",
+     "variation": 0.0625
+    },
+    "xdn": {
+     "printed": "0.06",
+     "variation": 0.08333333333333333
+    },
+    "kcn": {
+     "printed": "0.04",
+     "variation": 0.125
+    }
+   },
+   "max_variation": 0.05,
+   "widest_variation": 0.017857142857142856,
+   "widest_variation_by": "cN",
+   "applies": false,
+   "tested": true,
+   "gate": {
+    "passes": true,
+    "limit": 0.05,
+    "worst": 0.008665141393720039,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.008665141393720039
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "scenario 1: N* bar at 200 h, preconditioned",
+  "figure": "Fig 2b",
+  "kind": "image_measured",
+  "paper_value": 0.0127777,
+  "model_value": 0.0127581,
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": 0.000343902,
+  "new_margin_px": 1.0,
+  "stroke_px": 0.87451,
+  "difference": -1.96167e-05,
+  "difference_px": -0.0570413,
+  "new_result": "PASS",
+  "note": "Rule 2: measured in the image embedded in the PDF (bar; stroke 0.87 px over 18 places; margin half the thickness, raised to the 1 px floor; 1 px = 0.000344; worst axis tick residual 0.20 px). Eye reading was 0.013. Grey bar: centre of the dark outline along its top."
+ },
+ {
+  "check": "scenario 1: CA of the preconditioned run at the challenge, 24 h",
+  "figure": "Fig 2c",
+  "kind": "image_measured",
+  "paper_value": 0.465683,
+  "model_value": 0.465047,
+  "old_margin": "+-0.015 (extraction.yaml)",
+  "old_result": "PASS",
+  "new_margin": 0.00185261,
+  "new_margin_px": 1.50634,
+  "stroke_px": 1.50634,
+  "difference": -0.000635786,
+  "difference_px": -0.516951,
+  "new_result": "PASS",
+  "note": "Rule 2: measured in the image embedded in the PDF (dashed; stroke 1.51 px over 20 places; margin one thickness; 1 px = 0.00123; worst axis tick residual 0.27 px). Eye reading was 0.455. Curve at 24 h (column 139.8) from a quadratic through 28 centre-line samples on both sides of the large dot. The eye reading 0.455 was the centre of that dot, which lies at 22.7 h and 0.4567, not on the curve at 24 h. Procedure corrected: the curve is measured, not the dot."
+ },
+ {
+  "check": "scenario 2a: maximum N* reduction (script definition)",
+  "figure": "Fig 3 caption",
+  "kind": "text",
+  "paper_value": 44.0,
+  "model_value": 43.8247,
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": 0.5,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": -0.175285,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 1: printed number, margin half a unit of its last digit. Taken at 78.1 h; percentage points."
+ },
+ {
+  "check": "scenario 2b: maximum N* reduction (script definition)",
+  "figure": "Fig 3 caption",
+  "kind": "text",
+  "paper_value": 73.0,
+  "model_value": 72.2053,
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": 0.5,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": -0.794658,
+  "difference_px": null,
+  "new_result": "FAIL",
+  "note": "Rule 1: printed number, margin half a unit of its last digit. Taken at 69.4 h; percentage points. Rule 9 does not apply: Table 1 gives the values as those \"used in simulations\"; the nine marked \"Estimated\" are round numbers chosen by hand, not the output of a fit, so the print is not a rounding; five of the nine have one significant digit and are over the bound on variation. Test run for information: values inside their printed digits move the model value from 72.205 to 80.807 points (paper 73, margin 0.5); the largest effect of one value is 6.14 points (cN). Held at the printed value, because half a unit of the last printed digit is more than 5% of the value: knpe (9), knn (0.01), snr (0.08), xdn (0.06), kcn (0.04). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 1: printed number, margin half a unit of its last digit. Taken at 69.4 h; percentage points."
+  },
+  "rule9": {
+   "result": "FAIL",
+   "single_shift_share": 0.08416439711389345,
+   "single_shift_over_limit": true,
+   "max_single_shift": 0.05,
+   "model_as_printed": 72.20534240058034,
+   "paper": 73.0,
+   "margin": 0.5,
+   "miss": -0.794657599419665,
+   "largest_single_shift": 6.144000989314222,
+   "largest_single_shift_by": "cN",
+   "all_moved_toward_paper": {
+    "kdn": 0.355,
+    "cN": 0.285,
+    "sc": 0.01245,
+    "kcnd": 48.5
+   },
+   "model_all_moved": 80.80660834581616,
+   "shift_all_moved": 8.601265945235824,
+   "moves_more_than_margin": true,
+   "reaches_paper": true,
+   "passes_paper": true,
+   "met_at_fraction": 0.125,
+   "model_met": 73.00484068485883,
+   "bisection_runs": 3,
+   "varied": [
+    "kdn",
+    "cN",
+    "sc",
+    "kcnd"
+   ],
+   "held": {
+    "knpe": {
+     "printed": "9",
+     "variation": 0.05555555555555555
+    },
+    "knn": {
+     "printed": "0.01",
+     "variation": 0.5
+    },
+    "snr": {
+     "printed": "0.08",
+     "variation": 0.0625
+    },
+    "xdn": {
+     "printed": "0.06",
+     "variation": 0.08333333333333333
+    },
+    "kcn": {
+     "printed": "0.04",
+     "variation": 0.125
+    }
+   },
+   "max_variation": 0.05,
+   "widest_variation": 0.017857142857142856,
+   "widest_variation_by": "cN",
+   "applies": false,
+   "tested": true,
+   "gate": {
+    "passes": true,
+    "limit": 0.05,
+    "worst": 0.010886301369863096,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.010886301369863096
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "scenario 2c: maximum N* reduction (script definition)",
+  "figure": "Fig 3 caption",
+  "kind": "text",
+  "paper_value": 48.0,
+  "model_value": 47.3915,
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": 0.5,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": -0.608517,
+  "difference_px": null,
+  "new_result": "FAIL",
+  "note": "Rule 1: printed number, margin half a unit of its last digit. Taken at 79.1 h; percentage points. Rule 9 does not apply: Table 1 gives the values as those \"used in simulations\"; the nine marked \"Estimated\" are round numbers chosen by hand, not the output of a fit, so the print is not a rounding; five of the nine have one significant digit and are over the bound on variation. Test run for information: values inside their printed digits move the model value from 47.391 to 57.392 points (paper 48, margin 0.5); the largest effect of one value is 6.17 points (cN). Held at the printed value, because half a unit of the last printed digit is more than 5% of the value: knpe (9), knn (0.01), snr (0.08), xdn (0.06), kcn (0.04). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 1: printed number, margin half a unit of its last digit. Taken at 79.1 h; percentage points."
+  },
+  "rule9": {
+   "result": "FAIL",
+   "single_shift_share": 0.12860455928215245,
+   "single_shift_over_limit": true,
+   "max_single_shift": 0.05,
+   "model_as_printed": 47.39148250534452,
+   "paper": 48.0,
+   "margin": 0.5,
+   "miss": -0.6085174946554801,
+   "largest_single_shift": 6.173018845543318,
+   "largest_single_shift_by": "cN",
+   "all_moved_toward_paper": {
+    "kdn": 0.355,
+    "cN": 0.285,
+    "sc": 0.01245,
+    "kcnd": 48.5
+   },
+   "model_all_moved": 57.392320606695655,
+   "shift_all_moved": 10.000838101351135,
+   "moves_more_than_margin": true,
+   "reaches_paper": true,
+   "passes_paper": true,
+   "met_at_fraction": 0.125,
+   "model_met": 47.989209121921895,
+   "bisection_runs": 3,
+   "varied": [
+    "kdn",
+    "cN",
+    "sc",
+    "kcnd"
+   ],
+   "held": {
+    "knpe": {
+     "printed": "9",
+     "variation": 0.05555555555555555
+    },
+    "knn": {
+     "printed": "0.01",
+     "variation": 0.5
+    },
+    "snr": {
+     "printed": "0.08",
+     "variation": 0.0625
+    },
+    "xdn": {
+     "printed": "0.06",
+     "variation": 0.08333333333333333
+    },
+    "kcn": {
+     "printed": "0.04",
+     "variation": 0.125
+    }
+   },
+   "max_variation": 0.05,
+   "widest_variation": 0.017857142857142856,
+   "widest_variation_by": "cN",
+   "applies": false,
+   "tested": true,
+   "gate": {
+    "passes": true,
+    "limit": 0.05,
+    "worst": 0.01267708333333332,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.01267708333333332
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "scenarios 2a-2c: outcomes",
+  "figure": "Fig 3",
+  "kind": "qualitative",
+  "paper_value": "all return to baseline",
+  "model_value": "2a healthy -> healthy; 2b healthy -> healthy; 2c healthy -> healthy",
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": null,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. "
+ },
+ {
+  "check": "scenario 3a: maximum N* reduction (script definition)",
+  "figure": "Fig 4 caption",
+  "kind": "text",
+  "paper_value": 70.0,
+  "model_value": 70.0191,
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": 0.5,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": 0.0190578,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 1: printed number, margin half a unit of its last digit. Taken at 67.4 h; percentage points."
+ },
+ {
+  "check": "scenario 3b: maximum N* reduction (script definition)",
+  "figure": "Fig 4 caption",
+  "kind": "text",
+  "paper_value": 68.0,
+  "model_value": 67.6861,
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": 0.5,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": -0.313913,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 1: printed number, margin half a unit of its last digit. Taken at 92.0 h; percentage points."
+ },
+ {
+  "check": "scenario 3c: maximum N* reduction (script definition)",
+  "figure": "Fig 4 caption",
+  "kind": "text",
+  "paper_value": 65.0,
+  "model_value": 64.2607,
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": 0.5,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": -0.739347,
+  "difference_px": null,
+  "new_result": "FAIL",
+  "note": "Rule 1: printed number, margin half a unit of its last digit. Taken at 117.1 h; percentage points. Rule 9 does not apply: Table 1 gives the values as those \"used in simulations\"; the nine marked \"Estimated\" are round numbers chosen by hand, not the output of a fit, so the print is not a rounding; five of the nine have one significant digit and are over the bound on variation. Test run for information: values inside their printed digits move the model value from 64.261 to 75.365 points (paper 65, margin 0.5); the largest effect of one value is 7.87 points (cN). Held at the printed value, because half a unit of the last printed digit is more than 5% of the value: knpe (9), knn (0.01), snr (0.08), xdn (0.06), kcn (0.04). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 1: printed number, margin half a unit of its last digit. Taken at 117.1 h; percentage points."
+  },
+  "rule9": {
+   "result": "FAIL",
+   "single_shift_share": 0.12112407259997877,
+   "single_shift_over_limit": true,
+   "max_single_shift": 0.05,
+   "model_as_printed": 64.2606530417621,
+   "paper": 65.0,
+   "margin": 0.5,
+   "miss": -0.7393469582379026,
+   "largest_single_shift": 7.87306471899862,
+   "largest_single_shift_by": "cN",
+   "all_moved_toward_paper": {
+    "kdn": 0.355,
+    "cN": 0.285,
+    "sc": 0.01245,
+    "kcnd": 48.5
+   },
+   "model_all_moved": 75.36545642887992,
+   "shift_all_moved": 11.104803387117826,
+   "moves_more_than_margin": true,
+   "reaches_paper": true,
+   "passes_paper": true,
+   "met_at_fraction": 0.125,
+   "model_met": 65.27587976042078,
+   "bisection_runs": 3,
+   "varied": [
+    "kdn",
+    "cN",
+    "sc",
+    "kcnd"
+   ],
+   "held": {
+    "knpe": {
+     "printed": "9",
+     "variation": 0.05555555555555555
+    },
+    "knn": {
+     "printed": "0.01",
+     "variation": 0.5
+    },
+    "snr": {
+     "printed": "0.08",
+     "variation": 0.0625
+    },
+    "xdn": {
+     "printed": "0.06",
+     "variation": 0.08333333333333333
+    },
+    "kcn": {
+     "printed": "0.04",
+     "variation": 0.125
+    }
+   },
+   "max_variation": 0.05,
+   "widest_variation": 0.017857142857142856,
+   "widest_variation_by": "cN",
+   "applies": false,
+   "tested": true,
+   "gate": {
+    "passes": true,
+    "limit": 0.05,
+    "worst": 0.011373846153846155,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.011373846153846155
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "scenarios 3a-3c: outcomes",
+  "figure": "Fig 4",
+  "kind": "qualitative",
+  "paper_value": "all return to baseline",
+  "model_value": "3a healthy -> healthy; 3b healthy -> healthy; 3c healthy -> healthy",
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": null,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. "
+ },
+ {
+  "check": "scenario 4: N* reduction (script definition)",
+  "figure": "Fig 5, label \"51% Reduction\" printed in the figure, arrow at 200 h",
+  "kind": "text",
+  "paper_value": 51.0,
+  "model_value": 48.8191,
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": 0.5,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": -2.18088,
+  "difference_px": null,
+  "new_result": "FAIL",
+  "note": "Rule 1: printed number, margin half a unit of its last digit. Taken at 200.0 h; percentage points. Rule 9 does not apply: Table 1 gives the values as those \"used in simulations\"; the nine marked \"Estimated\" are round numbers chosen by hand, not the output of a fit, so the print is not a rounding; five of the nine have one significant digit and are over the bound on variation. Test run for information: values inside their printed digits move the model value from 48.819 to 51.046 points (paper 51, margin 0.5); the largest effect of one value is 91.7 points (cN). Held at the printed value, because half a unit of the last printed digit is more than 5% of the value: knpe (9), knn (0.01), snr (0.08), xdn (0.06), kcn (0.04). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 1: printed number, margin half a unit of its last digit. Taken at 200.0 h; percentage points."
+  },
+  "rule9": {
+   "result": "FAIL",
+   "single_shift_share": 1.798312681387705,
+   "single_shift_over_limit": true,
+   "max_single_shift": 0.05,
+   "model_as_printed": 48.81912410001438,
+   "paper": 51.0,
+   "margin": 0.5,
+   "miss": -2.1808758999856224,
+   "largest_single_shift": 91.71394675077298,
+   "largest_single_shift_by": "cN",
+   "all_moved_toward_paper": {
+    "cN": 0.275,
+    "sc": 0.01255,
+    "kcnd": 48.5
+   },
+   "model_all_moved": 51.04601800055221,
+   "shift_all_moved": 2.2268939005378314,
+   "moves_more_than_margin": true,
+   "reaches_paper": true,
+   "passes_paper": false,
+   "met_at_fraction": 1.0,
+   "model_met": 51.04601800055221,
+   "bisection_runs": 0,
+   "varied": [
+    "kdn",
+    "cN",
+    "sc",
+    "kcnd"
+   ],
+   "held": {
+    "knpe": {
+     "printed": "9",
+     "variation": 0.05555555555555555
+    },
+    "knn": {
+     "printed": "0.01",
+     "variation": 0.5
+    },
+    "snr": {
+     "printed": "0.08",
+     "variation": 0.0625
+    },
+    "xdn": {
+     "printed": "0.06",
+     "variation": 0.08333333333333333
+    },
+    "kcn": {
+     "printed": "0.04",
+     "variation": 0.125
+    }
+   },
+   "max_variation": 0.05,
+   "widest_variation": 0.017857142857142856,
+   "widest_variation_by": "cN",
+   "applies": false,
+   "tested": true,
+   "gate": {
+    "passes": true,
+    "limit": 0.05,
+    "worst": 0.04276274509803924,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.04276274509803924
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "scenario 4: outcomes",
+  "figure": "Fig 5",
+  "kind": "qualitative",
+  "paper_value": "both healthy",
+  "model_value": "healthy -> healthy",
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": null,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. "
+ },
+ {
+  "check": "scenario 4 with the 15 mg/kg challenge 24 h after the last pre-dose",
+  "figure": "p. 246 text",
+  "kind": "qualitative",
+  "paper_value": "unhealthy",
+  "model_value": "unhealthy",
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": null,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. "
+ },
+ {
+  "check": "scenario 4 with the 15 mg/kg challenge 26 h after the last pre-dose",
+  "figure": "p. 246 text",
+  "kind": "qualitative",
+  "paper_value": "unhealthy",
+  "model_value": "unhealthy",
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": null,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. "
+ },
+ {
+  "check": "scenario 5 (rescue): outcomes",
+  "figure": "Fig 6",
+  "kind": "qualitative",
+  "paper_value": "unhealthy -> healthy",
+  "model_value": "unhealthy -> healthy",
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": null,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. "
+ },
+ {
+  "check": "scenario 5: N* of the preconditioned run at 200 h",
+  "figure": "Fig 6a",
+  "kind": "image_measured",
+  "paper_value": 0.0188084,
+  "model_value": 0.018949,
+  "old_margin": "+-0.006 (extraction.yaml)",
+  "old_result": "PASS",
+  "new_margin": 0.00071539,
+  "new_margin_px": 1.05206,
+  "stroke_px": 1.05206,
+  "difference": 0.000140619,
+  "difference_px": 0.206796,
+  "new_result": "PASS",
+  "note": "Rule 2: measured in the image embedded in the PDF (dashed; stroke 1.05 px over 42 places; margin one thickness; 1 px = 0.00068; worst axis tick residual 0.19 px). Eye reading was 0.019. Curve end from a quadratic through 66 centre-line samples of the last dashes (last sample at column 600, 200 h at column 603.9, under the frame line)."
+ },
+ {
+  "check": "scenario 6 (sub-lethal potentiation): both healthy, N* higher with preconditioning",
+  "figure": "Fig 7a",
+  "kind": "qualitative",
+  "paper_value": "both healthy, preconditioned N* above the control",
+  "model_value": "healthy -> healthy; preconditioned N* above control at every output time from 24.1 to 200 h: True",
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": null,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. "
+ },
+ {
+  "check": "scenario 6: N* bar at 50 h, non-preconditioned",
+  "figure": "Fig 7b",
+  "kind": "image_measured",
+  "paper_value": 0.175202,
+  "model_value": 0.174961,
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": 0.000672919,
+  "new_margin_px": 1.0,
+  "stroke_px": 1.1,
+  "difference": -0.000240896,
+  "difference_px": -0.357987,
+  "new_result": "PASS",
+  "note": "Rule 2: measured in the image embedded in the PDF (bar; stroke 1.10 px over 18 places; margin half the thickness, raised to the 1 px floor; 1 px = 0.000673; worst axis tick residual 0.33 px). Eye reading was 0.175. Black bar: 50% edge of the black area plus half the outline thickness seen on the grey bars. Read at absolute time, as the script did."
+ },
+ {
+  "check": "scenario 6: N* bar at 50 h, preconditioned",
+  "figure": "Fig 7b",
+  "kind": "image_measured",
+  "paper_value": 0.210924,
+  "model_value": 0.21142,
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": 0.000672919,
+  "new_margin_px": 1.0,
+  "stroke_px": 1.1,
+  "difference": 0.000496058,
+  "difference_px": 0.737174,
+  "new_result": "PASS",
+  "note": "Rule 2: measured in the image embedded in the PDF (bar; stroke 1.10 px over 18 places; margin half the thickness, raised to the 1 px floor; 1 px = 0.000673; worst axis tick residual 0.33 px). Eye reading was 0.21. Grey bar: centre of the dark outline along its top."
+ },
+ {
+  "check": "scenario 6: N* bar at 90 h, non-preconditioned",
+  "figure": "Fig 7b",
+  "kind": "image_measured",
+  "paper_value": 0.136916,
+  "model_value": 0.136753,
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": 0.000672919,
+  "new_margin_px": 1.0,
+  "stroke_px": 1.1,
+  "difference": -0.000162362,
+  "difference_px": -0.24128,
+  "new_result": "PASS",
+  "note": "Rule 2: measured in the image embedded in the PDF (bar; stroke 1.10 px over 18 places; margin half the thickness, raised to the 1 px floor; 1 px = 0.000673; worst axis tick residual 0.33 px). Eye reading was 0.137. Black bar: 50% edge of the black area plus half the outline thickness seen on the grey bars. Read at absolute time, as the script did."
+ },
+ {
+  "check": "scenario 6: N* bar at 90 h, preconditioned",
+  "figure": "Fig 7b",
+  "kind": "image_measured",
+  "paper_value": 0.191862,
+  "model_value": 0.193731,
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": 0.000672919,
+  "new_margin_px": 1.0,
+  "stroke_px": 1.1,
+  "difference": 0.0018686,
+  "difference_px": 2.77686,
+  "new_result": "FAIL",
+  "note": "Rule 2: measured in the image embedded in the PDF (bar; stroke 1.10 px over 18 places; margin half the thickness, raised to the 1 px floor; 1 px = 0.000673; worst axis tick residual 0.33 px). Eye reading was 0.19. Grey bar: centre of the dark outline along its top. Rule 9 does not apply: Table 1 gives the values as those \"used in simulations\"; the nine marked \"Estimated\" are round numbers chosen by hand, not the output of a fit, so the print is not a rounding; five of the nine have one significant digit and are over the bound on variation. Test run for information: values inside their printed digits move the model value from 0.19373 to 0.11665 (paper 0.19186, margin 0.000673); the largest effect of one value is 0.121 (cN). Held at the printed value, because half a unit of the last printed digit is more than 5% of the value: knpe (9), knn (0.01), snr (0.08), xdn (0.06), kcn (0.04). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: measured in the image embedded in the PDF (bar; stroke 1.10 px over 18 places; margin half the thickness, raised to the 1 px floor; 1 px = 0.000673; worst axis tick residual 0.33 px). Eye reading was 0.19. Grey bar: centre of the dark outline along its top."
+  },
+  "rule9": {
+   "result": "FAIL",
+   "single_shift_share": 0.6307615525984992,
+   "single_shift_over_limit": true,
+   "max_single_shift": 0.05,
+   "model_as_printed": 0.193730914000812,
+   "paper": 0.191862,
+   "margin": 0.000672919,
+   "miss": 0.0018689140008119887,
+   "largest_single_shift": 0.12101917300465326,
+   "largest_single_shift_by": "cN",
+   "all_moved_toward_paper": {
+    "kdn": 0.345,
+    "cN": 0.275,
+    "sc": 0.01255,
+    "kcnd": 48.5
+   },
+   "model_all_moved": 0.11664985433118068,
+   "shift_all_moved": -0.07708105966963132,
+   "moves_more_than_margin": true,
+   "reaches_paper": true,
+   "passes_paper": true,
+   "met_at_fraction": 0.015625,
+   "model_met": 0.19180225892285044,
+   "bisection_runs": 6,
+   "varied": [
+    "kdn",
+    "cN",
+    "sc",
+    "kcnd"
+   ],
+   "held": {
+    "knpe": {
+     "printed": "9",
+     "variation": 0.05555555555555555
+    },
+    "knn": {
+     "printed": "0.01",
+     "variation": 0.5
+    },
+    "snr": {
+     "printed": "0.08",
+     "variation": 0.0625
+    },
+    "xdn": {
+     "printed": "0.06",
+     "variation": 0.08333333333333333
+    },
+    "kcn": {
+     "printed": "0.04",
+     "variation": 0.125
+    }
+   },
+   "max_variation": 0.05,
+   "widest_variation": 0.017857142857142856,
+   "widest_variation_by": "cN",
+   "applies": false,
+   "tested": true,
+   "gate": {
+    "passes": true,
+    "limit": 0.05,
+    "worst": 0.009741376614441535,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.009741376614441535
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "scenario 6: N* bar at 175 h, non-preconditioned",
+  "figure": "Fig 7b",
+  "kind": "image_measured",
+  "paper_value": 0.0400217,
+  "model_value": 0.0399584,
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": 0.000672919,
+  "new_margin_px": 1.0,
+  "stroke_px": 1.1,
+  "difference": -6.33562e-05,
+  "difference_px": -0.0941513,
+  "new_result": "PASS",
+  "note": "Rule 2: measured in the image embedded in the PDF (bar; stroke 1.10 px over 18 places; margin half the thickness, raised to the 1 px floor; 1 px = 0.000673; worst axis tick residual 0.33 px). Eye reading was 0.04. Black bar: 50% edge of the black area plus half the outline thickness seen on the grey bars. Read at absolute time, as the script did."
+ },
+ {
+  "check": "scenario 6: N* bar at 175 h, preconditioned",
+  "figure": "Fig 7b",
+  "kind": "image_measured",
+  "paper_value": 0.0928731,
+  "model_value": 0.0979144,
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": 0.000672919,
+  "new_margin_px": 1.0,
+  "stroke_px": 1.1,
+  "difference": 0.00504123,
+  "difference_px": 7.49159,
+  "new_result": "FAIL",
+  "note": "Rule 2: measured in the image embedded in the PDF (bar; stroke 1.10 px over 18 places; margin half the thickness, raised to the 1 px floor; 1 px = 0.000673; worst axis tick residual 0.33 px). Eye reading was 0.093. Grey bar: centre of the dark outline along its top. Rule 9 does not apply: Table 1 gives the values as those \"used in simulations\"; the nine marked \"Estimated\" are round numbers chosen by hand, not the output of a fit, so the print is not a rounding; five of the nine have one significant digit and are over the bound on variation. Test run for information: values inside their printed digits move the model value from 0.097914 to 0.030733 (paper 0.092873, margin 0.000673); the largest effect of one value is 0.463 (cN). Held at the printed value, because half a unit of the last printed digit is more than 5% of the value: knpe (9), knn (0.01), snr (0.08), xdn (0.06), kcn (0.04). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: measured in the image embedded in the PDF (bar; stroke 1.10 px over 18 places; margin half the thickness, raised to the 1 px floor; 1 px = 0.000673; worst axis tick residual 0.33 px). Eye reading was 0.093. Grey bar: centre of the dark outline along its top."
+  },
+  "rule9": {
+   "result": "FAIL",
+   "single_shift_share": 4.986703118707522,
+   "single_shift_over_limit": true,
+   "max_single_shift": 0.05,
+   "model_as_printed": 0.09791435894741034,
+   "paper": 0.0928731,
+   "margin": 0.000672919,
+   "miss": 0.0050412589474103375,
+   "largest_single_shift": 0.46313057741403557,
+   "largest_single_shift_by": "cN",
+   "all_moved_toward_paper": {
+    "kdn": 0.345,
+    "cN": 0.275,
+    "sc": 0.01255,
+    "kcnd": 48.5
+   },
+   "model_all_moved": 0.03073328214697105,
+   "shift_all_moved": -0.06718107680043929,
+   "moves_more_than_margin": true,
+   "reaches_paper": true,
+   "passes_paper": true,
+   "met_at_fraction": 0.015625,
+   "model_met": 0.09321801288872392,
+   "bisection_runs": 6,
+   "varied": [
+    "kdn",
+    "cN",
+    "sc",
+    "kcnd"
+   ],
+   "held": {
+    "knpe": {
+     "printed": "9",
+     "variation": 0.05555555555555555
+    },
+    "knn": {
+     "printed": "0.01",
+     "variation": 0.5
+    },
+    "snr": {
+     "printed": "0.08",
+     "variation": 0.0625
+    },
+    "xdn": {
+     "printed": "0.06",
+     "variation": 0.08333333333333333
+    },
+    "kcn": {
+     "printed": "0.04",
+     "variation": 0.125
+    }
+   },
+   "max_variation": 0.05,
+   "widest_variation": 0.017857142857142856,
+   "widest_variation_by": "cN",
+   "applies": false,
+   "tested": true,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.054281594993598775,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.054281594993598775
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "scenario 7 (lethal potentiation): outcomes",
+  "figure": "Fig 8",
+  "kind": "qualitative",
+  "paper_value": "healthy -> unhealthy",
+  "model_value": "healthy -> unhealthy",
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": null,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. "
+ },
+ {
+  "check": "scenario 7: D of the preconditioned run at 200 h",
+  "figure": "Fig 8b",
+  "kind": "image_measured",
+  "paper_value": 16.1254,
+  "model_value": 16.1368,
+  "old_margin": "+-0.8 (extraction.yaml)",
+  "old_result": "PASS",
+  "new_margin": 0.0546611,
+  "new_margin_px": 1.13549,
+  "stroke_px": 1.13549,
+  "difference": 0.0114048,
+  "difference_px": 0.236917,
+  "new_result": "PASS",
+  "note": "Rule 2: measured in the image embedded in the PDF (dashed; stroke 1.14 px over 46 places; margin one thickness; 1 px = 0.0481; worst axis tick residual 0.20 px). Eye reading was 16.1. Curve end from a quadratic through 66 centre-line samples of the last dashes (last sample at column 609, 200 h at column 611.4)."
+ },
+ {
+  "check": "scenario 8: 3 mg/kg at once against over 24 h",
+  "figure": "Fig 9",
+  "kind": "qualitative",
+  "paper_value": "healthy | unhealthy",
+  "model_value": "healthy | unhealthy",
+  "old_margin": "judgement",
+  "old_result": "PASS",
+  "new_margin": null,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. "
+ },
+ {
+  "check": "scenario 8: PE plateau during the infusion (model at 15 h)",
+  "figure": "Fig 9b",
+  "kind": "image_measured",
+  "paper_value": 0.0416893,
+  "model_value": 0.0416667,
+  "old_margin": "+-0.002 (extraction.yaml)",
+  "old_result": "PASS",
+  "new_margin": 0.000615503,
+  "new_margin_px": 2.33333,
+  "stroke_px": 2.33333,
+  "difference": -2.26216e-05,
+  "difference_px": -0.0857571,
+  "new_result": "PASS",
+  "note": "Rule 2: measured in the image embedded in the PDF (dashed; stroke 2.33 px over 139 places; margin one thickness; 1 px = 0.000264; worst axis tick residual 0.56 px). Eye reading was 0.0415. Median centre row of the dashes between 8 and 22 h (spread 0.50 px). Tick values 0.00-0.08 read from the page rendering (the embedded image has no labels)."
+ },
+ {
+  "check": "Fig 13: first gap between preconditioning (1 mg/kg) and challenge that gives tolerance",
+  "figure": "p. 252 text \"approximately 0-15 h ... longer than 15 h\"",
+  "kind": "text",
+  "paper_value": 15.0,
+  "model_value": 13.0,
+  "old_margin": "+-3 h (extraction.yaml)",
+  "old_result": "PASS",
+  "new_margin": 0.5,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": -2.0,
+  "difference_px": null,
+  "new_result": "FAIL",
+  "note": "Rule 1: printed 15 h, margin 0.5 h; \"approximately\" adds nothing. The model value is on a 1 h grid (models_db_check.py, not re-run): ratio first below 1 at 13 h, so the crossing lies between 12 and 13 h and misses by 2 to 3 h whatever the grid. Only the 1.0 mg/kg curve was tested. Rule 9 does not apply: Table 1 gives the values as those \"used in simulations\"; the nine marked \"Estimated\" are round numbers chosen by hand, not the output of a fit, so the print is not a rounding; five of the nine have one significant digit and are over the bound on variation. Test run for information: values inside their printed digits move the model value from 13 to 14 h (paper 15, margin 0.5); the largest effect of one value is 1 h (cN). Held at the printed value, because half a unit of the last printed digit is more than 5% of the value: knpe (9), knn (0.01), snr (0.08), xdn (0.06), kcn (0.04). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 1: printed 15 h, margin 0.5 h; \"approximately\" adds nothing. The model value is on a 1 h grid (models_db_check.py, not re-run): ratio first below 1 at 13 h, so the crossing lies between 12 and 13 h and misses by 2 to 3 h whatever the grid. Only the 1.0 mg/kg curve was tested."
+  },
+  "rule9": {
+   "result": "FAIL",
+   "single_shift_share": 0.06666666666666667,
+   "single_shift_over_limit": true,
+   "max_single_shift": 0.05,
+   "model_as_printed": 13.0,
+   "paper": 15.0,
+   "margin": 0.5,
+   "miss": -2.0,
+   "largest_single_shift": 1.0,
+   "largest_single_shift_by": "cN",
+   "all_moved_toward_paper": {
+    "cN": 0.285
+   },
+   "model_all_moved": 14.0,
+   "shift_all_moved": 1.0,
+   "moves_more_than_margin": true,
+   "reaches_paper": false,
+   "passes_paper": false,
+   "met_at_fraction": null,
+   "model_met": null,
+   "bisection_runs": 0,
+   "varied": [
+    "kdn",
+    "cN",
+    "sc",
+    "kcnd"
+   ],
+   "held": {
+    "knpe": {
+     "printed": "9",
+     "variation": 0.05555555555555555
+    },
+    "knn": {
+     "printed": "0.01",
+     "variation": 0.5
+    },
+    "snr": {
+     "printed": "0.08",
+     "variation": 0.0625
+    },
+    "xdn": {
+     "printed": "0.06",
+     "variation": 0.08333333333333333
+    },
+    "kcn": {
+     "printed": "0.04",
+     "variation": 0.125
+    }
+   },
+   "max_variation": 0.05,
+   "widest_variation": 0.017857142857142856,
+   "widest_variation_by": "cN",
+   "applies": false,
+   "tested": true,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.13333333333333333,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.13333333333333333
+     ]
+    ]
+   }
+  }
+ }
+]

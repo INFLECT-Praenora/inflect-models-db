@@ -1,0 +1,398 @@
+slug: canini-2011-influenza-symptoms
+title: Influenza virus, cytokine, NK cell and symptom model
+source:
+  authors: Canini, Carrat
+  year: 2011
+  title: Population Modeling of Influenza A/H1N1 Virus Kinetics and Symptom Dynamics
+  journal: Journal of Virology
+  doi: 10.1128/JVI.01318-10
+  volume: 85(6)
+  pages: 2764-2770
+  pubmed: '21191031'
+model:
+  file: model.ant
+  format: antimony
+  species:
+  - T
+  - I1
+  - I2
+  - F
+  - NK
+  - V
+  - S
+  state_meaning:
+    T: Uninfected target epithelial cells
+    I1: Infected cells not yet producing virus
+    I2: Productively infected cells
+    F: Cytokines, taken as a whole
+    NK: Natural killer cells
+    V: Infectious viral titer
+    S: Systemic symptom score (muscle ache, fatigue, headache, feverish feeling; data range 0 to 12)
+  provenance: 'Written from the paper by way of extraction.yaml. No deposited model file was used. Validation record: Written
+    in this project from the paper; written from the printed equations and values. Source: Written from the equations on p.
+    2765 and the population estimates in Table 1. validation/constructed.py.'
+  origin: CONSTRUCTED
+  conversion: FROM_EQUATIONS
+  source: Written from the equations on p. 2765 and the population estimates in Table 1. validation/constructed.py
+  taken_from: inflect-models-db, canini-2011-influenza-symptoms/model.ant
+  sha256: e2e52f8e67dd17c8394f5fe653c12513198e9f0267f8a6129fe97bdb7d56a17e
+  licence:
+    basis: written in this project from the paper's equations and values
+    stated: this project's LICENSE
+validation:
+  description: 'INFLECT validation: Partly reproduced. Partly reproduced: population curves match; the peak symptom score
+    misses by an amount that the rounding of the printed estimates explains. 20 checks: 15 pass (9 printed numbers, 6 measured
+    on Fig 3), 1 partial (rule 9, 2026-12-18), 0 fail, 4 not scored'
+  time:
+    start: 0
+    end: 8
+    n_points: 801
+    units: days
+  scenarios:
+  - name: population
+    description: Population estimates of Table 1.
+    initials:
+      V: 0.5
+    expect: {}
+    timed:
+    - id: virus-peak-time
+      species: V
+      measure: time_of_max
+      target: 2.0
+      tol: 0.07
+    - id: virus-peak-titer
+      species: V
+      measure: max
+      target: 4.92
+      tol: 0.02
+      log10: true
+    - id: virus-fall-to-1-log
+      species: V
+      measure: time_falls_to
+      target: 6.47
+      tol: 0.05
+      level: 10.0
+    - id: virus-day-8
+      species: V
+      measure: value_at
+      target: -0.19
+      tol: 0.03
+      at: 8
+      log10: true
+    - id: cytokine-peak-time
+      species: F
+      measure: time_of_max
+      target: 2.2
+      tol: 0.07
+    - id: symptom-peak-time
+      species: S
+      measure: time_of_max
+      target: 2.4
+      tol: 0.07
+    - id: symptom-peak-score
+      species: S
+      measure: max
+      target: 3.97
+      tol: 0.04
+    - id: nk-peak-time
+      species: NK
+      measure: time_of_max
+      target: 4.2
+      tol: 0.1
+    - id: nk-day-8-fraction
+      species: NK
+      measure: fraction_of_max_at
+      target: 0.82
+      tol: 0.005
+      at: 8
+    - id: latent-period-4-log
+      species: V
+      measure: time_rises_to
+      target: 1.48
+      tol: 0.02
+      level: 10000.0
+    - id: infectious-duration-4-log
+      species: V
+      measure: time_above
+      target: 1.34
+      tol: 0.03
+      level: 10000.0
+    - id: incubation-period
+      species: S
+      measure: time_rises_to
+      target: 1.87
+      tol: 0.02
+      level: 1.0
+    basis: inflect-models-db card
+  - name: Fig 3
+    description: '''Population predictions'' of viral titer, cytokines, NK cells and systemic symptom score over 0-8 days.
+      The caption states no parameters; the text says the population parameter estimates are in Table 1 (fixed effects): beta
+      3.0e-5, k 2.8, tau 3.8e-6, alpha 1.82, xi 0.061, p 0.043, c 7.1, psi 2.4e-7, V0 0.50 TCID50/ml, gamma 2.2e-6, h 6.1;
+      T0 = 4e8 (Methods), delta = k/(k-1), production of F and NK fixed at 1. Cytokines and NK are plotted as % of their maximum.
+      No treatment or inoculum variation: the data are placebo-arm volunteers challenged with 10^5 TCID50. Other initial values
+      are not stated. Simulated as: validation/constructed.py:98-104 (Table 1 values, T 4e8, V 0.5, all other states 0, 8
+      days); validation/models_db_check.py:64-67; validation/figure_data.py:81. Result: Re-scored 2026-12-13 (validation/rescore/canini2011.txt).
+      15 of 16 pass. Printed (+-0.05 or the printed range): V peak day 1.999 (2.0); cytokine peak 2.247 (2.2); symptom peak
+      lag 0.426 d (0.4); NK peak 4.185 (4.2), 82.2% on day 8 (82%); 1 log10 on day 6.48 (days 6 to 7); half-lives 2.34 h,
+      9.14 h, 11.36 d (2.3, 9.1, 11.4). Measured on the drawn curves (margin half the 0.936 pt stroke): peak titer 4.921 against
+      4.918 log10; 1 log10 on day 6.482 against 6.475; day 8 titer -0.190 against -0.194; above 4 log10 from day 1.476 against
+      1.474 for 1.348 d against 1.345; score 1 on day 1.877 against 1.873. Partial (rule 9, 2026-12-18): peak symptom score
+      4.045 against 3.975 (margin 0.022 points). The printed rounding of the paper''s parameters moves the model value by
+      more than the scoring margin: gamma, printed as 2.2e-6, alone moves the peak by 0.092 points, and with the eleven estimates
+      of Table 1 inside their printed digits it reaches 3.78. Open point: No set-up difference: Fig 3 uses the Table 1 population
+      estimates and so does the script. The peak score is 0.070 points (1.8%) above the drawn curve, more than three times
+      the margin. It is proportional to gamma, printed as 2.2e-6 (2.15e-6 to 2.25e-6 gives 3.95 to 4.14); h and alpha are
+      also printed to 2-3 figures. Tested on 2026-12-18 (validation/rescore/rule9.py): rounding explains it, so under rule
+      9 the check is PARTIAL; the margin is not changed. The cytokine peak day passes by 0.003 d. Checks: 6 pass, 1 partial,
+      0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1128_jvi.01318-10_ee079eaacc.pdf#figure=3
+    suggested_check: 'Done 2026-12-18 (validation/rescore/canini2011_symptom_peak.py): gamma = 2.166e-6 puts all 23 drawn
+      points of the symptom curve within the margin and leaves the titer curve unchanged. What remains is to ask the authors
+      for the unrounded estimates.'
+    checks:
+    - figure: Fig 3
+      check: Peak viral titer (log10 TCID50/ml)
+      kind: image_measured
+      paper: 4.9182
+      model: 4.921
+      margin: 0.0274
+      difference: 0.0028
+      result: PASS
+    - figure: Fig 3
+      check: 'Day the titer falls to 1 log10: drawn curve'
+      kind: image_measured
+      paper: 6.4753
+      model: 6.482
+      margin: 0.0309
+      difference: 0.0067
+      result: PASS
+    - figure: Fig 3
+      check: Titer on day 8 (log10)
+      kind: image_measured
+      paper: -0.1943
+      model: -0.19017
+      margin: 0.0274
+      difference: 0.0042
+      result: PASS
+    - figure: Fig 3
+      check: Peak systemic symptom score (points)
+      kind: image_measured
+      paper: 3.9745
+      model: 4.04465
+      margin: 0.0219
+      difference: 0.0701
+      result: PARTIAL
+      note: 'Rule 9: The printed rounding of the paper''s parameters moves the model value by more than the scoring margin.
+        Estimates inside their printed digits move it from 4.0446 to 3.7822 points and give 3.978 points at 0.25 of the way
+        (paper 3.9745, margin 0.0219); the largest effect of one value is 0.0919 points (gamma_S). The margin is unchanged
+        and this is not a pass.'
+    - figure: Fig 3
+      check: Day the titer first exceeds 4 log10 (population curve)
+      kind: image_measured
+      paper: 1.4742
+      model: 1.476
+      margin: 0.0309
+      difference: 0.0018
+      result: PASS
+    - figure: Fig 3
+      check: Time the titer stays above 4 log10 (population curve)
+      kind: image_measured
+      paper: 1.3445
+      model: 1.348
+      margin: 0.0309
+      difference: 0.0035
+      result: PASS
+    - figure: Fig 3
+      check: Day the symptom score reaches 1 (population curve)
+      kind: image_measured
+      paper: 1.8728
+      model: 1.877
+      margin: 0.0309
+      difference: 0.0042
+      result: PASS
+  - name: Fig 5 (a-e)
+    description: 'Distributions over the 44 individual predicted curves: latent period and infectiousness duration at viral
+      titer thresholds 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4 log10 TCID50/ml; infectiousness (area under the titer curve) by symptom
+      group; generation time Tg = integral of t V dt / integral of V dt (trapezoid); incubation period = time to symptom score
+      >= 1. Text means: latent 0.4 d (0.5 log) to 1.5 d (4 log); duration 7.0 d (no threshold) to 1.3 d (4 log); 95% of infectiousness
+      between day 1.2 and 3.9; incubation 1.9 d (range 1.0-4.5); generation time 2.1 d (range 1.2-6.2). Simulated as: Population
+      curve only. validation/models_db_check.py:65-67: time above 4 log10 (latent 1.476 d, duration 1.348 d) and time S reaches
+      1 (1.877 d). validation/constructed.py:107: central 95% of cumulative V. Result: Re-scored 2026-12-13 (validation/rescore/canini2011.txt).
+      Not scored (4 rows). The text gives means over the 44 individual curves: latent period 1.5 d, duration 1.3 d (4 log10),
+      incubation 1.9 d, 95% of infectiousness between days 1.2 and 3.9. The population curve gives 1.476, 1.348, 1.877 and
+      1.50 to 3.40: different quantities, so neither a pass nor a fail is recorded. The same three population-curve values
+      are scored against the drawn Fig 3 curve (pass, see Fig 3). Open point: The paper''s numbers are means over individual
+      predictions, the script''s are from the single population curve, so they are different quantities (the 95% window differs:
+      1.50-3.40 vs 1.2-3.9). Thresholds below 4 log10, the no-threshold duration and the generation time were not computed.
+      The individual distributions cannot be reproduced without the unpublished individual parameters. Note the abstract gives
+      other ranges (latent 0.7-1.9 d, incubation 1.0-2.4 d) than the Results (0.4-1.5 d; mean 1.9 d). Checks: 0 pass, 0 fail,
+      4 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/article_pdfs/10.1128_jvi.01318-10_ee079eaacc.pdf#figure=5
+    suggested_check: On the population curve (Table 1, 0-8 d) compute the latent period at 0.5 log10 and Tg by the trapezoid
+      rule; compare only loosely with the individual means 0.4 d and 2.1 d, and record them as population-curve analogues,
+      not as Fig 5 reproductions.
+    checks:
+    - figure: Results p. 2766 (Fig 5)
+      check: 'Central 95% of the viral load: start and end day'
+      kind: text
+      paper: 1.2 to 3.9
+      model: 1.50 to 3.40
+      margin: 0.05
+      difference: null
+      result: NOT_SCORED
+    - figure: Results p. 2766 (Fig 5)
+      check: 'Latent period at 4 log10 (d): mean of individuals in the text'
+      kind: text
+      paper: 1.5
+      model: 1.476
+      margin: 0.05
+      difference: null
+      result: NOT_SCORED
+    - figure: Results p. 2766 (Fig 5)
+      check: 'Infectiousness duration at 4 log10 (d): mean of individuals in the text'
+      kind: text
+      paper: 1.3
+      model: 1.348
+      margin: 0.05
+      difference: null
+      result: NOT_SCORED
+    - figure: Results p. 2766 (Fig 5)
+      check: 'Incubation period (d): mean of individuals in the text'
+      kind: text
+      paper: 1.9
+      model: 1.877
+      margin: 0.05
+      difference: null
+      result: NOT_SCORED
+  - name: Text, tables and other figures
+    description: Checks of the record that belong to none of the figures above. 9 pass, 0 fail, 0 not scored.
+    initials: {}
+    expect: {}
+    checks:
+    - figure: Results p. 2766
+      check: Day of the viral titer peak
+      kind: text
+      paper: 2.0
+      model: 1.999
+      margin: 0.05
+      difference: -0.001
+      result: PASS
+    - figure: Results p. 2766
+      check: 'Day the titer falls to 1 log10: printed range'
+      kind: text
+      paper: 6 to 7
+      model: 6.482
+      margin: printed range
+      difference: null
+      result: PASS
+    - figure: Abstract; Results p. 2766
+      check: Day of the cytokine peak
+      kind: text
+      paper: 2.2
+      model: 2.247
+      margin: 0.05
+      difference: 0.047
+      result: PASS
+    - figure: Results p. 2766
+      check: Lag of the symptom peak behind the viral peak (d)
+      kind: text
+      paper: 0.4
+      model: 0.426
+      margin: 0.05
+      difference: 0.026
+      result: PASS
+    - figure: Abstract; Results p. 2766
+      check: Day of the NK cell peak
+      kind: text
+      paper: 4.2
+      model: 4.185
+      margin: 0.05
+      difference: -0.015
+      result: PASS
+    - figure: Results p. 2766
+      check: NK cells on day 8, % of peak
+      kind: text
+      paper: 82
+      model: 82.169
+      margin: 0.5
+      difference: 0.169
+      result: PASS
+    - figure: Results p. 2766
+      check: Half-life of free virus, ln2/c (h)
+      kind: text
+      paper: 2.3
+      model: 2.343
+      margin: 0.05
+      difference: 0.043
+      result: PASS
+    - figure: Results p. 2766
+      check: Half-life of cytokines, ln2/alpha (h)
+      kind: text
+      paper: 9.1
+      model: 9.1404
+      margin: 0.05
+      difference: 0.0404
+      result: PASS
+    - figure: Results p. 2766
+      check: Half-life of NK cells, ln2/xi (d)
+      kind: text
+      paper: 11.4
+      model: 11.3631
+      margin: 0.05
+      difference: -0.0369
+      result: PASS
+  steady_state:
+    required: false
+    reason: the paper reports only the first 8 days, which are transient
+  db_description: Published time course over 8 days (Fig. 3 and Results), as timed targets.
+  status: partly_reproduced
+  status_label: Partly reproduced
+  result:
+    pass: 15
+    partial: 1
+    fail: 0
+    not_scored: 4
+  details: 'Re-scored 2026-12-13 under validation/RESCORE_RULES.md. Printed numbers, margin half a unit of the last digit:
+    virus peak on day 1.999 (2.0), cytokine peak day 2.247 (2.2; 0.047 against 0.05, a close call), symptom peak 0.426 d after
+    the virus (0.4), NK peak day 4.185 (4.2) with 82.2% left on day 8 (82%), titer at 1 log10 on day 6.48 (between days 6
+    and 7), half-lives 2.34 h, 9.14 h and 11.36 d (2.3, 9.1, 11.4; from the rates, not simulated): all pass. Values not printed
+    were measured on the vector drawing of Fig 3 in the PDF (axes from the ticks, residual 0.004 pt; curve stroke 0.936 pt,
+    margin 0.468 pt = 0.027 log10, 0.022 points or 0.031 d): peak titer 4.921 log10 (4.918), 1 log10 on day 6.482 (6.475),
+    day 8 titer -0.190 (-0.194), above 4 log10 from day 1.476 (1.474) for 1.348 d (1.345), score 1 on day 1.877 (1.873): all
+    pass. Partial (rule 9, 2026-12-18): peak symptom score 4.045 against 3.975 measured (0.070 points, margin 0.022). The
+    printed rounding of the paper''s parameters moves the model value by more than the scoring margin: gamma, printed as 2.2e-6,
+    alone moves the peak by 0.092 points, and with the eleven estimates of Table 1 inside their printed digits it reaches
+    3.78. Values inside the printed digits also put the model on all 23 drawn points of the symptom curve (gamma 2.166e-6
+    alone: within 3.2 px; five values: within 0.1 px; validation/rescore/canini2011_symptom_peak.txt). The margin is unchanged
+    and this is not a pass. Not scored: four numbers in the text that are means over the 44 individual fits (95% of viral
+    load between days 1.2 and 3.9; latent period 1.5 d, duration 1.3 d, incubation 1.9 d), because the model values (1.50
+    to 3.40; 1.476, 1.348, 1.877) come from the single population curve. Individual volunteers'' fits were not tested because
+    their parameters and data are not published. inflect-models-db entry canini-2011-influenza-symptoms: its card margins
+    are the older ones; the symptom score fails under both. Rule 9 was tested because the model curve is within 5% of the
+    paper''s (largest distance 2.0%), and the rounding of one value alone moves the result by 2.3% of the paper''s value at
+    most, inside the limit of 5%.'
+  engines: 1 run, within 0.1%; SciPy within 0.0011%
+  scoring: validation/RESCORE_RULES.md
+  checks_file: checks.json
+  not_simulated:
+  - figure: Fig 4 (a-d)
+    change: 'Individual predictions for the 44 volunteers (viral titer, symptom score, cytokines %, NK %), each with that
+      volunteer''s individual parameter estimates; 0-8 days. The individual parameters are not published. Table 2 gives only
+      group means of four individual parameters: with systemic symptoms p 0.047, psi 7.1e-6, c 7.6, gamma 2.6e-6; without
+      p 0.038, psi 1.7e-3, c 10.3, gamma 2.0e-6.'
+figures:
+- name: outcomes
+  kind: outcome-scenarios
+  file: figures/outcomes.png
+  caption: Card scenarios.
+- name: validation
+  kind: validation-page
+  file: figures/validation.png
+  caption: 'Canini and Carrat 2011 H1N1 virus and symptom model: model against the paper, and every scored check. Partly reproduced.
+    Drawn by validation/figures.py.'

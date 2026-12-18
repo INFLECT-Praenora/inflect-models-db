@@ -1,0 +1,1076 @@
+[
+ {
+  "check": "four rate expressions of page 5 present in the model",
+  "figure": "page 5 text / Fig 3 axis labels",
+  "kind": "exact",
+  "paper_value": "all 4 as printed",
+  "model_value": "4/4",
+  "old_margin": "exact form",
+  "old_result": "PASS",
+  "stroke_px": null,
+  "new_margin": null,
+  "new_margin_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "fixed_px_result": "PASS",
+  "note": "Rule 5: unchanged. The model multiplies the adrenal term by (1 + kfp2*P), which the printed expression does not show."
+ },
+ {
+  "check": "spring: rhythm repeats every 24 h",
+  "figure": "Fig 2 (text)",
+  "kind": "qualitative",
+  "paper_value": "entrained circadian rhythm",
+  "model_value": "largest day-to-day difference 5.4e-10 of range",
+  "old_margin": "day-to-day difference < 1% of range, all 11 outputs",
+  "old_result": "PASS",
+  "stroke_px": null,
+  "new_margin": null,
+  "new_margin_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "fixed_px_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. Existence of an entrained rhythm."
+ },
+ {
+  "check": "Fig 2 spring maximum of ACTH",
+  "figure": "Fig 2A",
+  "kind": "image_measured",
+  "paper_value": 1.2023,
+  "model_value": 0.6938,
+  "old_margin": "+-15%",
+  "old_result": "FAIL",
+  "stroke_px": 6.34,
+  "new_margin": 0.0367,
+  "new_margin_px": 6.34,
+  "difference": -0.5085,
+  "difference_px": -87.8,
+  "new_result": "FAIL",
+  "fixed_px_result": "FAIL",
+  "note": "Rule 2: digitized (spring curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px; 1 px = 0.00579; axis tick residual 0.11 px); eye read was 1.17. The extremum lies under another curve (nearest measured dots 2.7 h apart) and is interpolated by the fit; the highest dot actually measured is 1.157, 80.1 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 6.34 px margin, so the FAIL does not depend on the interpolation.  Rule 9 not tested: the model curve is not within 5% of the paper's (42.3% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: digitized (spring curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px; 1 px = 0.00579; axis tick residual 0.11 px); eye read was 1.17. The extremum lies under another curve (nearest measured dots 2.7 h apart) and is interpolated by the fit; the highest dot actually measured is 1.157, 80.1 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 6.34 px margin, so the FAIL does not depend on the interpolation. "
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.42293936621475503,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.42293936621475503
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "Fig 2 spring maximum of Fperiphery",
+  "figure": "Fig 2B",
+  "kind": "image_measured",
+  "paper_value": 2.0325,
+  "model_value": 1.247,
+  "old_margin": "+-15%",
+  "old_result": "FAIL",
+  "stroke_px": 6.34,
+  "new_margin": 0.05506,
+  "new_margin_px": 6.34,
+  "difference": -0.7855,
+  "difference_px": -90.4,
+  "new_result": "FAIL",
+  "fixed_px_result": "FAIL",
+  "note": "Rule 2: digitized (spring curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px; 1 px = 0.008686; axis tick residual 0.13 px); eye read was 1.99. The extremum lies under another curve (nearest measured dots 4.8 h apart) and is interpolated by the fit; the highest dot actually measured is 1.978, 84.1 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 6.34 px margin, so the FAIL does not depend on the interpolation.  Rule 9 not tested: the model curve is not within 5% of the paper's (38.6% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: digitized (spring curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px; 1 px = 0.008686; axis tick residual 0.13 px); eye read was 1.99. The extremum lies under another curve (nearest measured dots 4.8 h apart) and is interpolated by the fit; the highest dot actually measured is 1.978, 84.1 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 6.34 px margin, so the FAIL does not depend on the interpolation. "
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.38646986469864697,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.38646986469864697
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "Fig 2 spring maximum of E",
+  "figure": "Fig 2C",
+  "kind": "image_measured",
+  "paper_value": 0.6079,
+  "model_value": 0.4055,
+  "old_margin": "+-15%",
+  "old_result": "FAIL",
+  "stroke_px": 6.34,
+  "new_margin": 0.0147,
+  "new_margin_px": 6.34,
+  "difference": -0.2024,
+  "difference_px": -87.3,
+  "new_result": "FAIL",
+  "fixed_px_result": "FAIL",
+  "note": "Rule 2: digitized (spring curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px; 1 px = 0.002318; axis tick residual 0.18 px); eye read was 0.6. The extremum lies under another curve (nearest measured dots 4.5 h apart) and is interpolated by the fit; the highest dot actually measured is 0.5963, 82.3 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 6.34 px margin, so the FAIL does not depend on the interpolation.  Rule 9 not tested: the model curve is not within 5% of the paper's (33.3% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: digitized (spring curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px; 1 px = 0.002318; axis tick residual 0.18 px); eye read was 0.6. The extremum lies under another curve (nearest measured dots 4.5 h apart) and is interpolated by the fit; the highest dot actually measured is 0.5963, 82.3 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 6.34 px margin, so the FAIL does not depend on the interpolation. "
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.3329494982727422,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.3329494982727422
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "Fig 2 spring maximum of BMAL1",
+  "figure": "Fig 2D",
+  "kind": "image_measured",
+  "paper_value": 1.0957,
+  "model_value": 1.389,
+  "old_margin": "+-15%",
+  "old_result": "FAIL",
+  "stroke_px": 6.34,
+  "new_margin": 0.01837,
+  "new_margin_px": 6.34,
+  "difference": 0.2933,
+  "difference_px": 101.2,
+  "new_result": "FAIL",
+  "fixed_px_result": "FAIL",
+  "note": "Rule 2: digitized (spring curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px; 1 px = 0.002898; axis tick residual 0.21 px); eye read was 1.1. The extremum lies under another curve (nearest measured dots 2.4 h apart) and is interpolated by the fit; the highest dot actually measured is 1.096, 101.1 px from the model. The model is beyond the measured dots on the far side; the size of the miss rests on the interpolated value. BMAL1: the model maximum is above the top of the printed axis (1.2).  Rule 9 not tested: the model curve is not within 5% of the paper's (26.8% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: digitized (spring curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px; 1 px = 0.002898; axis tick residual 0.21 px); eye read was 1.1. The extremum lies under another curve (nearest measured dots 2.4 h apart) and is interpolated by the fit; the highest dot actually measured is 1.096, 101.1 px from the model. The model is beyond the measured dots on the far side; the size of the miss rests on the interpolated value. BMAL1: the model maximum is above the top of the printed axis (1.2). "
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.2676827598795292,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.2676827598795292
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "Fig 2 spring maximum of HSD1",
+  "figure": "Fig 2E",
+  "kind": "image_measured",
+  "paper_value": 0.2264,
+  "model_value": 0.2087,
+  "old_margin": "+-15%",
+  "old_result": "PASS",
+  "stroke_px": 6.34,
+  "new_margin": 0.00368,
+  "new_margin_px": 6.34,
+  "difference": -0.0177,
+  "difference_px": -30.5,
+  "new_result": "FAIL",
+  "fixed_px_result": "FAIL",
+  "note": "Rule 2: digitized (spring curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px; 1 px = 0.0005806; axis tick residual 0.27 px); eye read was 0.228. The extremum lies under another curve (nearest measured dots 2.2 h apart) and is interpolated by the fit; the highest dot actually measured is 0.2264, 30.4 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 6.34 px margin, so the FAIL does not depend on the interpolation.  Rule 9 not tested: the model curve is not within 5% of the paper's (7.82% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: digitized (spring curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px; 1 px = 0.0005806; axis tick residual 0.27 px); eye read was 0.228. The extremum lies under another curve (nearest measured dots 2.2 h apart) and is interpolated by the fit; the highest dot actually measured is 0.2264, 30.4 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 6.34 px margin, so the FAIL does not depend on the interpolation. "
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.07818021201413425,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.07818021201413425
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "Fig 2 spring maximum of HSD2",
+  "figure": "Fig 2F",
+  "kind": "image_measured",
+  "paper_value": 90.7948,
+  "model_value": 82.11,
+  "old_margin": "+-15%",
+  "old_result": "PASS",
+  "stroke_px": 6.34,
+  "new_margin": 1.10329,
+  "new_margin_px": 6.34,
+  "difference": -8.6848,
+  "difference_px": -49.9,
+  "new_result": "FAIL",
+  "fixed_px_result": "FAIL",
+  "note": "Rule 2: digitized (spring curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px; 1 px = 0.1741; axis tick residual 0.35 px); eye read was 90. The extremum lies under another curve (nearest measured dots 3.7 h apart) and is interpolated by the fit; the highest dot actually measured is 89.95, 45.0 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 6.34 px margin, so the FAIL does not depend on the interpolation.  Rule 9 not tested: the model curve is not within 5% of the paper's (9.57% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: digitized (spring curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px; 1 px = 0.1741; axis tick residual 0.35 px); eye read was 90. The extremum lies under another curve (nearest measured dots 3.7 h apart) and is interpolated by the fit; the highest dot actually measured is 89.95, 45.0 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 6.34 px margin, so the FAIL does not depend on the interpolation. "
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.09565305502077207,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.09565305502077207
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "Fig 2 spring maximum of P",
+  "figure": "Fig 2G",
+  "kind": "image_measured",
+  "paper_value": 1.5378,
+  "model_value": 1.347,
+  "old_margin": "+-15%",
+  "old_result": "PASS",
+  "stroke_px": 6.34,
+  "new_margin": 0.0368,
+  "new_margin_px": 6.34,
+  "difference": -0.1908,
+  "difference_px": -32.9,
+  "new_result": "FAIL",
+  "fixed_px_result": "FAIL",
+  "note": "Rule 2: digitized (spring curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px; 1 px = 0.005806; axis tick residual 0.28 px); eye read was 1.55. The extremum lies under another curve (nearest measured dots 1.3 h apart) and is interpolated by the fit; the highest dot actually measured is 1.536, 32.6 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 6.34 px margin, so the FAIL does not depend on the interpolation.  Rule 9 not tested: the model curve is not within 5% of the paper's (12.4% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: digitized (spring curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px; 1 px = 0.005806; axis tick residual 0.28 px); eye read was 1.55. The extremum lies under another curve (nearest measured dots 1.3 h apart) and is interpolated by the fit; the highest dot actually measured is 1.536, 32.6 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 6.34 px margin, so the FAIL does not depend on the interpolation. "
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.12407335154116275,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.12407335154116275
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "Fig 2 spring maximum of Rp",
+  "figure": "Fig 2H",
+  "kind": "image_measured",
+  "paper_value": 18.5448,
+  "model_value": 16.66,
+  "old_margin": "+-15%",
+  "old_result": "PASS",
+  "stroke_px": 6.34,
+  "new_margin": 0.18392,
+  "new_margin_px": 6.34,
+  "difference": -1.8848,
+  "difference_px": -65.0,
+  "new_result": "FAIL",
+  "fixed_px_result": "FAIL",
+  "note": "Rule 2: digitized (spring curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px; 1 px = 0.02902; axis tick residual 0.34 px); eye read was 18.5. The extremum lies under another curve (nearest measured dots 3.8 h apart) and is interpolated by the fit; the highest dot actually measured is 18.51, 63.6 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 6.34 px margin, so the FAIL does not depend on the interpolation.  Rule 9 not tested: the model curve is not within 5% of the paper's (10.2% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: digitized (spring curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px; 1 px = 0.02902; axis tick residual 0.34 px); eye read was 18.5. The extremum lies under another curve (nearest measured dots 3.8 h apart) and is interpolated by the fit; the highest dot actually measured is 18.51, 63.6 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 6.34 px margin, so the FAIL does not depend on the interpolation. "
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.10163495966524301,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.10163495966524301
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "Fig 2B spring minimum of Fperiphery",
+  "figure": "Fig 2B",
+  "kind": "image_measured",
+  "paper_value": 0.23,
+  "model_value": 0.3153,
+  "old_margin": "+-0.10",
+  "old_result": "PASS",
+  "stroke_px": 6.34,
+  "new_margin": 0.05506,
+  "new_margin_px": 6.34,
+  "difference": 0.0853,
+  "difference_px": 9.8,
+  "new_result": "FAIL",
+  "fixed_px_result": "FAIL",
+  "note": "Rule 2: digitized (spring curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px; 1 px = 0.008686; axis tick residual 0.13 px); eye read was 0.25. The extremum lies under another curve (nearest measured dots 3.2 h apart) and is interpolated by the fit; the lowest dot actually measured is 0.26, 6.4 px from the model. That dot is a hard bound on the minimum, and it is +0.03 px relative to the 6.34 px margin, which is within the reading error of a dot centre (about 0.6 px): the result rests on the interpolated extremum (9.8 px from the model), as for every other spring check; this is the least secure result of the set.  Rule 9 not tested: the model curve is not within 5% of the paper's (37.1% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: digitized (spring curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px; 1 px = 0.008686; axis tick residual 0.13 px); eye read was 0.25. The extremum lies under another curve (nearest measured dots 3.2 h apart) and is interpolated by the fit; the lowest dot actually measured is 0.26, 6.4 px from the model. That dot is a hard bound on the minimum, and it is +0.03 px relative to the 6.34 px margin, which is within the reading error of a dot centre (about 0.6 px): the result rests on the interpolated extremum (9.8 px from the model), as for every other spring check; this is the least secure result of the set. "
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.37086956521739134,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.37086956521739134
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "Fig 2B spring peak time of Fperiphery",
+  "figure": "Fig 2B",
+  "kind": "image_measured",
+  "paper_value": "08:46",
+  "model_value": "04:48",
+  "old_margin": "+-2 h",
+  "old_result": "FAIL",
+  "stroke_px": 6.34,
+  "new_margin": 1.083,
+  "new_margin_px": 6.34,
+  "difference": -3.96,
+  "difference_px": -23.2,
+  "new_result": "FAIL",
+  "fixed_px_result": "FAIL",
+  "note": "Rule 2: digitized peak time (spring curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px along x; 1 px = 10.3 min); eye read was 09:25. The peak lies under another curve (nearest measured dots 4.8 h apart) and its time is interpolated; eye and digitized differ by 3.8 px, far less than the miss. Model output step 0.05 h = 0.29 px. Clock placement of the light step is an assumption only for the other seasons; spring is the supplied default (06:00-18:00). Rule 9 not tested: the model curve is not within 5% of the paper's (16.5% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: digitized peak time (spring curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px along x; 1 px = 10.3 min); eye read was 09:25. The peak lies under another curve (nearest measured dots 4.8 h apart) and its time is interpolated; eye and digitized differ by 3.8 px, far less than the miss. Model output step 0.05 h = 0.29 px. Clock placement of the light step is an assumption only for the other seasons; spring is the supplied default (06:00-18:00)."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.16527777777777783,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.16527777777777783
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "Fig 2A spring peak time of ACTH",
+  "figure": "Fig 2A",
+  "kind": "image_measured",
+  "paper_value": "05:14",
+  "model_value": "01:33",
+  "old_margin": "+-2 h",
+  "old_result": "FAIL",
+  "stroke_px": 6.34,
+  "new_margin": 1.084,
+  "new_margin_px": 6.34,
+  "difference": -3.68,
+  "difference_px": -21.5,
+  "new_result": "FAIL",
+  "fixed_px_result": "FAIL",
+  "note": "Rule 2: digitized peak time (spring curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px along x; 1 px = 10.3 min); eye read was 05:20. The peak lies under another curve (nearest measured dots 2.7 h apart) and its time is interpolated; eye and digitized differ by 0.6 px, far less than the miss. Model output step 0.05 h = 0.29 px. Clock placement of the light step is an assumption only for the other seasons; spring is the supplied default (06:00-18:00). Rule 9 not tested: the model curve is not within 5% of the paper's (15.3% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: digitized peak time (spring curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px along x; 1 px = 10.3 min); eye read was 05:20. The peak lies under another curve (nearest measured dots 2.7 h apart) and its time is interpolated; eye and digitized differ by 0.6 px, far less than the miss. Model output step 0.05 h = 0.29 px. Clock placement of the light step is an assumption only for the other seasons; spring is the supplied default (06:00-18:00)."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.15347222222222223,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.15347222222222223
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "spring: HSD1 peak near the Fperiphery minimum",
+  "figure": "Fig 2 (text)",
+  "kind": "qualitative",
+  "paper_value": "acrophase near the minimum of Fperiphery (text)",
+  "model_value": "HSD1 peak 21:15, F minimum 16:06 (+5.15 h)",
+  "old_margin": "within 3 h",
+  "old_result": "FAIL",
+  "stroke_px": null,
+  "new_margin": null,
+  "new_margin_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "FAIL",
+  "fixed_px_result": "FAIL",
+  "note": "Rule 4: scored as before, no margin. \"Near\" / \"shortly after\" is a text statement; the within 3 h threshold was set by the validator before the first run and is kept. Information only, not a new check: the digitized spring curves of Fig 2 give a lag of +5.05 h in the paper itself (both extrema interpolated under other curves) against +5.15 h in the model, so the model lag is close to the figure and the old threshold is stricter than the paper's own figure."
+ },
+ {
+  "check": "spring: P peak near the Fperiphery minimum",
+  "figure": "Fig 2 (text)",
+  "kind": "qualitative",
+  "paper_value": "acrophase near the minimum of Fperiphery (text)",
+  "model_value": "P peak 20:30, F minimum 16:06 (+4.40 h)",
+  "old_margin": "within 3 h",
+  "old_result": "FAIL",
+  "stroke_px": null,
+  "new_margin": null,
+  "new_margin_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "FAIL",
+  "fixed_px_result": "FAIL",
+  "note": "Rule 4: scored as before, no margin. \"Near\" / \"shortly after\" is a text statement; the within 3 h threshold was set by the validator before the first run and is kept. Information only, not a new check: the digitized spring curves of Fig 2 give a lag of +4.33 h in the paper itself (both extrema interpolated under other curves) against +4.40 h in the model, so the model lag is close to the figure and the old threshold is stricter than the paper's own figure."
+ },
+ {
+  "check": "spring: HSD2 peak shortly after the Fperiphery peak",
+  "figure": "Fig 2 (text)",
+  "kind": "qualitative",
+  "paper_value": "maximum shortly after the peak of Fperiphery (text)",
+  "model_value": "HSD2 peak 09:06, F peak 04:48 (+4.30 h)",
+  "old_margin": "0 to 6 h after",
+  "old_result": "PASS",
+  "stroke_px": null,
+  "new_margin": null,
+  "new_margin_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "fixed_px_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. \"Near\" / \"shortly after\" is a text statement; the 0 to 6 h after threshold was set by the validator before the first run and is kept. Information only, not a new check: the digitized spring curves of Fig 2 give a lag of +4.55 h in the paper itself (both extrema interpolated under other curves) against +4.30 h in the model, so the model lag is close to the figure."
+ },
+ {
+  "check": "spring: Rp peak shortly after the Fperiphery peak",
+  "figure": "Fig 2 (text)",
+  "kind": "qualitative",
+  "paper_value": "maximum shortly after the peak of Fperiphery (text)",
+  "model_value": "Rp peak 11:54, F peak 04:48 (+7.10 h)",
+  "old_margin": "0 to 6 h after",
+  "old_result": "FAIL",
+  "stroke_px": null,
+  "new_margin": null,
+  "new_margin_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "FAIL",
+  "fixed_px_result": "FAIL",
+  "note": "Rule 4: scored as before, no margin. \"Near\" / \"shortly after\" is a text statement; the 0 to 6 h after threshold was set by the validator before the first run and is kept. Information only, not a new check: the digitized spring curves of Fig 2 give a lag of +7.39 h in the paper itself (both extrema interpolated under other curves) against +7.10 h in the model, so the model lag is close to the figure and the old threshold is stricter than the paper's own figure."
+ },
+ {
+  "check": "Fig 3E-H spring maximum of the acth rate term",
+  "figure": "Fig 3E",
+  "kind": "image_measured",
+  "paper_value": 0.5334,
+  "model_value": 0.392,
+  "old_margin": "+-15%",
+  "old_result": "FAIL",
+  "stroke_px": 3.17,
+  "new_margin": 0.00765,
+  "new_margin_px": 3.17,
+  "difference": -0.1414,
+  "difference_px": -58.7,
+  "new_result": "FAIL",
+  "fixed_px_result": "FAIL",
+  "note": "Rule 2: digitized (spring curve, dotted, stroke 3.17 px thick, margin one thickness = 3.17 px; 1 px = 0.002412; axis tick residual 0.07 px); eye read was 0.53. The extremum lies under another curve (nearest measured dots 2.8 h apart) and is interpolated by the fit; the highest dot actually measured is 0.5242, 54.8 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 3.17 px margin, so the FAIL does not depend on the interpolation. Fig 3 image extracted from the PDF (pierre2017_fig3.png) and digitized now. Model value is printed to 0.001 = 0.4 px (rule 6 met). Rule 9 not tested: the model curve is not within 5% of the paper's (26.5% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: digitized (spring curve, dotted, stroke 3.17 px thick, margin one thickness = 3.17 px; 1 px = 0.002412; axis tick residual 0.07 px); eye read was 0.53. The extremum lies under another curve (nearest measured dots 2.8 h apart) and is interpolated by the fit; the highest dot actually measured is 0.5242, 54.8 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 3.17 px margin, so the FAIL does not depend on the interpolation. Fig 3 image extracted from the PDF (pierre2017_fig3.png) and digitized now. Model value is printed to 0.001 = 0.4 px (rule 6 met)."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.2650918635170603,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.2650918635170603
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "Fig 3E-H spring maximum of the hsd1 rate term",
+  "figure": "Fig 3F",
+  "kind": "image_measured",
+  "paper_value": 0.7174,
+  "model_value": 0.671,
+  "old_margin": "+-15%",
+  "old_result": "PASS",
+  "stroke_px": 3.17,
+  "new_margin": 0.00479,
+  "new_margin_px": 3.17,
+  "difference": -0.0464,
+  "difference_px": -30.8,
+  "new_result": "FAIL",
+  "fixed_px_result": "FAIL",
+  "note": "Rule 2: digitized (spring curve, dotted, stroke 3.17 px thick, margin one thickness = 3.17 px; 1 px = 0.001509; axis tick residual 0.35 px); eye read was 0.71. The extremum lies under another curve (nearest measured dots 1.8 h apart) and is interpolated by the fit; the highest dot actually measured is 0.7157, 29.7 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 3.17 px margin, so the FAIL does not depend on the interpolation. Fig 3 image extracted from the PDF (pierre2017_fig3.png) and digitized now. Model value is printed to 0.001 = 0.7 px (rule 6 met). Rule 9 not tested: the model curve is not within 5% of the paper's (6.47% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: digitized (spring curve, dotted, stroke 3.17 px thick, margin one thickness = 3.17 px; 1 px = 0.001509; axis tick residual 0.35 px); eye read was 0.71. The extremum lies under another curve (nearest measured dots 1.8 h apart) and is interpolated by the fit; the highest dot actually measured is 0.7157, 29.7 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 3.17 px margin, so the FAIL does not depend on the interpolation. Fig 3 image extracted from the PDF (pierre2017_fig3.png) and digitized now. Model value is printed to 0.001 = 0.7 px (rule 6 met)."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.06467800390298299,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.06467800390298299
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "Fig 3E-H spring maximum of the hsd2 rate term",
+  "figure": "Fig 3G",
+  "kind": "image_measured",
+  "paper_value": 0.8755,
+  "model_value": 0.778,
+  "old_margin": "+-15%",
+  "old_result": "PASS",
+  "stroke_px": 3.17,
+  "new_margin": 0.00765,
+  "new_margin_px": 3.17,
+  "difference": -0.0975,
+  "difference_px": -40.4,
+  "new_result": "FAIL",
+  "fixed_px_result": "FAIL",
+  "note": "Rule 2: digitized (spring curve, dotted, stroke 3.17 px thick, margin one thickness = 3.17 px; 1 px = 0.002412; axis tick residual 0.07 px); eye read was 0.87. The extremum lies under another curve (nearest measured dots 3.1 h apart) and is interpolated by the fit; the highest dot actually measured is 0.8681, 37.3 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 3.17 px margin, so the FAIL does not depend on the interpolation. Fig 3 image extracted from the PDF (pierre2017_fig3.png) and digitized now. Model value is printed to 0.001 = 0.4 px (rule 6 met). Rule 9 not tested: the model curve is not within 5% of the paper's (11.1% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: digitized (spring curve, dotted, stroke 3.17 px thick, margin one thickness = 3.17 px; 1 px = 0.002412; axis tick residual 0.07 px); eye read was 0.87. The extremum lies under another curve (nearest measured dots 3.1 h apart) and is interpolated by the fit; the highest dot actually measured is 0.8681, 37.3 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 3.17 px margin, so the FAIL does not depend on the interpolation. Fig 3 image extracted from the PDF (pierre2017_fig3.png) and digitized now. Model value is printed to 0.001 = 0.4 px (rule 6 met)."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.11136493432324378,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.11136493432324378
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "Fig 3E-H spring maximum of the deg rate term",
+  "figure": "Fig 3H",
+  "kind": "image_measured",
+  "paper_value": 0.2801,
+  "model_value": 0.25,
+  "old_margin": "+-15%",
+  "old_result": "PASS",
+  "stroke_px": 3.17,
+  "new_margin": 0.00239,
+  "new_margin_px": 3.17,
+  "difference": -0.0301,
+  "difference_px": -39.9,
+  "new_result": "FAIL",
+  "fixed_px_result": "FAIL",
+  "note": "Rule 2: digitized (spring curve, dotted, stroke 3.17 px thick, margin one thickness = 3.17 px; 1 px = 0.0007543; axis tick residual 0.35 px); eye read was 0.28. The extremum lies under another curve (nearest measured dots 4.1 h apart) and is interpolated by the fit; the highest dot actually measured is 0.2786, 37.9 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 3.17 px margin, so the FAIL does not depend on the interpolation. Fig 3 image extracted from the PDF (pierre2017_fig3.png) and digitized now. Model value is printed to 0.001 = 1.3 px (rule 6 met). Rule 9 not tested: the model curve is not within 5% of the paper's (10.7% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: digitized (spring curve, dotted, stroke 3.17 px thick, margin one thickness = 3.17 px; 1 px = 0.0007543; axis tick residual 0.35 px); eye read was 0.28. The extremum lies under another curve (nearest measured dots 4.1 h apart) and is interpolated by the fit; the highest dot actually measured is 0.2786, 37.9 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 3.17 px margin, so the FAIL does not depend on the interpolation. Fig 3 image extracted from the PDF (pierre2017_fig3.png) and digitized now. Model value is printed to 0.001 = 1.3 px (rule 6 met)."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.10746162084969658,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.10746162084969658
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "Fig 3B hysteresis of the 11b-HSD1 term against E",
+  "figure": "Fig 3B (text)",
+  "kind": "qualitative",
+  "paper_value": "same E gives different rates",
+  "model_value": "branch gap 11.6% of the rate range",
+  "old_margin": "branch gap > 5% of the rate range",
+  "old_result": "PASS",
+  "stroke_px": null,
+  "new_margin": null,
+  "new_margin_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "fixed_px_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. Existence of a loop."
+ },
+ {
+  "check": "Fig 3C hysteresis of the 11b-HSD2 term against Fperiphery",
+  "figure": "Fig 3C (text)",
+  "kind": "qualitative",
+  "paper_value": "same Fperiphery gives different rates",
+  "model_value": "branch gap 81.5% of the rate range",
+  "old_margin": "branch gap > 5% of the rate range",
+  "old_result": "PASS",
+  "stroke_px": null,
+  "new_margin": null,
+  "new_margin_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "fixed_px_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. Existence of a loop."
+ },
+ {
+  "check": "nominal 11b-HSD1 amplitude against the Fig 5 centroids",
+  "figure": "Fig 5 (text)",
+  "kind": "text",
+  "paper_value": "0.0646..0.1702",
+  "model_value": 0.0856,
+  "old_margin": "within a factor 2 of 0.0646..0.1702; peak-to-trough or half of it",
+  "old_result": "PASS",
+  "stroke_px": null,
+  "new_margin": 5e-05,
+  "new_margin_px": null,
+  "difference": 0.021,
+  "difference_px": null,
+  "new_result": "PASS",
+  "fixed_px_result": "PASS",
+  "note": "Rule 1: the printed range is used as printed (the factor 2 is dropped); margin is half the last printed digit on each end. Amplitude is taken as peak-to-trough (the half-amplitude alternative of the old check is dropped: the paper's own spring curve in Fig 2 has peak-to-trough 0.1265, inside the range, and half of it outside). Difference = distance inside the nearest end of the range. Weak check: the range is the span of the four cluster centroids of 741 sampled subjects; the article does not say the nominal set lies in it. Not a new check, for information: the digitized Fig 2 spring peak-to-trough is 0.1265 against 0.0856 in the model."
+ },
+ {
+  "check": "nominal 11b-HSD2 amplitude against the Fig 5 centroids",
+  "figure": "Fig 5 (text)",
+  "kind": "text",
+  "paper_value": "28.03..47.5",
+  "model_value": 31.349,
+  "old_margin": "within a factor 2 of 28.03..47.50; peak-to-trough or half of it",
+  "old_result": "PASS",
+  "stroke_px": null,
+  "new_margin": 0.005,
+  "new_margin_px": null,
+  "difference": 3.319,
+  "difference_px": null,
+  "new_result": "PASS",
+  "fixed_px_result": "PASS",
+  "note": "Rule 1: the printed range is used as printed (the factor 2 is dropped); margin is half the last printed digit on each end. Amplitude is taken as peak-to-trough (the half-amplitude alternative of the old check is dropped: the paper's own spring curve in Fig 2 has peak-to-trough 41.7, inside the range, and half of it outside). Difference = distance inside the nearest end of the range. Weak check: the range is the span of the four cluster centroids of 741 sampled subjects; the article does not say the nominal set lies in it. Not a new check, for information: the digitized Fig 2 spring peak-to-trough is 41.7 against 31.349 in the model."
+ },
+ {
+  "check": "seasons: each rhythm repeats every 24 h",
+  "figure": "Fig 2 (text)",
+  "kind": "qualitative",
+  "paper_value": "entrained in every season",
+  "model_value": "largest day-to-day difference 1.2e-05 of range",
+  "old_margin": "day-to-day difference < 1% of range",
+  "old_result": "PASS",
+  "stroke_px": null,
+  "new_margin": null,
+  "new_margin_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "fixed_px_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. Existence of an entrained rhythm. Seasonal input: n_season (winter 1.5, autumn 1.2, summer 0.75) is not printed in the article and was back-calculated by eye from the Fig 3A image, and the clock placement of the light step is assumed; entrainment itself does not depend on them."
+ },
+ {
+  "check": "Fig 2 amplitude of ACTH",
+  "figure": "Fig 2 (text)",
+  "kind": "qualitative",
+  "paper_value": "greatest in winter, lowest in summer",
+  "model_value": "winter 1.261 autumn 0.8104 spring 0.5476 summer 0.2571",
+  "old_margin": "ordering of the four peak-to-trough amplitudes",
+  "old_result": "PASS",
+  "stroke_px": null,
+  "new_margin": null,
+  "new_margin_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "fixed_px_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. Ordering. Seasonal input: n_season (winter 1.5, autumn 1.2, summer 0.75) is not printed in the article and was back-calculated by eye from the Fig 3A image, and the clock placement of the light step is assumed; this ordering comes from n_season (with n_season = 1 in every season the old log shows almost no seasonal difference: Fperiphery maximum 1.05-1.26, winter below autumn), so the pass is conditional on an input fitted by eye to the paper's own figure and is not independent evidence."
+ },
+ {
+  "check": "Fig 2 amplitude of Fperiphery",
+  "figure": "Fig 2 (text)",
+  "kind": "qualitative",
+  "paper_value": "greatest in winter, lowest in summer",
+  "model_value": "winter 2.041 autumn 1.33 spring 0.932 summer 0.4875",
+  "old_margin": "ordering of the four peak-to-trough amplitudes",
+  "old_result": "PASS",
+  "stroke_px": null,
+  "new_margin": null,
+  "new_margin_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "fixed_px_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. Ordering. Seasonal input: n_season (winter 1.5, autumn 1.2, summer 0.75) is not printed in the article and was back-calculated by eye from the Fig 3A image, and the clock placement of the light step is assumed; this ordering comes from n_season (with n_season = 1 in every season the old log shows almost no seasonal difference: Fperiphery maximum 1.05-1.26, winter below autumn), so the pass is conditional on an input fitted by eye to the paper's own figure and is not independent evidence."
+ },
+ {
+  "check": "Fig 2 amplitude of E",
+  "figure": "Fig 2 (text)",
+  "kind": "qualitative",
+  "paper_value": "greatest in winter, lowest in summer",
+  "model_value": "winter 0.5637 autumn 0.3989 spring 0.2882 summer 0.1497",
+  "old_margin": "ordering of the four peak-to-trough amplitudes",
+  "old_result": "PASS",
+  "stroke_px": null,
+  "new_margin": null,
+  "new_margin_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "fixed_px_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. Ordering. Seasonal input: n_season (winter 1.5, autumn 1.2, summer 0.75) is not printed in the article and was back-calculated by eye from the Fig 3A image, and the clock placement of the light step is assumed; this ordering comes from n_season (with n_season = 1 in every season the old log shows almost no seasonal difference: Fperiphery maximum 1.05-1.26, winter below autumn), so the pass is conditional on an input fitted by eye to the paper's own figure and is not independent evidence."
+ },
+ {
+  "check": "Fig 2 amplitude of HSD1",
+  "figure": "Fig 2 (text)",
+  "kind": "qualitative",
+  "paper_value": "greatest in winter, lowest in summer",
+  "model_value": "winter 0.1483 autumn 0.114 spring 0.08556 summer 0.04444",
+  "old_margin": "ordering of the four peak-to-trough amplitudes",
+  "old_result": "PASS",
+  "stroke_px": null,
+  "new_margin": null,
+  "new_margin_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "fixed_px_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. Ordering. Seasonal input: n_season (winter 1.5, autumn 1.2, summer 0.75) is not printed in the article and was back-calculated by eye from the Fig 3A image, and the clock placement of the light step is assumed; this ordering comes from n_season (with n_season = 1 in every season the old log shows almost no seasonal difference: Fperiphery maximum 1.05-1.26, winter below autumn), so the pass is conditional on an input fitted by eye to the paper's own figure and is not independent evidence."
+ },
+ {
+  "check": "Fig 2 amplitude of HSD2",
+  "figure": "Fig 2 (text)",
+  "kind": "qualitative",
+  "paper_value": "greatest in winter, lowest in summer",
+  "model_value": "winter 56.61 autumn 42.56 spring 31.35 summer 15.94",
+  "old_margin": "ordering of the four peak-to-trough amplitudes",
+  "old_result": "PASS",
+  "stroke_px": null,
+  "new_margin": null,
+  "new_margin_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "fixed_px_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. Ordering. Seasonal input: n_season (winter 1.5, autumn 1.2, summer 0.75) is not printed in the article and was back-calculated by eye from the Fig 3A image, and the clock placement of the light step is assumed; this ordering comes from n_season (with n_season = 1 in every season the old log shows almost no seasonal difference: Fperiphery maximum 1.05-1.26, winter below autumn), so the pass is conditional on an input fitted by eye to the paper's own figure and is not independent evidence."
+ },
+ {
+  "check": "Fig 2 amplitude of P",
+  "figure": "Fig 2 (text)",
+  "kind": "qualitative",
+  "paper_value": "greatest in winter, lowest in summer",
+  "model_value": "winter 1.569 autumn 1.203 spring 0.9003 summer 0.4647",
+  "old_margin": "ordering of the four peak-to-trough amplitudes",
+  "old_result": "PASS",
+  "stroke_px": null,
+  "new_margin": null,
+  "new_margin_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "fixed_px_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. Ordering. Seasonal input: n_season (winter 1.5, autumn 1.2, summer 0.75) is not printed in the article and was back-calculated by eye from the Fig 3A image, and the clock placement of the light step is assumed; this ordering comes from n_season (with n_season = 1 in every season the old log shows almost no seasonal difference: Fperiphery maximum 1.05-1.26, winter below autumn), so the pass is conditional on an input fitted by eye to the paper's own figure and is not independent evidence."
+ },
+ {
+  "check": "Fig 2 amplitude of Rp",
+  "figure": "Fig 2 (text)",
+  "kind": "qualitative",
+  "paper_value": "greatest in winter, lowest in summer",
+  "model_value": "winter 8.631 autumn 6.549 spring 4.907 summer 2.569",
+  "old_margin": "ordering of the four peak-to-trough amplitudes",
+  "old_result": "PASS",
+  "stroke_px": null,
+  "new_margin": null,
+  "new_margin_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "fixed_px_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. Ordering. Seasonal input: n_season (winter 1.5, autumn 1.2, summer 0.75) is not printed in the article and was back-calculated by eye from the Fig 3A image, and the clock placement of the light step is assumed; this ordering comes from n_season (with n_season = 1 in every season the old log shows almost no seasonal difference: Fperiphery maximum 1.05-1.26, winter below autumn), so the pass is conditional on an input fitted by eye to the paper's own figure and is not independent evidence."
+ },
+ {
+  "check": "Fig 2D amplitude of BMAL1",
+  "figure": "Fig 2D (text)",
+  "kind": "qualitative",
+  "paper_value": "higher in summer than in winter",
+  "model_value": "summer 0.8488 winter 0.8635",
+  "old_margin": "summer > winter",
+  "old_result": "FAIL",
+  "stroke_px": null,
+  "new_margin": null,
+  "new_margin_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "FAIL",
+  "fixed_px_result": "FAIL",
+  "note": "Rule 4: scored as before, no margin. Direction. Seasonal input: n_season (winter 1.5, autumn 1.2, summer 0.75) is not printed in the article and was back-calculated by eye from the Fig 3A image, and the clock placement of the light step is assumed; the miss is small (0.015) and could change with other n_season values, which were not re-derived. Digitized Fig 2D, for information: summer 0.760, winter 0.670."
+ },
+ {
+  "check": "Fig 2B Fperiphery acrophase order",
+  "figure": "Fig 2B (text)",
+  "kind": "qualitative",
+  "paper_value": "delayed from summer to spring to autumn to winter (digitized 06:30, 08:46, 11:59, 15:26)",
+  "model_value": "summer 06:06 spring 04:48 autumn 04:03 winter 07:18",
+  "old_margin": "each step a delay (> 0 h)",
+  "old_result": "FAIL",
+  "stroke_px": null,
+  "new_margin": null,
+  "new_margin_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "FAIL",
+  "fixed_px_result": "FAIL",
+  "note": "Rule 4: scored as before, no margin. Ordering. Seasonal input: n_season (winter 1.5, autumn 1.2, summer 0.75) is not printed in the article and was back-calculated by eye from the Fig 3A image, and the clock placement of the light step is assumed; with lights-on fixed at 06:00 instead the old log gives summer 08:06, spring 04:48, autumn 03:03, winter 05:18, also not the paper order."
+ },
+ {
+  "check": "Fig 2B winter-minus-summer delay of the Fperiphery peak",
+  "figure": "Fig 2B",
+  "kind": "image_measured",
+  "paper_value": 8.94,
+  "model_value": 1.2,
+  "old_margin": "+-3 h",
+  "old_result": "FAIL",
+  "stroke_px": 6.34,
+  "new_margin": 1.083,
+  "new_margin_px": 6.34,
+  "difference": -7.74,
+  "difference_px": -45.3,
+  "new_result": "FAIL",
+  "fixed_px_result": "FAIL",
+  "note": "Rule 2: both peak times digitized (winter 15:26, solid, measured; summer 06:30, dotted, interpolated over 3.6 h); eye read was 9.0 h. A difference of two curves: the dotted-line margin (one thickness = 6.34 px, the larger of the two) is used; the result is the same with the solid-line margin or with the sum of the two. Seasonal input: n_season (winter 1.5, autumn 1.2, summer 0.75) is not printed in the article and was back-calculated by eye from the Fig 3A image, and the clock placement of the light step is assumed; the model delay depends on both. Rule 9 not tested: the model curve is not within 5% of the paper's (86.6% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: both peak times digitized (winter 15:26, solid, measured; summer 06:30, dotted, interpolated over 3.6 h); eye read was 9.0 h. A difference of two curves: the dotted-line margin (one thickness = 6.34 px, the larger of the two) is used; the result is the same with the solid-line margin or with the sum of the two. Seasonal input: n_season (winter 1.5, autumn 1.2, summer 0.75) is not printed in the article and was back-calculated by eye from the Fig 3A image, and the clock placement of the light step is assumed; the model delay depends on both."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.8657718120805369,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.8657718120805369
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "Fig 2B winter maximum of Fperiphery",
+  "figure": "Fig 2B",
+  "kind": "image_measured",
+  "paper_value": 2.7085,
+  "model_value": 2.177,
+  "old_margin": "+-15%",
+  "old_result": "FAIL",
+  "stroke_px": 6.34,
+  "new_margin": 0.02753,
+  "new_margin_px": 3.17,
+  "difference": -0.5315,
+  "difference_px": -61.2,
+  "new_result": "FAIL",
+  "fixed_px_result": "FAIL",
+  "note": "Rule 2: digitized (winter curve, solid, stroke 6.34 px thick, margin half thickness = 3.17 px; 1 px = 0.008686; axis tick residual 0.13 px); eye read was 2.72. Seasonal input: n_season (winter 1.5, autumn 1.2, summer 0.75) is not printed in the article and was back-calculated by eye from the Fig 3A image, and the clock placement of the light step is assumed; the model value depends on n_season. Rule 9 not tested: the model curve is not within 5% of the paper's (19.6% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: digitized (winter curve, solid, stroke 6.34 px thick, margin half thickness = 3.17 px; 1 px = 0.008686; axis tick residual 0.13 px); eye read was 2.72. Seasonal input: n_season (winter 1.5, autumn 1.2, summer 0.75) is not printed in the article and was back-calculated by eye from the Fig 3A image, and the clock placement of the light step is assumed; the model value depends on n_season."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.19623407790289824,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.19623407790289824
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "Fig 2B summer maximum of Fperiphery",
+  "figure": "Fig 2B",
+  "kind": "image_measured",
+  "paper_value": 1.2754,
+  "model_value": 0.9748,
+  "old_margin": "+-15%",
+  "old_result": "FAIL",
+  "stroke_px": 6.34,
+  "new_margin": 0.05506,
+  "new_margin_px": 6.34,
+  "difference": -0.3006,
+  "difference_px": -34.6,
+  "new_result": "FAIL",
+  "fixed_px_result": "FAIL",
+  "note": "Rule 2: digitized (summer curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px; 1 px = 0.008686; axis tick residual 0.13 px); eye read was 1.26. The extremum lies under another curve (nearest measured dots 3.6 h apart) and is interpolated by the fit; the highest dot actually measured is 1.226, 28.9 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 6.34 px margin, so the FAIL does not depend on the interpolation. Seasonal input: n_season (winter 1.5, autumn 1.2, summer 0.75) is not printed in the article and was back-calculated by eye from the Fig 3A image, and the clock placement of the light step is assumed; the model value depends on n_season. Rule 9 not tested: the model curve is not within 5% of the paper's (23.6% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: digitized (summer curve, dotted, stroke 6.34 px thick, margin one thickness = 6.34 px; 1 px = 0.008686; axis tick residual 0.13 px); eye read was 1.26. The extremum lies under another curve (nearest measured dots 3.6 h apart) and is interpolated by the fit; the highest dot actually measured is 1.226, 28.9 px from the model. The true maximum is at least as far from the model as that dot, which is already outside the 6.34 px margin, so the FAIL does not depend on the interpolation. Seasonal input: n_season (winter 1.5, autumn 1.2, summer 0.75) is not printed in the article and was back-calculated by eye from the Fig 3A image, and the clock placement of the light step is assumed; the model value depends on n_season."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.2356907636819822,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.2356907636819822
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "winter Fperiphery nadir below the summer nadir",
+  "figure": "Fig 2B (text)",
+  "kind": "qualitative",
+  "paper_value": "nadir reduced in winter (digitized 0.166 against 0.490)",
+  "model_value": "winter 0.136 summer 0.487",
+  "old_margin": "winter < summer",
+  "old_result": "PASS",
+  "stroke_px": null,
+  "new_margin": null,
+  "new_margin_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "fixed_px_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. Direction. Seasonal input: n_season (winter 1.5, autumn 1.2, summer 0.75) is not printed in the article and was back-calculated by eye from the Fig 3A image, and the clock placement of the light step is assumed; conditional on n_season as for the amplitude orderings."
+ },
+ {
+  "check": "Fig 3E-H dynamic range of the four rate terms",
+  "figure": "Fig 3E-H (text)",
+  "kind": "qualitative",
+  "paper_value": "greatest in winter for all four",
+  "model_value": "acth win 0.562 aut 0.385 spr 0.274 sum 0.142; hsd1 0.422/0.325/0.241/0.121; hsd2 0.576/0.437/0.323/0.165; deg 0.206/0.153/0.112/0.057",
+  "old_margin": "winter largest of the four seasons, each term",
+  "old_result": "PASS",
+  "stroke_px": null,
+  "new_margin": null,
+  "new_margin_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "fixed_px_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. Ordering. Seasonal input: n_season (winter 1.5, autumn 1.2, summer 0.75) is not printed in the article and was back-calculated by eye from the Fig 3A image, and the clock placement of the light step is assumed; conditional on n_season as for the amplitude orderings; n_season was derived from Fig 3A of this same figure."
+ },
+ {
+  "check": "Fig 6 zenith fold change of Fperiphery after knockout",
+  "figure": "Fig 6 (text)",
+  "kind": "qualitative",
+  "paper_value": "< 1 in clusters 2-4, slight decrease in cluster 1",
+  "model_value": 0.444,
+  "old_margin": "fold change < 1",
+  "old_result": "PASS",
+  "stroke_px": null,
+  "new_margin": null,
+  "new_margin_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "fixed_px_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. Direction; nominal set in spring only, not the 741 sampled subjects."
+ },
+ {
+  "check": "Suppl. Fig S7 (text): ACTH rises after knockout",
+  "figure": "Suppl. Fig S7 (text)",
+  "kind": "qualitative",
+  "paper_value": "ACTH production increased as a compensatory response",
+  "model_value": "daily mean ACTH control 0.3867, knockout 1.9900",
+  "old_margin": "daily mean ACTH higher than control",
+  "old_result": "PASS",
+  "stroke_px": null,
+  "new_margin": null,
+  "new_margin_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "fixed_px_result": "PASS",
+  "note": "Rule 4: scored as before, no margin. Direction; nominal set in spring only."
+ }
+]

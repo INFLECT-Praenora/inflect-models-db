@@ -1,0 +1,67 @@
+// Created by libAntimony v3.3.0
+model *model_()
+
+  // Compartments and Species:
+  compartment compartment_;
+  species P in compartment_, M1 in compartment_, M2 in compartment_, N in compartment_;
+  species AN in compartment_, B in compartment_;
+
+  // Reactions:
+  dANdt:  => AN; kan*N - kanm1*AN*M1/(1 + (N/n_inf)^2) - kanm2*AN*M2/(1 + (N/n_inf)^2) - kann*N - uan*AN;
+  dPdt:  => P; kpg*P*(1 - P/(p_inf + B)) - kpn*P*N - kpm*P*M1/(1 + (N/n_inf)^2) - kpm*P*M2/(1 + (N/n_inf)^2);
+  dBdt:  => B; -kb*B*P;
+  dM1dt:  => M1; (smr*(km1p*P + km1n*N + km1m1*M1 + km1an*uan*AN)/(umr + km1p*P + km1n*N + km1m1*M1 + km1an*uan*AN + km2m2*M2 + kc) - um1*M1 - km1m2*kanm1*AN*M1/(1 + (N/n_inf)^2)) + km2m1*M2;
+  dM2dt:  => M2; (smr*(km2m2*M2 + kc)/(umr + km1p*P + km1n*N + km1m1*M1 + km1an*uan*AN + km2m2*M2 + kc) - um2*M2) + km1m2*kanm1*AN*M1/(1 + (N/n_inf)^2) - km2m1*M2;
+  dNdt:  => N; snr*(knp*P + knan*uan*AN)/(unr + knp*P + knan*uan*AN) - kan*N;
+
+  // Species initializations:
+  P = 0.003;
+  M1 = 0;
+  M2 = 0;
+  N = 0;
+  AN = 0;
+  B = 10000;
+
+  // Compartment initializations:
+  compartment_ = 1;
+
+  // Variable initializations:
+  snr = 16.4019920002305;
+  smr = 21.4404004982916;
+  umr = 5.1564201571929;
+  um1 = 6.87942282554548;
+  um2 = 8.27065197319285;
+  km1m2 = 8.61724199879709;
+  km1p = 1.00850022175004;
+  kan = 7.10822919836749;
+  knp = 3.10009325649014;
+  kpg = 35;
+  kpn = 0.295024146368882;
+  kpm = 6.1103824249136;
+  unr = 3.97753517990732;
+  n_inf = 0.156384088195465;
+  kanm1 = 2.89808017283302;
+  kanm2 = 90.9575626487555;
+  km2m1 = 0.117354199532277;
+  p_inf = 0.003;
+  kb = 10;
+  km1n = 0.025086814972565;
+  km1m1 = 0.000993236136020421;
+  km2m2 = 1.59253772151022;
+  kann = 0.000600657675376788;
+  uan = 1.30931317432207;
+  knan = 0.607651029250834;
+  km1an = 0.997407471438622;
+  kc = 0.0125;
+
+  // Other declarations:
+  var snr, smr;
+  const compartment_, umr, um1, um2, km1m2, km1p, kan, knp, kpg, kpn, kpm;
+  const unr, n_inf, kanm1, kanm2, km2m1, p_inf, kb, km1n, km1m1, km2m2, kann;
+  const uan, knan, km1an, kc;
+
+  // Display Names:
+  compartment_ is "M1M2";
+end
+
+model_ is "M1M2"

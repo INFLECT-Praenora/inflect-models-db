@@ -1,0 +1,18 @@
+[
+ {
+  "check": "IkB-alpha-only model: number of NF-kBn peaks in 6 h",
+  "figure": "Fig 2A/2C top (text)",
+  "kind": "text",
+  "paper_value": 4,
+  "model_value": 4,
+  "old_margin": "exact count",
+  "old_result": "PASS",
+  "new_margin": 0.5,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": 0.0,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 1: \"four equally spaced peaks over the course of the 6-hour experiment\" (text, about the experiment of Fig 2A). A count; peaks at 19.6, 127.5, 223.5, 323.7 min. The spacing was not a check."
+ }
+]

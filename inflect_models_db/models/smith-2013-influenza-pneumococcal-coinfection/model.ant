@@ -1,0 +1,44 @@
+// Smith, Adler, Ribeiro, Gutenkunst, McAuley, McCullers, Perelson 2013, doi:10.1371/journal.ppat.1003238
+// Translated from extraction.yaml, which cites the source of every value.
+model smith_2013_influenza_pneumococcal_coinfection
+
+  species T, I1, I2, V, P;
+
+  // --- ODEs ---
+  T' = -beta*T*V;
+  I1' = beta*T*V - k*I1 - mu*I1*P;
+  I2' = k*I1 - delta_I2*I2 - mu*I2*P;
+  // P^z is cut to 0 below 1e-6 CFU/ml: its slope is infinite at P = 0, which stops the solver.
+  V' = p*I2*(1 + a*piecewise(P^z, P > 1e-6, 0)) - c*V;
+  P' = r*P*(1 - P/(KP*(1 + psi*V))) - gamma_MA*(n^2*MA_star/(P^2 + n^2*MA_star))*MA_star*P*(1 - phi*V/(KPV + V));
+
+  // --- Initial conditions ---
+  T = 10000000.0;
+  I1 = 0.0;
+  I2 = 0.0;
+  V = 2.0;
+  P = 0.0;
+
+  // --- Parameters (published values) ---
+  beta = 2.8e-06;  // (TCID50/ml)^-1 day^-1
+  k = 4.0;  // 1/day
+  delta_I2 = 0.89;  // 1/day
+  p = 25.1;  // (TCID50/ml) day^-1
+  c = 28.4;  // 1/day
+  r = 27.0;  // 1/day
+  KP = 230000000.0;  // CFU/ml
+  gamma_MA = 0.000135;  // cell^-1 day^-1
+  n = 5.0;  // (CFU/ml) cell^-1
+  MA_star = 1000000.0;  // cells
+  psi = 1.2e-08;  // (TCID50/ml)^-1
+  phi = 0.87;  // dimensionless
+  KPV = 1800.0;  // TCID50/ml
+  mu = 5.2e-10;  // (CFU/ml)^-1 day^-1
+  a = 0.0012;  // (CFU/ml)^-z
+  z = 0.5;  // dimensionless
+  P0 = 100.0;  // CFU/ml
+  t_bac = 7.0;  // day
+
+  // Bacterial challenge
+  at (time >= t_bac), t0=false: P = P0;
+end

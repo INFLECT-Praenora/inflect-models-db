@@ -1,0 +1,87 @@
+slug: manchanda-2014-influenza-strains-immune
+title: BIOMD0000000712 (Manchanda 2014)
+source:
+  authors:
+  - Himanshu Manchanda
+  - Nora Seidel
+  - Andi Krumbholz
+  - Andreas Sauerbrei
+  - Michaela Schmidtke
+  - Reinhard Guthke
+  year: 2014
+  title: 'Within-host influenza dynamics: A small-scale mathematical modeling approach'
+  journal: Biosystems
+  volume: '118'
+  pages: 51-59
+  doi: 10.1016/j.biosystems.2014.02.004
+  pubmed: '24614233'
+  biomodels: BIOMD0000000712
+model:
+  file: model.ant
+  format: antimony
+  species:
+  - P
+  - D
+  - I
+  state_meaning:
+    P: Virus Pathogenicity (P)
+    D: Antiviral Immune defense (D)
+    I: Inflammation (I)
+  provenance: 'Model file from a public repository; run as supplied. Source: BioModels BIOMD0000000712.'
+  origin: PUBLIC_REPOSITORY
+  conversion: NONE
+  source: BioModels BIOMD0000000712
+  taken_from: validation/sbml/BIOMD0000000712.xml
+  sha256: 97c6bacd003d0bfd4dc73c8a1a0865912083298c63976207cd7ed07dedd29ac3
+  licence:
+    basis: model source biomodels_BIOMD0000000712
+    stated: CC0-1.0
+    reuse: OPEN_LICENCE
+  antimony:
+    basis: translated here from reference/model.xml with libAntimony 3.3.0
+    reference: reference/model.xml
+    reference_sha256: 216ac897d87979d3ee5cc619e0af8dd42f4a253b4d0ff4bd845d51676452de90
+    check:
+      states: 3
+      same_state_names: true
+      only_in_sbml: []
+      only_in_antimony: []
+      rates_of_change:
+        random_states: 50
+        largest_relative_difference: 0.0
+      curves:
+        ran: true
+        largest_relative_difference: 0.0
+        at: P
+        window:
+        - 0
+        - 22
+        tolerances: absolute 1e-12, relative 1e-10
+      accepted: true
+    checked_with: libAntimony 3.3.0, Tellurium 2.2.13.1, libRoadRunner 2.11.0
+validation:
+  description: 'INFLECT validation: Not tested against the paper. Not tested against the paper'
+  time:
+    start: 0
+    end: 22
+    units: days
+    basis: biomodels_run.py:7; the file's time unit is 86400 s
+  scenarios: []
+  status: not_tested
+  status_label: Not tested against the paper
+  result:
+    pass: 0
+    partial: 0
+    fail: 0
+    not_scored: 0
+  details: Matches the BioModels curator plot (strain Jena/5258). No paper PDF is held.
+  engines: Agree within 0.1%
+  scoring: validation/RESCORE_RULES.md
+  checks_file: checks.json
+  not_simulated: []
+figures:
+- name: validation
+  kind: validation-page
+  file: figures/validation.png
+  caption: 'BIOMD0000000712 (Manchanda 2014): model against the paper, and every scored check. Not tested against the paper.
+    Drawn by validation/figures.py.'

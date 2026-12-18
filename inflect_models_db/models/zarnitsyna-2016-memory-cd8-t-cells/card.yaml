@@ -1,0 +1,535 @@
+slug: zarnitsyna-2016-memory-cd8-t-cells
+title: CD8 T cell memory and influenza reinfection model
+source:
+  authors: Zarnitsyna, Handel, McMaster, Hayward, Kohlmeier, Antia
+  year: 2016
+  title: Mathematical Model Reveals the Role of Memory CD8 T Cell Populations in Recall Responses to Influenza
+  journal: Frontiers in Immunology
+  doi: 10.3389/fimmu.2016.00165
+  volume: '7'
+  pubmed: '27242779'
+model:
+  file: model.ant
+  format: antimony
+  species:
+  - T
+  - I
+  - V
+  - M
+  - A
+  - TP
+  - TE
+  - TM
+  - TR
+  state_meaning:
+    T: Target (uninfected, susceptible) epithelial cells
+    I: Infected epithelial cells
+    V: Viral titer
+    M: Innate immunity (cytokines), maximum scaled to 1
+    A: Antigen presented by dendritic cells in the lymph node
+    TP: Influenza-specific precursor CD8 T cells (naive plus memory at onset)
+    TE: Proliferating (expanding) CD8 T cells
+    TM: Central memory CD8 T cells
+    TR: Resident CD8 T cells in the respiratory tract
+  provenance: 'Written from the paper by way of extraction.yaml. No deposited model file was used. Validation record: Written
+    in this project from the paper; written from the printed equations and values. Source: Written from Eqs 1-9 and 10-12,
+    Tables 1 and 2, Fig 4 legend. validation/constructed.py.'
+  origin: CONSTRUCTED
+  conversion: FROM_EQUATIONS
+  source: Written from Eqs 1-9 and 10-12, Tables 1 and 2, Fig 4 legend. validation/constructed.py
+  taken_from: inflect-models-db, zarnitsyna-2016-memory-cd8-t-cells/model.ant
+  sha256: a4df92f2ece1b31f8cd303717f41dbe83a983e136216aff167ce347f0e27a934
+  licence:
+    basis: written in this project from the paper's equations and values
+    stated: this project's LICENSE
+validation:
+  description: 'INFLECT validation: Partly reproduced. Partly reproduced: Figs 2, 3B, 4A, 5 and 6B within tight margins; Fig
+    6A not reproduced, one Fig 4B value fails. 33 checks re-scored: 23 pass (22 measured on the figures, 1 printed range),
+    9 fail, 1 not scored'
+  time:
+    start: 0
+    end: 200
+    n_points: 20001
+    units: days
+  scenarios:
+  - name: primary
+    description: Primary infection from Table 2 starting values.
+    initials:
+      V: 1.0
+    expect:
+      V:
+        target: 0.0
+        tol: 0.01
+      TR:
+        target: 0.0
+        tol: 1.0
+      TM:
+        target: 631.0
+        tol: 22.0
+    timed:
+    - id: primary-virus-peak
+      species: V
+      measure: max
+      target: 6.085
+      tol: 0.02
+      log10: true
+    - id: primary-virus-clearance-time
+      species: V
+      measure: time_falls_to
+      target: 8.9
+      tol: 0.05
+      level: 1.0
+    - id: primary-resident-peak
+      species: TR
+      measure: max
+      target: 3.96
+      tol: 0.015
+      log10: true
+    - id: primary-central-memory-plateau
+      species: TM
+      measure: value_at
+      target: 2.8
+      tol: 0.015
+      at: 15.5
+      log10: true
+    basis: inflect-models-db card
+  - name: Fig 2
+    description: 'Baseline set (Tables 1 and 2): beta 3e-5, p 0.04, c 3, delta 1, k_R 0.007, k_M 4, sigma_M 1, phi_M 1, d_M
+      0.2, gamma 0.3, d_A 1.7, rho 2.15, phi 50, mu 1.2, r 0.07, alpha 0.4, d_R 0.1; initial T 4e8, I 0, V 1, M 1e-6, A 0,
+      TP 1, TE 0, TM 0, TR 0. Simulated as: validation/constructed.py:74-76 (values as Table 1; the TE loss 0.47 = alpha 0.4
+      + r 0.07, Eq 7) and :87-88 (primary, 365 d); validation/models_db_check.py:52 (`one`, 365 d). Result: Re-scored 2026-12-13
+      on the vector drawing in the PDF; margin = half the drawn stroke thickness (validation/rescore/zarnitsyna2016.txt).
+      Pass (7 measured, 1 printed range): V peak 1.218e6 against 1.216e6 on day 1.335 against 1.305 (margin 0.052 d), below
+      1 on day 8.90 against 8.896; TR peak 9109 against 9110 on day 10.695 against 10.70; TM at day 15.5 627.7 against 627.8;
+      integral viral load 2.082e6 against 2.093e6 (Fig 4A, interval 0; margin 0.0082 log10); TM increase 2.80 orders against
+      the printed 2-3. Not scored: I peak 1.30e8 (no dot of the dotted curve at the maximum). Open point: The peak of infected
+      cells cannot be measured: the dotted curve has dots on days 0.86 and 1.16 and the model peaks on day 0.945. At the 30
+      dots up to day 4 the model is within 0.026 log10 (margin 0.060). Checks: 7 pass, 0 fail, 1 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.3389_fimmu.2016.00165_b55b5ea6d4/PMC4861172.1/0000_xml.xml#figure=2
+    checks:
+    - figure: Fig 2
+      check: 'Primary infection: peak viral titer'
+      kind: image_measured
+      paper: 1216021.426658396
+      model: 1218394.3580733032
+      margin: 0.0298
+      difference: 0.00085
+      result: PASS
+    - figure: Fig 2
+      check: 'Primary infection: day of the viral peak'
+      kind: image_measured
+      paper: 1.3051715742503305
+      model: 1.335
+      margin: 0.05165
+      difference: 0.02983
+      result: PASS
+    - figure: Fig 2
+      check: 'Primary infection: day V falls below 1'
+      kind: image_measured
+      paper: 8.896494175510782
+      model: 8.9
+      margin: 0.05165
+      difference: 0.00351
+      result: PASS
+    - figure: Fig 2
+      check: 'Primary infection: peak of infected cells I'
+      kind: image_measured
+      paper: 109269343.5021111
+      model: 129693022.88441344
+      margin: 0.05957
+      difference: null
+      result: NOT_SCORED
+    - figure: Fig 2
+      check: 'Primary infection: peak of resident T cells TR'
+      kind: image_measured
+      paper: 9109.668793690564
+      model: 9108.552774457012
+      margin: 0.0298
+      difference: -5.0e-05
+      result: PASS
+    - figure: Fig 2
+      check: 'Primary infection: day of the TR peak'
+      kind: image_measured
+      paper: 10.700582693403184
+      model: 10.695
+      margin: 0.05166
+      difference: -0.00558
+      result: PASS
+    - figure: Fig 2 / section 3.1
+      check: 'Primary infection: increase of central memory TM from 1 precursor'
+      kind: text
+      paper: 2-3 orders of magnitude
+      model: 632.1954813797684
+      margin: printed range 2 to 3
+      difference: 2.801
+      result: PASS
+    - figure: Fig 2
+      check: 'Primary infection: TM at day 15.5'
+      kind: image_measured
+      paper: 627.8063758389253
+      model: 627.7160533354984
+      margin: 0.02981
+      difference: -6.0e-05
+      result: PASS
+  - name: Fig 3B
+    description: 'Recall infection 30 days or 1 year after the primary one. Caption: initial TP = TP + TM and initial TR =
+      TR taken from the primary simulation at that time; all other parameters and initial values as Tables 1 and 2 (so T 4e8,
+      V 1, M 1e-6, others 0). Axis 0-15 days. (Panel A is mouse data with an exponential fit, not model output.) Simulated
+      as: validation/constructed.py:85 (`second`: [4e8, 0, 1, 1e-6, 0, TP+TM, 0, 0, TR]) and :89-90 (days 30 and 365, 30-day
+      runs); validation/models_db_check.py:53, :61. Result: Re-scored 2026-12-13 on the vector drawing in the PDF; margin
+      = half the drawn stroke thickness (validation/rescore/zarnitsyna2016.txt). Pass (4 measured): after 30 days peak 8.01e4
+      against 7.95e4, below 1 on day 5.32 against 5.317; after 1 year peak 1.022e6 against 1.020e6, below 1 on day 6.115 against
+      6.114. Open point: The drawn recall curves stop at the last point above V = 1; the day of crossing was taken by extending
+      the centre line 0.13 to 0.15 pt, inside the end cap of the stroke. Checks: 4 pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.3389_fimmu.2016.00165_b55b5ea6d4/PMC4861172.1/0000_xml.xml#figure=3
+    checks:
+    - figure: Fig 3B
+      check: 'Recall after 30 days: peak viral titer'
+      kind: image_measured
+      paper: 79532.93114610053
+      model: 80104.65970332429
+      margin: 0.04969
+      difference: 0.00311
+      result: PASS
+    - figure: Fig 3B
+      check: 'Recall after 1 year: peak viral titer'
+      kind: image_measured
+      paper: 1020121.3467970523
+      model: 1022061.680421917
+      margin: 0.02981
+      difference: 0.00083
+      result: PASS
+    - figure: Fig 3B
+      check: 'Recall after 30 days: day V falls below 1'
+      kind: image_measured
+      paper: 5.317392315605574
+      model: 5.32
+      margin: 0.08613
+      difference: 0.00261
+      result: PASS
+    - figure: Fig 3B
+      check: 'Recall after 1 year: day V falls below 1'
+      kind: image_measured
+      paper: 6.114266031054306
+      model: 6.115
+      margin: 0.05166
+      difference: 0.00073
+      result: PASS
+  - name: Fig 4A
+    description: 'Integral viral load of a secondary infection versus the interval after the primary one (0-120 days, a symbol
+      about every day), for d_R = 0.05, 0.1, 0.2 per day. Text: initial values taken from TM and TR of the primary simulation
+      at the same time point; Discussion: innate immunity and target cells are reset at the recall infection. Other values
+      baseline. The integration window of ''integral viral load'' is not stated. Simulated as: validation/constructed.py:91-94,
+      act = False: primary rerun with each d_R (120 d), reinfection at gaps 0, 6-19, 30, 60, 120 days with TP = TP+TM, TR
+      = TR, load = integral of V over 30 days. validation/models_db_check.py:61 (d_R 0.1, gaps 8-15 and 120, 60-day runs).
+      Result: Re-scored 2026-12-13 on the vector drawing in the PDF; margin = half the drawn stroke thickness (validation/rescore/zarnitsyna2016.txt).
+      Pass (4 measured): lowest load 4.975 against 4.970 at day 11 against day 11 (d_R 0.05) and 7.783 against 7.825 (d_R
+      0.1); load at 120 days 9.208e5 against 9.252e5 (d_R 0.1). Margin 0.0082 log10 (1.07 px at 600 dpi). The d_R 0.2 series
+      was not compared. Open point: Set-up matches what is stated. The primary run is repeated with the changed d_R (the paper
+      does not say so explicitly; the text''s remark that the three curves coincide in the falling part is consistent with
+      it). Intervals 1-5 days are not sampled, where TE cells are still expanding and are dropped by the reset. Checks: 5
+      pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.3389_fimmu.2016.00165_b55b5ea6d4/PMC4861172.1/0000_xml.xml#figure=4
+    checks:
+    - figure: Fig 4A
+      check: Integral viral load of a primary infection (interval 0)
+      kind: image_measured
+      paper: 2092720.7617363879
+      model: 2082024.7959208782
+      margin: 0.00819
+      difference: -0.00223
+      result: PASS
+    - figure: Fig 4A
+      check: Lowest integral viral load, d_R 0.05
+      kind: image_measured
+      paper: 4.970179545793891
+      model: 4.97492504530839
+      margin: 0.00822
+      difference: 0.00041
+      result: PASS
+    - figure: Fig 4A
+      check: Interval of the lowest load, d_R 0.05
+      kind: image_measured
+      paper: 11.0
+      model: 11.0
+      margin: 0.1182
+      difference: 0.0
+      result: PASS
+    - figure: Fig 4A
+      check: Lowest integral viral load, d_R 0.1
+      kind: image_measured
+      paper: 7.825126843894693
+      model: 7.783473648125005
+      margin: 0.00819
+      difference: -0.00232
+      result: PASS
+    - figure: Fig 4A
+      check: Integral viral load at a 120-day interval, d_R 0.1
+      kind: image_measured
+      paper: 925221.4226631143
+      model: 920778.7897527057
+      margin: 0.00819
+      difference: -0.00209
+      result: PASS
+  - name: Fig 4B
+    description: 'As Fig 4A but with resident cells needing activation (Eqs 10-12, extra state TRA). Caption: k_act = 0.2
+      per (TCID50/ml) per day, k_RM = 0.2, phi_R = 1 (no units printed for the last two); d_R = 0.05, 0.1, 0.2. The paper
+      does not say how TR and TRA from the primary run are assigned at the recall infection. Simulated as: validation/constructed.py:77-83
+      (act = True: k_act 0.2, k_RM 0.2, phi_R 1 hard-coded at :81), :85 (reinfection starts with TR = TR + TRA, TRA = 0),
+      :91-94. SciPy only (results.json ''engines''). Result: Re-scored 2026-12-13 on the vector drawing in the PDF; margin
+      = half the drawn stroke thickness (validation/rescore/zarnitsyna2016.txt). Fail for d_R 0.05: lowest load 134.3 against
+      131.0, 0.0109 log10 with a margin of 0.0082. Pass for d_R 0.1: lowest load 194.1 against 190.6 (0.0080 against 0.0082,
+      a close call) and load at 120 days 9.211e5 against 9.252e5. Open point: Caption values are used. Assumption not stated
+      in the paper: all resident cells (TR + TRA) are put back as inactive TR at reinfection; with it the minimum is 2 to
+      2.5% above the figure for both d_R (fail for 0.05, inside the margin by 0.0002 log10 for 0.1). The triangle markers
+      of Figs 4 and 6B read about 0.002 log10 above the model wherever the model otherwise matches, so the d_R 0.1 pass would
+      not survive that offset. Eqs 11-12 are transcribed as printed. Checks: 2 pass, 1 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.3389_fimmu.2016.00165_b55b5ea6d4/PMC4861172.1/0000_xml.xml#figure=4
+    checks:
+    - figure: Fig 4B
+      check: Lowest load when resident cells need activation, d_R 0.05
+      kind: image_measured
+      paper: 130.98014239545589
+      model: 134.3060385379989
+      margin: 0.0082
+      difference: 0.01089
+      result: FAIL
+    - figure: Fig 4B
+      check: Lowest load when resident cells need activation, d_R 0.1
+      kind: image_measured
+      paper: 190.610544411008
+      model: 194.12987769312798
+      margin: 0.0082
+      difference: 0.00795
+      result: PASS
+    - figure: Fig 4B
+      check: Load at a 120-day interval when resident cells need activation, d_R 0.1
+      kind: image_measured
+      paper: 925236.8611564434
+      model: 921055.1275253381
+      margin: 0.0082
+      difference: -0.00197
+      result: PASS
+  - name: Fig 5
+    description: 'Caption: ''All parameters are as in Figure 2 and Table 1''. Changed: the numbers of central memory and resident
+      memory T cells at the onset of the recall infection, scanned over log10(TM) = 0 to 5 and log10(TR) = 0 to 5 (image axes);
+      shading = log10 integral viral load 0 to 6+. Red line ''threshold for sterilizing immunity'' at log10(TR) = 4, nearly
+      independent of TM; along TR = 1 the load falls gradually with TM. How the starting TM enters (as TP, by the Fig 3 convention)
+      is not stated for this figure. Simulated as: validation/models_db_check.py:54-55: bisection on initial TR between 10^3.5
+      and 10^4.5 for integral viral load = 10, with TP at its default 1 (the log10 TM = 0 edge only), 60-day runs. Not in
+      validation/constructed.py (results.json: ''Figs 5 and 6 were not run in this build''). Result: Re-scored 2026-12-13
+      on the vector drawing in the PDF; margin = half the drawn stroke thickness (validation/rescore/zarnitsyna2016.txt).
+      Pass for the one edge tested: log10 TR for load 10 at log10 TM = 0 is 3.9291 against 3.9281 (edge between the 0.5-1
+      and 1-1.5 bands; margin 0.0071). The TM dependence of the map was not simulated. Open point: Only one line of the two-dimensional
+      scan was run; the ''gradual protection'' by central memory (load versus TM at low TR) and the claim that the TR threshold
+      is independent of TM were not checked. The load value 10 used to define the threshold is the validator''s choice. Checks:
+      1 pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.3389_fimmu.2016.00165_b55b5ea6d4/PMC4861172.1/0000_xml.xml#figure=5
+    suggested_check: 'Grid of initial TP = 10^0..10^5 and TR = 10^0..10^5 (other values Table 2), 30-60 days, log10 of the
+      integral of V: expect above 6 for TM below about 10^2.7 and TR below about 10^2.2, falling to roughly 4-5 at TM = 10^5
+      with TR = 1 (band read from the image, approximate), and the load-10 contour staying near log10 TR = 3.9-4.0 for every
+      TM.'
+    checks:
+    - figure: Fig 5
+      check: Resident cells at onset for load 10 (sterilizing threshold), log10 TR at log10 TM = 0
+      kind: image_measured
+      paper: 8473.563705537626
+      model: 8494.507098301936
+      margin: 0.00714
+      difference: 0.00107
+      result: PASS
+  - name: Fig 6A
+    description: 'Integral viral load and established central memory TM after infections 1 to 7. Caption: ''The initial amount
+      of TM for each infection is taken from the established equilibrium level values after preceding infection.'' Text (3.5):
+      next infection at least 1 year after the previous one; ''We assume that the amount of resident T cells is significantly
+      reduced before the new influenza season'' (no number given). No parameter change is stated anywhere for Fig 6; nothing
+      in the Fig 5 or Fig 6 captions or citing text gives a different d_R, alpha, r or initial value. Image readings (from
+      the extraction notes; my own view of the image agrees roughly): TM about 5e2 after infection 1, about 1.1e5 after 2,
+      plateau about 1.5e5; load about 2e6, 7e5, 1e4, then about 7.5e3. Simulated as: validation/leads.py zarnitsyna(): seven
+      infections in series from the inflect-models-db entry, per-infection TM and integral of V printed; variants for the
+      starting memory pool, run length and resident cells at reinfection (leads_zarnitsyna.txt). Result: Re-scored 2026-12-13
+      on the vector drawing in the PDF; margin = half the drawn stroke thickness (validation/rescore/zarnitsyna2016.txt).
+      Not reproduced: 8 of 10 measured values fail (margin 0.019 log10). TM after infections 1 to 4 and at the plateau: 632,
+      1.62e5, 4.79e5, 4.36e5, 4.37e5 against 514, 1.14e5, 1.56e5, 1.53e5, 1.53e5. Load of infections 1 to 5: 2.08e6, 9.21e5,
+      2.28e4, 6.78e3, 7.52e3 against 2.02e6, 6.90e5, 1.03e4, 7.34e3, 7.47e3; infections 1 and 5 pass, infection 4 (0.034 log10)
+      now fails. Variants tested on 2026-12-10 (starting pool, run length, resident cells left at reinfection) do not match
+      both infection 2 and the plateau. Open point: The reading of "significantly reduced" resident cells as 0 is not the
+      cause: no single residual level fits both infection 2 and the plateau. The first-infection TM (632) fails against Fig
+      6A (514) although the same run matches Fig 2 (628 against 628 at day 15.5), so Fig 6A was drawn with settings the paper
+      does not give. Checks: 2 pass, 8 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.3389_fimmu.2016.00165_b55b5ea6d4/PMC4861172.1/0000_xml.xml#figure=6
+    checks:
+    - figure: Fig 6A
+      check: Central memory TM after infection 1
+      kind: image_measured
+      paper: 513.7552780665065
+      model: 632.0
+      margin: 0.01911
+      difference: 0.08996
+      result: FAIL
+    - figure: Fig 6A
+      check: Central memory TM after infection 2
+      kind: image_measured
+      paper: 114158.86256781562
+      model: 162000.0
+      margin: 0.01911
+      difference: 0.15201
+      result: FAIL
+    - figure: Fig 6A
+      check: Central memory TM after infection 3
+      kind: image_measured
+      paper: 155952.4682066837
+      model: 479000.0
+      margin: 0.01911
+      difference: 0.48734
+      result: FAIL
+    - figure: Fig 6A
+      check: Central memory TM after infection 4
+      kind: image_measured
+      paper: 153292.2485706101
+      model: 436000.0
+      margin: 0.01911
+      difference: 0.45397
+      result: FAIL
+    - figure: Fig 6A
+      check: Central memory plateau (after infection 7)
+      kind: image_measured
+      paper: 153377.2190651958
+      model: 437152.3835873372
+      margin: 0.01911
+      difference: 0.45487
+      result: FAIL
+    - figure: Fig 6A
+      check: Integral viral load of infection 1
+      kind: image_measured
+      paper: 2020708.8234924946
+      model: 2080000.0
+      margin: 0.0191
+      difference: 0.01256
+      result: PASS
+    - figure: Fig 6A
+      check: Integral viral load of infection 2
+      kind: image_measured
+      paper: 690264.9656686307
+      model: 921000.0
+      margin: 0.0191
+      difference: 0.12524
+      result: FAIL
+    - figure: Fig 6A
+      check: Integral viral load of infection 3
+      kind: image_measured
+      paper: 10333.476956530925
+      model: 22800.0
+      margin: 0.0191
+      difference: 0.34369
+      result: FAIL
+    - figure: Fig 6A
+      check: Integral viral load of infection 4
+      kind: image_measured
+      paper: 7336.470926213926
+      model: 6780.0
+      margin: 0.0191
+      difference: -0.03426
+      result: FAIL
+    - figure: Fig 6A
+      check: Integral viral load of infection 5
+      kind: image_measured
+      paper: 7473.050010306588
+      model: 7520.0
+      margin: 0.0191
+      difference: 0.00272
+      result: PASS
+  - name: Fig 6B
+    description: 'Integral viral load of a tertiary infection versus the time between the 2nd and 3rd infections (0-200 days),
+      for d_R = 0.05, 0.1, 0.2. ''Shows how the corresponding Figure 4A is modified when we consider the tertiary infection.''
+      The interval between infections 1 and 2 is not stated; the Discussion says innate immunity and target cells are reset
+      at each recall infection. Simulated as: validation/models_db_check.py:56-57 and :62: secondary run started with TP =
+      (TP + TM) of the primary at day 365 and TR = 0, 365 d; tertiary runs (60 d) started from TP + TM and TR of that secondary
+      run; bisection for the interval where the load rises through 10, and the load at 200 days. d_R = 0.1 only. Result: Re-scored
+      2026-12-13 on the vector drawing in the PDF; margin = half the drawn stroke thickness (validation/rescore/zarnitsyna2016.txt).
+      Pass for d_R = 0.1 (2 measured): the tertiary load rises through 10 at 57.42 days against 57.39 (interpolated between
+      the daily markers; margin 0.20 d) and is 2.278e4 against 2.289e4 at 200 days. d_R = 0.05 and 0.2 not simulated. Open
+      point: Two of the three d_R curves were not run. The 1-year gap between the first and second infections is the validator''s
+      assumption (not stated in the paper). Checks: 2 pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.3389_fimmu.2016.00165_b55b5ea6d4/PMC4861172.1/0000_xml.xml#figure=6
+    suggested_check: 'Repeat the tertiary scan with d_R = 0.05 and 0.2 (primary and secondary rerun with the same d_R): the
+      extraction notes read the load-10 crossing at about 108 and 32 days, and the plateau should stay near 2.3e4.'
+    checks:
+    - figure: Fig 6B
+      check: Interval at which the tertiary load rises through 10, d_R 0.1
+      kind: image_measured
+      paper: 57.39398601955469
+      model: 57.417449951171875
+      margin: 0.19682
+      difference: 0.02346
+      result: PASS
+    - figure: Fig 6B
+      check: Tertiary load at a 200-day interval, d_R 0.1
+      kind: image_measured
+      paper: 22894.072834277464
+      model: 22784.08339695209
+      margin: 0.00821
+      difference: -0.00209
+      result: PASS
+  steady_state:
+    rel_change_below: 0.001
+  db_description: A primary infection clears, resident T cells wane and central memory settles near 630 cells (Fig. 2).
+  status: partly_reproduced
+  status_label: Partly reproduced
+  result:
+    pass: 23
+    partial: 0
+    fail: 9
+    not_scored: 1
+  details: 'Re-scored 2026-12-13 under validation/RESCORE_RULES.md. The paper prints no numbers for these results except "2-3
+    orders of magnitude" (model 2.80, pass), so every other value was measured on the vector drawings in the PDF, axes calibrated
+    on the ticks (residual under 0.003 pt), margin = half the stroke thickness (curves 0.89 to 1.50 pt, marker outlines 0.25
+    pt and 0.77 pt). Pass: Fig 2 virus peak 1.218e6 (figure 1.216e6) on day 1.335 (1.305, margin 0.052), below 1 on day 8.90
+    (8.896), resident peak 9109 (9110) on day 10.70 (10.70), memory at day 15.5 628 (628); Fig 3B recall peaks 8.01e4 (7.95e4)
+    and 1.022e6 (1.020e6), below 1 on days 5.32 (5.317) and 6.115 (6.114); Fig 4A load at interval 0 2.082e6 (2.093e6), lowest
+    load 4.975 (4.970, d_R 0.05, day 11) and 7.783 (7.825, d_R 0.1), 120-day load 9.208e5 (9.252e5); Fig 4B lowest load for
+    d_R 0.1 194.1 (190.6; 0.0080 log10 against a margin of 0.0082, a close call) and 120-day load 9.211e5 (9.252e5); Fig 5
+    threshold log10 TR 3.9291 (3.9281, margin 0.0071); Fig 6B rise through 10 on day 57.42 (57.39, margin 0.20) and 200-day
+    load 2.278e4 (2.289e4); Fig 6A loads of infections 1 and 5. Fail: Fig 4B lowest load for d_R 0.05, 134.3 against 131.0
+    (0.011 log10, margin 0.0082; all resident cells assumed inactive at reinfection); Fig 6A central memory after infections
+    1 to 4 and at the plateau (632, 1.62e5, 4.79e5, 4.36e5, 4.37e5 against 514, 1.14e5, 1.56e5, 1.53e5, 1.53e5; margin 0.019
+    log10) and loads of infections 2, 3 and 4 (9.21e5, 2.28e4, 6.78e3 against 6.90e5, 1.03e4, 7.34e3). Not scored: peak of
+    infected cells (1.30e8), because the dotted curve has no dot at its maximum; the model passes through the 30 dots drawn
+    up to day 4 within 0.026 log10 (margin 0.060). Fig 6A disagrees with Figs 2, 4A and 6B of the same paper; the lead tested
+    on 2026-12-10 (resident cells left at reinfection) does not explain it. The inflect-models-db card keeps the older, wider
+    margins.'
+  engines: 3 runs of Eqs 1-9, all within 0.1%; SciPy within 0.0025%. Fig 4 runs in SciPy only
+  scoring: validation/RESCORE_RULES.md
+  checks_file: checks.json
+  not_simulated: []
+figures:
+- name: outcomes
+  kind: outcome-scenarios
+  file: figures/outcomes.png
+  caption: Card scenarios.
+- name: validation
+  kind: validation-page
+  file: figures/validation.png
+  caption: 'Zarnitsyna 2016 memory CD8 T cell model: model against the paper, and every scored check. Partly reproduced. Drawn
+    by validation/figures.py.'
