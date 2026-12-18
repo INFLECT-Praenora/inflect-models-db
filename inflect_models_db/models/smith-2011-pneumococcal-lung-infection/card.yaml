@@ -1,0 +1,683 @@
+slug: smith-2011-pneumococcal-lung-infection
+title: BIOMD0000000924 (Smith 2011, stage 2)
+source:
+  authors:
+  - Amber M. Smith
+  - Jonathan A. McCullers
+  - Frederick R. Adler
+  year: 2011
+  title: Mathematical model of a three-stage innate immune response to a pneumococcal lung infection
+  journal: Journal of Theoretical Biology
+  volume: 276(1)
+  pages: 106-116
+  doi: 10.1016/j.jtbi.2011.01.052
+  pubmed: '21300073'
+  biomodels: BIOMD0000000924
+model:
+  file: model.ant
+  format: antimony
+  species:
+  - Pneumococci___P
+  - Susceptible_epithelial_cells__EU
+  - Epithelial_cells_with_bacteria_attached__Ea
+  - proinflammatory_cytokine__C
+  - Neutrophils__N
+  - Debris__D
+  state_meaning:
+    Pneumococci___P: Pneumococci (P)
+    Susceptible_epithelial_cells__EU: Susceptible epithelial cells (EU)
+    Epithelial_cells_with_bacteria_attached__Ea: Epithelial cells with bacteria attached (Ea)
+    proinflammatory_cytokine__C: proinflammatory cytokine (C)
+    Neutrophils__N: Neutrophils (N)
+    Debris__D: Debris (D)
+  provenance: 'Model file from a public repository; run as supplied. Source: BioModels BIOMD0000000924.'
+  origin: PUBLIC_REPOSITORY
+  conversion: NONE
+  source: BioModels BIOMD0000000924
+  taken_from: validation/sbml/BIOMD0000000924.xml
+  sha256: cb7c455bc883b0d7588fd0fc8e7ac96349042fceb677a19f23e2736313f5ac97
+  licence:
+    basis: model source biomodels_BIOMD0000000924
+    stated: CC0-1.0
+    reuse: OPEN_LICENCE
+  antimony:
+    basis: translated here from reference/model.xml with libAntimony 3.3.0
+    reference: reference/model.xml
+    reference_sha256: 480e80f232f20a5a12ae099e322f0ae95e9fa9e1a27617e3d463484a2938e6aa
+    check:
+      states: 6
+      same_state_names: true
+      only_in_sbml: []
+      only_in_antimony: []
+      rates_of_change:
+        random_states: 50
+        largest_relative_difference: 0.0
+      curves:
+        ran: true
+        largest_relative_difference: 0.0
+        at: Pneumococci___P
+        window:
+        - 0
+        - 200
+        tolerances: absolute 1e-12, relative 1e-10
+      accepted: true
+    checked_with: libAntimony 3.3.0, Tellurium 2.2.13.1, libRoadRunner 2.11.0
+validation:
+  description: 'INFLECT validation: Not reproduced. Not reproduced: the file as supplied matches no printed number and 3 of
+    the 22 plotted curves of Figs 3, 4 and 5 (the lowest dose each time); the one numeric match of any variant (macrophage-only
+    threshold) uses a growth rate chosen for it. 8 pass / 48 fail / 0 not scored (5 / 29 re-scored 2026-12-13, 3 / 19 for
+    the plotted curves added 2026-12-16).'
+  time:
+    start: 0
+    end: 200
+    units: hours
+    basis: leads.py smith2011()
+  scenarios:
+  - name: Fig 3
+    description: 'Alveolar macrophage model, Eq. (2) only, Table 1: r 1.13 /h, K_P 2.3e8 CFU/ml, gamma_MA 5.6e-6, n 5, x 2,
+      MA* 1e6. P0 = 1e3, 1e4, 1e5 CFU/ml (these are CFU per ml of lung homogenate chosen to stand for inocula of 1e4, 1e5,
+      1e6 CFU). Text: 1e3 declines at once; 1e4 shows a lag of about 3 h then grows to K_P; 1e5 grows at once. Later text:
+      AM-only threshold 9.99e3 CFU/ml. Simulated as: Stage-2 file reduced to Eq. (2) by gamma_N = 0 and k_d = 0; only the
+      dose threshold by bisection over 400 h, no time courses. validation/targets_biomodels.py:27-31,35; validation/figure_data.py:47
+      Whole curves: validation/smith2011_figures.py, Tellurium with COPASI. Result: Partly compared (re-scored 2026-12-13):
+      macrophage-only threshold 9945 with r = 1.13 against the printed 9.99e3 (margin 5) FAIL; 9990 with r = 1.1218 PASS,
+      a lead value of r that is not in the paper. Plotted curves (2026-12-16), file as supplied with the neutrophil terms
+      off: 1e3 PASS; 1e4 and 1e5 FAIL (2.7 and 2.6 pt; the file''s K_P 3.418e8 against the plotted 2.31e8). With K_P 2.3e8
+      the 1e5 curve agrees to 0.05 pt and 1e4 misses by 1.5 pt (margin 1.17); r = 1.1235 fits it. Open point: The paper''s
+      9.99e3 is matched when r is 1.1218 instead of the rounded 1.13 of Table 1, which suggests the paper''s runs used an
+      unrounded r. This does not carry over to the neutrophil model (see Fig 4, Fig 5). Checks: 2 pass, 3 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.1016_j.jtbi.2011.01.052_1b6bf82f35/PMC3066295.1/0000_xml.xml#figure=3
+    checks:
+    - figure: Fig 3 / text
+      check: macrophage-only dose threshold, r = 1.13 (CFU/ml)
+      kind: text
+      paper: 9990
+      model: 9945.0
+      margin: 5.0
+      difference: -45.0
+      result: FAIL
+      table: smith2011
+    - figure: Fig 3 / text
+      check: macrophage-only dose threshold, r = 1.1218 (CFU/ml)
+      kind: text
+      paper: 9990
+      model: 9990.0
+      margin: 5.0
+      difference: 0.0
+      result: PASS
+      table: smith2011
+    - figure: Fig 3
+      check: 'file as supplied: bacteria, P0 = 1e5'
+      kind: vector
+      paper: curve
+      model: 2.63 pt off
+      margin: 0.5835
+      difference: 2.62508
+      result: FAIL
+      table: smith2011_figures
+    - figure: Fig 3
+      check: 'file as supplied: bacteria, P0 = 1e4'
+      kind: vector
+      paper: curve
+      model: 2.73 pt off
+      margin: 1.167
+      difference: 2.73372
+      result: FAIL
+      table: smith2011_figures
+    - figure: Fig 3
+      check: 'file as supplied: bacteria, P0 = 1e3'
+      kind: vector
+      paper: curve
+      model: 0.79 pt off
+      margin: 1.167
+      difference: 0.785025
+      result: PASS
+      table: smith2011_figures
+  - name: Fig 4a-f
+    description: 'Neutrophil model Eqs. (6)-(11), ''parameter values in Table 2'' with Table 1 values for the shared ones;
+      only P0 varies: 1e3, 1e4, 1e5 CFU/ml. Initial values E_U 1e8, E_A = C = N = D = 0. No strain-specific or per-figure
+      parameter change is stated (one strain, D39). Table 2: gamma_N 1.0e-5, theta_M 4.2e-8, kappa 4.2e-2, nu 2.9e-2, omega
+      2.1e-8, d_E 0.167, alpha 2.1e-2, k_n 1.4e-5, d_C 0.83, N_max 1.8e5, eta 1.33, d_N 6.3e-2, d_NP 2.5e-7, rho1 0.1, rho2
+      1e-3, rho3 1e-5, d_D 2.5e-6, k_d 5.0e-9; d is given only as a range 1.0-4.2e-3. Text outcomes: 1e3 cleared at once with
+      no noticeable C or N; 1e4: growth delay 3 h -> 6 h, P peak 16 h, C peak 24 h, N peak 36 h, elimination slows 48-72 h,
+      about 65% of epithelial cells killed; 1e5: growth slows within 3 h, sharp N rise then fall, titres rise to K_P from
+      about 24 h, all target cells killed. Simulated as: validation/leads.py smith2011(): SciPy model in ln(P), 200 h; parameter
+      sets: SBML as supplied, curator ''Final Version (7).cps'' values (Eq. 9 as printed, K_P 2.3e8, d_NP 1.76e-7, rho1 0.15,
+      d_D 1.4e-7), Table 2, each also with r = 1.1218. Curator set at P0 = 1e4 also run through the simulator: Tellurium and
+      COPASI agree to 3.4e-6. Whole curves: validation/smith2011_figures.py, Tellurium with COPASI. Result: Not reproduced
+      (re-scored 2026-12-13; margins 0.5 h and 0.5 points). P0 = 1e4, paper: peaks P 16 h, C 24 h, N 36 h, about 65% epithelial
+      loss, cleared. File as supplied: 13.9, 16.4, 29.3 h, 79%, all FAIL; cleared at 62 h (qualitative PASS). Curator''s COPASI
+      set: 13.7, 16.2, 28.7 h, 79%, FAIL; cleared at 61 h. Curator set with r = 1.1218: 15.0, 17.7, 28.4 h, 70%, FAIL; cleared
+      at 58 h. Table 2 values with Eq. 9 as printed (r 1.13 or 1.1218): grows, 100% lost, FAIL. Plotted curves (2026-12-16):
+      file as supplied 1 of 13 within the margin (bacteria at 1e3). The plotted neutrophil peak is at 29.7 h and the cytokine
+      peak at 20.2 h, not the 36 and 24 h of the text. Open point: Neither tested lead recovers the timings. The curator set
+      clears at 1e4 as the paper does, with P and C peaks 2 to 8 h early and N 7 h early; r = 1.1218 moves P to 15.0 h and
+      the loss to 70% but not C or N. Checks: 4 pass, 26 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.1016_j.jtbi.2011.01.052_1b6bf82f35/PMC3066295.1/0000_xml.xml#figure=4
+    checks:
+    - figure: Fig 4a (text)
+      check: 'file as supplied: P0 = 1e4 is cleared'
+      kind: qualitative
+      paper: cleared (peak, then elimination)
+      model: cleared at 62 h
+      margin: null
+      difference: null
+      result: PASS
+      table: smith2011
+    - figure: Fig 4 (text)
+      check: 'file as supplied: P0 = 1e4, time of P peak (h)'
+      kind: text
+      paper: 16
+      model: 13.9
+      margin: 0.5
+      difference: -2.1
+      result: FAIL
+      table: smith2011
+    - figure: Fig 4 (text)
+      check: 'file as supplied: P0 = 1e4, time of C peak (h)'
+      kind: text
+      paper: 24
+      model: 16.4
+      margin: 0.5
+      difference: -7.6
+      result: FAIL
+      table: smith2011
+    - figure: Fig 4 (text)
+      check: 'file as supplied: P0 = 1e4, time of N peak (h)'
+      kind: text
+      paper: 36
+      model: 29.3
+      margin: 0.5
+      difference: -6.7
+      result: FAIL
+      table: smith2011
+    - figure: Fig 4e,f (text)
+      check: 'file as supplied: P0 = 1e4, epithelial cells lost (%)'
+      kind: text
+      paper: 65
+      model: 79.0
+      margin: 0.5
+      difference: 14.0
+      result: FAIL
+      table: smith2011
+    - figure: Fig 4a (text)
+      check: 'curator COPASI set: P0 = 1e4 is cleared'
+      kind: qualitative
+      paper: cleared (peak, then elimination)
+      model: cleared at 61 h
+      margin: null
+      difference: null
+      result: PASS
+      table: smith2011
+    - figure: Fig 4 (text)
+      check: 'curator COPASI set: P0 = 1e4, time of P peak (h)'
+      kind: text
+      paper: 16
+      model: 13.7
+      margin: 0.5
+      difference: -2.3
+      result: FAIL
+      table: smith2011
+    - figure: Fig 4 (text)
+      check: 'curator COPASI set: P0 = 1e4, time of C peak (h)'
+      kind: text
+      paper: 24
+      model: 16.2
+      margin: 0.5
+      difference: -7.8
+      result: FAIL
+      table: smith2011
+    - figure: Fig 4 (text)
+      check: 'curator COPASI set: P0 = 1e4, time of N peak (h)'
+      kind: text
+      paper: 36
+      model: 28.7
+      margin: 0.5
+      difference: -7.3
+      result: FAIL
+      table: smith2011
+    - figure: Fig 4e,f (text)
+      check: 'curator COPASI set: P0 = 1e4, epithelial cells lost (%)'
+      kind: text
+      paper: 65
+      model: 79.0
+      margin: 0.5
+      difference: 14.0
+      result: FAIL
+      table: smith2011
+    - figure: Fig 4a (text)
+      check: 'Table 2 values, Eq 9 as printed: P0 = 1e4 is cleared'
+      kind: qualitative
+      paper: cleared (peak, then elimination)
+      model: grows
+      margin: null
+      difference: null
+      result: FAIL
+      table: smith2011
+    - figure: Fig 4e,f (text)
+      check: 'Table 2 values, Eq 9 as printed: P0 = 1e4, epithelial cells lost (%)'
+      kind: text
+      paper: 65
+      model: 100.0
+      margin: 0.5
+      difference: 35.0
+      result: FAIL
+      table: smith2011
+    - figure: Fig 4a (text)
+      check: 'curator set, r = 1.1218: P0 = 1e4 is cleared'
+      kind: qualitative
+      paper: cleared (peak, then elimination)
+      model: cleared at 58 h
+      margin: null
+      difference: null
+      result: PASS
+      table: smith2011
+    - figure: Fig 4 (text)
+      check: 'curator set, r = 1.1218: P0 = 1e4, time of P peak (h)'
+      kind: text
+      paper: 16
+      model: 15.0
+      margin: 0.5
+      difference: -1.0
+      result: FAIL
+      table: smith2011
+    - figure: Fig 4 (text)
+      check: 'curator set, r = 1.1218: P0 = 1e4, time of C peak (h)'
+      kind: text
+      paper: 24
+      model: 17.7
+      margin: 0.5
+      difference: -6.3
+      result: FAIL
+      table: smith2011
+    - figure: Fig 4 (text)
+      check: 'curator set, r = 1.1218: P0 = 1e4, time of N peak (h)'
+      kind: text
+      paper: 36
+      model: 28.4
+      margin: 0.5
+      difference: -7.6
+      result: FAIL
+      table: smith2011
+    - figure: Fig 4e,f (text)
+      check: 'curator set, r = 1.1218: P0 = 1e4, epithelial cells lost (%)'
+      kind: text
+      paper: 65
+      model: 70.0
+      margin: 0.5
+      difference: 5.0
+      result: FAIL
+      table: smith2011
+    - figure: Fig 4a
+      check: 'file as supplied: bacteria, P0 = 1e5'
+      kind: vector
+      paper: curve
+      model: 6.50 pt off
+      margin: 0.5175
+      difference: 6.49745
+      result: FAIL
+      table: smith2011_figures
+    - figure: Fig 4a
+      check: 'file as supplied: bacteria, P0 = 1e4'
+      kind: vector
+      paper: curve
+      model: 11.96 pt off
+      margin: 1.035
+      difference: 11.9575
+      result: FAIL
+      table: smith2011_figures
+    - figure: Fig 4a
+      check: 'file as supplied: bacteria, P0 = 1e3'
+      kind: vector
+      paper: curve
+      model: 0.07 pt off
+      margin: 1.035
+      difference: 0.0672447
+      result: PASS
+      table: smith2011_figures
+    - figure: Fig 4b
+      check: 'file as supplied: neutrophils, P0 = 1e5'
+      kind: vector
+      paper: curve
+      model: 5.85 pt off
+      margin: 0.5175
+      difference: 5.85252
+      result: FAIL
+      table: smith2011_figures
+    - figure: Fig 4b
+      check: 'file as supplied: neutrophils, P0 = 1e4'
+      kind: vector
+      paper: curve
+      model: 4.31 pt off
+      margin: 1.035
+      difference: 4.31332
+      result: FAIL
+      table: smith2011_figures
+    - figure: Fig 4c
+      check: 'file as supplied: cytokine, P0 = 1e5'
+      kind: vector
+      paper: curve
+      model: 22.81 pt off
+      margin: 0.5175
+      difference: 22.8065
+      result: FAIL
+      table: smith2011_figures
+    - figure: Fig 4c
+      check: 'file as supplied: cytokine, P0 = 1e4'
+      kind: vector
+      paper: curve
+      model: 10.73 pt off
+      margin: 1.035
+      difference: 10.7302
+      result: FAIL
+      table: smith2011_figures
+    - figure: Fig 4d
+      check: 'file as supplied: debris, P0 = 1e5'
+      kind: vector
+      paper: curve
+      model: 124.84 pt off
+      margin: 0.5175
+      difference: 124.841
+      result: FAIL
+      table: smith2011_figures
+    - figure: Fig 4d
+      check: 'file as supplied: debris, P0 = 1e4'
+      kind: vector
+      paper: curve
+      model: 8.13 pt off
+      margin: 1.035
+      difference: 8.13487
+      result: FAIL
+      table: smith2011_figures
+    - figure: Fig 4e
+      check: 'file as supplied: susceptible cells, P0 = 1e5'
+      kind: vector
+      paper: curve
+      model: 4.45 pt off
+      margin: 0.5175
+      difference: 4.45364
+      result: FAIL
+      table: smith2011_figures
+    - figure: Fig 4e
+      check: 'file as supplied: susceptible cells, P0 = 1e4'
+      kind: vector
+      paper: curve
+      model: 12.90 pt off
+      margin: 1.035
+      difference: 12.9009
+      result: FAIL
+      table: smith2011_figures
+    - figure: Fig 4f
+      check: 'file as supplied: cells with bacteria, P0 = 1e5'
+      kind: vector
+      paper: curve
+      model: 2.56 pt off
+      margin: 0.5175
+      difference: 2.56212
+      result: FAIL
+      table: smith2011_figures
+    - figure: Fig 4f
+      check: 'file as supplied: cells with bacteria, P0 = 1e4'
+      kind: vector
+      paper: curve
+      model: 11.10 pt off
+      margin: 1.035
+      difference: 11.099
+      result: FAIL
+      table: smith2011_figures
+  - name: Fig 5
+    description: 'Neutrophil model Eqs. (6)-(11), Table 2, six initial values: P0 = 1e3, 5.6e3, 1e4, 1.8e4, 5.6e4, 1e5 CFU/ml.
+      Text: all values under 1e4 decline rapidly; above 1e4 bacteria grow with a lag only near that value; complete clearance
+      possible below 3.98e4 CFU/ml (9.99e3 with AMs only). So 1.8e4 should end in clearance and 5.6e4 in growth. Simulated
+      as: validation/leads.py smith2011(): the six caption doses for 200 h with each parameter set; threshold by bisection
+      on log P0, assuming a single clear/grow boundary. Whole curves: validation/smith2011_figures.py, Tellurium with COPASI.
+      Result: Not reproduced (re-scored 2026-12-13): threshold with neutrophils against the printed 3.98e4 (margin 50) fails
+      for every set: file as supplied 1.218e4, curator''s COPASI set 2.133e4, Table 2 values 9952, curator set with r = 1.1218
+      9.296e4, nearest variants 4.626e4 (curator set with d_D 2.5e-6) and 4.652e4 (Table 2 with d_NP 1.76e-7). Which doses
+      clear (qualitative): file as supplied FAIL (1.8e4 grows; paper: clears); curator''s set PASS (1e3, 5.6e3, 1e4, 1.8e4
+      clear, 5.6e4 and 1e5 grow); Table 2 values FAIL (1e4 grows); curator set with r = 1.1218 FAIL (5.6e4 clears). Plotted
+      curves (2026-12-16), file as supplied: 1 of 6 within the margin (1e3); 1e5 19 pt, 5.6e4 120 pt, 1.8e4 167 pt (grows;
+      the plotted curve clears), 1e4 40 pt, 5.6e3 1.54 pt (margin 0.66; 0.55 from the plotted start 10^3.75, which the caption
+      rounds). Table 2 values and the curator''s values: 1 of 6 each. Open point: No tested set gives 3.98e4. The threshold
+      is very sensitive near the boundary (r 1.13 to 1.1218 moves it from 2.13e4 to 9.30e4 in the curator set), so the paper''s
+      value probably needs its unrounded parameters, which are not published. Checks: 2 pass, 19 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.1016_j.jtbi.2011.01.052_1b6bf82f35/PMC3066295.1/0000_xml.xml#figure=5
+    suggested_check: Ask the authors for the unrounded parameters and the code of Eq. 9.
+    checks:
+    - figure: Fig 5 / text
+      check: 'file as supplied: dose threshold with neutrophils (CFU/ml)'
+      kind: text
+      paper: 39800
+      model: 12180.0
+      margin: 50.0
+      difference: -27620.0
+      result: FAIL
+      table: smith2011
+    - figure: Fig 5 (text)
+      check: 'file as supplied: which of the six Fig 5 doses clear'
+      kind: qualitative
+      paper: 1e3, 5.6e3, 1e4, 1.8e4 clear; 5.6e4, 1e5 grow
+      model: 1e+03:clears 5.6e+03:clears 1e+04:clears 1.8e+04:grows 5.6e+04:grows 1e+05:grows
+      margin: null
+      difference: null
+      result: FAIL
+      table: smith2011
+    - figure: Fig 5 / text
+      check: 'curator COPASI set: dose threshold with neutrophils (CFU/ml)'
+      kind: text
+      paper: 39800
+      model: 21330.0
+      margin: 50.0
+      difference: -18470.0
+      result: FAIL
+      table: smith2011
+    - figure: Fig 5 (text)
+      check: 'curator COPASI set: which of the six Fig 5 doses clear'
+      kind: qualitative
+      paper: 1e3, 5.6e3, 1e4, 1.8e4 clear; 5.6e4, 1e5 grow
+      model: 1e+03:clears 5.6e+03:clears 1e+04:clears 1.8e+04:clears 5.6e+04:grows 1e+05:grows
+      margin: null
+      difference: null
+      result: PASS
+      table: smith2011
+    - figure: Fig 5 / text
+      check: 'curator set, bracket misplaced: dose threshold with neutrophils (CFU/ml)'
+      kind: text
+      paper: 39800
+      model: 53680.0
+      margin: 50.0
+      difference: 13880.0
+      result: FAIL
+      table: smith2011
+    - figure: Fig 5 / text
+      check: 'Table 2 values, Eq 9 as printed: dose threshold with neutrophils (CFU/ml)'
+      kind: text
+      paper: 39800
+      model: 9952.0
+      margin: 50.0
+      difference: -29848.0
+      result: FAIL
+      table: smith2011
+    - figure: Fig 5 (text)
+      check: 'Table 2 values, Eq 9 as printed: which of the six Fig 5 doses clear'
+      kind: qualitative
+      paper: 1e3, 5.6e3, 1e4, 1.8e4 clear; 5.6e4, 1e5 grow
+      model: 1e+03:clears 5.6e+03:clears 1e+04:grows 1.8e+04:grows 5.6e+04:grows 1e+05:grows
+      margin: null
+      difference: null
+      result: FAIL
+      table: smith2011
+    - figure: Fig 5 / text
+      check: 'Table 2 values, r = 1.1218: dose threshold with neutrophils (CFU/ml)'
+      kind: text
+      paper: 39800
+      model: 9997.0
+      margin: 50.0
+      difference: -29803.0
+      result: FAIL
+      table: smith2011
+    - figure: Fig 5 / text
+      check: 'curator set, r = 1.1218: dose threshold with neutrophils (CFU/ml)'
+      kind: text
+      paper: 39800
+      model: 92960.0
+      margin: 50.0
+      difference: 53160.0
+      result: FAIL
+      table: smith2011
+    - figure: Fig 5 (text)
+      check: 'curator set, r = 1.1218: which of the six Fig 5 doses clear'
+      kind: qualitative
+      paper: 1e3, 5.6e3, 1e4, 1.8e4 clear; 5.6e4, 1e5 grow
+      model: 1e+03:clears 5.6e+03:clears 1e+04:clears 1.8e+04:clears 5.6e+04:clears 1e+05:grows
+      margin: null
+      difference: null
+      result: FAIL
+      table: smith2011
+    - figure: Fig 5 / text
+      check: 'Table 2 with d_NP = 1.76e-07: dose threshold with neutrophils (CFU/ml)'
+      kind: text
+      paper: 39800
+      model: 46520.0
+      margin: 50.0
+      difference: 6720.0
+      result: FAIL
+      table: smith2011
+    - figure: Fig 5 / text
+      check: 'Table 2 with d_NP = 2e-07: dose threshold with neutrophils (CFU/ml)'
+      kind: text
+      paper: 39800
+      model: 9952.0
+      margin: 50.0
+      difference: -29848.0
+      result: FAIL
+      table: smith2011
+    - figure: Fig 5 / text
+      check: 'curator file with d_D = 1.4e-07; with rho1 = 0.1 as well: dose threshold with neutrophils (CFU/ml)'
+      kind: text
+      paper: 39800
+      model: 26600.0
+      margin: 50.0
+      difference: -13200.0
+      result: FAIL
+      table: smith2011
+    - figure: Fig 5 / text
+      check: 'curator file with d_D = 2.5e-06; with rho1 = 0.1 as well: dose threshold with neutrophils (CFU/ml)'
+      kind: text
+      paper: 39800
+      model: 46520.0
+      margin: 50.0
+      difference: 6720.0
+      result: FAIL
+      table: smith2011
+    - figure: Fig 5 / text
+      check: 'curator file with d_D = 2.5e-06: dose threshold with neutrophils (CFU/ml)'
+      kind: text
+      paper: 39800
+      model: 46260.0
+      margin: 50.0
+      difference: 6460.0
+      result: FAIL
+      table: smith2011
+    - figure: Fig 5
+      check: 'file as supplied: bacteria, P0 = 1e5'
+      kind: vector
+      paper: curve
+      model: 18.99 pt off
+      margin: 0.664
+      difference: 18.9936
+      result: FAIL
+      table: smith2011_figures
+    - figure: Fig 5
+      check: 'file as supplied: bacteria, P0 = 5.6e4'
+      kind: vector
+      paper: curve
+      model: 119.80 pt off
+      margin: 0.664
+      difference: 119.798
+      result: FAIL
+      table: smith2011_figures
+    - figure: Fig 5
+      check: 'file as supplied: bacteria, P0 = 1.8e4'
+      kind: vector
+      paper: curve
+      model: 166.83 pt off
+      margin: 0.664
+      difference: 166.828
+      result: FAIL
+      table: smith2011_figures
+    - figure: Fig 5
+      check: 'file as supplied: bacteria, P0 = 1e4'
+      kind: vector
+      paper: curve
+      model: 39.62 pt off
+      margin: 1.328
+      difference: 39.6178
+      result: FAIL
+      table: smith2011_figures
+    - figure: Fig 5
+      check: 'file as supplied: bacteria, P0 = 5.6e3'
+      kind: vector
+      paper: curve
+      model: 1.54 pt off
+      margin: 0.664
+      difference: 1.54304
+      result: FAIL
+      table: smith2011_figures
+    - figure: Fig 5
+      check: 'file as supplied: bacteria, P0 = 1e3'
+      kind: vector
+      paper: curve
+      model: 0.67 pt off
+      margin: 1.328
+      difference: 0.674146
+      result: PASS
+      table: smith2011_figures
+  status: not_reproduced
+  status_label: Not reproduced
+  result:
+    pass: 8
+    partial: 0
+    fail: 48
+    not_scored: 0
+  details: 'Printed values (2026-12-13), file as supplied: macrophage-only threshold 9945 against 9.99e3, with neutrophils
+    1.218e4 against 3.98e4, peaks at P0 = 1e4 of P 13.9, C 16.4, N 29.3 h against 16, 24, 36 h and 79% epithelial loss against
+    ~65% all FAIL; P0 = 1e4 is cleared (PASS) but 1.8e4 grows where the paper clears. Four values differ from Table 2 and
+    Eq. 9 has its bracket elsewhere; the Table 2 values with Eq. 9 as printed grow at 1e4. Plotted curves (2026-12-16): the
+    article PDF, now held, stores Figs 3 to 5 as vector curves, so whole curves were compared (margin half a line width, one
+    for dashed): the file matches only the three P0 = 1e3 curves, and at 1.8e4 it grows where the plotted curve clears. Table
+    2 values with Eq. 9 as printed match 4 of 22 and do not clear 1e4, so the printed model does not draw the paper''s own
+    figure. The figure also disagrees with the text: it has the neutrophil peak at 29.7 h (text 36) and the cytokine peak
+    at 20.2 h (text 24); bacteria 16.8 h and 64.6% loss agree with the text. Lead, not scored: with d_NP, rho1 and d_D free
+    and the rest within the printed digits, the bracket of the BioModels file fits the 1e4 curves much better (neutrophils
+    0.5 pt rms) than Eq. 9 as printed (3.3 pt), with d_NP 1.76e-7 and d_D about 1.1e-7, close to the file and not to Table
+    2 (2.5e-7, 2.5e-6). So the file''s bracket and those values may be the authors'' code, not curator errors. Fig 5, not
+    used in the fit, supports this only in part: that set gives all six outcomes and the printed bracket does not, but it
+    misses the middle doses by 13 to 38 pt, and its threshold is 1.80e4, not 3.98e4. No set draws every curve. The supplement
+    (held since 2026-12-15) is a sensitivity analysis of the third-stage delay model and holds no stage-2 value. Tables: validation/rescore/smith2011.txt,
+    smith2011_figures.txt; leads: leads_smith2011.txt, leads_smith2011_figures.txt. Rule 9 (2026-12-18) was not tested: the
+    rule is tested only where the model curve is within 5% of the paper''s. With the printed values the macrophage-only threshold
+    (r = 1.13) is 0.45% from the paper''s, but the Fig 3 curve drawn for the same model at P0 = 1e4 is up to 0.29 log10 from
+    it (6.0% of the drawn value; the model leaves the threshold earlier than the drawn curve). The threshold with neutrophils
+    (75%) and the epithelial loss (54%) are far outside. The file as supplied, the curator''s set and the lead values are
+    not the paper''s print, so the rule does not apply to their checks. All stay FAIL. validation/rescore/rule9/smith2011.txt,
+    smith2011_fig3_gate.txt.'
+  engines: Agree within 0.1%
+  scoring: validation/RESCORE_RULES.md
+  checks_file: checks.json
+  not_simulated: []
+figures:
+- name: validation
+  kind: validation-page
+  file: figures/validation.png
+  caption: 'BIOMD0000000924 (Smith 2011, stage 2): model against the paper, and every scored check. Not reproduced. Drawn
+    by validation/figures.py.'

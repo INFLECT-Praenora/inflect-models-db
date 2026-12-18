@@ -1,0 +1,688 @@
+slug: li-2024-gcn2-isr-hpa
+title: Li 2024 GCN2, ISR and HPA model (inflect-hpa-models reconstruction)
+source:
+  authors:
+  - Yannuo Li
+  - Lingjun Lu
+  - Jordan L. Levy
+  - Tracy G. Anthony
+  - Ioannis P. Androulakis
+  year: 2024
+  title: Computational modeling of the synergistic role of GCN2 and the HPA axis in regulating the integrated stress response
+    in the central circadian timing system
+  journal: Physiological Genomics
+  volume: 56(8)
+  pages: 531-543
+  doi: 10.1152/physiolgenomics.00030.2024
+  pubmed: '38881429'
+model:
+  file: model.ant
+  format: antimony
+  species:
+  - cell0_GCN2_active
+  - cell0_eIF2a_P
+  - cell0_ATF4
+  - cell0_V
+  - cell0_PerCry_mRNA
+  - cell0_PER_CRY
+  - cell0_nuclear_PER_CRY
+  - cell0_Bmal1_mRNA
+  - cell0_BMAL1
+  - cell0_nuclear_BMAL1
+  - cell0_CLOCK_BMAL1
+  - cell1_GCN2_active
+  - cell1_eIF2a_P
+  - cell1_ATF4
+  - cell1_V
+  - cell1_PerCry_mRNA
+  - cell1_PER_CRY
+  - cell1_nuclear_PER_CRY
+  - cell1_Bmal1_mRNA
+  - cell1_BMAL1
+  - cell1_nuclear_BMAL1
+  - cell1_CLOCK_BMAL1
+  - cell2_GCN2_active
+  - cell2_eIF2a_P
+  - cell2_ATF4
+  - cell2_V
+  - cell2_PerCry_mRNA
+  - cell2_PER_CRY
+  - cell2_nuclear_PER_CRY
+  - cell2_Bmal1_mRNA
+  - cell2_BMAL1
+  - cell2_nuclear_BMAL1
+  - cell2_CLOCK_BMAL1
+  - CRH
+  - ACTH
+  - CORT
+  - receptor_mRNA
+  - receptor
+  - DR
+  - DRN
+  provenance: 'Reconstruction by a third party, not the authors; run as supplied. Source: khang4dang/inflect-hpa-models dc571b4bda14,
+    models/li_2024_gcn2_hpa.'
+  origin: THIRD_PARTY_RECONSTRUCTION
+  conversion: NONE
+  source: khang4dang/inflect-hpa-models dc571b4bda14, models/li_2024_gcn2_hpa
+  taken_from: validation/generated/hpa_li2024_small_inherited_mutual.xml
+  sha256: 9018b4923818f2af826e8485fa79ccdadebbbac6248c3bcc79b60e37ab310cfd
+  licence:
+    basis: model source github_khang4dang_inflect-hpa-models
+    stated: NOASSERTION
+    reuse: NO_LICENCE_STATED
+  full_model:
+    file: collection/materials/10.1210_en.2017-00544_dc05db3952/models/github_khang4dang_inflect-hpa-models/dc571b4bda14/inflect-hpa-models.zip!models/li_2024_gcn2_hpa/model.xml
+    bytes: 16516996
+    sha256: 53e0012e2eae1d618a8ffc373071b8bc4b4e5748cecdeab2f494a61fb165affd
+    states: 5507
+    reason: larger than 5 MB; the card shows the small example network of the same equations
+  antimony:
+    basis: translated here from reference/model.xml with libAntimony 3.3.0
+    reference: reference/model.xml
+    reference_sha256: ef9e63be43ab3877114aa1675b54c1fb27ac3c6e92832de7d736bb234f78070a
+    check:
+      states: 40
+      same_state_names: true
+      only_in_sbml: []
+      only_in_antimony: []
+      rates_of_change:
+        random_states: 50
+        largest_relative_difference: 0.0
+      curves:
+        ran: true
+        largest_relative_difference: 4.586478897862249e-13
+        at: cell2_eIF2a_P
+        window:
+        - 0
+        - 480
+        tolerances: absolute 1e-12, relative 1e-10
+      accepted: true
+    checked_with: libAntimony 3.3.0, Tellurium 2.2.13.1, libRoadRunner 2.11.0
+validation:
+  description: 'INFLECT validation: Partly reproduced. Partly reproduced: under the tighter margins 19 of 44 checks pass,
+    24 fail and 1 is not scored (before: 23 of 44). 15 of the 19 passes are qualitative (loss of rhythm without GCN2 or coupling,
+    ordering of the GCN2 and eIF2a sensitivities, knockout re-entrains faster); the 4 numerical passes are the GCN2-knockout
+    LD curve (amplitude 0.144 against 0.14 printed, peak at lights off) and the re-entrainment times (5.9 days against about
+    6, 0.1 day against within 1). Wild-type amplitudes, peak times, the dark period, the phase response curves and corticosterone
+    amplitude and timing are not reproduced.'
+  time:
+    start: 0
+    end: 480
+    units: hours
+    basis: hpa_li2024.py:123, light-dark runs; the jet-lag runs last 864 h
+  scenarios:
+  - name: Fig 2A-D
+    description: '500 cells, no light shading (constant darkness assumed). A: uncoupled (Q=0). B: self-coupled. C: mutual
+      coupling, K lowered at 400 h. D: mutual coupling switched to weak self-coupling at 400 h. The value of the lowered K
+      is not printed. Simulated as: validation/generated/hpa_li2024_full_inherited.xml: the 500-cell inherited-clock equations
+      of model.xml with the shipped 48 h event list replaced by a light/stress/pulse/jetlag/parameter-change protocol block
+      (rate equations, constants and initial values unchanged); roadrunner only. ld=0, stress constant 1; coupling_mode 0,
+      1 or 2 (a switch the shipped 500-cell model already has); chg_t=400, chg_K=0.5, chg_mode 2 or 1. All states start at
+      the shipped values (clock states 1). Result: Re-scored 2026-12-12 (validation/RESCORE_RULES.md; validation/hpa_rescore/li2024.txt;
+      image margins are half the thickness of the drawn stroke): 3 of 5 pass (all three qualitative, with thresholds of our
+      own). Uncoupled: largest cell 0.087 at 140 h; measured in Fig 2A every line is at 0.001 by 140 h (half a line thickness,
+      1.4 px = 0.004; miss 27 px, fail). Self-coupled, 400-600 h: mean single-cell peak-to-trough 0.36 (threshold 0.3, pass),
+      synchronization index 0.13 (pass). Mutual, 200-400 h: synchronization index 0.998 (pass); mean single-cell peak-to-trough
+      0.46, where the cells drawn in Fig 2C measure 0.52 (smallest visible) to 0.74 (largest) (20 px below the smallest, fail).
+      Not counted, K halved at 400 h: weak mutual coupling damps together (cell peak-to-trough 0.02 by 520-600 h, index 0.98);
+      weak self-coupling damps with phases apart (index 0.10), as in panels C and D. Open point: Model oscillations in constant
+      darkness are smaller than every cell drawn in Fig 2C (0.46 against 0.52-0.74) and the uncoupled decay is slower (0.087
+      left at 140 h, figure 0.001). The mean over cells is not drawn in the figure. Initial state, K after the switch and
+      the light condition of the figure are not printed. Checks: 3 pass, 2 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/article_pdfs/10.1152_physiolgenomics.00030.2024_0b1ed8c17e.pdf#figure=2
+    suggested_check: Compare with the supplement parameter table (figshare 25805098) for K, GCN2 and eIF2a totals and the
+      clock constants.
+    checks:
+    - figure: Fig 2A
+      check: 'F2A uncoupled: largest single-cell Per/Cry mRNA at 140 h'
+      kind: image_measured
+      paper: 0.0013
+      model: 0.08703
+      margin: 0.004449
+      difference: 0.08575
+      result: FAIL
+    - figure: Fig 2B
+      check: 'F2B self-coupled: mean single-cell peak-to-trough, 400-600 h'
+      kind: qualitative
+      paper: '> 0.3'
+      model: 0.3557
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 2B
+      check: 'F2B self-coupled: synchronization index R, 400-600 h'
+      kind: qualitative
+      paper: < 0.5
+      model: 0.1283
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 2C
+      check: 'F2C mutually coupled: synchronization index R, 200-400 h'
+      kind: qualitative
+      paper: '> 0.9'
+      model: 0.9981
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 2C
+      check: 'F2C mutually coupled: mean single-cell peak-to-trough, 200-400 h'
+      kind: image_measured
+      paper:
+      - 0.5229
+      - 0.7349
+      model: 0.4631
+      margin: 0.005228
+      difference: 0.05981
+      result: FAIL
+  - name: Fig 3A-C
+    description: 'LD 12:12, 500 cells; GCN2 total at nominal, half and zero. Ensemble Per/Cry mRNA amplitude printed in the
+      panels: 1.52, 0.89, 0.14. Simulated as: validation/generated/hpa_li2024_full_inherited.xml: the 500-cell inherited-clock
+      equations of model.xml with the shipped 48 h event list replaced by a light/stress/pulse/jetlag/parameter-change protocol
+      block (rate equations, constants and initial values unchanged); roadrunner only. ld=1, stress 2 in the dark phase (Eq
+      10.1); p*_GCN2T = 10, 5, 0; 20 days, amplitude and peak from days 19-20. Result: Re-scored 2026-12-12 (validation/RESCORE_RULES.md;
+      validation/hpa_rescore/li2024.txt; image margins are half the thickness of the drawn stroke): 3 of 7 pass (before 4).
+      Amplitude 0.948 / 0.448 / 0.144 against the printed 1.52 / 0.89 / 0.14 (margin 0.005: fail, fail, pass). Peak 6.88 /
+      6.04 / 11.96 h after lights on against 8.51 / 5.46 / 11.97 h measured on the red line (half the line thickness, 1.4
+      px = 0.11 h: fail by 20 px, fail by 7 px, pass); the half-GCN2 peak passed before against 5.5 +/- 1.5 read by eye. Half-GCN2
+      peak 0.8 h earlier than wild type (direction, pass). The red lines measured in pixels give amplitudes 1.519 / 0.886
+      / 0.141, in line with the printed numbers. With stress held constant the amplitude is 0.955, so the stress profile does
+      not explain the gap. Literal reading (not counted): amplitudes 0.67 / 0.22 / 0.146, peaks 3.8 / 3.0 / 3.1 h. Open point:
+      Wild-type and half-GCN2 amplitudes are 38% and 50% low; the wild-type peak is 1.6 h early and the half-GCN2 peak 0.6
+      h late. Only the knockout curve (light term only) matches. The figure does not say which stress profile was used. Nominal
+      GCN2 total (model 10) is not printed in the article. Checks: 3 pass, 4 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1152_physiolgenomics.00030.2024_0b1ed8c17e.pdf#figure=3
+    suggested_check: Check the supplement for the nominal K, GCN2T, eIF2aT, kATF4 and vc1; the knockout curve (light term
+      only) already matches.
+    checks:
+    - figure: Fig 3A
+      check: 'F3A WT: ensemble Per/Cry mRNA amplitude'
+      kind: text
+      paper: 1.52
+      model: 0.9479
+      margin: 0.005
+      difference: 0.5721
+      result: FAIL
+    - figure: Fig 3B
+      check: 'F3B half GCN2: ensemble amplitude'
+      kind: text
+      paper: 0.89
+      model: 0.4478
+      margin: 0.005
+      difference: 0.4422
+      result: FAIL
+    - figure: Fig 3C
+      check: 'F3C GCN2 KO: ensemble amplitude'
+      kind: text
+      paper: 0.14
+      model: 0.1443
+      margin: 0.005
+      difference: 0.0043
+      result: PASS
+    - figure: Fig 3A
+      check: 'F3A WT: ensemble peak (h after lights on)'
+      kind: image_measured
+      paper: 8.5066
+      model: 6.88
+      margin: 0.11
+      difference: 1.627
+      result: FAIL
+    - figure: Fig 3B
+      check: 'F3B half GCN2: ensemble peak (h after lights on)'
+      kind: image_measured
+      paper: 5.4553
+      model: 6.04
+      margin: 0.1094
+      difference: 0.5847
+      result: FAIL
+    - figure: Fig 3B
+      check: 'F3B half GCN2: peak earlier than WT (h, WT minus half)'
+      kind: qualitative
+      paper: '> 0'
+      model: 0.8408
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 3C
+      check: 'F3C GCN2 KO: ensemble peak (h after lights on)'
+      kind: image_measured
+      paper: 11.9663
+      model: 11.96
+      margin: 0.1084
+      difference: 0.006348
+      result: PASS
+  - name: Fig 4A-B
+    description: 'Constant darkness; GCN2 total lowered during the run to 0.4, 0.35, 0.3, 0.2, 0.1, 0 of wild type; ensemble
+      Per/Cry mRNA and period per cycle. Simulated as: validation/generated/hpa_li2024_full_inherited.xml: the 500-cell inherited-clock
+      equations of model.xml with the shipped 48 h event list replaced by a light/stress/pulse/jetlag/parameter-change protocol
+      block (rate equations, constants and initial values unchanged); roadrunner only. ld=0, stress constant 1; chg_t=216
+      h, chg_gcn = 0, 0.2, 0.4 (restart from the unperturbed run at 210 h); followed to 528 h. Result: Re-scored 2026-12-12
+      (validation/RESCORE_RULES.md; validation/hpa_rescore/li2024.txt; image margins are half the thickness of the drawn stroke):
+      2 of 7 pass, 4 fail, 1 not scored (before 4 of 7). Wild-type dark period 23.92 h against 23.77 h measured in Fig 4B
+      over cycles 1-9 (half the line thickness, 2.4 px = 0.054 h; miss 7 px, fail; passed before against 23.8 +/- 0.3). Ensemble
+      amplitude 0.335 against 0.752 measured (fail). Ratio 0.4: mean level 0.44 at 90-114 h after the change against 0.85
+      measured (fail) and no rhythm left after 120 h, where the paper keeps a damped rhythm with a longer period (fail). Level
+      rises with the ratio (pass); first cycle after the change is shorter than the wild-type period (pass). Not scored: level
+      at ratio 0, 110 h after the change (model 0.011; figure 0.020 or 0.006 depending on how the time axis is read), because
+      the time of the change is not printed and the last three tick labels of Fig 4A (120, 140, 160) are not on the linear
+      scale of the first six. Open point: The dark period is 0.15 h longer than drawn and the dark amplitude is less than
+      half. At 40% GCN2 the model loses the rhythm. Ratios 0.1, 0.3, 0.35 not run. The phase at which GCN2 was lowered is
+      not printed (216 h used). Active GCN2 was not rescaled at the change. Fig 4A tick labels are inconsistent (grid lines
+      20 h apart are labelled 110, 120, 140, 160). Checks: 2 pass, 4 fail, 1 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/article_pdfs/10.1152_physiolgenomics.00030.2024_0b1ed8c17e.pdf#figure=4
+    suggested_check: Scan the ratio to find where the model keeps a rhythm in darkness; compare with the supplement values.
+    checks:
+    - figure: Fig 4B
+      check: 'F4 WT in DD: ensemble period (h)'
+      kind: image_measured
+      paper: 23.7686
+      model: 23.92
+      margin: 0.0544
+      difference: 0.1514
+      result: FAIL
+    - figure: Fig 4A
+      check: 'F4 WT in DD: ensemble amplitude'
+      kind: image_measured
+      paper: 0.7519
+      model: 0.335
+      margin: 0.007382
+      difference: 0.4169
+      result: FAIL
+    - figure: Fig 4A
+      check: 'F4A ratio 0: ensemble Per/Cry mRNA 110 h after the change'
+      kind: image_by_eye
+      paper: 0.0198
+      model: 0.01088
+      margin: 0.007382
+      difference: 0.008892
+      result: NOT_SCORED
+    - figure: Fig 4A
+      check: 'F4A ratio 0.4: mean ensemble level 90-114 h after the change'
+      kind: image_measured
+      paper: 0.8501
+      model: 0.4389
+      margin: 0.006142
+      difference: 0.4112
+      result: FAIL
+    - figure: Fig 4A
+      check: F4A level 90-114 h after the change rises with the ratio (0 < 0.2 < 0.4)
+      kind: qualitative
+      paper: direction only
+      model: 'ratio 0, 0.2, 0.4: 0.03229 < 0.05534 < 0.4389 holds'
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 4B
+      check: 'F4B ratio 0.4: first peak-to-peak interval after the change minus WT period (h)'
+      kind: qualitative
+      paper: < 0
+      model: -5.148
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 4B
+      check: 'F4B ratio 0.4: mean peak-to-peak interval 120-312 h after the change minus WT period (h)'
+      kind: qualitative
+      paper: '> 0'
+      model: no value (no rhythm left to measure)
+      margin: null
+      difference: null
+      result: FAIL
+  - name: Fig 5A-B
+    description: 'Constant darkness; 3 h light pulse of 0.5 or stress pulse of 5 (Eq 10.3) at different circadian times, CT12
+      = corticosterone peak; B: area under the stress curve against kfb 0-0.6. Simulated as: validation/generated/hpa_li2024_full_inherited.xml:
+      the 500-cell inherited-clock equations of model.xml with the shipped 48 h event list replaced by a light/stress/pulse/jetlag/parameter-change
+      protocol block (rate equations, constants and initial values unchanged); roadrunner only. ld=0, stress constant 1; pulse_light=0.5
+      or pulse_stress=4 for 3 h at 8 onsets from CT12 = first CORT peak after 432 h; shift of the ensemble Per/Cry mRNA peaks
+      at 672-768 h against the unperturbed run; kfb 0, 0.05, 0.2. Result: Re-scored 2026-12-12 (validation/RESCORE_RULES.md;
+      validation/hpa_rescore/li2024.txt; image margins are half the thickness of the drawn stroke): 1 of 9 pass (before 2).
+      Light shifts at CT 0,3,...,21: -0.63, -0.09, +0.50, +0.67, +0.44, 0.00, -0.45, -0.73 h; stress: +0.72, +1.03, +0.68,
+      +0.01, -0.56, -0.81, -0.66, -0.08 h. Marker centres measured in Fig 5A (half the marker outline, 2.3-2.5 px = 0.13-0.14
+      h): light +8.35 h at CT6 (model +0.50), stress -3.65 h at CT6 (model +0.68), stress +2.58 h at CT15 (model -0.81): all
+      fail by 60 px or more. Text claims not met: delay for light at CT15, advance at CT21, opposite signs of light and stress,
+      larger response to light. kfb 0: the model shows no shift (3e-6 h at CT6) where the Fig 5B line starts at 1.77 h*h (a
+      mean |shift| of 0.074 h over the day; half the line thickness, 2.3 px = 0.015 h; miss 11 px, fail; passed before with
+      a margin of 0.1 h). Met: stress area rises from 13.6 (kfb 0.05) to 47.9 h*h (kfb 0.2) (direction). Open point: Model
+      shifts are an order of magnitude smaller for light and have a different shape. The read-out of the shift (ensemble Per/Cry
+      mRNA peaks 9-13 days after the pulse) and the comparison of one pulse time with AUC/24 at kfb 0 are ours. The nominal
+      kfb of panel A, the variable used for phase, the light level meant by 0.5 and how long after the pulse the shift was
+      read are not printed. Checks: 1 pass, 8 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/article_pdfs/10.1152_physiolgenomics.00030.2024_0b1ed8c17e.pdf#figure=5
+    suggested_check: Repeat with the transient shift (first cycles after the pulse) and with phase read from corticosterone.
+    checks:
+    - figure: Fig 5A
+      check: 'F5A light pulse at CT15: phase shift (h)'
+      kind: qualitative
+      paper: < -0.5
+      model: 0.001428
+      margin: null
+      difference: null
+      result: FAIL
+    - figure: Fig 5A
+      check: 'F5A light pulse at CT21: phase shift (h)'
+      kind: qualitative
+      paper: '> 0.5'
+      model: -0.7273
+      margin: null
+      difference: null
+      result: FAIL
+    - figure: Fig 5A
+      check: 'F5A light pulse at CT6: phase shift (h)'
+      kind: image_measured
+      paper: 8.3527
+      model: 0.495
+      margin: 0.1411
+      difference: 7.858
+      result: FAIL
+    - figure: Fig 5A
+      check: 'F5A stress pulse at CT6: phase shift (h)'
+      kind: image_measured
+      paper: -3.6495
+      model: 0.6759
+      margin: 0.1319
+      difference: 4.325
+      result: FAIL
+    - figure: Fig 5A
+      check: 'F5A stress pulse at CT15: phase shift (h)'
+      kind: image_measured
+      paper: 2.577
+      model: -0.8101
+      margin: 0.1319
+      difference: 3.387
+      result: FAIL
+    - figure: Fig 5A
+      check: F5A stress and light shifts have opposite sign at CT6 and CT15 (product of signs summed)
+      kind: qualitative
+      paper: -2 (sign rule)
+      model: 0.0
+      margin: null
+      difference: null
+      result: FAIL
+    - figure: Fig 5A
+      check: F5A largest |light shift| minus largest |stress shift| (h)
+      kind: qualitative
+      paper: '> 0'
+      model: -0.3016
+      margin: null
+      difference: null
+      result: FAIL
+    - figure: Fig 5B
+      check: 'F5B stress pulse, kfb 0: |shift| at CT6 (h)'
+      kind: image_measured
+      paper: 0.0738
+      model: 3.3e-06
+      margin: 0.01502
+      difference: 0.07378
+      result: FAIL
+    - figure: Fig 5B
+      check: F5B stress AUC at kfb 0.2 minus AUC at kfb 0.05 (h*h)
+      kind: qualitative
+      paper: '> 0'
+      model: 34.3
+      margin: null
+      difference: null
+      result: PASS
+  - name: Fig 6A-D
+    description: 'LD 12:12 for 20 days, then the cycle advanced by 6 h; wild type and GCN2 knockout; text: about 6 days against
+      within 1 day. Simulated as: validation/generated/hpa_li2024_full_inherited.xml: the 500-cell inherited-clock equations
+      of model.xml with the shipped 48 h event list replaced by a light/stress/pulse/jetlag/parameter-change protocol block
+      (rate equations, constants and initial values unchanged); roadrunner only. ld=1, stress 2 in the dark phase; jet_t=483
+      h (the light phase of day 21 cut to 6 h, as the short day in Fig 6D); 36 days; p*_GCN2T = 10 or 0. Result: Re-scored
+      2026-12-12 (validation/RESCORE_RULES.md; validation/hpa_rescore/li2024.txt; image margins are half the thickness of
+      the drawn stroke): 3 of 4 pass (unchanged). Re-entrainment time 5.94 days wild type against ''approximately 6 days''
+      (margin 0.5 day, pass) and 0.12 day knockout against ''within 1 day'' (range as printed, pass); knockout faster (direction,
+      pass). The wild-type peak falls to 0.904 of its earlier height after the shift against 0.794 measured in Fig 6C (2.310
+      to 1.836; half the line thickness, 1.05 px = 0.002; miss 66 px, fail). Literal reading (not counted): 3.8 and 0.8 days.
+      Open point: The paper does not define its re-entrainment measure; the one used here (daily ensemble peak within 1 h
+      of its final clock time) and the peak-ratio measure are ours and were fixed beforehand. The post-shift loss of amplitude
+      is half the paper''s. Knockout peak height in Fig 6D (0.275) differs from Fig 3C (0.16) within the paper; the model
+      gives 0.164. Checks: 3 pass, 1 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1152_physiolgenomics.00030.2024_0b1ed8c17e.pdf#figure=6
+    checks:
+    - figure: Fig 6
+      check: 'F6 WT: re-entrainment time (days)'
+      kind: text
+      paper: 6.0
+      model: 5.942
+      margin: 0.5
+      difference: 0.058
+      result: PASS
+    - figure: Fig 6
+      check: 'F6 GCN2 KO: re-entrainment time (days)'
+      kind: text
+      paper:
+      - 0.0
+      - 1.0
+      model: 0.1242
+      margin: 0.0
+      difference: 0.0
+      result: PASS
+    - figure: Fig 6
+      check: F6 KO re-entrains faster than WT (days, WT minus KO)
+      kind: qualitative
+      paper: '> 0'
+      model: 5.818
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 6C
+      check: 'F6C WT: lowest daily ensemble peak in the 5 days after the shift / peak before'
+      kind: image_measured
+      paper: 0.7945
+      model: 0.9038
+      margin: 0.00174
+      difference: 0.1093
+      result: FAIL
+  - name: Fig 7
+    description: 'Relative change of the jetlag transition time when K, GCN2 total, eIF2a total and six rate constants are
+      changed by -100% to +100%. Simulated as: As Fig 6 with p*_GCN2T = 20 or 5, or p*_eIFT = 30 or 7.5. Result: Re-scored
+      2026-12-12 (validation/RESCORE_RULES.md; validation/hpa_rescore/li2024.txt; image margins are half the thickness of
+      the drawn stroke): 4 of 4 direction checks pass (qualitative, unchanged): GCN2 total +100% 12.0 days and eIF2a total
+      +100% 12.1 days against 5.9 nominal (longer); -50% 3.9 days for both (shorter). Bar heights were never a check: relative
+      changes +1.0 and -0.34 (image, by eye: +1.8 and above +5 for +100%, -0.2 for -50%). Open point: 4 of the 54 bars were
+      run. The figure labels (X1T, X2T, k8, kx1 ...) are not defined in the article; X1T and X2T are taken as GCN2 and eIF2a
+      totals from the text. Checks: 4 pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/article_pdfs/10.1152_physiolgenomics.00030.2024_0b1ed8c17e.pdf#figure=7
+    suggested_check: Run the remaining parameters once the supplement names them.
+    checks:
+    - figure: Fig 7
+      check: 'F7 GCN2 total +100%: re-entrainment time minus nominal (days)'
+      kind: qualitative
+      paper: '> 0'
+      model: 6.085
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 7
+      check: 'F7 GCN2 total -50%: re-entrainment time minus nominal (days)'
+      kind: qualitative
+      paper: < 0
+      model: -2.035
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 7
+      check: 'F7 eIF2a total +100%: re-entrainment time minus nominal (days)'
+      kind: qualitative
+      paper: '> 0'
+      model: 6.184
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 7
+      check: 'F7 eIF2a total -50%: re-entrainment time minus nominal (days)'
+      kind: qualitative
+      paper: < 0
+      model: -2.033
+      margin: null
+      difference: null
+      result: PASS
+  - name: Fig 8A-D
+    description: 'LD with stress doubled in the active (dark) phase or the rest (light) phase; SCN and CORT amplitude over
+      GCN2 total 0-20 and kfb 0-0.6. Simulated as: validation/generated/hpa_li2024_full_inherited.xml: the 500-cell inherited-clock
+      equations of model.xml with the shipped 48 h event list replaced by a light/stress/pulse/jetlag/parameter-change protocol
+      block (rate equations, constants and initial values unchanged); roadrunner only. ld=1; sa=1 (active) or sr=1 (rest);
+      p*_GCN2T 5, 10, 20; p*_kfb 0, 0.05, 0.45; 20 days, amplitudes from days 19-20. Result: Re-scored 2026-12-12 (validation/RESCORE_RULES.md;
+      validation/hpa_rescore/li2024.txt; image margins are half the thickness of the drawn stroke): 3 of 5 pass (unchanged;
+      all three qualitative). SCN amplitude 0.45 / 0.95 / 1.34 at GCN2 5 / 10 / 20 (rises, pass); CORT amplitude 0.283 / 0.258
+      / 0.183 (falls, pass). CORT amplitude at the nominal point 0.26 against about 3.2: a colour map cannot be measured in
+      pixels, and the model value lies below the whole colour scale (3.05-4.95), so fail by eye (rule 3). Rest-phase stress:
+      CORT amplitude lower (0.217, pass), SCN amplitude not lower (0.969 against 0.948, fail). Not counted: kfb 0 / 0.05 /
+      0.45 gives SCN 0.951 / 0.948 / 0.969 and CORT 0.257 / 0.258 / 0.269. Open point: CORT amplitude is 12 times smaller
+      than the colour scale. Seven grid points only. For kfb the text (SCN up, CORT down) and the image (the opposite) disagree.
+      Fig 8A shows about 2.65 where Fig 3A prints 1.52, so the SCN amplitude measure of Fig 8 is not the one of Fig 3. Checks:
+      3 pass, 2 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/article_pdfs/10.1152_physiolgenomics.00030.2024_0b1ed8c17e.pdf#figure=8
+    suggested_check: Check the HPA constants and the stress coefficient against the supplement; Eq 12 as printed has no kp1
+      factor.
+    checks:
+    - figure: Fig 8A
+      check: F8A SCN amplitude rises with GCN2 total (5 < 10 < 20)
+      kind: qualitative
+      paper: direction only
+      model: 'GCN2 total 5, 10, 20: 0.4478 < 0.9479 < 1.344 holds'
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 8B
+      check: F8B CORT amplitude falls with GCN2 total (5 > 10 > 20)
+      kind: qualitative
+      paper: direction only
+      model: 'GCN2 total 20, 10, 5: 0.1832 < 0.2584 < 0.2828 holds'
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 8B
+      check: F8B CORT amplitude at nominal GCN2 and kfb
+      kind: image_by_eye
+      paper: 3.2
+      model: 0.2584
+      margin: null
+      difference: 2.942
+      result: FAIL
+    - figure: Fig 8C
+      check: 'F8C rest-phase stress: SCN amplitude minus active-phase value'
+      kind: qualitative
+      paper: < 0
+      model: 0.02075
+      margin: null
+      difference: null
+      result: FAIL
+    - figure: Fig 8D
+      check: 'F8D rest-phase stress: CORT amplitude minus active-phase value'
+      kind: qualitative
+      paper: < 0
+      model: -0.04123
+      margin: null
+      difference: null
+      result: PASS
+  - name: Fig 9
+    description: '300 virtual individuals (Sobol sampling of GCN2 total, stress coefficient and kfb) kept if the CORT peak
+      is within 2 h of ZT12; axes show GCN2 10-25, stress coefficient 1.5-2.5, kfb 0-0.1, CORT amplitude 2-5.5. Simulated
+      as: validation/generated/hpa_li2024_full_inherited.xml: the 500-cell inherited-clock equations of model.xml with the
+      shipped 48 h event list replaced by a light/stress/pulse/jetlag/parameter-change protocol block (rate equations, constants
+      and initial values unchanged); roadrunner only. ld=1, stress 2 in the dark phase; h_ks=2, p*_GCN2T=20; 20 days. Result:
+      Re-scored 2026-12-12 (validation/RESCORE_RULES.md; validation/hpa_rescore/li2024.txt; image margins are half the thickness
+      of the drawn stroke): 0 of 3 pass (unchanged). Nominal model: CORT peak 22.4 h after lights on (paper: ZT12 +/- 2 h,
+      range as printed, fail). One individual (stress coefficient 2, GCN2 20, kfb 0.05): CORT peak at 6.2 h (fail); CORT amplitude
+      3.91 against about 5 read from dot colours, which cannot be measured in pixels; the miss of 1.1 is more than 10% of
+      the colour scale, so fail by eye (rule 3). Not counted: with h_ks*h_kp1 = 2 (Eq 12 as printed) the CORT amplitude is
+      31.5. Open point: No population was sampled (ranges and acceptance details are not printed). The model default h_ks
+      0.6 (times kp1 0.38) lies outside the stress-coefficient range of the figure, and the model CORT peak does not meet
+      the paper''s acceptance rule. Checks: 0 pass, 3 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/article_pdfs/10.1152_physiolgenomics.00030.2024_0b1ed8c17e.pdf#figure=9
+    suggested_check: Sample the three parameters over the figure ranges and test the ZT12 rule; ask the authors which hour
+      they call ZT12 for CORT.
+    checks:
+    - figure: Fig 9
+      check: 'F9 nominal: CORT peak (h after lights on)'
+      kind: text
+      paper: 12.0
+      model: 22.37
+      margin: 2.0
+      difference: 10.37
+      result: FAIL
+    - figure: Fig 9
+      check: 'F9 individual (stress coefficient 2, GCN2 20, kfb 0.05): CORT amplitude'
+      kind: image_by_eye
+      paper: 5.0
+      model: 3.909
+      margin: null
+      difference: 1.091
+      result: FAIL
+    - figure: Fig 9
+      check: 'F9 individual (stress coefficient 2, GCN2 20, kfb 0.05): CORT peak (h after lights on)'
+      kind: text
+      paper: 12.0
+      model: 6.233
+      margin: 2.0
+      difference: 5.767
+      result: FAIL
+  status: partly_reproduced
+  status_label: Partly reproduced
+  result:
+    pass: 19
+    partial: 0
+    fail: 24
+    not_scored: 1
+  details: 'Counted: 500-cell inherited-clock network (equations of the canonical model.xml), 44 checks re-scored on 2026-12-12
+    with printed numbers to half a unit of the last digit and figure values measured in pixels (margin half the stroke thickness):
+    19 pass (15 qualitative), 24 fail, 1 not scored; before 23 of 44. Pass: GCN2-knockout LD rhythm (amplitude 0.144, printed
+    0.14; peak 11.96 h, measured 11.97); re-entrainment after a 6 h advance 5.9 days wild type, 0.1 day knockout (text: about
+    6, within 1; our measure); rhythm lost with GCN2 0 or no coupling; self-coupled cells desynchronised (R 0.13), mutually
+    coupled coherent (R 0.998); longer re-entrainment with doubled GCN2 or eIF2a total, shorter with half; SCN amplitude rises
+    and CORT amplitude falls with GCN2; stress phase-response area rises with kfb. Fail: LD amplitude 0.95 against 1.52 printed,
+    half GCN2 0.45 against 0.89; LD peak 6.9 h against 8.51 measured, half GCN2 6.0 against 5.46 (7 px; passed before); dark
+    period 23.92 h against 23.77 measured in Fig 4B (7 px; passed before); dark amplitude 0.34 against 0.75; at 40% GCN2 the
+    rhythm dies where Fig 4 keeps a damped one; shifts to 3 h pulses stay under 1.1 h (Fig 5A measured: light +8.4 h and stress
+    -3.7 h at CT6) and lack the paper''s signs; no shift at kfb 0 where Fig 5B starts at 1.8 h*h (11 px; passed before); post-shift
+    peak ratio 0.90 against 0.79; CORT amplitude 0.26 against about 3.2 (colour map, by eye), CORT peak 22.4 h after lights
+    on (paper ZT12 +/- 2 h). Not scored: Fig 4A level at GCN2 0 (time of the change not printed; axis labels inconsistent).
+    The literal-supplement reading does worse. The article prints Eqs 1-12 and no parameter value; constants, remaining equations
+    and initial state are in a supplement that is held since 2026-12-15 and has not been compared with the model. Printed
+    equations: Eqs 2-4, 6-8, 11 match; Eq 5 light term has an extra factor lis 0.0325; Eq 12 production has an extra factor
+    kp1 0.38. Every shipped file has a 48 h event list, so each protocol was built here. Rule 9 (2026-12-18) does not apply:
+    the paper gives no fitted estimates (values reprinted or set), and the per-cell random draws that the results depend on
+    are not printed.'
+  engines: 'Tellurium and COPASI were compared on the 40-state three-cell networks only (18 runs of 150-864 h, both readings
+    of the Bmal1 equation; LD, constant darkness, knockout, 6 h advance, light and stress pulses, mid-run GCN2 change, self-coupled,
+    uncoupled); the largest difference was 0.004% and no run was over the 0.1% limit or left uncompared. The 5,507-state networks
+    (52 runs, 1,060 simulated days) were run with roadrunner alone (non-stiff CVODE, rtol 1e-8, atol 1e-10) with no COPASI
+    cross-check (not attempted: each 16.5 MB file takes 12 minutes to compile in roadrunner and about 5 GB of memory); their
+    only numerical check is a repeat of the LD baseline with 100 times tighter tolerances, which changed the ensemble Per/Cry
+    mRNA and CORT curves by at most 9e-8 (relative). No SciPy comparison.'
+  scoring: validation/RESCORE_RULES.md
+  checks_file: checks.json
+  not_simulated:
+  - figure: Fig 1
+    change: Schematic of the SCN (light input), the GCN2-eIF2a-ATF4 pathway and the HPA axis (stress input); no model output.
+figures:
+- name: validation
+  kind: validation-page
+  file: figures/validation.png
+  caption: 'Li 2024 GCN2, ISR and HPA model (inflect-hpa-models reconstruction): model against the paper, and every scored
+    check. Partly reproduced. Drawn by validation/figures.py.'

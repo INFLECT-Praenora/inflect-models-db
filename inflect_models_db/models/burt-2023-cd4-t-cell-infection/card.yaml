@@ -1,0 +1,686 @@
+slug: burt-2023-cd4-t-cell-infection
+title: T cell infection model (acute and chronic)
+source:
+  authors:
+  - Philipp Burt
+  - Kevin Thurley
+  year: 2023
+  title: Distribution modeling quantifies collective T H cell decision circuits in chronic inflammation
+  journal: Science Advances
+  volume: 9(37)
+  doi: 10.1126/sciadv.adg7668
+  pubmed: '37703364'
+model:
+  file: model.ant
+  format: antimony
+  species:
+  - N0
+  - N1
+  - N2
+  - N3
+  - N4
+  - N5
+  - N6
+  - N7
+  - N8
+  - N9
+  - N10
+  - N11
+  - N12
+  - N13
+  - N14
+  - P0
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  - P6
+  - E0
+  - E1
+  - E2
+  - E3
+  - E4
+  - E5
+  - E6
+  - E7
+  - E8
+  - E9
+  - E10
+  - E11
+  - E12
+  - E13
+  - E14
+  - E15
+  - E16
+  - E17
+  - E18
+  - E19
+  - E20
+  - E21
+  - E22
+  - E23
+  - E24
+  - E25
+  - E26
+  - E27
+  - Et
+  - F0
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - F7
+  - F8
+  - F9
+  - F10
+  - F11
+  - F12
+  - F13
+  - F14
+  - F15
+  - F16
+  - F17
+  - F18
+  - F19
+  - F20
+  - F21
+  - F22
+  - F23
+  - F24
+  - F25
+  - F26
+  - F27
+  - Ft
+  - C0
+  - C1
+  - C2
+  - C3
+  - C4
+  - C5
+  - C6
+  - C7
+  - C8
+  - C9
+  - C10
+  - C11
+  - C12
+  - C13
+  - C14
+  - C15
+  - C16
+  - C17
+  - C18
+  - C19
+  - C20
+  - C21
+  - C22
+  - C23
+  - C24
+  - C25
+  - C26
+  - C27
+  - Ct
+  - D0
+  - D1
+  - D2
+  - D3
+  - D4
+  - D5
+  - D6
+  - D7
+  - D8
+  - D9
+  - D10
+  - D11
+  - D12
+  - D13
+  - D14
+  - D15
+  - D16
+  - D17
+  - D18
+  - D19
+  - D20
+  - D21
+  - D22
+  - D23
+  - D24
+  - D25
+  - D26
+  - D27
+  - Dt
+  - ag
+  - IL10
+  - cy1
+  - cy2
+  - IL2
+  - myc
+  - Em
+  - Fm
+  provenance: 'Model file from a public repository; translated to SBML from the source language. Source: Zenodo 8169660 (Python
+    code and stored best fit).'
+  origin: PUBLIC_REPOSITORY
+  conversion: TRANSLATED
+  source: Zenodo 8169660 (Python code and stored best fit)
+  taken_from: validation/generated/burt2023.xml
+  sha256: a68986e2b8ad19fa9a0bd567186758531dffb85f609ada34b19975c93336f18d
+  licence:
+    basis: model source zenodo_8169660
+    stated: cc-by-4.0
+    reuse: OPEN_LICENCE
+  antimony:
+    basis: translated here from reference/model.xml with libAntimony 3.3.0
+    reference: reference/model.xml
+    reference_sha256: f8ad2bc9bac2fd22869b96f1044850fe022ba3873439442c80a178a128b1e37b
+    check:
+      states: 146
+      same_state_names: true
+      only_in_sbml: []
+      only_in_antimony: []
+      rates_of_change:
+        random_states: 50
+        largest_relative_difference: 0.0
+      curves:
+        ran: true
+        largest_relative_difference: 2.07632552059989e-10
+        at: C27
+        window:
+        - 0
+        - 70
+        tolerances: absolute 1e-12, relative 1e-10
+      accepted: true
+    checked_with: libAntimony 3.3.0, Tellurium 2.2.13.1, libRoadRunner 2.11.0
+validation:
+  description: 'INFLECT validation: Partly reproduced. Stored best-fit run reproduced (exact check, 1e-5); printed Table 2
+    not reproduced (9 of 10 values differ); Fig 5B partly (6 of 8 measured values inside the margin, 4 qualitative statements
+    hold). Re-scored: 13 pass, 14 fail, 15 not scored of 42 (6 of the passes exact or qualitative).'
+  time:
+    start: 0
+    end: 70
+    units: days
+    basis: burt2023.py:46
+  scenarios:
+  - name: Fig 4C
+    description: 'Best-fit model (Table 2) for acute and chronic LCMV infection; total Th1 and Tfh cells vs data from ref.
+      51 (three time points per condition: days 9, 30, 60); shaded band = SD over parameters drawn lognormally with CV 0.05
+      around the best fit. What distinguishes acute from chronic numerically (antigen load / decay) is not stated in the paper
+      text I searched: Table 2 gives a single delta_ag = 0.1 /day (uncertain - main-text methods were only keyword-searched).
+      Simulated as: validation/burt2023.py:45 INF = Arm {ag 1, vir_decay 0.26}, Cl13 {ag 5, vir_decay 0.01} (values from the
+      authors'' utils_data_model.run_infection, not from the paper); parameters from fit_results/latebranch_fit_local.p (line
+      6-7); T = 70 d, dt 0.1 (line 46); lines 52-58 run with fb_cyto1 = fb_cyto2 = 1 (fit file) and 0 (model_params.py); lines
+      59-62 run with printed Table 2 values. Result: Best-fit curves agree with the authors'' stored run (exact check, tolerance
+      1e-5 of each subset maximum: largest 9.1e-06 Arm, 3.6e-06 Cl13), pass. Model/data pairs (Arm Tfh d9 835974/1195653,
+      d30 81355/80700, d60 42003/34227; Th1 d9 1223223/1835938, d30 103837/77470, d60 54863/74370; Cl13 Tfh d9 245402/79823,
+      d30 204058/121629, d60 58421/76867; Th1 d9 234147/282837, d30 88737/121629, d60 52219/36954) are not scored: the data
+      are not a model result of the paper. With printed Table 2 values not reproduced: Arm Tfh d9 20032, 1.6 decades under
+      the drawn curve (fail, by eye). CV 0.05 band not simulated. Re-scored 2026-12-13: validation/rescore/tcell_sciadv2024.txt.
+      Open point: Printed Table 2 against the fit file that reproduces the stored run, at half a unit of the last printed
+      digit: beta_m, beta_c 0.15 against 0.0052 / 0.0088; n0 1000 against 3130.5; delta_Myc 0.37 against 0.26; lambda_A2,0
+      0.91 against 0.9; xi_IL-10 0.5 against 0.101 (the record earlier quoted 0.3); n_Treg 1000 against 1e5; delta_ag 0.1
+      /d against 0.26 (acute) and 0.01 (chronic): all fail. lambda_e,ag 0.2 against 0.155 passes (rounds to 0.2). The Table
+      2 run in the script (line 60) changes r_mem, r_chr, N0, deg_myc, p3, prop_ag, fb_IL10, p1, p2 but leaves vir_decay at
+      0.26/0.01 and n_tregs at the fit value, so it is not a full Table 2 run; line 60 also passes ''N0'' as a parameter although
+      initial cells are set via ''initial_cells'' (not verified). The lognormal CV 0.05 band was not run. Checks: 2 pass,
+      3 fail, 12 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.1126_sciadv.adg7668_bb2ada228b/PMC10881075.1/0000_xml.xml#figure=4
+    suggested_check: 'Full printed-Table-2 run: additionally set delta_ag = 0.1 /d for both infections and n_Treg = 1000,
+      initial cells 1000, 0-70 d; compare Th1_all and Tfh_all at days 9, 30, 60 with the data. This shows whether any antigen
+      setting consistent with Table 2 can separate acute from chronic, or whether the acute/chronic difference exists only
+      in the code (ag 1 vs 5; decay 0.26 vs 0.01).'
+    checks:
+    - figure: Fig 4C-D (stored run)
+      check: 'Arm: nine cell subsets against the authors'' stored best-fit run, feedback on (fit file)'
+      kind: exact
+      paper: authors' timecourse_bestfit_cells.csv
+      model: largest difference / maximum 9.1e-06 (Th1)
+      margin: 1.0e-05
+      difference: 9.1e-06
+      result: PASS
+    - figure: Fig 4C-D (stored run)
+      check: 'Cl13: nine cell subsets against the authors'' stored best-fit run, feedback on (fit file)'
+      kind: exact
+      paper: authors' timecourse_bestfit_cells.csv
+      model: largest difference / maximum 3.6e-06 (Th1)
+      margin: 1.0e-05
+      difference: 3.6e-06
+      result: PASS
+    - figure: Fig 4C-D (stored run)
+      check: 'Arm: nine cell subsets against the authors'' stored best-fit run, feedback off (model_params.py)'
+      kind: exact
+      paper: authors' timecourse_bestfit_cells.csv
+      model: largest difference / maximum 0.31 (Tfh)
+      margin: 1.0e-05
+      difference: 0.31
+      result: FAIL
+    - figure: Fig 4C-D (stored run)
+      check: 'Cl13: nine cell subsets against the authors'' stored best-fit run, feedback off (model_params.py)'
+      kind: exact
+      paper: authors' timecourse_bestfit_cells.csv
+      model: largest difference / maximum 0.27 (Tfh)
+      margin: 1.0e-05
+      difference: 0.27
+      result: FAIL
+    - figure: Fig 4C
+      check: 'Arm Tfh_all d9: best-fit run against the data point'
+      kind: image_by_eye
+      paper: 1195653
+      model: 835974
+      margin: null
+      difference: -359680.0
+      result: NOT_SCORED
+    - figure: Fig 4C
+      check: 'Arm Tfh_all d30: best-fit run against the data point'
+      kind: image_by_eye
+      paper: 80700
+      model: 81355
+      margin: null
+      difference: 655.0
+      result: NOT_SCORED
+    - figure: Fig 4C
+      check: 'Arm Tfh_all d60: best-fit run against the data point'
+      kind: image_by_eye
+      paper: 34227
+      model: 42003
+      margin: null
+      difference: 7776.0
+      result: NOT_SCORED
+    - figure: Fig 4C
+      check: 'Arm Th1_all d9: best-fit run against the data point'
+      kind: image_by_eye
+      paper: 1835938
+      model: 1223223
+      margin: null
+      difference: -612720.0
+      result: NOT_SCORED
+    - figure: Fig 4C
+      check: 'Arm Th1_all d30: best-fit run against the data point'
+      kind: image_by_eye
+      paper: 77470
+      model: 103837
+      margin: null
+      difference: 26367.0
+      result: NOT_SCORED
+    - figure: Fig 4C
+      check: 'Arm Th1_all d60: best-fit run against the data point'
+      kind: image_by_eye
+      paper: 74370
+      model: 54863
+      margin: null
+      difference: -19507.0
+      result: NOT_SCORED
+    - figure: Fig 4C
+      check: 'Cl13 Tfh_all d9: best-fit run against the data point'
+      kind: image_by_eye
+      paper: 79823
+      model: 245402
+      margin: null
+      difference: 165580.0
+      result: NOT_SCORED
+    - figure: Fig 4C
+      check: 'Cl13 Tfh_all d30: best-fit run against the data point'
+      kind: image_by_eye
+      paper: 121629
+      model: 204058
+      margin: null
+      difference: 82429.0
+      result: NOT_SCORED
+    - figure: Fig 4C
+      check: 'Cl13 Tfh_all d60: best-fit run against the data point'
+      kind: image_by_eye
+      paper: 76867
+      model: 58421
+      margin: null
+      difference: -18446.0
+      result: NOT_SCORED
+    - figure: Fig 4C
+      check: 'Cl13 Th1_all d9: best-fit run against the data point'
+      kind: image_by_eye
+      paper: 282837
+      model: 234147
+      margin: null
+      difference: -48690.0
+      result: NOT_SCORED
+    - figure: Fig 4C
+      check: 'Cl13 Th1_all d30: best-fit run against the data point'
+      kind: image_by_eye
+      paper: 121629
+      model: 88737
+      margin: null
+      difference: -32892.0
+      result: NOT_SCORED
+    - figure: Fig 4C
+      check: 'Cl13 Th1_all d60: best-fit run against the data point'
+      kind: image_by_eye
+      paper: 36954
+      model: 52219
+      margin: null
+      difference: 15265.0
+      result: NOT_SCORED
+    - figure: Fig 4C
+      check: 'Run with printed Table 2 values: acute Tfh at day 9'
+      kind: image_by_eye
+      paper: curve near 1e6 at day 9 (by eye; the stored run has 835974)
+      model: 20032
+      margin: null
+      difference: -815940.0
+      result: FAIL
+  - name: Fig 4D
+    description: 'Dynamics of the individual cell subsets (naive, precursor, Th1, Tfh, chronic Th1/Tfh, memory Th1/Tfh) for
+      the best-fit simulations of Fig 4C, acute and chronic; no parameter change relative to 4C. Simulated as: validation/burt2023.py:49-57:
+      each subset (CD4_All, Naive, Precursor, Th1, Tfh, Th1_c, Tfh_c, Th1_mem, Tfh_mem) compared with the authors'' stored
+      timecourse_bestfit_cells.csv for Arm and Cl13, fit-file parameters, feedback on (fb_cyto = 1). Result: Reproduced: largest
+      difference from the authors'' stored run, relative to each maximum, <= 9.1e-06 (Arm) and <= 3.6e-06 (Cl13) for all subsets.
+      With fb_cyto = 0 (as the comments in model_params.py say) differences are up to 0.31 (Arm Tfh) and 0.27 (Cl13 Tfh).
+      Open point: None for the stored run. The fit file has IFN-g / IL-21 feedback on, while model_params.py and its comments
+      say it is off / ''not used''; the paper''s model description (eq. S9) has no such feedback term.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.1126_sciadv.adg7668_bb2ada228b/PMC10881075.1/0000_xml.xml#figure=4
+    checks: []
+  - name: Fig 5B
+    description: 'Best-fit model; the probability of the Th1 fate is modulated inside a time window of duration T = 7 days,
+      for early, intermediate and late start (image: grey windows 0-7, 7-14, 14-21 d; x axis 0-28 d; y axis Tfh cells 1e4
+      to >1e6, log), acute and chronic, against an unperturbed run. Perturbation strength is not stated in the caption, main
+      text or Supplementary Text for this figure (Fig 1''s minimal model uses xi_NX = 10, s = 100). Simulated as: validation/burt2023.py:63-68:
+      fb_decwindow = 1000 (Th1 branching weight x1000 inside the window; tanh steepness 100, line 14), windows (0,7), (7,14),
+      (14,21), Arm {ag 1, decay 0.26} and Cl13 {ag 5, decay 0.01}, T = 70 d. Strength 1000 and the windows are taken from
+      the authors'' plot_Figure_5B.py (same values there), not from the paper text. Result: Measured in the embedded figure
+      (1617 x 1024 px; 84 px per decade; strokes 4.1-4.4 px; ratio margin 4.3 px = 0.051 decades), model against image. Perturbed/control
+      at day 29 (day 30 is on the frame): Arm early 0.719/0.797 pass (3.8 px); Cl13 early 0.640/0.768 fail (6.6 px); Arm intermediate
+      not scored (curve below the axis floor from day 26). Lowest ratio: Arm intermediate 0.0915/0.0808 fail (4.5 px) at day
+      14.6 (image span 12.5-17.2) pass; Cl13 intermediate 0.149/0.133 pass (4.23 against 4.25 px) at day 14.5 (13.6-15.0)
+      pass; Cl13 late 0.291/0.303 pass at day 21.9 (20.8-22.6) pass; early windows not scored (minimum below the axis floor).
+      Qualitative, pass: Arm late window no visible effect (model within 0.4 px of control); Cl13 intermediate and late return
+      to the control by day 30; acute effect largest for the intermediate window. Re-scored 2026-12-13: validation/rescore/tcell_sciadv2024.txt.
+      Open point: Set-up as in the authors'' code; the paper does not state the perturbation strength (1000-fold in the code).
+      The unperturbed curve drawn in Fig 5B lies under the model''s Tfh_all, which equals the stored best-fit run: acute peak
+      1.30e6 against 1.86e6 (10-13 px lower throughout), chronic 4-5 px lower. This was measured but is not a scored row (the
+      record compared ratios only); the cause is not established. Checks: 10 pass, 2 fail, 3 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.1126_sciadv.adg7668_bb2ada228b/PMC10881075.1/0000_xml.xml#figure=5
+    suggested_check: 'Optional sensitivity: repeat the six runs with fb_decwindow = 10 (the only strength the paper quotes,
+      for Fig 1) and check whether the Arm intermediate window still gives roughly a 10-fold Tfh drop at day 15 as drawn;
+      if not, the figure depends on the unstated 1000.'
+    checks:
+    - figure: Fig 5B Arm early
+      check: 'Arm, early window: Tfh perturbed/control at day 30'
+      kind: image_measured
+      paper: 0.7972
+      model: 0.71858
+      margin: 0.050714
+      difference: -0.045089
+      result: PASS
+    - figure: Fig 5B Arm early
+      check: 'Arm, early window: lowest Tfh perturbed/control and its day'
+      kind: image_measured
+      paper: null
+      model: 0.000 at day 3.89
+      margin: null
+      difference: null
+      result: NOT_SCORED
+    - figure: Fig 5B Arm intermediate
+      check: 'Arm, intermediate window: Tfh perturbed/control at day 30'
+      kind: image_measured
+      paper: null
+      model: 0.1414
+      margin: null
+      difference: null
+      result: NOT_SCORED
+    - figure: Fig 5B Arm intermediate
+      check: 'Arm, intermediate window: lowest Tfh perturbed/control'
+      kind: image_measured
+      paper: 0.080764
+      model: 0.091489
+      margin: 0.050861
+      difference: 0.054149
+      result: FAIL
+    - figure: Fig 5B Arm intermediate
+      check: 'Arm, intermediate window: day of the lowest ratio'
+      kind: image_measured
+      paper: 12.54 to 17.22 (minimum at 14.57)
+      model: 14.62
+      margin: 0.27484
+      difference: -0.0
+      result: PASS
+    - figure: Fig 5B Arm late
+      check: 'Arm, late window: no effect on Tfh (perturbed curve not visible)'
+      kind: qualitative
+      paper: no perturbed curve visible in the panel
+      model: lowest perturbed/control 0.988; day 30 0.993
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 5B Cl13 early
+      check: 'Cl13, early window: Tfh perturbed/control at day 30'
+      kind: image_measured
+      paper: 0.76767
+      model: 0.64022
+      margin: 0.051117
+      difference: -0.078843
+      result: FAIL
+    - figure: Fig 5B Cl13 early
+      check: 'Cl13, early window: lowest Tfh perturbed/control and its day'
+      kind: image_measured
+      paper: null
+      model: 0.000 at day 3.91
+      margin: null
+      difference: null
+      result: NOT_SCORED
+    - figure: Fig 5B Cl13 intermediate
+      check: 'Cl13, intermediate window: Tfh returns to the control after the window (day 30)'
+      kind: qualitative
+      paper: perturbed curve merges into the control curve
+      model: 'perturbed/control at day 30: 0.997'
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 5B Cl13 intermediate
+      check: 'Cl13, intermediate window: lowest Tfh perturbed/control'
+      kind: image_measured
+      paper: 0.13266
+      model: 0.14897
+      margin: 0.050559
+      difference: 0.050353
+      result: PASS
+    - figure: Fig 5B Cl13 intermediate
+      check: 'Cl13, intermediate window: day of the lowest ratio'
+      kind: image_measured
+      paper: 13.65 to 15.03 (minimum at 14.28)
+      model: 14.53
+      margin: 0.26908
+      difference: -0.0
+      result: PASS
+    - figure: Fig 5B Cl13 late
+      check: 'Cl13, late window: Tfh returns to the control after the window (day 30)'
+      kind: qualitative
+      paper: perturbed curve merges into the control curve
+      model: 'perturbed/control at day 30: 0.961'
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 5B Cl13 late
+      check: 'Cl13, late window: lowest Tfh perturbed/control'
+      kind: image_measured
+      paper: 0.30271
+      model: 0.29132
+      margin: 0.050963
+      difference: -0.016655
+      result: PASS
+    - figure: Fig 5B Cl13 late
+      check: 'Cl13, late window: day of the lowest ratio'
+      kind: image_measured
+      paper: 20.79 to 22.55 (minimum at 21.80)
+      model: 21.93
+      margin: 0.27473
+      difference: -0.0
+      result: PASS
+    - figure: Fig 5B (text)
+      check: 'Acute infection: intermediate window has the largest effect, late window none'
+      kind: qualitative
+      paper: most susceptible to intermediate, irresponsive to late perturbation times
+      model: 'largest change in Tfh up to day 30: early 4.9e+05, intermediate 1.65e+06, late 6.15e+03 cells'
+      margin: null
+      difference: null
+      result: PASS
+  - name: Text, tables and other figures
+    description: Checks of the record that belong to none of the figures above. 1 pass, 9 fail, 0 not scored.
+    initials: {}
+    expect: {}
+    checks:
+    - figure: Table 2
+      check: Table 2 beta_m, memory differentiation rate (/day) against the fit file
+      kind: text
+      paper: 0.15
+      model: 0.0052072
+      margin: 0.005
+      difference: -0.14479
+      result: FAIL
+    - figure: Table 2
+      check: Table 2 beta_c, chronic differentiation rate (/day) against the fit file
+      kind: text
+      paper: 0.15
+      model: 0.0088402
+      margin: 0.005
+      difference: -0.14116
+      result: FAIL
+    - figure: Table 2
+      check: Table 2 n0, initial antigen-specific cells against the fit file
+      kind: text
+      paper: 1000
+      model: 3130.5
+      margin: 0.5
+      difference: 2130.5
+      result: FAIL
+    - figure: Table 2
+      check: Table 2 delta_Myc, Myc degradation (/day) against the fit file
+      kind: text
+      paper: 0.37
+      model: 0.26
+      margin: 0.005
+      difference: -0.11
+      result: FAIL
+    - figure: Table 2
+      check: Table 2 lambda_A2,0, probability of remaining precursor against the fit file
+      kind: text
+      paper: 0.91
+      model: 0.9
+      margin: 0.005
+      difference: -0.01
+      result: FAIL
+    - figure: Table 2
+      check: Table 2 lambda_e,ag, antigen effect against the fit file
+      kind: text
+      paper: 0.2
+      model: 0.15524
+      margin: 0.05
+      difference: -0.044763
+      result: PASS
+    - figure: Table 2
+      check: Table 2 xi_IL-10, IL-10 effect against the fit file
+      kind: text
+      paper: 0.5
+      model: 0.10144
+      margin: 0.05
+      difference: -0.39856
+      result: FAIL
+    - figure: Table 2
+      check: Table 2 n_Treg, regulatory T cells against the fit file
+      kind: text
+      paper: 1000
+      model: 100000.0
+      margin: 0.5
+      difference: 99000.0
+      result: FAIL
+    - figure: Table 2
+      check: Table 2 delta_ag, antigen degradation, acute (/day) against the fit file
+      kind: text
+      paper: 0.1
+      model: 0.26
+      margin: 0.05
+      difference: 0.16
+      result: FAIL
+    - figure: Table 2
+      check: Table 2 delta_ag, antigen degradation, chronic (/day) against the fit file
+      kind: text
+      paper: 0.1
+      model: 0.01
+      margin: 0.05
+      difference: -0.09
+      result: FAIL
+  status: partly_reproduced
+  status_label: Partly reproduced
+  result:
+    pass: 13
+    partial: 0
+    fail: 14
+    not_scored: 15
+  details: 'Re-scored 2026-12-13 under RESCORE_RULES.md, 42 rows in three groups. (a) Exact: all nine subsets within 1e-5
+    of each subset maximum of the authors'' stored run (largest 9.1e-06 Arm, 3.6e-06 Cl13; tolerance as recorded, stated after
+    the run): pass. The feedback-off variant described in the code comments differs by up to 0.31: fail. (b) Printed Table
+    2 against the fit file that reproduces the stored run, margin half a unit of the last printed digit: 9 of 10 fail (beta_m,
+    beta_c 0.15 against 0.0052, 0.0088; n0 1000 against 3130.5; delta_Myc 0.37 against 0.26; lambda_A2,0 0.91 against 0.9;
+    xi_IL-10 0.5 against 0.101; n_Treg 1000 against 1e5; delta_ag 0.1 against 0.26 and 0.01); lambda_e,ag 0.2 against 0.155
+    passes. The run with Table 2 values lies 1.6 decades under the Fig 4C curve at day 9: fail (by eye). (c) Fig 5B measured
+    in pixels (84 px per decade, strokes 4.1-4.4 px, tick residuals under 0.3 px; margin for a ratio 4.3 px = 0.051 decades),
+    model against image: perturbed/control at day 29: Arm early 0.719/0.797 pass (3.8 px), Cl13 early 0.640/0.768 fail (6.6
+    px); lowest ratio: Arm intermediate 0.0915/0.0808 fail (4.5 px), Cl13 intermediate 0.149/0.133 pass (4.23 against 4.25
+    px), Cl13 late 0.291/0.303 pass; the three days of the minimum pass. Qualitative, pass: no effect of the late window in
+    acute infection, return to control after the window in chronic infection (2), ordering of effects. Not scored (15): 12
+    comparisons with experimental data points, 2 minima below the axis floor, Arm intermediate at day 30 (curve off the axes).
+    Observation outside the scored rows: the unperturbed curve drawn in Fig 5B lies under the model''s Tfh_all (acute peak
+    1.30e6 against 1.86e6, 10-13 px; chronic 4-5 px); cause not established. The paper''s minimal models were not run.'
+  engines: Agree within 1e-5; SciPy within 1.2e-5
+  scoring: validation/RESCORE_RULES.md
+  checks_file: checks.json
+  not_simulated:
+  - figure: Fig 1B-G
+    change: 'Different model from the one validated: minimal branching model ThN -> ThX / ThY (Supplementary Text eq. S1-S2).
+      Values (Supplementary Text, not caption): RTM kN = kX = kY = 10, beta = 10.0 /d; SSM k = 1, beta = 1.0 /d; branching
+      pX = pY = 0.5; death deltaX = deltaY = 2 /d; cytokine secretion 1, uptake 1; feedback xiX = xiY = 10; blockade strength
+      xi_NX = 10, steepness s = 100; base level xi0_NX drawn from U(0,1), n = 50; (C) k from 1 to 10; (F) perturbation start/duration:
+      see image (Fig S1H uses T = 1 d).'
+  - figure: Fig 3B-G
+    change: 'Different model from the one validated: 3-state proliferation models (naive / carrying capacity / IL-2 / timer
+      / mixed; Supplementary Text eq. S3-S6). Values (Supplementary Text): C = 1000 cells, delta_IL2 = 2 /d, restimulation
+      rate lambda = 0.1 /d (exponentially distributed restimulation times), r_IL2 = 100 mol/cell/s, kN = 22, betaN = 15.0
+      /d, kP = kE = 7, betaP = betaE = 15.2 /d, delta_Myc = 0.37 /d, gamma_IL2 = 4.5 mol/cell/s; (B, C) proliferation rate
+      varied (values only in the image); (C) asterisk = monotone growth for >= 100 days; (G) cell numbers at day 60.'
+  - figure: Fig 4E-G
+    change: 'Three annotation strategies: pre-annotated RTM (fit parameters only), RTM with all parameters fitted, SSM (exponential
+      inter-event times; in the code alpha = 1 with beta divided by alpha). (E) range of Th1/Tfh dynamics with parameters
+      drawn uniformly within the 95% confidence interval of each fit; (F) curve difference to the best fit; (G) chi2 and AIC
+      of each fit. No numerical values given in the caption.'
+  - figure: Fig 4H
+    change: 'Each model parameter changed by +/-10% from its standard value (Table 2), one at a time; readout = percentage
+      of Tfh cells (including chronic Tfh) on day 30, acute and chronic. Text: largest effects from turnover parameters (proliferation,
+      death, lambda_A2,0), lambda_TH1,0 in acute and lambda_e,ag in chronic infection. (The authors'' plot_Figure_4H.py as
+      archived has day = 9, i.e. the Fig S4D variant.)'
+  - figure: Fig 5C
+    change: 'Perturbation start time t scanned (image: x axis 0-40 d), acute and chronic; readout ''Response max.'' = caption:
+      maximum number of Tfh cells normalised to a simulation without perturbation; image: acute peaks at 1.0 near t of about
+      5 d and is about 0 beyond about 10 d, chronic peaks at about 0.15 and decays slowly. Duration of the perturbation for
+      this panel is not stated in the paper. In the authors'' plot_Figure_5C.py: duration 5 d, 50 start times linspace(0,
+      50), fb_decwindow 1000, time 0-200 d step 0.5, readout = max |Tfh - control| over time, min-max normalised across both
+      infections.'
+  - figure: Fig 5D
+    change: 'Systematic scan of perturbation start t (0-20 d) and duration T (0-20 d), acute and chronic; colour = change
+      in average Tfh number over time vs unperturbed run, min-max normalised (code: sum over time of |Tfh - best fit|, time
+      0-200 d). Image: acute shows a dark ''tongue'' for t below about 8-10 d widening with T above about 2-5 d; chronic shows
+      a weaker band only for t below about 3-4 d. Perturbation strength not stated in the paper; the stored scans (hm_perturbation_window_arm/cl13.csv.gz)
+      were generated by a script not included in the archive listing, so the strength used is unconfirmed (presumably 1000
+      as in 5B/5C).'
+figures:
+- name: validation
+  kind: validation-page
+  file: figures/validation.png
+  caption: 'T cell infection model (acute and chronic): model against the paper, and every scored check. Partly reproduced.
+    Drawn by validation/figures.py.'

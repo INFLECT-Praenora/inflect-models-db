@@ -1,0 +1,807 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created by libAntimony version v3.3.0 with libSBML version 5.21.2. -->
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" level="3" version="2">
+  <model metaid="rao2017_hpa" id="rao2017_hpa">
+    <listOfCompartments>
+      <compartment id="system" spatialDimensions="3" size="1" constant="true"/>
+    </listOfCompartments>
+    <listOfSpecies>
+      <species id="CRH" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="ACTH" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="CORT" name="Corticosterone" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="GRmRNA" compartment="system" initialConcentration="25.8" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="GR" compartment="system" initialConcentration="540.7" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="DR" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="DRN" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="light1" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="light2" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="light3" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="light4" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="dark1" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="dark2" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="dark3" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="dark4" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="light_effect" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="stressor" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+    </listOfSpecies>
+    <listOfParameters>
+      <parameter id="kp1" name="Basal CRH synthesis coefficient" value="0.381925841634067" constant="true"/>
+      <parameter id="Vd1" value="0.349160115657042" constant="true"/>
+      <parameter id="Kd1" value="4.3875119800207" constant="true"/>
+      <parameter id="kp2" value="0.456119328338128" constant="true"/>
+      <parameter id="Vd2" value="1.00149445116453" constant="true"/>
+      <parameter id="Kd2" value="0.848751479345601" constant="true"/>
+      <parameter id="Vd3" value="0.724499581144526" constant="true"/>
+      <parameter id="Kd3" value="0.180743285128964" constant="true"/>
+      <parameter metaid="rao2017_hpa.Kp1" id="Kp1" name="Nuclear receptor feedback on CRH synthesis" value="1.79637679761673" constant="true">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Set Kp1, Kp2 and kp3 together for one individual. Inferred Kp1 ranges for the Figure 10 coordinates are 0.1 to 20 for females and baseline males, 0.1 to 9 for males at 1.5-fold drive and 0.1 to 5 for males at twofold drive. </p>
+          </body>
+        </notes>
+      </parameter>
+      <parameter metaid="rao2017_hpa.Kp2" id="Kp2" name="Nuclear receptor feedback on ACTH synthesis" value="2.58928343373777" constant="true">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>The inferred Kp2 range is 0.1 to 6 across the Figure 10 groups. The inferred ranges describe sampling and impose no kinetic limits. </p>
+          </body>
+        </notes>
+      </parameter>
+      <parameter metaid="rao2017_hpa.kp3" id="kp3" name="Adrenal corticosterone response to ACTH" value="0.318481853335974" constant="true">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Preserve the supplied adrenal coefficient with its feedback parameters. Fitted surfaces describe the plotted coordinates. The response of an individual uses its own kp3. </p>
+          </body>
+        </notes>
+      </parameter>
+      <parameter metaid="rao2017_hpa.chronic_factor" id="chronic_factor" name="Chronic multiplier of CRH synthesis" value="1" constant="true">
+        <notes>
+          <body xmlns="http://www.w3.org/1999/xhtml">
+            <p>Use 1, 1.5 or 2 with the corresponding population. Keep the same factor and parameter triple in each challenge and its untreated control. </p>
+          </body>
+        </notes>
+      </parameter>
+      <parameter id="ksyn_mrna" value="2.9" constant="true"/>
+      <parameter id="IC50" value="26.2" constant="true"/>
+      <parameter id="kdeg_mrna" value="0.112403101" constant="true"/>
+      <parameter id="ksyn_receptor" value="1.19876124" constant="true"/>
+      <parameter id="kdeg_receptor" value="0.0572" constant="true"/>
+      <parameter id="kon" value="0.00329" constant="true"/>
+      <parameter id="kT" value="0.63" constant="true"/>
+      <parameter id="kre" value="0.57" constant="true"/>
+      <parameter id="rf" value="0.49" constant="true"/>
+      <parameter id="kt" value="0.92" constant="true"/>
+      <parameter id="kus" value="1" constant="true"/>
+      <parameter id="KM" value="0.1" constant="true"/>
+      <parameter id="hill" value="2" constant="true"/>
+      <parameter id="kdeg_effect" value="0.92" constant="true"/>
+      <parameter id="keff" value="25" constant="true"/>
+      <parameter id="light_signal" value="0" constant="false"/>
+      <parameter id="next_on" value="7" constant="false"/>
+      <parameter id="next_off" value="21" constant="false"/>
+      <parameter id="ks" value="40" constant="true"/>
+      <parameter id="kstress_out" value="6.79" constant="true"/>
+      <parameter id="ACTH_time1" value="1000000000" constant="true"/>
+      <parameter id="ACTH_time2" value="1000000000" constant="true"/>
+      <parameter id="ACTH_amount" value="0.5" constant="true"/>
+      <parameter id="stress_time1" value="1000000000" constant="true"/>
+      <parameter id="stress_time2" value="1000000000" constant="true"/>
+      <parameter id="stress_amount" value="1" constant="true"/>
+    </listOfParameters>
+    <listOfReactions>
+      <reaction id="CRH_production" name="Ongoing CRH synthesis under nuclear feedback" reversible="false">
+        <listOfProducts>
+          <speciesReference species="CRH" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="DRN"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> kp1 </ci>
+                <ci> chronic_factor </ci>
+                <ci> Kp1 </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> Kp1 </ci>
+                <ci> DRN </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="CRH_stress_production" name="Additional CRH synthesis during acute stress" reversible="false">
+        <listOfProducts>
+          <speciesReference species="CRH" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="stressor"/>
+          <modifierSpeciesReference species="DRN"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> kp1 </ci>
+                <ci> chronic_factor </ci>
+                <ci> ks </ci>
+                <ci> stressor </ci>
+                <ci> Kp1 </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> Kp1 </ci>
+                <ci> DRN </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="CRH_clearance" reversible="false">
+        <listOfReactants>
+          <speciesReference species="CRH" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfModifiers>
+          <modifierSpeciesReference species="light_effect"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> Vd1 </ci>
+                <ci> CRH </ci>
+                <apply>
+                  <plus/>
+                  <cn type="integer"> 1 </cn>
+                  <apply>
+                    <divide/>
+                    <ci> light_effect </ci>
+                    <apply>
+                      <plus/>
+                      <cn type="integer"> 1 </cn>
+                      <ci> light_effect </ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> Kd1 </ci>
+                <ci> CRH </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="ACTH_production" name="CRH-stimulated ACTH synthesis under nuclear feedback" reversible="false">
+        <listOfProducts>
+          <speciesReference species="ACTH" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="CRH"/>
+          <modifierSpeciesReference species="DRN"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> kp2 </ci>
+                <ci> Kp2 </ci>
+                <ci> CRH </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> Kp2 </ci>
+                <ci> DRN </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="ACTH_clearance" reversible="false">
+        <listOfReactants>
+          <speciesReference species="ACTH" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> Vd2 </ci>
+                <ci> ACTH </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> Kd2 </ci>
+                <ci> ACTH </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="CORT_production" name="ACTH-stimulated adrenal corticosterone synthesis" reversible="false">
+        <listOfProducts>
+          <speciesReference species="CORT" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="ACTH"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kp3 </ci>
+              <ci> ACTH </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="CORT_clearance" reversible="false">
+        <listOfReactants>
+          <speciesReference species="CORT" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> Vd3 </ci>
+                <ci> CORT </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> Kd3 </ci>
+                <ci> CORT </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_transcription" reversible="false">
+        <listOfProducts>
+          <speciesReference species="GRmRNA" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="DRN"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> ksyn_mrna </ci>
+                <ci> IC50 </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> IC50 </ci>
+                <ci> DRN </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_mRNA_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="GRmRNA" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kdeg_mrna </ci>
+              <ci> GRmRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_translation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="GR" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="GRmRNA"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> ksyn_receptor </ci>
+              <ci> GRmRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="GR" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kdeg_receptor </ci>
+              <ci> GR </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_CORT_binding" reversible="false">
+        <listOfReactants>
+          <speciesReference species="GR" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="DR" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="CORT"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kon </ci>
+              <ci> CORT </ci>
+              <ci> GR </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_nuclear_translocation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="DR" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="DRN" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kT </ci>
+              <ci> DR </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_recycling" reversible="false">
+        <listOfReactants>
+          <speciesReference species="DRN" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="GR" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> rf </ci>
+              <ci> kre </ci>
+              <ci> DRN </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_unrecycled_loss" reversible="false">
+        <listOfReactants>
+          <speciesReference species="DRN" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <apply>
+                <minus/>
+                <cn type="integer"> 1 </cn>
+                <ci> rf </ci>
+              </apply>
+              <ci> kre </ci>
+              <ci> DRN </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="light_input" reversible="false">
+        <listOfProducts>
+          <speciesReference species="light1" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kt </ci>
+              <ci> light_signal </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="light_transit_12" reversible="false">
+        <listOfReactants>
+          <speciesReference species="light1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="light2" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kt </ci>
+              <ci> light1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="light_transit_23" reversible="false">
+        <listOfReactants>
+          <speciesReference species="light2" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="light3" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kt </ci>
+              <ci> light2 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="light_transit_34" reversible="false">
+        <listOfReactants>
+          <speciesReference species="light3" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="light4" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kt </ci>
+              <ci> light3 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="light_exit" reversible="false">
+        <listOfReactants>
+          <speciesReference species="light4" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kt </ci>
+              <ci> light4 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="dark_input" reversible="false">
+        <listOfProducts>
+          <speciesReference species="dark1" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kt </ci>
+              <apply>
+                <minus/>
+                <cn type="integer"> 1 </cn>
+                <ci> light_signal </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="dark_transit_12" reversible="false">
+        <listOfReactants>
+          <speciesReference species="dark1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="dark2" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kt </ci>
+              <ci> dark1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="dark_transit_23" reversible="false">
+        <listOfReactants>
+          <speciesReference species="dark2" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="dark3" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kt </ci>
+              <ci> dark2 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="dark_transit_34" reversible="false">
+        <listOfReactants>
+          <speciesReference species="dark3" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="dark4" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kt </ci>
+              <ci> dark3 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="dark_exit" reversible="false">
+        <listOfReactants>
+          <speciesReference species="dark4" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kt </ci>
+              <ci> dark4 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="light_effect_production" reversible="false">
+        <listOfProducts>
+          <speciesReference species="light_effect" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="light4"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> kus </ci>
+                <apply>
+                  <power/>
+                  <ci> light4 </ci>
+                  <ci> hill </ci>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <apply>
+                  <power/>
+                  <ci> KM </ci>
+                  <ci> hill </ci>
+                </apply>
+                <apply>
+                  <power/>
+                  <ci> light4 </ci>
+                  <ci> hill </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="light_effect_clearance" reversible="false">
+        <listOfReactants>
+          <speciesReference species="light_effect" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfModifiers>
+          <modifierSpeciesReference species="dark4"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kdeg_effect </ci>
+              <ci> light_effect </ci>
+              <apply>
+                <plus/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <times/>
+                  <ci> keff </ci>
+                  <apply>
+                    <power/>
+                    <ci> dark4 </ci>
+                    <cn type="integer"> 2 </cn>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="stress_clearance" reversible="false">
+        <listOfReactants>
+          <speciesReference species="stressor" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kstress_out </ci>
+              <ci> stressor </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+    </listOfReactions>
+    <listOfEvents>
+      <event id="light_on" useValuesFromTriggerTime="true">
+        <trigger initialValue="true" persistent="true">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <geq/>
+              <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/time"> time </csymbol>
+              <ci> next_on </ci>
+            </apply>
+          </math>
+        </trigger>
+        <listOfEventAssignments>
+          <eventAssignment variable="light_signal">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <cn type="integer"> 1 </cn>
+            </math>
+          </eventAssignment>
+          <eventAssignment variable="next_on">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <apply>
+                <plus/>
+                <ci> next_on </ci>
+                <cn type="integer"> 24 </cn>
+              </apply>
+            </math>
+          </eventAssignment>
+        </listOfEventAssignments>
+      </event>
+      <event id="light_off" useValuesFromTriggerTime="true">
+        <trigger initialValue="true" persistent="true">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <geq/>
+              <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/time"> time </csymbol>
+              <ci> next_off </ci>
+            </apply>
+          </math>
+        </trigger>
+        <listOfEventAssignments>
+          <eventAssignment variable="light_signal">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <cn type="integer"> 0 </cn>
+            </math>
+          </eventAssignment>
+          <eventAssignment variable="next_off">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <apply>
+                <plus/>
+                <ci> next_off </ci>
+                <cn type="integer"> 24 </cn>
+              </apply>
+            </math>
+          </eventAssignment>
+        </listOfEventAssignments>
+      </event>
+      <event id="ACTH_pulse1" useValuesFromTriggerTime="true">
+        <trigger initialValue="true" persistent="true">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <geq/>
+              <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/time"> time </csymbol>
+              <ci> ACTH_time1 </ci>
+            </apply>
+          </math>
+        </trigger>
+        <listOfEventAssignments>
+          <eventAssignment variable="ACTH">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <apply>
+                <plus/>
+                <ci> ACTH </ci>
+                <ci> ACTH_amount </ci>
+              </apply>
+            </math>
+          </eventAssignment>
+        </listOfEventAssignments>
+      </event>
+      <event id="ACTH_pulse2" useValuesFromTriggerTime="true">
+        <trigger initialValue="true" persistent="true">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <geq/>
+              <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/time"> time </csymbol>
+              <ci> ACTH_time2 </ci>
+            </apply>
+          </math>
+        </trigger>
+        <listOfEventAssignments>
+          <eventAssignment variable="ACTH">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <apply>
+                <plus/>
+                <ci> ACTH </ci>
+                <ci> ACTH_amount </ci>
+              </apply>
+            </math>
+          </eventAssignment>
+        </listOfEventAssignments>
+      </event>
+      <event id="stress_pulse1" useValuesFromTriggerTime="true">
+        <trigger initialValue="true" persistent="true">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <geq/>
+              <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/time"> time </csymbol>
+              <ci> stress_time1 </ci>
+            </apply>
+          </math>
+        </trigger>
+        <listOfEventAssignments>
+          <eventAssignment variable="stressor">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <apply>
+                <plus/>
+                <ci> stressor </ci>
+                <ci> stress_amount </ci>
+              </apply>
+            </math>
+          </eventAssignment>
+        </listOfEventAssignments>
+      </event>
+      <event id="stress_pulse2" useValuesFromTriggerTime="true">
+        <trigger initialValue="true" persistent="true">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <geq/>
+              <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/time"> time </csymbol>
+              <ci> stress_time2 </ci>
+            </apply>
+          </math>
+        </trigger>
+        <listOfEventAssignments>
+          <eventAssignment variable="stressor">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <apply>
+                <plus/>
+                <ci> stressor </ci>
+                <ci> stress_amount </ci>
+              </apply>
+            </math>
+          </eventAssignment>
+        </listOfEventAssignments>
+      </event>
+    </listOfEvents>
+  </model>
+</sbml>

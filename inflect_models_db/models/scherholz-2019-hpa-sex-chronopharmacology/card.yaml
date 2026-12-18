@@ -1,0 +1,382 @@
+slug: scherholz-2019-hpa-sex-chronopharmacology
+title: Scherholz 2020 sex-specific HPA and glucocorticoid model (inflect-hpa-models reconstruction)
+source:
+  authors:
+  - Megerle L. Scherholz
+  - Rohit T. Rao
+  - Ioannis P. Androulakis
+  year: 2019
+  title: Modeling inter-sex and inter-individual variability in response to chronopharmacological administration of synthetic
+    glucocorticoids
+  journal: Chronobiology International
+  volume: 37(2)
+  pages: 281-296
+  doi: 10.1080/07420528.2019.1660357
+  pubmed: '31797700'
+model:
+  file: model.ant
+  format: antimony
+  species:
+  - CRH
+  - ACTH
+  - CORT
+  - GRmRNA
+  - GR
+  - GRbound
+  - GRboundN
+  - light1
+  - light2
+  - light3
+  - dark1
+  - dark2
+  - dark3
+  - light_effect
+  - GC
+  provenance: 'Reconstruction by a third party, not the authors; run as supplied. Source: khang4dang/inflect-hpa-models dc571b4bda14,
+    models/scherholz_2020_sex_chronopharm.'
+  origin: THIRD_PARTY_RECONSTRUCTION
+  conversion: NONE
+  source: khang4dang/inflect-hpa-models dc571b4bda14, models/scherholz_2020_sex_chronopharm
+  taken_from: collection/materials/10.1210_en.2017-00544_dc05db3952/models/github_khang4dang_inflect-hpa-models/dc571b4bda14/inflect-hpa-models.zip!models/scherholz_2020_sex_chronopharm/model.xml
+  sha256: 45c025a14e5568ede1473d429ba1b6f0aedcafb401fc4e49091854413e5e291a
+  licence:
+    basis: model source github_khang4dang_inflect-hpa-models
+    stated: NOASSERTION
+    reuse: NO_LICENCE_STATED
+  variants:
+  - variants/hpa_scherholz2020_B3_iv_zero_daily.xml
+  - variants/hpa_scherholz2020_B3_fast_zero_daily.xml
+  - variants/hpa_scherholz2020_B3_slow_zero_daily.xml
+  - variants/hpa_scherholz2020_B4_iv_zero_daily.xml
+  antimony:
+    basis: 'the source''s own file: khang4dang/inflect-hpa-models 61c685acd471, models/scherholz_2020_sex_chronopharm/model.ant'
+    reference: reference/model.xml
+    reference_sha256: dc5ec935ac9c7a570a2afd8e6a59f8d82b6b2318195c5d77b16a431a29748a27
+    note: The results of this card were obtained with the SBML file of commit dc571b4bda14, kept as reference/model.xml. The
+      Antimony file is from commit 61c685acd471, the newest on 2026-12-18; the check shows that it is the same model.
+    check:
+      states: 15
+      same_state_names: true
+      only_in_sbml: []
+      only_in_antimony: []
+      rates_of_change:
+        random_states: 50
+        largest_relative_difference: 1.1456690301841183e-14
+      curves:
+        ran: true
+        largest_relative_difference: 2.739867617813374e-11
+        at: CORT
+        window:
+        - 0
+        - 960
+        tolerances: absolute 1e-12, relative 1e-10
+      accepted: true
+    checked_with: libAntimony 3.3.0, Tellurium 2.2.13.1, libRoadRunner 2.11.0
+validation:
+  description: 'INFLECT validation: Partly reproduced. Partly reproduced: re-scored on 2026-12-12 under validation/RESCORE_RULES.md,
+    rule 8 applied 2026-12-16: 5 of 16 checks pass, 4 fail, 7 not scored (first scoring 11 of 16). All 5 passes are exact
+    or qualitative comparisons; the 4 fails are the printed Cmax and tmax values. The 7 not scored compare the one supplied
+    parameter set with the paper''s male and female populations.'
+  time:
+    start: 0
+    end: 960
+    units: hours
+    basis: hpa_scherholz2020.py:30, 40 days
+  scenarios:
+  - name: Fig 2A-B
+    description: 'No drug. Basal corticosterone over 24 h, mean and SD of 50 male (A) and 50 female (B) in silico rats sampled
+      from the Rao & Androulakis 2017 subspaces of Kp1, Kp2, kp3 (values not printed; Fig S1 is an image); 14 h light / 10
+      h dark, light on 7:00-21:00. Text: daily minimum about 8:00 AM, daily maximum about 9:00 PM; male and female phenotypes
+      differ. Simulated as: validation/hpa_scherholz2020.py section 4 (line 106): supplied model with a zero-amount dose event,
+      40 days, last day measured, Kp1=1.5 Kp2=5 kp3=0.375 as supplied. Result: Single supplied set, default B3: entrained
+      24 h rhythm (day-to-day difference 1e-9; qualitative, passes), corticosterone 0.128 to 1.108. Maximum at 20:09 against
+      the paper''s about 9:00 PM: 51 min early, NOT_SCORED (rule 8: population mean against one set). Minimum at 05:33 against
+      about 8:00 AM: 147 min early, NOT_SCORED (rule 8). B4 variant: maximum 21:27, minimum 06:54 (27 min late and 66 min
+      early). Male-against-female difference not tested. Open point: One parameter set of unstated sex instead of two populations
+      of 50; the daily maximum is about 0.85 h and the daily minimum about 2.45 h earlier than the paper states (B4: 0.45
+      h later and 1.1 h earlier). Neither printed clock time is met. Checks: 1 pass, 0 fail, 2 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.1080_07420528.2019.1660357_07603877d8/PMC7054177.1/0000_xml.xml#figure=2
+    suggested_check: Obtain the male and female Kp1, Kp2, kp3 sets (Rao & Androulakis 2017, 10.1210/en.2017-00544, or the
+      authors) and the figure image, then rerun per sex.
+    checks:
+    - figure: Fig 2 (text)
+      check: basal rhythm repeats every 24 h (B3)
+      kind: qualitative
+      paper: entrained 24 h rhythm
+      model: day-39 to day-40 difference 9.8e-10 of the range
+      margin: none (rule 4, scored as before)
+      difference: n/a
+      result: PASS
+    - figure: Fig 2 (text, Results)
+      check: basal CORT daily maximum (B3)
+      kind: text
+      paper: ~9:00 PM (normal daily maxima)
+      model: 20:09.3 (re-run at 0.005 h output; log at 0.05 h gave 20:09)
+      margin: '+-0.5 min (rule 1: printed to the minute as "~9:00 PM"; "~" adds no leeway)'
+      difference: -50.7 min (-0.85 h)
+      result: NOT_SCORED
+    - figure: Fig 2 (text, Results)
+      check: basal CORT daily minimum (B3)
+      kind: text
+      paper: ~8:00 AM (normal daily minima)
+      model: 05:33.0 (re-run at 0.005 h output; log 05:33)
+      margin: '+-0.5 min (rule 1: printed to the minute as "~8:00 AM")'
+      difference: -147.0 min (-2.45 h)
+      result: NOT_SCORED
+  - name: Fig 3
+    description: 'One 1x dose by IV bolus (Eq 14), fast oral (Eq 15-16) and slow oral with five transit compartments (Eq 17-19);
+      ka=0.42 /h, ke=0.33 /h, transit rate 1 /h. Text: fast Cmax about 40% of dose at tmax 2.8 h; slow Cmax about 30% at tmax
+      8.4 h; AUC equal across routes. Simulated as: validation/hpa_scherholz2020.py section 3 (line 90): supplied model.xml
+      with GC=1, and variants B3_fast_zero and B3_slow_zero with GC_GIT=1, 240 h at 0.01 h steps. Result: Re-scored at half
+      a unit of the last printed digit (+-0.5 points, +-0.05 h). Fast: Cmax 41.30% against about 40% (+1.30 points, FAIL;
+      passed at +-5 points), tmax 2.68 h against 2.8 h (-0.12 h, FAIL). Slow: Cmax 31.05% against about 30% (+1.05 points,
+      FAIL; passed before), tmax 8.33 h against 8.4 h (-0.07 h, FAIL; passed at +-0.1 h). AUC 3.0303 for IV, fast and slow
+      (equal to all printed digits; qualitative, passes). Open point: None of the four printed pharmacokinetic numbers is
+      met to its printed precision. With the printed ka=0.42 and ke=0.33 the closed form of Eq 15-16 gives tmax 2.680 h and
+      Cmax 41.30%, exactly the model''s values, so for the fast form the difference lies between the paper''s rounded statement
+      and its own constants (the companion 2018 paper says 2.75 h), not in the reconstruction. The slow form has no closed
+      form checked here. Checks: 1 pass, 4 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.1080_07420528.2019.1660357_07603877d8/PMC7054177.1/0000_xml.xml#figure=3
+    checks:
+    - figure: Fig 3 (text, Results)
+      check: Fig 3 fast oral Cmax
+      kind: text
+      paper: Cmax ≈ 40% of the initial dose
+      model: 41.30% (Cmax 0.4130 of dose; closed form of Eq 15-16 with printed ka, ke also 0.4130)
+      margin: '+-0.5 points (rule 1: half a unit of the last printed digit; "≈" adds no leeway)'
+      difference: +1.30 points
+      result: FAIL
+    - figure: Fig 3 (text, Results)
+      check: Fig 3 fast oral tmax
+      kind: text
+      paper: tmax = 2.8 hours
+      model: 2.68 h (0.01 h output step; closed form 2.680 h)
+      margin: +-0.05 h (rule 1)
+      difference: -0.12 h
+      result: FAIL
+    - figure: Fig 3 (text, Results)
+      check: Fig 3 slow oral Cmax
+      kind: text
+      paper: Cmax ≈ 30% of the initial dose
+      model: 31.05% (Cmax 0.3105 of dose)
+      margin: +-0.5 points (rule 1)
+      difference: +1.05 points
+      result: FAIL
+    - figure: Fig 3 (text, Results)
+      check: Fig 3 slow oral tmax
+      kind: text
+      paper: tmax = 8.4 hours
+      model: 8.33 h (0.01 h output step)
+      margin: +-0.05 h (rule 1)
+      difference: -0.07 h
+      result: FAIL
+    - figure: Fig 3 (text, Results)
+      check: Fig 3 AUC_IV ~ AUC_fast ~ AUC_slow
+      kind: qualitative
+      paper: AUC_IV ≈ AUC_fast ≈ AUC_slow (no number printed)
+      model: iv 3.0303, fast 3.0303, slow 3.0303 (= 1/ke)
+      margin: 'none (rule 4: equality statement with no printed number, scored as before)'
+      difference: 0 at the 4 printed decimals (< 0.004%)
+      result: PASS
+  - name: Fig 4A-B
+    description: 'Once-daily IV bolus at the nominal 1x dose in male (A) and female (B) rats; basal and modified corticosterone
+      profiles with the drug profile. Text: the rhythm evolves to new stable oscillations. Dosing time of the plotted example,
+      the 1x amount and the number of days are not stated. Simulated as: validation/hpa_scherholz2020.py section 5 (lines
+      127-144): generated models validation/generated/hpa_scherholz2020_*_daily.xml = supplied zero-drug Antimony plus a recurring
+      once-daily dose event of 1 a.u.; 40 days. The generated model matches the supplied B3_iv_daily4, B3_fast_daily4, B3_slow_daily4
+      and B4_iv_daily4 variants over their 48 h to 7e-07. Result: All 54 dosing runs (three routes, six dosing times, 0.1x/1x/10x,
+      B3 and B4, kp3 +-10%) settle to a 24 h rhythm: largest day-39 to day-40 difference 1.8e-06 of the range. Qualitative
+      check, passes as before; the paper gives no numbers for the profiles themselves. Open point: Single parameter set instead
+      of male and female populations; the supplied daily4 variants hold only two doses (4 h and 28 h), so chronic dosing needed
+      a generated event. Checks: 1 pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.1080_07420528.2019.1660357_07603877d8/PMC7054177.1/0000_xml.xml#figure=4
+    suggested_check: Compare the profile shapes once the figure image and the sex-specific parameter sets are available.
+    checks:
+    - figure: Fig 4 (text)
+      check: Fig 4 new stable 24 h oscillation under daily dosing (all runs above)
+      kind: qualitative
+      paper: evolves to new stable oscillations
+      model: largest day-to-day difference 1.8e-06 of the range over all dosing runs
+      margin: none (rule 4, scored as before)
+      difference: n/a
+      result: PASS
+  - name: Fig 5A-D
+    description: 'Once-daily 1x dose at 12 AM, 4 AM, 8 AM, 12 PM, 4 PM, 8 PM by IV bolus, fast oral and slow oral; population
+      mean and SD of relative amplitude (Eq 22) and acrophase difference, males (A, C) and females (B, D). Text: maximal suppression
+      at 4 AM (IV, both sexes), 12 AM (fast, males) or 4 AM (fast, females), 8 PM (slow, males) or 12 AM (slow, females);
+      maximal induction at 4 PM (IV) and 8 AM (slow); induction largely for doses in the simulated day. Simulated as: validation/hpa_scherholz2020.py
+      section 5 (run_scan, lines 134-143): generated daily-dosing models from B3 iv/fast/slow and B4 iv, dose 1 a.u., six
+      dosing times, 40 days, last day measured against the no-drug run. Result: Default B3, cosinor amplitude; dosing times
+      compared as exact slots of the paper''s 4-hourly set (not scored since 2026-12-16, rule 8: population means against
+      one set). IV: greatest suppression at 00:00 (-37.5%; 04:00 gives -31.3%), greatest induction at 12:00 (+6.5%; 16:00
+      gives +3.7%); paper 4 AM and 4 PM; induction only at 12:00 and 16:00, in the light phase (qualitative, passes). Fast
+      oral: greatest suppression at 00:00 (-58.5%), the male slot. Slow oral: greatest suppression at 20:00 (-68.6%), the
+      male slot; least suppression at 08:00 but still -7.7%, so no induction. B4 variant, IV: suppression at 04:00 (-36.4%)
+      and induction at 16:00 (+7.3%), as the paper states. Open point: One parameter set of unstated sex instead of population
+      means; the 1x amount and the paper''s amplitude method are not stated (cosinor used; peak-to-trough gives the same ordering).
+      The default B3 model places the IV extremes one grid point (4 h) earlier than the paper, and the slow oral dose never
+      raises the amplitude. The paper is itself inconsistent on the slow form (8 h earlier than IV by the stated clock times,
+      ''delayed by approximately 4 hours'' in section 4.4). Checks: 1 pass, 0 fail, 4 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.1080_07420528.2019.1660357_07603877d8/PMC7054177.1/0000_xml.xml#figure=5
+    suggested_check: Rerun with the sex-specific parameter sets and the 1x amount from Rao, Scherholz & Androulakis 2018;
+      decide from the authors' code whether the light chain has three or four compartments.
+    checks:
+    - figure: Fig 5 (text, Results)
+      check: 'Fig 5 IV 1x: dosing time of maximal suppression'
+      kind: exact
+      paper: 4:00 AM (both sexes)
+      model: 00:00 (-37.5%; 04:00 gives -31.3%)
+      margin: exact match of the dosing slot (member of the paper's own 4-hourly set 12 AM, 4 AM, ..., 8 PM); no margin
+      difference: one slot (4 h) earlier
+      result: NOT_SCORED
+    - figure: Fig 5 (text, Results)
+      check: 'Fig 5 IV 1x: dosing time of maximal induction'
+      kind: exact
+      paper: 4:00 PM (both sexes)
+      model: 12:00 (+6.5%; 16:00 gives +3.7%)
+      margin: exact match of the dosing slot (member of the paper's own 4-hourly set 12 AM, 4 AM, ..., 8 PM); no margin
+      difference: one slot (4 h) earlier
+      result: NOT_SCORED
+    - figure: Fig 5 (text, Results)
+      check: 'Fig 5 IV 1x: induction only at select dosing times, during the light phase'
+      kind: qualitative
+      paper: induction at select dosing times, "largely" when dosed during the simulated day (07:00-21:00)
+      model: induction at 12:00 and 16:00 only
+      margin: none (rule 4, scored as before)
+      difference: n/a
+      result: PASS
+    - figure: Fig 5 (text, Results)
+      check: 'Fig 5 fast oral 1x: dosing time of maximal suppression'
+      kind: exact
+      paper: 12:00 AM (males) / 4:00 AM (females)
+      model: 00:00 (-58.5%)
+      margin: exact match of the dosing slot (member of the paper's own 4-hourly set 12 AM, 4 AM, ..., 8 PM); no margin; either
+        sex's slot, as before, because the model's single parameter set has no stated sex
+      difference: same slot as males
+      result: NOT_SCORED
+    - figure: Fig 5 and Fig S2 (text, Results)
+      check: 'Fig 5 slow oral 1x: dosing time of maximal suppression'
+      kind: exact
+      paper: 8:00 PM (males; both sexes per the Fig S2 text) / 12:00 AM (females)
+      model: 20:00 (-68.6%)
+      margin: exact match of the dosing slot (member of the paper's own 4-hourly set 12 AM, 4 AM, ..., 8 PM); no margin; either
+        sex's slot, as before
+      difference: same slot as males
+      result: NOT_SCORED
+  - name: Fig 7A-B
+    description: 'Once-daily IV bolus at 0.1x, 1x and 10x; amplitude at the dosing times of greatest induction and greatest
+      suppression for each strength, males (A) and females (B), mean and SD. Text: females show a lower maximal suppressive
+      effect than males. No numbers printed. Simulated as: validation/hpa_scherholz2020.py section 5 (line 144): generated
+      B3 IV daily-dosing model with dose_amt 0.1, 1 and 10, six dosing times, 40 days. Result: Default B3, single set: 0.1x
+      greatest suppression -14.2% (04:00), greatest induction +1.9% (16:00); 1x -37.5% (00:00), +6.5% (12:00); 10x -82.6%
+      (00:00) and suppression at every dosing time (least -76.2% at 12:00). The paper gives no numbers to compare, and the
+      male-against-female ordering cannot be tested. Open point: One parameter set of unstated sex; 1x taken as 1 a.u. because
+      the paper does not print the amount.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.1080_07420528.2019.1660357_07603877d8/PMC7054177.1/0000_xml.xml#figure=7
+    suggested_check: Rerun per sex once the parameter sets are available and compare with the figure image.
+    checks: []
+  - name: Supplementary Figs S2, S3, S5-S7
+    description: 'Slow-releasing oral dose once daily at 8:00 AM and 8:00 PM (S2, per individual; text: maximal induction
+      and suppression respectively, both sexes) and at 0.1x, 1x, 10x (S3); the same and IV under chronic stress (S5-S7). Text:
+      suppression is greater with the slow form than with the bolus. Simulated as: validation/hpa_scherholz2020.py section
+      5 (line 143): generated daily-dosing model from variant B3_slow_zero, dose 1 a.u. into GC_GIT, six dosing times, 40
+      days. Result: Slow oral 1x, default B3, single set, exact-slot comparison (not scored since 2026-12-16, rule 8): 20:00
+      dose -68.6% (greatest suppression, as stated, and greater than the IV maximum of -37.5%, as stated); 08:00 dose -7.7%
+      (the least suppressed slot, but not an induction as the paper states). S3 doses other than 1x and the stressed cases
+      S5-S7 were not run. Open point: Single parameter set; no induction with the slow form at any dosing time; stressed set-up
+      values not printed. Checks: 0 pass, 0 fail, 1 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.1080_07420528.2019.1660357_07603877d8/supplements/figshare/icbi_a_1660357_sm9120.pdf#page=4
+    suggested_check: Rerun with sex-specific and stressed parameter sets; add 0.1x and 10x for the slow form.
+    checks:
+    - figure: Fig S2 (text, Results)
+      check: 'Fig S2 text, slow oral 1x: dosing time of maximal induction'
+      kind: exact
+      paper: 8:00 AM, with induction (amplitude increased)
+      model: 08:00 is the least suppressed slot but at -7.7%; no induction at any slot
+      margin: exact match of the dosing slot (member of the paper's own 4-hourly set 12 AM, 4 AM, ..., 8 PM); no margin, and
+        amplitude increased (qualitative condition, as before)
+      difference: slot matches; sign of the effect does not
+      result: NOT_SCORED
+  - name: Text, tables and other figures
+    description: Checks of the record that belong to none of the figures above. 1 pass, 0 fail, 0 not scored.
+    initials: {}
+    expect: {}
+    checks:
+    - figure: Supplementary Table 1
+      check: Table S1 values in the model
+      kind: exact
+      paper: all 24 printed values
+      model: 24/24 equal
+      margin: exact (rule 5, unchanged)
+      difference: 0 of 24 differ
+      result: PASS
+  status: partly_reproduced
+  status_label: Partly reproduced
+  result:
+    pass: 5
+    partial: 0
+    fail: 4
+    not_scored: 7
+  details: 'Re-scored on 2026-12-12 with margins of half a unit of the last printed digit (validation/hpa_rescore/scherholz2020.txt);
+    all targets are text, no figure image is held. All 24 parameter values of Supplementary Table 1 are identical in the model
+    (exact, passes), but the model carries one unlabelled parameter set (Kp1=1.5, Kp2=5, kp3=0.375) where the paper used 50
+    male and 50 female sampled sets it does not print; IC50, KM, the 1x dose amount and the stressed kp1 are not printed either.
+    Pharmacokinetics: fast oral Cmax 41.30% against about 40% (+1.30 points, margin 0.5) and tmax 2.68 h against 2.8 h (-0.12
+    h, margin 0.05); slow oral Cmax 31.05% against about 30% (+1.05 points) and tmax 8.33 h against 8.4 h (-0.07 h): all four
+    fail, three of them passed under the first margins. The fast values equal the closed form for the printed ka and ke, so
+    the paper''s rounded figures disagree with its own constants. AUC is 3.0303 for all three routes (equal, as stated). Rule
+    8 (2026-12-16): the paper value belongs to populations of 50 male and 50 female parameter sets, the model value to the
+    one supplied set, so the times and dosing hours that follow are given for information and not scored (they were 2 passes
+    and 5 fails). Basal corticosterone: maximum at 20:09 against about 9:00 PM (51 min early) and minimum at 05:33 against
+    about 8:00 AM (147 min early). Once-daily IV dosing at 1x, default B3: greatest suppression at the 00:00 slot (-37.5%)
+    and greatest induction at 12:00 (+6.5%), each one 4 h slot before the paper''s 4:00 AM and 4:00 PM; the B4 variant gives
+    04:00 (-36.4%) and 16:00 (+7.3%) as in the paper. Fast and slow oral suppression slots (00:00, 20:00) match the paper''s
+    male values; the slow form gives no induction at any slot (best -7.7% at 08:00; paper: maximal induction at 8:00 AM).
+    Qualitative passes: 24 h entrainment, new stable rhythm under dosing, IV induction only in the light phase. Rule 9 (2026-12-18)
+    tested on the four failed checks (printed Cmax and tmax, within 5% of the printed values): all stay FAIL; with k_a 0.42
+    and k_e 0.33 inside their printed digits the fast tmax reaches 2.72 h, the fast Cmax 40.8%, the slow Cmax 30.7%; the slow
+    tmax moves by 0.043 h, less than its margin of 0.05 h. validation/rescore/rule9/scherholz2020.txt.'
+  engines: Tellurium and COPASI agree in all 83 runs (default model, 17 supplied variants, pharmacokinetic runs and 40-day
+    dosing runs); largest relative difference 4.7e-05, none over 0.1%.
+  scoring: validation/RESCORE_RULES.md
+  checks_file: checks.json
+  not_simulated:
+  - figure: Fig 6
+    change: 'Once-daily IV bolus at 4:00 AM and 4:00 PM, 1x; relative amplitude and phase difference for each individual plotted
+      against its Kp1, Kp2, kp3. Text: at 4 PM stronger pituitary feedback and greater adrenal sensitivity give higher amplitudes
+      in both sexes; at 4 AM the trends are opposite between sexes.'
+  - figure: Fig 8A-B
+    change: 'No drug. Basal nuclear receptor complex GRbound(N) over 24 h, mean and SD of the male (A) and female (B) subpopulations.
+      Text: levels are higher in females than in males.'
+  - figure: Fig 9A-B
+    change: 'Chronically stressed males (A) and females (B): CRH synthesis constant kp1 raised to a ''chronically stressed
+      value'' with adapted Kp1, Kp2, kp3 sets (Fig S4, image only); once-daily IV bolus at six dosing times, 1x; mean and
+      SD of relative amplitude and phase difference. Text: time dependence similar to the unstressed case.'
+  - figure: Fig 10A-B
+    change: 'Chronically stressed males (A) and females (B), once-daily IV bolus at 0.1x, 1x, 10x; amplitude at the dosing
+      times of greatest induction and suppression. Text: at 10x, suppression at all dosing times in stressed males, induction
+      in females.'
+figures:
+- name: validation
+  kind: validation-page
+  file: figures/validation.png
+  caption: 'Scherholz 2020 sex-specific HPA and glucocorticoid model (inflect-hpa-models reconstruction): model against the
+    paper, and every scored check. Partly reproduced. Drawn by validation/figures.py.'

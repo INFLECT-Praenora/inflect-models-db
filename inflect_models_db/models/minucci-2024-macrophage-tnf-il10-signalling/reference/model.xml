@@ -1,0 +1,1083 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created by libAntimony version v3.3.0 with libSBML version 5.21.2. -->
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" level="3" version="2">
+  <model metaid="m" id="m">
+    <listOfParameters>
+      <parameter id="kin" constant="false"/>
+      <parameter id="il10_il10r" value="2.33e-08" constant="false"/>
+      <parameter id="il10max" value="3e-05" constant="true"/>
+      <parameter id="lps" value="0" constant="false"/>
+      <parameter id="il10ext" value="1.25e-08" constant="false"/>
+      <parameter id="kilrb" value="25.38" constant="true"/>
+      <parameter id="il10r" value="0.1" constant="false"/>
+      <parameter id="kilru" value="1.9512" constant="true"/>
+      <parameter id="kilc" value="0.5904" constant="true"/>
+      <parameter id="il10cyto" value="2.85e-06" constant="false"/>
+      <parameter id="muile" value="0.31464" constant="true"/>
+      <parameter id="tnfaext" value="0.000588" constant="false"/>
+      <parameter id="ksec" value="0.5148" constant="true"/>
+      <parameter id="tnfacyto" value="1.4e-06" constant="false"/>
+      <parameter id="kf3" value="144" constant="true"/>
+      <parameter id="tnfar" value="0.1" constant="false"/>
+      <parameter id="kr3" value="11.268" constant="true"/>
+      <parameter id="tnfa_tnfar" value="4.4e-09" constant="false"/>
+      <parameter id="kdeg_tnfa" value="0.2142" constant="true"/>
+      <parameter id="a20cyto" value="0.00059" constant="false"/>
+      <parameter id="a_trans" value="40680" constant="true"/>
+      <parameter id="a20mrna" value="3.24e-08" constant="false"/>
+      <parameter id="kdeg_a20" value="2.0592" constant="true"/>
+      <parameter id="sm" value="853.2" constant="true"/>
+      <parameter id="p" value="0.0364" constant="true"/>
+      <parameter id="nfkbnuclear" value="4.81e-09" constant="false"/>
+      <parameter id="ctf" value="0.115" constant="true"/>
+      <parameter id="mua20m" value="48.24" constant="true"/>
+      <parameter id="ikba_nfkbcyto" value="0.253" constant="false"/>
+      <parameter id="kf4" value="4.824" constant="true"/>
+      <parameter id="nfkbcyto" value="3.97e-08" constant="false"/>
+      <parameter id="ikbacyto" value="0.107" constant="false"/>
+      <parameter id="eni" value="568.8" constant="true"/>
+      <parameter id="ikba_nfkbnuclear" value="5.18e-10" constant="false"/>
+      <parameter id="kv" value="1.05" constant="true"/>
+      <parameter id="kk3" value="3369.6" constant="true"/>
+      <parameter id="ikka" value="3.19e-10" constant="false"/>
+      <parameter id="ikbanuclear" value="7.34" constant="false"/>
+      <parameter id="ikba_trans" value="648" constant="true"/>
+      <parameter id="ikbamrna" value="1.58e-08" constant="false"/>
+      <parameter id="iki" value="55.44" constant="true"/>
+      <parameter id="eki" value="1.2852" constant="true"/>
+      <parameter id="muilm" value="84.24" constant="true"/>
+      <parameter id="ikbaphospho" value="4.24e-07" constant="false"/>
+      <parameter id="ti3" value="0.016812" constant="true"/>
+      <parameter id="ikka_ikba_nfkbcyto" value="2.69e-05" constant="false"/>
+      <parameter id="kdeg_ikba" value="0.7596" constant="true"/>
+      <parameter id="kfi" value="331.56" constant="true"/>
+      <parameter id="ikkn" value="0.185" constant="false"/>
+      <parameter id="kk1" value="120.96" constant="true"/>
+      <parameter id="ikki" value="0.0147" constant="false"/>
+      <parameter id="kiljb" value="27.396" constant="true"/>
+      <parameter id="jak1" value="0.2" constant="false"/>
+      <parameter id="tyk2" value="0.2" constant="false"/>
+      <parameter id="kilju" value="88.56" constant="true"/>
+      <parameter id="il10_rjt" value="2.94e-10" constant="false"/>
+      <parameter id="kilm" value="1231.2" constant="true"/>
+      <parameter id="il10mrna" value="5.82e-08" constant="false"/>
+      <parameter id="muilc" value="26.172" constant="true"/>
+      <parameter id="kilnf" value="824.4" constant="true"/>
+      <parameter id="kilsn" value="3376.8" constant="true"/>
+      <parameter id="stat3n" value="3.9e-09" constant="false"/>
+      <parameter id="ctf_stat3" value="0.0714" constant="true"/>
+      <parameter id="lps_tlr4" value="0" constant="false"/>
+      <parameter id="iln" value="7.272" constant="true"/>
+      <parameter id="socs1cyto" value="2.59e-10" constant="false"/>
+      <parameter id="ks1" value="69.12" constant="true"/>
+      <parameter id="socs1mrna" value="4.85e-08" constant="false"/>
+      <parameter id="mus1c" value="12924" constant="true"/>
+      <parameter id="ks1st" value="7092" constant="true"/>
+      <parameter id="mus1m" value="500.4" constant="true"/>
+      <parameter id="socs3cyto" value="5.86e-09" constant="false"/>
+      <parameter id="ks3" value="16.812" constant="true"/>
+      <parameter id="socs3mrna" value="1.38e-07" constant="false"/>
+      <parameter id="mus3c" value="396" constant="true"/>
+      <parameter id="ks3st" value="9720" constant="true"/>
+      <parameter id="mus3m" value="258.12" constant="true"/>
+      <parameter id="stat3a" value="6.59e-09" constant="false"/>
+      <parameter id="kstat" value="32.184" constant="true"/>
+      <parameter id="stat3i" value="0.35" constant="false"/>
+      <parameter id="socsinf" value="21.9" constant="true"/>
+      <parameter id="ksa" value="0.24984" constant="true"/>
+      <parameter id="ksnicyto" value="29.088" constant="true"/>
+      <parameter id="stat3ni" value="4.2e-11" constant="false"/>
+      <parameter id="ksni" value="0.34308" constant="true"/>
+      <parameter id="tlr4" value="0.1" constant="false"/>
+      <parameter id="tnfa_trans" value="1396.8" constant="true"/>
+      <parameter id="tnfamrna" value="2.94e-08" constant="false"/>
+      <parameter id="mutnc" value="32.832" constant="true"/>
+      <parameter id="socs3inf" value="10.6" constant="true"/>
+      <parameter id="mutnm" value="45.36" constant="true"/>
+      <parameter id="il10act" value="5.2e-08" constant="false"/>
+      <parameter id="kf1" value="990" constant="true"/>
+      <parameter id="kr1" value="0.0648" constant="true"/>
+    </listOfParameters>
+    <listOfRules>
+      <assignmentRule variable="kin">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <piecewise>
+            <piece>
+              <apply>
+                <minus/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <divide/>
+                  <ci> il10_il10r </ci>
+                  <ci> il10max </ci>
+                </apply>
+              </apply>
+              <apply>
+                <lt/>
+                <ci> il10_il10r </ci>
+                <ci> il10max </ci>
+              </apply>
+            </piece>
+            <otherwise>
+              <cn type="integer"> 0 </cn>
+            </otherwise>
+          </piecewise>
+        </math>
+      </assignmentRule>
+      <rateRule variable="il10_il10r">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <minus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <ci> kilrb </ci>
+                  <ci> il10ext </ci>
+                  <ci> il10r </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> kilru </ci>
+                  <ci> il10_il10r </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <ci> kiljb </ci>
+                <ci> il10_il10r </ci>
+                <ci> jak1 </ci>
+                <ci> tyk2 </ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> kilju </ci>
+              <ci> il10_rjt </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="lps">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <cn type="integer"> 0 </cn>
+        </math>
+      </rateRule>
+      <rateRule variable="il10ext">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <plus/>
+              <apply>
+                <times/>
+                <apply>
+                  <minus/>
+                  <ci> kilrb </ci>
+                </apply>
+                <ci> il10ext </ci>
+                <ci> il10r </ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci> kilru </ci>
+                <ci> il10_il10r </ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci> kilc </ci>
+                <ci> il10cyto </ci>
+                <apply>
+                  <divide/>
+                  <cn> 0.36 </cn>
+                  <cn type="integer"> 200 </cn>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> muile </ci>
+              <ci> il10ext </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="il10r">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <apply>
+                <minus/>
+                <ci> kilrb </ci>
+              </apply>
+              <ci> il10ext </ci>
+              <ci> il10r </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> kilru </ci>
+              <ci> il10_il10r </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="il10cyto">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <ci> kilm </ci>
+                <ci> il10mrna </ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci> kilc </ci>
+                <ci> il10cyto </ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> muilc </ci>
+              <ci> il10cyto </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="tnfaext">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <ci> ksec </ci>
+                    <ci> tnfacyto </ci>
+                    <cn> 0.36 </cn>
+                  </apply>
+                  <cn type="integer"> 200 </cn>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> kf3 </ci>
+                  <ci> tnfaext </ci>
+                  <ci> tnfar </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <ci> kr3 </ci>
+                <ci> tnfa_tnfar </ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> kdeg_tnfa </ci>
+              <ci> tnfaext </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="tnfacyto">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <ci> tnfa_trans </ci>
+                <ci> tnfamrna </ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci> ksec </ci>
+                <ci> tnfacyto </ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> mutnc </ci>
+              <ci> tnfacyto </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="tnfar">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <apply>
+                <minus/>
+                <ci> kf3 </ci>
+              </apply>
+              <ci> tnfaext </ci>
+              <ci> tnfar </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> kr3 </ci>
+              <ci> tnfa_tnfar </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="tnfa_tnfar">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> kf3 </ci>
+              <ci> tnfaext </ci>
+              <ci> tnfar </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> kr3 </ci>
+              <ci> tnfa_tnfar </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="a20cyto">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> a_trans </ci>
+              <ci> a20mrna </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> kdeg_a20 </ci>
+              <ci> a20cyto </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="a20mrna">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> sm </ci>
+              <ci> p </ci>
+              <apply>
+                <divide/>
+                <ci> nfkbnuclear </ci>
+                <apply>
+                  <plus/>
+                  <ci> ctf </ci>
+                  <ci> nfkbnuclear </ci>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> mua20m </ci>
+              <ci> a20mrna </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="nfkbnuclear">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> iln </ci>
+                <ci> kin </ci>
+                <ci> nfkbcyto </ci>
+              </apply>
+              <ci> kv </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> kf4 </ci>
+              <ci> nfkbnuclear </ci>
+              <ci> ikbanuclear </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="ikba_nfkbcyto">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <plus/>
+              <apply>
+                <times/>
+                <ci> kf4 </ci>
+                <ci> nfkbcyto </ci>
+                <ci> ikbacyto </ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci> eni </ci>
+                <ci> ikba_nfkbnuclear </ci>
+                <ci> kv </ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> kk3 </ci>
+              <ci> kin </ci>
+              <ci> ikka </ci>
+              <ci> ikba_nfkbcyto </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="nfkbcyto">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <ci> ti3 </ci>
+                <ci> ikka_ikba_nfkbcyto </ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci> iln </ci>
+                <ci> kin </ci>
+                <ci> nfkbcyto </ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> kf4 </ci>
+              <ci> nfkbcyto </ci>
+              <ci> ikbacyto </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="ikbacyto">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <minus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <ci> ikba_trans </ci>
+                  <ci> ikbamrna </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> kf4 </ci>
+                  <ci> nfkbcyto </ci>
+                  <ci> ikbacyto </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <ci> iki </ci>
+                <ci> ikbacyto </ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> eki </ci>
+              <ci> ikbanuclear </ci>
+              <ci> kv </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="ikba_nfkbnuclear">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> kf4 </ci>
+              <ci> nfkbnuclear </ci>
+              <ci> ikbanuclear </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> eni </ci>
+              <ci> ikba_nfkbnuclear </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="ikka">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <ci> kfi </ci>
+                <ci> kin </ci>
+                <ci> tnfa_tnfar </ci>
+                <ci> ikkn </ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci> kk3 </ci>
+                <ci> kin </ci>
+                <ci> ikka </ci>
+                <ci> ikba_nfkbcyto </ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> kk1 </ci>
+              <ci> ikka </ci>
+              <ci> a20cyto </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="ikbanuclear">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <plus/>
+              <apply>
+                <times/>
+                <apply>
+                  <minus/>
+                  <ci> kf4 </ci>
+                </apply>
+                <ci> nfkbnuclear </ci>
+                <ci> ikbanuclear </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <divide/>
+                  <ci> iki </ci>
+                  <ci> kv </ci>
+                </apply>
+                <ci> ikbacyto </ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> eki </ci>
+              <ci> ikbanuclear </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="ikbamrna">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> sm </ci>
+              <ci> p </ci>
+              <apply>
+                <divide/>
+                <ci> nfkbnuclear </ci>
+                <apply>
+                  <plus/>
+                  <ci> ctf </ci>
+                  <ci> nfkbnuclear </ci>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> muilm </ci>
+              <ci> ikbamrna </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="ikbaphospho">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> ti3 </ci>
+              <ci> ikka_ikba_nfkbcyto </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> kdeg_ikba </ci>
+              <ci> ikbaphospho </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="ikka_ikba_nfkbcyto">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> kk3 </ci>
+              <ci> kin </ci>
+              <ci> ikka </ci>
+              <ci> ikba_nfkbcyto </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> ti3 </ci>
+              <ci> ikka_ikba_nfkbcyto </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="ikkn">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <apply>
+                <minus/>
+                <ci> kfi </ci>
+              </apply>
+              <ci> kin </ci>
+              <ci> tnfa_tnfar </ci>
+              <ci> ikkn </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> ti3 </ci>
+              <ci> ikka_ikba_nfkbcyto </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="ikki">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> kk1 </ci>
+            <ci> ikka </ci>
+            <ci> a20cyto </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="jak1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <apply>
+                <minus/>
+                <ci> kiljb </ci>
+              </apply>
+              <ci> il10_il10r </ci>
+              <ci> jak1 </ci>
+              <ci> tyk2 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> kilju </ci>
+              <ci> il10_rjt </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="tyk2">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <apply>
+                <minus/>
+                <ci> kiljb </ci>
+              </apply>
+              <ci> il10_il10r </ci>
+              <ci> jak1 </ci>
+              <ci> tyk2 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> kilju </ci>
+              <ci> il10_rjt </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="il10_rjt">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> kiljb </ci>
+              <ci> il10_il10r </ci>
+              <ci> jak1 </ci>
+              <ci> tyk2 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> kilju </ci>
+              <ci> il10_rjt </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="il10mrna">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <plus/>
+              <apply>
+                <times/>
+                <cn> 0.4 </cn>
+                <ci> kilnf </ci>
+                <ci> p </ci>
+                <apply>
+                  <divide/>
+                  <ci> nfkbnuclear </ci>
+                  <apply>
+                    <plus/>
+                    <ci> ctf </ci>
+                    <ci> nfkbnuclear </ci>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.6 </cn>
+                <ci> kilsn </ci>
+                <ci> p </ci>
+                <apply>
+                  <divide/>
+                  <ci> stat3n </ci>
+                  <apply>
+                    <plus/>
+                    <ci> ctf_stat3 </ci>
+                    <ci> stat3n </ci>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> muilm </ci>
+              <ci> il10mrna </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="stat3n">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> ksa </ci>
+              <ci> stat3a </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> ksni </ci>
+              <ci> stat3n </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="lps_tlr4">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <cn type="integer"> 0 </cn>
+        </math>
+      </rateRule>
+      <rateRule variable="socs1cyto">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> ks1 </ci>
+              <ci> socs1mrna </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> mus1c </ci>
+              <ci> socs1cyto </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="socs1mrna">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <ci> ks1st </ci>
+                <ci> stat3n </ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci> ks1 </ci>
+                <ci> socs1mrna </ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> mus1m </ci>
+              <ci> socs1mrna </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="socs3cyto">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> ks3 </ci>
+              <ci> socs3mrna </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> mus3c </ci>
+              <ci> socs3cyto </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="socs3mrna">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <ci> ks3st </ci>
+                <ci> stat3n </ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci> ks3 </ci>
+                <ci> socs3mrna </ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> mus3m </ci>
+              <ci> socs3mrna </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="stat3a">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> kstat </ci>
+              <ci> il10_rjt </ci>
+              <apply>
+                <power/>
+                <ci> stat3i </ci>
+                <cn type="integer"> 2 </cn>
+              </apply>
+              <apply>
+                <divide/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <plus/>
+                  <cn type="integer"> 1 </cn>
+                  <apply>
+                    <power/>
+                    <apply>
+                      <divide/>
+                      <apply>
+                        <plus/>
+                        <ci> socs1cyto </ci>
+                        <ci> socs3cyto </ci>
+                      </apply>
+                      <ci> socsinf </ci>
+                    </apply>
+                    <cn type="integer"> 2 </cn>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> ksa </ci>
+              <ci> stat3a </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="stat3i">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <cn type="integer"> -2 </cn>
+              <ci> kstat </ci>
+              <ci> il10_rjt </ci>
+              <apply>
+                <power/>
+                <ci> stat3i </ci>
+                <cn type="integer"> 2 </cn>
+              </apply>
+              <apply>
+                <divide/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <plus/>
+                  <cn type="integer"> 1 </cn>
+                  <apply>
+                    <power/>
+                    <apply>
+                      <divide/>
+                      <apply>
+                        <plus/>
+                        <ci> socs1cyto </ci>
+                        <ci> socs3cyto </ci>
+                      </apply>
+                      <ci> socsinf </ci>
+                    </apply>
+                    <cn type="integer"> 2 </cn>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> ksnicyto </ci>
+              <ci> stat3ni </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="stat3ni">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> ksni </ci>
+              <ci> stat3n </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> ksnicyto </ci>
+              <ci> stat3ni </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="tlr4">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <cn type="integer"> 0 </cn>
+        </math>
+      </rateRule>
+      <rateRule variable="tnfamrna">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> sm </ci>
+              <ci> p </ci>
+              <apply>
+                <divide/>
+                <ci> nfkbnuclear </ci>
+                <apply>
+                  <plus/>
+                  <ci> ctf </ci>
+                  <ci> nfkbnuclear </ci>
+                </apply>
+              </apply>
+              <apply>
+                <divide/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <plus/>
+                  <cn type="integer"> 1 </cn>
+                  <apply>
+                    <power/>
+                    <apply>
+                      <divide/>
+                      <ci> socs3cyto </ci>
+                      <ci> socs3inf </ci>
+                    </apply>
+                    <cn type="integer"> 2 </cn>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> mutnm </ci>
+              <ci> tnfamrna </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="il10act">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <cn> 0.6 </cn>
+              <ci> kilsn </ci>
+              <ci> p </ci>
+              <apply>
+                <divide/>
+                <ci> stat3n </ci>
+                <apply>
+                  <plus/>
+                  <ci> ctf_stat3 </ci>
+                  <ci> stat3n </ci>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> muilm </ci>
+              <ci> il10act </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+    </listOfRules>
+  </model>
+</sbml>

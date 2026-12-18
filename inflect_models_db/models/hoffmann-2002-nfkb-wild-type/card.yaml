@@ -1,0 +1,253 @@
+slug: hoffmann-2002-nfkb-wild-type
+title: BIOMD0000000140 (Hoffmann 2002, wild type)
+source:
+  authors:
+  - Alexander Hoffmann
+  - Andre Levchenko
+  - Martin L. Scott
+  - David Baltimore
+  year: 2002
+  title: 'The IκB-NF-κB Signaling Module: Temporal Control and Selective Gene Activation'
+  journal: Science
+  volume: 298(5596)
+  pages: 1241-1245
+  doi: 10.1126/science.1071914
+  pubmed: '12424381'
+  biomodels: BIOMD0000000140
+model:
+  file: model.ant
+  format: antimony
+  species:
+  - IkBalpha
+  - NFkB
+  - IkBalpha_NFkB
+  - IkBbeta
+  - IkBbeta_NFkB
+  - IkBeps
+  - IkBeps_NFkB
+  - IKK_IkBalpha
+  - IKK_IkBalpha_NFkB
+  - IKK
+  - IKK_IkBbeta
+  - IKK_IkBbeta_NFkB
+  - IKK_IkBeps
+  - IKK_IkBeps_NFkB
+  - NFkB_nuc
+  - IkBalpha_nuc
+  - IkBalpha_nuc_NFkB_nuc
+  - IkBbeta_nuc
+  - IkBbeta_nuc_NFkB_nuc
+  - IkBeps_nuc
+  - IkBalpha_transcript
+  - IkBbeta_transcript
+  - IkBeps_transcript
+  - IkBeps_nuc_NFkB_nuc
+  - fr_after_trigger
+  provenance: 'Model file from a public repository; run as supplied. Source: BioModels BIOMD0000000139, BIOMD0000000140.'
+  origin: PUBLIC_REPOSITORY
+  conversion: NONE
+  source: BioModels BIOMD0000000139, BIOMD0000000140
+  taken_from: validation/sbml/BIOMD0000000140.xml
+  sha256: 9c0f165428eae2532108da826f4285a42abb04de118164b23accaba35faea996
+  licence:
+    basis: model source biomodels_BIOMD0000000140
+    stated: CC0-1.0
+    reuse: OPEN_LICENCE
+  antimony:
+    basis: translated here from reference/model.xml with libAntimony 3.3.0
+    reference: reference/model.xml
+    reference_sha256: b4f26b910596523490705e176322ea84b4d757a66b04927d1699a42153c09a1e
+    check:
+      states: 25
+      same_state_names: true
+      only_in_sbml: []
+      only_in_antimony: []
+      rates_of_change:
+        random_states: 50
+        largest_relative_difference: 0.0
+      curves:
+        ran: true
+        largest_relative_difference: 0.0
+        at: IkBalpha
+        window:
+        - 0
+        - 2360
+        tolerances: absolute 1e-12, relative 1e-10
+      accepted: true
+    checked_with: libAntimony 3.3.0, Tellurium 2.2.13.1, libRoadRunner 2.11.0
+validation:
+  description: 'INFLECT validation: Not reproduced. Not reproduced as printed: the knockout peak count matches and the wild-type
+    time course agrees qualitatively only; the wild-type model curve of Fig 2F is missed by a factor of up to two. Re-scored
+    2026-12-13: 3 pass / 5 fail / 0 not scored (1 of the passes qualitative).'
+  time:
+    start: 0
+    end: 2360
+    units: minutes
+    basis: targets_biomodels.py:50-52; the first 2000 min are the equilibration built into the file
+  scenarios:
+  - name: Fig 2F top (nuclear NF-kB)
+    description: 'Wild-type model with fitted IkB-beta and IkB-epsilon mRNA synthesis parameters, persistent stimulation,
+      0 to 6 h, NF-kBn in nM. Baseline wild-type set (values only in supporting material). Image: first peak about 70 nM near
+      0.5 h, trough about 35 nM near 1.2 h, second smaller peak near 2 to 2.5 h, then flat about 45 nM (readings, uncertain).
+      The numbers used as targets by the validation (maximum at 30 min, reduced at 60 min, back to about maximum at 2 h, then
+      about half of maximum) are the paper''s description of the experiment in Fig 2E, not of this model panel. Simulated
+      as: validation/targets_biomodels.py:50-52: BIOMD0000000140 unchanged, 2360 min (2000 equilibration + 360), Total_NFkBn
+      = NFkB_nuc + IkBbeta_nuc_NFkB_nuc as defined in the file. Result: Not reproduced (re-scored 2026-12-13). Against the
+      text on the experiment: maximum at 30.65 min (paper 30 min, margin 0.5 min) FAIL; reduced after 60 min PASS (qualitative);
+      second peak at 139.5 min (paper "after 2 hours", margin 0.5 h) PASS; late level 0.624 of maximum (paper "about half",
+      margin 0.05) FAIL. Against the measured Fig 2F curve (margin 1.48 nM = 5.23 px): first peak 95.8 against 71.5 nM, trough
+      48.5 against 21.3 nM, 6 h level 59.8 against 30.0 nM, all FAIL. Open point: The file output is larger than the printed
+      model curve throughout: first peak +24 nM, trough +27 nM, 6 h level +30 nM (curve measured at 600 dpi; the earlier eye
+      readings of 70, 35 and 45 nM were too high for the last two). The record''s earlier "dip no lower than about 62 nM"
+      came from the logged values at 60 and 120 min; the model trough is 48.5 nM at 89.7 min. The second peak is 70% of the
+      first, not "about maximum". The BioModels notes in the file say its plots "are not an exact reproduction of the figures
+      in the paper". Checks: 2 pass, 5 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1126_science.1071914_55e35b3f28.reviewed.9fc419624836.pdf#figure=2
+    suggested_check: Report from the existing run the minimum of Total_NFkBn between the first and second peak and the value
+      at 360 min in nM and compare with values digitised from Fig 2F top (about 35 nM and about 45 nM by eye).
+    checks:
+    - figure: Fig 2E/2F (text)
+      check: 'wild type: time of maximum NF-kBn'
+      kind: text
+      paper: 30
+      model: 30.65
+      margin: 0.5
+      difference: 0.65
+      result: FAIL
+    - figure: Fig 2E/2F (text)
+      check: 'wild type: NF-kBn reduced after 60 min'
+      kind: qualitative
+      paper: reduced after 60 min
+      model: 69.6 nM at 60 min, trough 48.5 nM at 89.7 min (maximum 95.8)
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 2E/2F (text)
+      check: 'wild type: time NF-kBn is back up (second peak)'
+      kind: text
+      paper: 2.0
+      model: 2.325
+      margin: 0.5
+      difference: 0.325
+      result: PASS
+    - figure: Fig 2E/2F (text)
+      check: 'wild type: late level as a fraction of the maximum'
+      kind: text
+      paper: 0.5
+      model: 0.6243
+      margin: 0.05
+      difference: 0.124294
+      result: FAIL
+    - figure: Fig 2F top
+      check: 'wild type: height of the first NF-kBn peak (nM)'
+      kind: image_measured
+      paper: 71.53
+      model: 95.84
+      margin: 1.48154
+      difference: 24.3144
+      result: FAIL
+    - figure: Fig 2F top
+      check: 'wild type: lowest NF-kBn between first and second peak (nM)'
+      kind: image_measured
+      paper: 21.3
+      model: 48.46
+      margin: 1.48154
+      difference: 27.1656
+      result: FAIL
+    - figure: Fig 2F top
+      check: 'wild type: NF-kBn at 6 h (nM)'
+      kind: image_measured
+      paper: 29.98
+      model: 59.83
+      margin: 1.48154
+      difference: 29.8561
+      result: FAIL
+  - name: Fig 2F lower panels (total IkB-alpha, -beta, -epsilon)
+    description: 'Same wild-type run as Fig 2F top; total cellular IkB-alpha, IkB-beta and IkB-epsilon versus time 0 to 6
+      h. Image: IkB-alpha falls sharply, overshoots near 1 h and oscillates; IkB-beta falls from about 40 to about 20 nM and
+      recovers slowly toward 40 by 6 h; IkB-epsilon falls from about 40 to under 10 nM and stays low (readings, uncertain;
+      the IkB-alpha axis units are unclear in the image). Simulated as: validation/biomodels_run.py:7-17 runs BIOMD0000000140
+      for 2400 min and prints start/max/end of the Total_ quantities (Total_IkBbeta, Total_IkBeps, Total_IkBalpha, Total_NFkBn),
+      but validation/targets_biomodels.py:50-52 observes only Total_NFkBn. Result: Simulated but not compared with this figure
+      Open point: The IkB isoform time courses of the model figure are produced by the run but never compared with the paper.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/article_pdfs/10.1126_science.1071914_55e35b3f28.reviewed.9fc419624836.pdf#figure=2
+    suggested_check: 'BIOMD0000000140, 2360 min, observables Total_IkBalpha, Total_IkBbeta, Total_IkBeps after t = 2000: check
+      IkB-beta drops to about half and recovers by 6 h, IkB-epsilon drops and stays low, IkB-alpha shows a transient overshoot
+      near 1 h.'
+    checks: []
+  - name: Fig 4A
+    description: 'Model NF-kBn (nM), 0 to 6 h, four curves: wild type persistent (red dashed), wild type 15 min pulse (blue
+      dashed), IkB-alpha-/- persistent (red solid), IkB-alpha-/- 15 min pulse (blue solid). Text: in cells lacking IkB-alpha,
+      NF-kB has a longer nuclear lifetime after a short pulse than in wild type. Image: wild-type pulse back to zero by about
+      1.5 h; alpha-/- pulse decays slowly, still about 20 nM at 6 h; alpha-/- persistent stays about 50 to 70 nM (readings,
+      uncertain). Parameters of the alpha-/- model (with beta and epsilon present) are not stated in the article. Simulated
+      as: Only the wild-type persistent curve exists, as the BIOMD0000000140 run of validation/targets_biomodels.py:50-52
+      (2360 min). No IkB-alpha knockout and no 15 min pulse. Note BIOMD0000000139 is the beta/epsilon knockout, not the alpha
+      knockout of this figure. Result: Simulated but not compared with this figure (wild-type persistent curve only); the
+      other three curves: Not simulated Open point: Three of four curves missing: the 15 min pulse (timing change) and the
+      IkB-alpha-/- genotype (parameter change). Paper ambiguity: the text cites ''Fig. 4A, red lines'' for the short pulse
+      in cells lacking IkB-alpha, while the caption and legend make red = persistent and solid = IkB-alpha-/-, so the pulse
+      curve it describes is the solid blue line. Whether the alpha-/- model uses the wild-type or the sevenfold higher beta/epsilon
+      synthesis values is not stated.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/article_pdfs/10.1126_science.1071914_55e35b3f28.reviewed.9fc419624836.pdf#figure=4
+    suggested_check: 'BIOMD0000000140 with tr2a=0, tr2=0, initial IkBalpha=0 (beta and epsilon at file values; assumption),
+      equilibrate 2000 min, then (a) persistent to 2360 min, (b) two-stage 15 min pulse with free IKK set to 0 at 2015 min.
+      Compare time for Total_NFkBn to fall below 20 nM after the pulse with the wild-type pulse run: paper predicts hours
+      for alpha-/- against about 1 h for wild type.'
+    checks: []
+  status: not_reproduced
+  status_label: Not reproduced
+  result:
+    pass: 2
+    partial: 0
+    fail: 5
+    not_scored: 0
+  details: 'Re-scored under validation/RESCORE_RULES.md; model re-run with 0.05 min output. IkB-alpha-only file: 4 peaks in
+    6 h (paper: four) PASS. Wild type against the printed description of the experiment: maximum at 30.65 min against "30
+    min" (margin 0.5 min) FAIL by 0.15 min; reduced after 60 min (69.6 nM at 60 min, trough 48.5 nM at 89.7 min) PASS, qualitative;
+    second peak at 139.5 min = 2.33 h against "after 2 hours" (margin 0.5 h) PASS, but only 70% of the maximum where the paper
+    says "about maximum" (no printed number, not scored); late level 0.624 of the maximum against "about half" (0.5, margin
+    0.05) FAIL. Wild type against the model curve of Fig 2F top, now measured (PDF page rendered at 600 dpi; tick residuals
+    0.58 px in y, 0.77 px in x; line 10.47 px thick, margin 5.23 px = 1.48 nM): first peak model 95.8 nM, curve 71.5 nM (86
+    px); trough model 48.5 nM, curve 21.3 nM (96 px); at 6 h model 59.8 nM, curve 30.0 nM (105 px): three FAIL. The level
+    before stimulation agrees (5.2 against 5.3 nM), so the axis reading is not the cause; the BioModels notes say the file
+    does not exactly reproduce the figures. Tables and method: validation/rescore/hoffmann2002.txt, hoffmann2002_rescore.py.
+    Rule 9 (2026-12-18) could not be tested: the article prints no parameter value; the values are in its supplement (web
+    table, ref. 14), which is not held, so the printed digits of the estimates are not known. The model curve is also outside
+    the gate of 5% (first peak 95.8 against 71.5 nM). The five failed numeric checks stay FAIL.'
+  engines: Agree within 0.1%
+  scoring: validation/RESCORE_RULES.md
+  checks_file: checks.json
+  not_simulated:
+  - figure: Fig 2D
+    change: 'Combined (three-isoform) model, persistent stimulation, 0 to 6 h, three panels with IkB-alpha transcription constant
+      and the constitutive mRNA synthesis parameters of IkB-beta and IkB-epsilon increased fivefold (top to middle) and then
+      sevenfold (middle to bottom); the bottom panel uses the same values as the single-isoform models of Fig 2C. Image: top
+      = sustained oscillations, middle = damped (one overshoot then about 45 nM), bottom = monotonic rise to about 55 nM (readings,
+      uncertain). Absolute values not stated in the article.'
+  - figure: Fig 3A
+    change: 'Wild-type model, stimulation of the same intensity but durations 5, 15, 30 and 60 min, plus persistent (dotted),
+      NF-kBn (nM) 0 to 4 h. Text: response duration is insensitive to stimulus duration within the first hour. Image: 15,
+      30 and 60 min pulses give a similar first peak (about 60 to 70 nM) ending by about 1.5 h; 5 min pulse gives a much smaller
+      peak (about 15 nM) (readings, uncertain). How the stimulus is switched off in the model (IKK set to zero or decaying)
+      is not stated in the article.'
+  - figure: Fig 3C
+    change: 'Wild-type model: duration of NF-kBn above a 20 nM threshold as a function of stimulus duration (0 to about 100
+      min). Text: for stimulations under 1 hour the response duration is largely invariant; for long stimulations NF-kBn lasts
+      as long as the stimulus. Image: plateau about 50 min for stimulus up to about 60 min, then rising roughly linearly to
+      about 120 min at 100 min (readings, uncertain).'
+figures:
+- name: validation
+  kind: validation-page
+  file: figures/validation.png
+  caption: 'BIOMD0000000140 (Hoffmann 2002, wild type): model against the paper, and every scored check. Not reproduced. Drawn
+    by validation/figures.py.'

@@ -1,0 +1,480 @@
+slug: smith-2013-influenza-pneumococcal-coinfection
+title: Influenza and pneumococcus coinfection model
+source:
+  authors: Smith, Adler, Ribeiro, Gutenkunst, McAuley, McCullers, Perelson
+  year: 2013
+  title: Kinetics of Coinfection with Influenza A Virus and Streptococcus pneumoniae
+  journal: PLoS Pathogens
+  doi: 10.1371/journal.ppat.1003238
+  volume: 9(3)
+  pages: e1003238
+  pubmed: '23555251'
+model:
+  file: model.ant
+  format: antimony
+  species:
+  - T
+  - I1
+  - I2
+  - V
+  - P
+  state_meaning:
+    T: Susceptible epithelial (target) cells
+    I1: Newly infected cells in the eclipse phase (not yet producing virions)
+    I2: Productively infected cells
+    V: Free infectious influenza A virus in lung homogenate
+    P: Streptococcus pneumoniae (free pneumococci) in lung homogenate
+  provenance: 'Written from the paper by way of extraction.yaml. No deposited model file was used. Validation record: Written
+    in this project from the paper; written from the printed equations and values. Source: Written from Eqs 6-10, Tables 1
+    and 2. validation/constructed.py.'
+  origin: CONSTRUCTED
+  conversion: FROM_EQUATIONS
+  source: Written from Eqs 6-10, Tables 1 and 2. validation/constructed.py
+  taken_from: inflect-models-db, smith-2013-influenza-pneumococcal-coinfection/model.ant
+  sha256: 4cd93be5d63e8d0673a83268268c81393a12078cfa41cdd2fef5b6d00152a80c
+  licence:
+    basis: written in this project from the paper's equations and values
+    stated: this project's LICENSE
+validation:
+  description: 'INFLECT validation: Partly reproduced. Partly reproduced: the peak times and curve values that can be measured
+    agree; two model values miss by amounts that the rounding of the printed estimates explains; many figure values cannot
+    be measured and four printed mouse-data numbers are not scored. Re-scored 2026-12-13, rule 8 applied 2026-12-16, rule
+    9 applied 2026-12-18: 10 pass / 2 partial / 0 fail / 13 not scored of 25 checks (4 qualitative passes; printed numbers
+    3 pass / 1 partial / 7 not scored; measured in the figures 3 pass / 1 partial; 6 eye readings not measurable)'
+  time:
+    start: 0
+    end: 60
+    n_points: 6001
+    units: days
+  scenarios:
+  - name: pr8-1000-cfu
+    description: PR8 at day 0, bacteria (P0 = 100 CFU/ml) at day 7 (Fig. 4).
+    initials:
+      V: 2.0
+      P0: 100.0
+    expect:
+      P:
+        target: 230000000.0
+        tol: 12000000.0
+      V:
+        target: 0.0
+        tol: 0.01
+    timed:
+    - id: primary-viral-peak-time-pr8
+      species: V
+      measure: time_of_max
+      target: 3.0
+      tol: 0.25
+    - id: primary-viral-peak-titer-pr8
+      species: V
+      measure: max
+      target: 6.8
+      tol: 0.2
+      log10: true
+    - id: viral-rebound-peak-time-pr8
+      species: V
+      measure: time_of_max
+      target: 7.9583
+      tol: 0.0833
+      after: 7.0
+    - id: coinfection-viral-titer-day8-pr8
+      species: V
+      measure: value_at
+      target: 6.19
+      tol: 0.25
+      at: 8
+      log10: true
+    - id: bacterial-plateau-titer
+      species: P
+      measure: value_at
+      target: 8.3
+      tol: 0.15
+      at: 11
+      log10: true
+    - id: target-cells-depleted-by-day7
+      species: T
+      measure: value_at
+      target: 0.0
+      tol: 100000.0
+      at: 7
+    basis: inflect-models-db card
+  - name: pr8-100-cfu
+    description: PR8 at day 0, bacteria (P0 = 10 CFU/ml) at day 7 (Fig. 5).
+    initials:
+      V: 2.0
+      P0: 10.0
+    expect:
+      P:
+        target: 230000000.0
+        tol: 12000000.0
+      V:
+        target: 0.0
+        tol: 0.01
+    timed:
+    - id: bacteria-reach-carrying-capacity-100cfu
+      species: P
+      measure: time_rises_to
+      target: 8.3333
+      tol: 0.125
+      level: 230000000.0
+    basis: inflect-models-db card
+  - name: Fig 4 (A virus, B bacteria)
+    description: 'Fit of Eqs 6-10 to PR8 + 1000 CFU D39 given 7 days after virus. Baseline set: Table 1 PR8 column (beta 2.8e-6,
+      k 4.0, delta 0.89, p 25.1, c 28.4, T0 1e7, I1(0)=I2(0)=0, V0 2.0; r 27.0, KP 2.3e8, gamma_MA 1.35e-4, n 5.0, MA* 1e6)
+      and Table 2 PR8 column (psi 1.2e-8, phi 0.87, KPV 1.8e3, mu 5.2e-10, a 1.2e-3, z 0.50). Bacterial initial value for
+      the 1000 CFU inoculum is P0 = 10^2 CFU/ml at day 7 (Results and Methods: P0 is one log below the inoculum). Time axis
+      0-11 days (A), 7-11 days (B). Simulated as: validation/constructed.py:54 (PR8 tuple = Table 1 and 2 PR8 values), :55-64
+      (P set to 100 at t = 7, run 0-11 d), :65 first case (''PR8'', 100.). Also validation/models_db_check.py:44 (run `a`,
+      default entry, 11 d) and validation/figure_data.py:78 (''PR8 + 1000 CFU''). Result: Partly reproduced. Pass: second
+      peak 23.11 h after bacteria (printed 23 h); bacterial plateau 8.362 against 8.362 measured on the dashed curve of Fig
+      4B (0.03 px, margin 4.5 px); target cells gone by day 7. Not scored (rule 8, printed mouse data): first viral peak at
+      71.9 h (72 h), titer at day 8 6.175 against 6.19 (margin 0.005), viral rebound 7.73-fold against 3, virus-only titer
+      at day 9 4.52 against 4.24. Not scored: heights of the first and second viral peaks (6.73 and 6.18; the tops of the
+      printed curve lie under the data markers at days 3 and 8), ''plateau by day 8'', and the phagocytosis shutdown time
+      (9.26 h against ''within 10 hours''; the definition is the validator''s own). Open point: No set-up difference found:
+      parameters, P0 = 100 CFU/ml, challenge day 7 and 11-day span all match the paper. The two misses compare model output
+      with measurements, not with this figure: ''factor of 3'' and 4.24 log10 are mouse data from Fig 1 (Results, ''Viral
+      titer rebound''). In the Fig 4A image the model curve itself is about 5.2 log10 just before day 7 and about 6.2 at the
+      rebound peak, i.e. roughly 10-fold (my reading of the image, approximate), which agrees with the script''s 5.29 -> 6.18.
+      The script''s ratio is peak/V(6.999 d); how the paper computed its measured factor of 3 is not stated. constructed.py:69
+      (''1000 CFU with almost no virus yet'', bacteria added at t = 0.0001 with V0 = 2 present) is not a paper scenario; the
+      paper''s bacteria-only statement is experimental (Fig 1B,D). Checks: 1 pass, 0 fail, 3 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.1371_journal.ppat.1003238_155069226b/PMC3605146.1/0000_xml.xml#figure=4
+    suggested_check: 'Replace the rebound-magnitude target by a reading of the Fig 4A model curve: with the baseline set and
+      P0 = 100 CFU/ml at day 7, log10 V at day 7 (figure about 5.2) and at the second peak (figure about 6.2 near day 8);
+      keep the 3-fold and 4.24 values labelled as data.'
+    checks:
+    - figure: Fig 4A (PR8, 1000 CFU)
+      check: 'PR8: height of the first viral peak (log10)'
+      kind: image_by_eye
+      paper: 6.8
+      model: 6.72798
+      margin: null
+      difference: -0.0720173
+      result: NOT_SCORED
+    - figure: Fig 4A (PR8, 1000 CFU)
+      check: 'PR8 + 1000 CFU: height of the second viral peak (log10)'
+      kind: image_by_eye
+      paper: 6.2
+      model: 6.17955
+      margin: null
+      difference: -0.020447
+      result: NOT_SCORED
+    - figure: Fig 4B
+      check: 'PR8 + 1000 CFU: bacterial plateau (log10 P at day 11)'
+      kind: image_measured
+      paper: 8.36167
+      model: 8.36212
+      margin: 0.070299
+      difference: 0.000450263
+      result: PASS
+    - figure: Fig 4B
+      check: 'PR8 + 1000 CFU: bacteria at the plateau by day 8'
+      kind: image_by_eye
+      paper: plateau reached by day 8
+      model: log10 P 8.366 at day 8, 8.362 at day 11
+      margin: null
+      difference: null
+      result: NOT_SCORED
+  - name: Fig 5 (A virus, B bacteria)
+    description: 'Simulation (not a fit) with the Fig 4 parameters (Tables 1-2, PR8 columns) and only the bacterial initial
+      condition changed: P0 = 10^1 CFU/ml at day 7, corresponding to an inoculum of 100 CFU. Text: viral rebound delayed;
+      bacteria grow slowly then rapidly from 17 h after challenge; reach carrying capacity KP = 2.3e8 CFU/ml by 32 h. In the
+      image panel B starts at log10 P = 1 at day 7. Simulated as: validation/constructed.py:65 second case (''PR8'', 10.);
+      validation/models_db_check.py:44 (`low`, P0=10.) and :46-48 (rapid-growth onset = time net growth reaches r/2; capacity
+      = 95% of KP); validation/figure_data.py:78 (''PR8 + 100 CFU''). Result: Partly reproduced. Second viral peak 6.065 against
+      5.997 measured on the dashed curve (4.6 px, margin 4.5 px = one stroke): partial under rule 9, because the top of the
+      printed curve falls in a gap between dashes; its time (30.2 h, day 8.258) cannot be measured, as the top of the printed
+      curve falls in a gap between dashes. Bacteria reach K_P = 2.3e8 at 30.7 h against the printed ''by 32 hours'' (margin
+      0.5 h, two-sided): partial under rule 9; as an upper bound the statement holds. Rule 9 (2026-12-18): the printed rounding
+      of the paper''s parameters moves the model value by more than the scoring margin for both: the estimates inside their
+      printed digits move it from 6.065 to 5.945; z, printed as 0.50, alone moves it by 0.040; with the 14 estimates of Tables
+      1 and 2 inside their printed digits the time moves from 30.7 to 33.1 h; phi, printed as 0.87, alone moves it by 1.6
+      h. Not scored: rapid-growth onset 16.4 h against 17 h and the 90% / 95% capacity times (28.7 / 29.3 h), whose definitions
+      are the validator''s own. Open point: Set-up matches (P0 = 10 CFU/ml, PR8 set). The definitions of ''rapid growth''
+      (net growth = r/2) and ''capacity'' (90% or 95% of KP) are the validator''s own; the paper gives no definition, so these
+      are not scored. The card''s definition (P first reaches KP itself, possible because the virus raises the capacity slightly)
+      is the one scored. Checks: 0 pass, 1 partial, 0 fail, 1 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.1371_journal.ppat.1003238_155069226b/PMC3605146.1/0000_xml.xml#figure=5
+    checks:
+    - figure: Fig 5A (PR8, 100 CFU)
+      check: 'PR8 + 100 CFU: height of the second viral peak (log10)'
+      kind: image_measured
+      paper: 5.99661
+      model: 6.06464
+      margin: 0.0660853
+      difference: 0.0680333
+      result: PARTIAL
+      note: 'Rule 9: The printed rounding of the paper''s parameters moves the model value by more than the scoring margin.
+        Estimates inside their printed digits move it from 6.0646 to 5.9446 log10 (paper 5.9966, margin 0.0661); the largest
+        effect of one value is 0.0397 log10 (z). The margin is unchanged and this is not a pass.'
+    - figure: Fig 5A (PR8, 100 CFU)
+      check: 'PR8 + 100 CFU: time of the second viral peak'
+      kind: image_by_eye
+      paper: near day 8.3 (by eye)
+      model: 8.258
+      margin: null
+      difference: null
+      result: NOT_SCORED
+  - name: Fig 6 (A virus, B bacteria)
+    description: 'Fit to PR8-PB1-F2(1918) + 1000 CFU D39 at day 7. Changed from the PR8 baseline: Table 1 PB1-F2 column (beta
+      0.91e-6, delta 1.5, p 72.8, c 9.2, V0 0.26; k 4.0 and T0 1e7 unchanged) and Table 2 PB1-F2 column (psi 8.9e-9, phi 0.85,
+      KPV 1.8e3, mu 8.9e-10, a 1.7e-1, z 0.30). P0 = 10^2 CFU/ml (Text S1 captions S11-S16 state P0 = 10^2 for this case;
+      panel B starts at 2). Text: second viral peak slightly lower and at 30 h after challenge (23 h for PR8); phagocytosis
+      lasts about 6 h longer. Simulated as: validation/constructed.py:54 (PR8-PB1-F2(1918) tuple) and :65 third case (P0 =
+      100.); validation/models_db_check.py:43-44 (`pb`, alternative_parameters of the extraction plus V = 0.26); validation/figure_data.py:77-78.
+      Result: Reproduced where it can be measured: first peak 7.601 at day 2.562 against 7.604 at day 2.561 measured on the
+      solid curve (0.2 px and 0.06 px, margin 2.2 px = half the stroke); second peak 30.14 h after bacteria against the printed
+      30 h (margin 0.5 h). Not scored: height of the second peak (5.76; the top of the printed curve is behind the day-8 marker
+      and a dash gap, the first clear dash is at 5.78 and falling) and ''plateau by about day 8.2'' (read by eye). Open point:
+      Set-up matches. The ''6 hours longer phagocytosis'' statement was not compared for this strain (the shutdown target
+      is PR8 only). Checks: 2 pass, 0 fail, 2 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.1371_journal.ppat.1003238_155069226b/PMC3605146.1/0000_xml.xml#figure=6
+    suggested_check: 'With the PB1-F2 set and P0 = 100 CFU/ml, compute the same phagocytosis-shutdown time used for PR8 (9.26
+      h) and check it is about 6 h later (paper: ''an additional 6 hours'').'
+    checks:
+    - figure: Fig 6A (PR8-PB1-F2(1918), 1000 CFU)
+      check: 'PB1-F2: height of the first viral peak (log10)'
+      kind: image_measured
+      paper: 7.60432
+      model: 7.60096
+      margin: 0.0333073
+      difference: -0.00335904
+      result: PASS
+    - figure: Fig 6A (PR8-PB1-F2(1918), 1000 CFU)
+      check: 'PB1-F2: time of the first viral peak (days)'
+      kind: image_measured
+      paper: 2.56117
+      model: 2.562
+      margin: 0.0314408
+      difference: 0.000830391
+      result: PASS
+    - figure: Fig 6A (PR8-PB1-F2(1918), 1000 CFU)
+      check: 'PB1-F2 + 1000 CFU: height of the second viral peak (log10)'
+      kind: image_by_eye
+      paper: 5.8
+      model: 5.76056
+      margin: null
+      difference: -0.0394431
+      result: NOT_SCORED
+    - figure: Fig 6B
+      check: 'PB1-F2 + 1000 CFU: bacteria at the plateau by about day 8.2'
+      kind: image_by_eye
+      paper: about day 8.2 (by eye)
+      model: 90% of K_P at day 8.17
+      margin: null
+      difference: null
+      result: NOT_SCORED
+  - name: 'Text S1 Figs S5-S10 (PR8) and S11-S16 (PR8-PB1-F2(1918)): one-parameter perturbations'
+    description: 'Eqs 6-10 simulated with each of the six coinfection parameters (mu, z, a, psi, phi, KPV) varied between
+      -50% and +50% of its Table 2 value, others fixed; P0 = 10^2 CFU/ml; time axis 7-11 days. Captions give the centre values
+      (PR8: mu 5.2e-10, z 0.50, psi 1.2e-8, phi 0.87; PB1-F2: mu 8.9e-10, z 0.30, psi 8.9e-9, phi 0.85, KPV 1.8e3). Main text:
+      mu and psi have no visible effect and can be set to 0; small perturbations in phi are enough to give low bacterial titers
+      (cites S9, S15). Simulated as: validation/constructed.py:68: PR8, P0 = 100, phi = 0.87, 0.80, 0.70 only; bacteria at
+      day 11 printed. No run for mu, z, a, psi, KPV, none for PB1-F2, none at +50%. Result: Simulated but not compared with
+      this figure: log lines 27-29, bacteria at day 11 = 2.3e8 (phi 0.87), 5.0e-13 (phi 0.80), -1.35e-25 (phi 0.70); results.json
+      states ''Lowering phi from 0.87 to 0.80 clears the bacteria''. Open point: The paper''s range for phi is 0.435 to 1.305
+      (+/-50% of 0.87), the script used 0.80 and 0.70. The paper''s sentence about low titers sits in the 100 CFU section
+      (P0 = 10 CFU/ml) but cites S9/S15, which are drawn at P0 = 10^2; the script used P0 = 100. The ''mu = 0 and psi = 0
+      changes nothing'' statement (Figs S3-S4, Table S1) was not tested. A small negative P at day 11 (-1.35e-25) is solver
+      noise. Checks: 1 pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.1371_journal.ppat.1003238_155069226b/PMC3605146.1/0000_xml.xml#figure=S5-S16 (figures are in
+      Text S1; not listed in the scenario sheet)
+    suggested_check: 'PR8 set, P0 = 100 at day 7, 7-11 d: (1) mu = 0 and psi = 0 together, expect V and P indistinguishable
+      from baseline; (2) phi = 0.435 and 1.305, compare the bacterial curves with Fig S9b; repeat phi 0.80 at P0 = 10.'
+    checks:
+    - figure: p. 4 text, Figs S9, S15
+      check: less macrophage inhibition (smaller phi) gives a mild infection
+      kind: qualitative
+      paper: small changes in phi give low bacterial titers
+      model: 'bacteria at day 11: phi 0.87: 2.3e+08, phi 0.8: 5e-13, phi 0.7: -1.4e-25'
+      margin: null
+      difference: null
+      result: PASS
+  - name: Text, tables and other figures
+    description: Checks of the record that belong to none of the figures above. 6 pass, 1 partial, 0 fail, 7 not scored.
+    initials: {}
+    expect: {}
+    checks:
+    - figure: p. 2 text "viral titers peaking at 72 hours post inoculation"
+      check: 'PR8: time of the first viral peak (hours)'
+      kind: text
+      paper: 72.0
+      model: 71.904
+      margin: 0.5
+      difference: -0.096
+      result: NOT_SCORED
+    - figure: p. 5 text "23 hours during infection with PR8"
+      check: 'PR8 + 1000 CFU: time of the second viral peak (hours after bacteria)'
+      kind: text
+      paper: 23.0
+      model: 23.112
+      margin: 0.5
+      difference: 0.112
+      result: PASS
+    - figure: p. 2 text "6.19 log10 TCID50/ml ... at 8 days p.i."
+      check: 'PR8 + 1000 CFU: viral titer at day 8 (log10)'
+      kind: text
+      paper: 6.19
+      model: 6.17476
+      margin: 0.005
+      difference: -0.0152393
+      result: NOT_SCORED
+    - figure: p. 2 text "viral titers increase by a factor of 3"
+      check: 'PR8 + 1000 CFU: size of the viral rebound (peak / value just before the bacteria)'
+      kind: text
+      paper: 3.0
+      model: 7.73018
+      margin: 0.5
+      difference: 4.73018
+      result: NOT_SCORED
+    - figure: p. 2 text "4.24 log10 TCID50/ml"
+      check: 'PR8 without bacteria: viral titer at day 9 (log10)'
+      kind: text
+      paper: 4.24
+      model: 4.51793
+      margin: 0.005
+      difference: 0.277933
+      result: NOT_SCORED
+    - figure: p. 10 text "the target cell population is near zero"
+      check: target cells depleted by day 7
+      kind: qualitative
+      paper: near zero
+      model: T(7 d)/T(0) = 1.6e-12
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Table 1, K_P = 2.3e8 CFU/ml
+      check: 'long-run bacterial level, 1000 CFU and 100 CFU (card: P at day 60)'
+      kind: text
+      paper: 230000000.0
+      model: 230000000.0
+      margin: 5000000.0
+      difference: -0.543478
+      result: PASS
+    - figure: 'card expectation; paper: viral titers decline'
+      check: 'virus dies out after the coinfection (card: V at day 60)'
+      kind: qualitative
+      paper: V -> 0
+      model: 'V at day 60: 1.3e-12 (1000 CFU), 6.6e-12 (100 CFU)'
+      margin: null
+      difference: null
+      result: PASS
+    - figure: p. 4 text "quickly diminishes (within 10 hours post-bacterial challenge)"
+      check: 'PR8 + 1000 CFU: time at which phagocytosis stops limiting the bacteria'
+      kind: text
+      paper: 10.0
+      model: 9.264
+      margin: null
+      difference: -0.736
+      result: NOT_SCORED
+    - figure: p. 4 text "increase rapidly 17 hours post-bacterial challenge"
+      check: 'PR8 + 100 CFU: start of rapid bacterial growth'
+      kind: text
+      paper: 17.0
+      model: 16.392
+      margin: null
+      difference: -0.608
+      result: NOT_SCORED
+    - figure: p. 4 text "reach a maximum carrying capacity (KP = 2.3e8 CFU/ml) by 32 hours"
+      check: 'PR8 + 100 CFU: time at which bacteria reach K_P = 2.3e8 (card: P rises to 2.3e8)'
+      kind: text
+      paper: 32.0
+      model: 30.696
+      margin: 0.5
+      difference: -1.304
+      result: PARTIAL
+      note: 'Rule 9: The printed rounding of the paper''s parameters moves the model value by more than the scoring margin.
+        Estimates inside their printed digits move it from 30.693 to 33.135 h and give 31.835 h at 0.5 of the way (paper 32,
+        margin 0.5); the largest effect of one value is 1.56 h (phi). The margin is unchanged and this is not a pass.'
+    - figure: same text
+      check: 'PR8 + 100 CFU: time to 90% / 95% of K_P'
+      kind: text
+      paper: 32.0
+      model: 28.7 h (90%, constructed.py) / 29.3 h (95%, models_db_check.py)
+      margin: null
+      difference: null
+      result: NOT_SCORED
+    - figure: p. 5 text "occurs 30 hours post-bacterial challenge"
+      check: 'PB1-F2 + 1000 CFU: time of the second viral peak (hours after bacteria)'
+      kind: text
+      paper: 30.0
+      model: 30.144
+      margin: 0.5
+      difference: 0.144
+      result: PASS
+    - figure: p. 3 text "already undetectable 4 hours p.i." (mouse data, bacteria alone)
+      check: 1000 CFU with almost no virus present are cleared within 4 h
+      kind: qualitative
+      paper: undetectable by 4 h
+      model: 'lowest P in the first 4 h: 1.7e-06 CFU/ml'
+      margin: null
+      difference: null
+      result: PASS
+  steady_state:
+    rel_change_below: 0.001
+  db_description: 1000 CFU pneumococcus given 7 days after PR8 influenza grows to the tissue carrying capacity; the virus
+    then dies out.
+  status: partly_reproduced
+  status_label: Partly reproduced
+  result:
+    pass: 10
+    partial: 2
+    fail: 0
+    not_scored: 13
+  details: 'Printed numbers, margin half a unit of the last digit. Pass: second viral peak 23.11 h after bacteria for PR8
+    (23 h) and 30.14 h for PR8-PB1-F2(1918) (30 h); long-run bacteria 2.3e8 (K_P). Partial (rule 9, 2026-12-18): with 100
+    CFU the bacteria reach K_P at 30.7 h (printed ''by 32 hours'', margin 0.5 h, scored two-sided; read as an upper bound
+    it holds). The printed rounding of the paper''s parameters moves the model value by more than the scoring margin: with
+    the 14 estimates of Tables 1 and 2 inside their printed digits the time moves from 30.7 to 33.1 h; phi, printed as 0.87,
+    alone moves it by 1.6 h. Not scored, Rule 8 (2026-12-16): the paper value is mouse data, the model value is one fitted
+    curve: first viral peak at 71.9 h (72 h; was a pass), titer at day 8 6.175 (6.19), viral rebound 7.7-fold (3-fold), virus-only
+    titer at day 9 4.52 (4.24) (were fails). Measured in pixels in the figure images of the PDF (margin half a stroke for
+    solid, one stroke for dashed lines). Pass: bacterial plateau 8.362 against 8.362 (Fig 4B); first PB1-F2 peak 7.601 at
+    day 2.562 against 7.604 at day 2.561 (Fig 6A). Partial (rule 9, 2026-12-18): second viral peak with 100 CFU 6.065 against
+    5.997 (Fig 5A), 4.6 px against a margin of 4.5 px; the top of the printed curve falls in a gap between dashes. The printed
+    rounding of the paper''s parameters moves the model value by more than the scoring margin: the estimates inside their
+    printed digits move it from 6.065 to 5.945; z, printed as 0.50, alone moves it by 0.040. Varied: the best-fit estimates
+    of Tables 1 and 2; k, n and the cell numbers were taken as set. The margins are unchanged and neither is a pass. Not scored:
+    the peak heights in Fig 4A (first and second) and Fig 6A (second), which lie under data markers; the time of the second
+    peak in Fig 5A; ''plateau by day 8 / 8.2''; and three times whose definition is the validator''s own (phagocytosis shutdown
+    9.3 h against ''within 10 hours'', rapid growth 16.4 h against 17 h, 90% or 95% of capacity). Qualitative: lowering phi
+    from 0.87 to 0.80 clears the bacteria; target cells are gone by day 7; the virus dies out. The Bayesian ensemble was not
+    repeated. inflect-models-db entry smith-2013-influenza-pneumococcal-coinfection (local): validate, grade and simulator
+    contract pass; 10 of its 12 targets were within the old margins. Table: validation/rescore/smith2013.txt. Rule 9 was tested
+    because the model curve is within 5% of the paper''s (largest distance 4.1%), and the rounding of one value alone moves
+    the result by 4.9% of the paper''s value at most, inside the limit of 5%.'
+  engines: 3 runs, all within 0.1%; SciPy within 0.0075%
+  scoring: validation/RESCORE_RULES.md
+  checks_file: checks.json
+  not_simulated:
+  - figure: Fig 6 text variant (not shown in the paper)
+    change: 'PR8 coinfection parameters (Table 2 PR8 column: psi 1.2e-8, phi 0.87, KPV 1.8e3, mu 5.2e-10, a 1.2e-3, z 0.50)
+      combined with the PB1-F2 viral parameters (Table 1 PB1-F2 column), 1000 CFU (P0 = 10^2 CFU/ml): ''also provides a good
+      description ... without further parameter adjustment (not shown)''.'
+  - figure: Text S1 Figs S1-S4 (Bayesian ensembles) and S17-S19 (logarithmic sensitivity solutions)
+    change: 'S1-S2: parameter ensembles for the full model, PR8 and PB1-F2, 1000 CFU. S3-S4: the same with mu = 0 and psi
+      = 0 (Table S1: PR8 phi 0.87, KPV 1.8e3, a 1.2e-3; PB1-F2 phi 0.85, KPV 1.8e3, a 1.8e-1; z values not recovered from
+      the text extract). S17: sensitivities at P0 = 10^2 CFU/ml, PR8; S18: P0 = 10^1 CFU/ml, PR8; S19: PB1-F2, P0 = 10^2.'
+figures:
+- name: outcomes
+  kind: outcome-scenarios
+  file: figures/outcomes.png
+  caption: Card scenarios.
+- name: validation
+  kind: validation-page
+  file: figures/validation.png
+  caption: 'Smith 2013 influenza-pneumococcus coinfection model: model against the paper, and every scored check. Partly reproduced.
+    Drawn by validation/figures.py.'

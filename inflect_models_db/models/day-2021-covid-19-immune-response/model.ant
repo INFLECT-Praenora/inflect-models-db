@@ -1,0 +1,51 @@
+// Created by libAntimony v3.3.0
+model *day()
+
+  // Assignment Rules:
+  R := (kid*D + kii*I + J_on*J)/(1 + (xiainv*A)^2);
+  A0 := sa0/(mua0 + kai*I);
+
+  // Rate Rules:
+  D' = kdv*V^6/(xdv^6 + V^6) + kdi*I^6/(xdi^6 + I^6) - mud*D;
+  I' = sir*R/(muir + R) - mui*I;
+  J' = -kadj*J;
+  A' = (kai*A0*I*(xai^2/(xai^2 + I^2)) + kag*V*(A^2/(xag^2 + A^2)) - mua*A) + Ae;
+  V' = kvg*V*(1 - kvs*V)/(1 + (xvainv*A)^2) - kva*V*A;
+
+  // Variable initializations:
+  kid = 0.35;
+  D = 0;
+  kii = 0.1;
+  I = 0;
+  J_on = 0;
+  J = 1;
+  xiainv = 0.1;
+  A = 0;
+  kdv = 0.2;
+  V = 8;
+  xdv = 1;
+  kdi = 0.3;
+  xdi = 1;
+  mud = 0.1;
+  sir = 0.4;
+  muir = 0.1;
+  mui = 1;
+  kadj = 3;
+  kai = 3;
+  xai = 1;
+  kag = 0.001;
+  xag = 1;
+  mua = 0.05;
+  Ae = 0;
+  sa0 = 1;
+  mua0 = 1;
+  kvg = 0.5;
+  kvs = 0.0025;
+  xvainv = 0;
+  kva = 0.2;
+
+  // Other declarations:
+  var R, D, I, J, A, V, A0;
+  const kid, kii, J_on, xiainv, kdv, xdv, kdi, xdi, mud, sir, muir, mui, kadj;
+  const kai, xai, kag, xag, mua, Ae, sa0, mua0, kvg, kvs, xvainv, kva;
+end
