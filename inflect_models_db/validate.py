@@ -15,6 +15,7 @@ eyeball the reproduction next to the paper's figure.
 from __future__ import annotations
 
 import dataclasses
+import math
 from pathlib import Path
 
 from inflect_models_db.run import Trajectory, build_core, run_model, run_scenario
@@ -79,13 +80,31 @@ class ConvergenceResult:
     scenario: str
     max_rel_change: float
     threshold: float
+    mode: str = "fixed_point"
+    finite: bool = True
 
     @property
     def ok(self) -> bool:
+        # A non-finite trajectory (NaN/Inf) is never acceptable, whatever the mode.
+        if not self.finite:
+            return False
+        # Oscillatory models never settle to a fixed point, so a convergence gate
+        # does not apply; a finite, bounded trajectory is all that is required
+        # (fidelity is still checked by the endpoint targets and the oracle).
+        if self.mode == "periodic":
+            return True
         return self.max_rel_change <= self.threshold
 
     def __str__(self) -> str:
         mark = "PASS" if self.ok else "FAIL"
+        if not self.finite:
+            return f"[{mark}] {self.scenario}: non-finite trajectory (NaN/Inf)"
+        if self.mode == "periodic":
+            return (
+                f"[{mark}] {self.scenario}: periodic "
+                f"(oscillatory — fixed-point convergence not required; "
+                f"max rel. change over final window = {self.max_rel_change:.2e})"
+            )
         return (
             f"[{mark}] {self.scenario}: converged "
             f"(max rel. change over final window = {self.max_rel_change:.2e} "
@@ -206,21 +225,38 @@ def check_convergence(card, name: str, core=None) -> ConvergenceResult:
     """Confirm the scenario reached steady state: the largest relative change
     of any species across the final 10% of the trajectory is below the card's
     ``steady_state.rel_change_below`` (default 1e-3). Guards against reading a
-    target mid-transient (e.g. too short a time span)."""
+    target mid-transient (e.g. too short a time span).
+
+    Models whose card declares ``steady_state.mode: periodic`` are oscillatory
+    (e.g. circadian/HPA): they never reach a fixed point, so the convergence
+    gate does not apply — the trajectory need only be finite and bounded. Their
+    fidelity is still enforced by the endpoint targets and the independent
+    oracle."""
     ss = card.steady_state or {}
     thr = float(ss.get("rel_change_below", 1e-3))
+    mode = str(ss.get("mode", "fixed_point"))
     traj = run_scenario(card, name, core=core)
     n = len(traj.times)
     window = max(2, n // 10)
     watched = card.species or list(traj.species)
     worst = 0.0
+    finite = True
     for sp in watched:
         series = traj.series(sp)
+        if not all(math.isfinite(v) for v in series):
+            finite = False
+            continue
         tail = series[-window:]
         scale = max(abs(v) for v in series) or 1.0
         rel = (max(tail) - min(tail)) / scale
         worst = max(worst, rel)
-    return ConvergenceResult(scenario=name, max_rel_change=worst, threshold=thr)
+    return ConvergenceResult(
+        scenario=name,
+        max_rel_change=worst,
+        threshold=thr,
+        mode=mode,
+        finite=finite,
+    )
 
 
 def check_oracle(card, name: str, core=None) -> OracleResult | None:
