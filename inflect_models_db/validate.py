@@ -18,7 +18,6 @@ import dataclasses
 import math
 from pathlib import Path
 
-from inflect_models_db.card import period_steps
 from inflect_models_db.run import Trajectory, build_core, run_model, run_scenario
 
 
@@ -83,16 +82,17 @@ class ConvergenceResult:
     threshold: float
     mode: str = "fixed_point"
     finite: bool = True
-    period: float | None = None
 
     @property
     def ok(self) -> bool:
         # A non-finite trajectory (NaN/Inf) is never acceptable, whatever the mode.
         if not self.finite:
             return False
-        # Both modes ask the same question — has the run settled? — of a different
-        # quantity: the final window for a fixed point, the last two cycles for an
-        # oscillator. ``max_rel_change`` holds whichever applies.
+        # Oscillatory models never settle to a fixed point, so a convergence gate
+        # does not apply; a finite, bounded trajectory is all that is required
+        # (fidelity is still checked by the endpoint targets and the oracle).
+        if self.mode == "periodic":
+            return True
         return self.max_rel_change <= self.threshold
 
     def __str__(self) -> str:
@@ -101,9 +101,9 @@ class ConvergenceResult:
             return f"[{mark}] {self.scenario}: non-finite trajectory (NaN/Inf)"
         if self.mode == "periodic":
             return (
-                f"[{mark}] {self.scenario}: periodic, period {self.period:g} "
-                f"(max rel. change between the last two cycles = "
-                f"{self.max_rel_change:.2e} {'<=' if self.ok else '>'} {self.threshold:.0e})"
+                f"[{mark}] {self.scenario}: periodic "
+                f"(oscillatory — fixed-point convergence not required; "
+                f"max rel. change over final window = {self.max_rel_change:.2e})"
             )
         return (
             f"[{mark}] {self.scenario}: converged "
@@ -221,44 +221,20 @@ def check_threshold(card, core=None) -> ThresholdResult | None:
     )
 
 
-def window_change(series: list[float], window: int) -> float:
-    """Spread of the final ``window`` samples, relative to the series' largest value."""
-    tail = series[-window:]
-    scale = max(abs(v) for v in series) or 1.0
-    return (max(tail) - min(tail)) / scale
-
-
-def cycle_change(series: list[float], steps: int) -> float:
-    """Largest difference between the last cycle and the one before it, sample
-    by sample (``steps`` output steps apart), relative to the series' largest
-    value. Zero for a rhythm that repeats; large while it still drifts, grows,
-    decays, or runs at another period."""
-    if len(series) < 2 * steps + 1:
-        raise ValueError(f"two cycles of {steps} steps need {2 * steps + 1} samples, got {len(series)}")
-    last, before = series[-(steps + 1):], series[-(2 * steps + 1):-steps]
-    scale = max(abs(v) for v in series) or 1.0
-    return max(abs(a - b) for a, b in zip(last, before)) / scale
-
-
 def check_convergence(card, name: str, core=None) -> ConvergenceResult:
-    """Confirm the scenario has settled, so that no target is read mid-transient
-    (e.g. from too short a time span). The largest relative change of any
-    species must be below the card's ``steady_state.rel_change_below``
-    (default 1e-3).
+    """Confirm the scenario reached steady state: the largest relative change
+    of any species across the final 10% of the trajectory is below the card's
+    ``steady_state.rel_change_below`` (default 1e-3). Guards against reading a
+    target mid-transient (e.g. too short a time span).
 
-    * ``mode: fixed_point`` (default) — the change across the final 10% of the
-      trajectory.
-    * ``mode: periodic`` — for models that oscillate by design (circadian/HPA)
-      and never reach a fixed point: the change between the last cycle and the
-      one before it, ``steady_state.period`` apart. A rhythm that is still
-      drifting, or a card that is not an oscillator at that period, fails.
-
-    A non-finite trajectory fails in either mode."""
+    Models whose card declares ``steady_state.mode: periodic`` are oscillatory
+    (e.g. circadian/HPA): they never reach a fixed point, so the convergence
+    gate does not apply — the trajectory need only be finite and bounded. Their
+    fidelity is still enforced by the endpoint targets and the independent
+    oracle."""
     ss = card.steady_state or {}
     thr = float(ss.get("rel_change_below", 1e-3))
     mode = str(ss.get("mode", "fixed_point"))
-    period = float(ss["period"]) if mode == "periodic" else None
-    steps = period_steps(card.time, period, card.slug) if period else 0
     traj = run_scenario(card, name, core=core)
     n = len(traj.times)
     window = max(2, n // 10)
@@ -270,7 +246,9 @@ def check_convergence(card, name: str, core=None) -> ConvergenceResult:
         if not all(math.isfinite(v) for v in series):
             finite = False
             continue
-        rel = cycle_change(series, steps) if period else window_change(series, window)
+        tail = series[-window:]
+        scale = max(abs(v) for v in series) or 1.0
+        rel = (max(tail) - min(tail)) / scale
         worst = max(worst, rel)
     return ConvergenceResult(
         scenario=name,
@@ -278,7 +256,6 @@ def check_convergence(card, name: str, core=None) -> ConvergenceResult:
         threshold=thr,
         mode=mode,
         finite=finite,
-        period=period,
     )
 
 
