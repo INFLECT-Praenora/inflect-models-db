@@ -68,6 +68,7 @@ validation:
   time:
     start: 0
     end: 10
+    n_points: 1001
     units: days
     basis: torres.py:46-53
   scenarios:

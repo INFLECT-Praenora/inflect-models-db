@@ -165,6 +165,7 @@ validation:
   time:
     start: 0
     end: 2400
+    n_points: 1001
     units: hours
     basis: hpa_li2023.py:233
   scenarios:

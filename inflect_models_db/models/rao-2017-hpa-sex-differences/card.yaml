@@ -82,6 +82,7 @@ validation:
   time:
     start: 0
     end: 2400
+    n_points: 1001
     units: hours
     basis: hpa_rao2017.py with HPA_RAO2017_DAYS=100 (RESCORE_RULES.md rule 10)
   scenarios:

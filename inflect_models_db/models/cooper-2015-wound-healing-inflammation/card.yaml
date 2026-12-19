@@ -61,6 +61,7 @@ validation:
   time:
     start: 0
     end: 20
+    n_points: 1001
     units: days
     basis: cooper2015.py
   scenarios:

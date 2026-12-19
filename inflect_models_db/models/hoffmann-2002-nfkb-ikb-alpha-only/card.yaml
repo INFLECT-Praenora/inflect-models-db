@@ -82,6 +82,7 @@ validation:
   time:
     start: 0
     end: 2360
+    n_points: 1001
     units: minutes
     basis: targets_biomodels.py:50-52; the first 2000 min are the equilibration built into the file
   scenarios:

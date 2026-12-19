@@ -200,6 +200,7 @@ validation:
   time:
     start: 0
     end: 70
+    n_points: 1001
     units: days
     basis: burt2023.py:46
   scenarios:

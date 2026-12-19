@@ -62,6 +62,7 @@ validation:
   time:
     start: 0
     end: 160
+    n_points: 1001
     units: days
     basis: day2021.py:31
   scenarios:

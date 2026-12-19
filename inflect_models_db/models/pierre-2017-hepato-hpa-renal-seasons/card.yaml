@@ -98,6 +98,7 @@ validation:
   time:
     start: 0
     end: 1440
+    n_points: 1001
     units: hours
     basis: hpa_pierre2017_paper.py:34, 60 days
   scenarios:

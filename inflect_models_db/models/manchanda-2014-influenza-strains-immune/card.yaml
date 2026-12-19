@@ -64,6 +64,7 @@ validation:
   time:
     start: 0
     end: 22
+    n_points: 1001
     units: days
     basis: biomodels_run.py:7; the file's time unit is 86400 s
   scenarios: []
