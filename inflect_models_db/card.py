@@ -22,17 +22,20 @@ class CardError(ValueError):
 
 @dataclasses.dataclass(frozen=True)
 class Scenario:
-    """One initial-condition scenario and its expected steady-state targets.
+    """One initial-condition scenario and its published targets.
 
     ``initials`` maps species id -> initial value (overrides the model's own
     initial conditions). ``expect`` maps species id -> {'target', 'tol'}: the
     published steady-state value and the tolerance the run must fall within.
+    ``timed`` lists published values read during the run (a peak, its time, a
+    value on a given day); see :func:`inflect_models_db.validate.measure`.
     """
 
     name: str
     initials: dict[str, float]
     expect: dict[str, dict[str, float]]
     description: str = ""
+    timed: list[dict[str, Any]] = dataclasses.field(default_factory=list)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -90,6 +93,34 @@ class ModelCard:
         return [sc.name for sc in self.scenarios]
 
 
+# What each timed measure needs besides id/species/target/tol.
+TIMED_MEASURES = {
+    "max": (),
+    "time_of_max": (),
+    "value_at": ("at",),
+    "fraction_of_max_at": ("at",),
+    "time_rises_to": ("level",),
+    "time_falls_to": ("level",),
+    "time_above": ("level",),
+}
+
+
+def _timed(entry: dict, slug: str) -> dict[str, Any]:
+    measure = _require(entry, "measure", slug)
+    if measure not in TIMED_MEASURES:
+        raise CardError(f"{slug}: unknown timed measure {measure!r} (have {sorted(TIMED_MEASURES)})")
+    for key in ("id", "species"):
+        _require(entry, key, slug)
+    numbers = ("target", "tol", *TIMED_MEASURES[measure])
+    unknown = set(entry) - {"id", "species", "measure", "log10", "after", *numbers}
+    if unknown:
+        raise CardError(f"{slug}: timed target {entry['id']!r} has unused keys {sorted(unknown)}")
+    out = {**entry, **{k: float(_require(entry, k, slug)) for k in numbers}}
+    if "after" in out:
+        out["after"] = float(out["after"])
+    return out
+
+
 def _require(d: dict, key: str, slug: str) -> Any:
     if key not in d:
         raise CardError(f"{slug}: card.yaml missing required key {key!r}")
@@ -114,9 +145,9 @@ def load_card(card_yaml: str | Path) -> ModelCard:
 
     scenarios: list[Scenario] = []
     for sc in raw["validation"].get("scenarios", []):
-        if "name" not in sc or "initials" not in sc or "expect" not in sc:
+        if "name" not in sc or "initials" not in sc or not ("expect" in sc or sc.get("timed")):
             raise CardError(
-                f"{slug}: each scenario needs name/initials/expect (got "
+                f"{slug}: each scenario needs name/initials and expect or timed (got "
                 f"{sorted(sc)})"
             )
         scenarios.append(
@@ -125,9 +156,10 @@ def load_card(card_yaml: str | Path) -> ModelCard:
                 initials={k: float(v) for k, v in sc["initials"].items()},
                 expect={
                     s: {"target": float(e["target"]), "tol": float(e["tol"])}
-                    for s, e in sc["expect"].items()
+                    for s, e in (sc.get("expect") or {}).items()
                 },
                 description=sc.get("description", ""),
+                timed=[_timed(t, slug) for t in sc.get("timed") or []],
             )
         )
     if not scenarios:

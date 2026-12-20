@@ -1,9 +1,11 @@
 """Validate a model's output against the published results in its card.
 
-Two kinds of check, both driven off ``card.yaml``:
+Three kinds of check, all driven off ``card.yaml``:
 
 * **scenario steady state** — run each named scenario and assert every watched
   species settles within ``tol`` of the published ``target``.
+* **timed** — compare values read during the run (a peak, its time, a value on a
+  given day) with the published ones. Many papers only report these.
 * **threshold** — sweep the control variable across the published boundary and
   assert the outcome *flips* (healthy below the bracket, non-healthy above),
   reproducing the paper's bistability.
@@ -170,6 +172,65 @@ class ModelReport:
         return "\n".join(lines)
 
 
+def measure(times, series, spec: dict) -> float:
+    """One timed quantity of a trajectory; ``nan`` (a failed check) if undefined.
+
+    ``after`` ignores everything before that time. Level crossings and
+    ``value_at`` interpolate linearly; ``time_falls_to`` is the first fall
+    through ``level`` after the maximum, ``time_above`` runs from the first rise
+    to that fall. ``log10`` applies to ``max`` and ``value_at``.
+    """
+    import numpy as np
+
+    t, y = np.asarray(times, dtype=float), np.asarray(series, dtype=float)
+    keep = t >= spec.get("after", -math.inf)
+    t, y = t[keep], y[keep]
+    if not t.size or not np.all(np.isfinite(y)):
+        return math.nan
+    kind, peak = spec["measure"], int(y.argmax())
+
+    def crossing(start: int, sign: int) -> float:
+        s = sign * (y[start:] - spec["level"])
+        hits = np.flatnonzero((s[:-1] < 0) & (s[1:] >= 0))
+        if not hits.size:
+            return math.nan
+        i = int(hits[0])
+        return float(t[start + i] + (t[start + i + 1] - t[start + i]) * s[i] / (s[i] - s[i + 1]))
+
+    if kind == "time_of_max":
+        return float(t[peak])
+    if kind == "time_rises_to":
+        return crossing(0, 1)
+    if kind == "time_falls_to":
+        return crossing(peak, -1)
+    if kind == "time_above":
+        return crossing(peak, -1) - crossing(0, 1)
+    if kind == "max":
+        value = float(y[peak])
+    else:
+        if not t[0] <= spec["at"] <= t[-1] + 1e-9 * abs(t[-1]):
+            return math.nan
+        value = float(np.interp(spec["at"], t, y))
+        if kind == "fraction_of_max_at":
+            return value / float(y[peak]) if y[peak] else math.nan
+    if spec.get("log10"):
+        return math.log10(value) if value > 0 else math.nan
+    return value
+
+
+def timed_checks(times, species: dict, timed: list[dict]) -> list[Check]:
+    """Grade a trajectory against a scenario's ``timed`` targets."""
+    return [
+        Check(
+            species=f"{t['id']} ({t['measure']} {t['species']})",
+            observed=measure(times, species[t["species"]], t) if species.get(t["species"]) else math.nan,
+            target=t["target"],
+            tol=t["tol"],
+        )
+        for t in timed
+    ]
+
+
 def validate_scenario(card, name: str, core=None) -> ScenarioResult:
     traj = run_scenario(card, name, core=core)
     sc = card.scenario(name)
@@ -182,6 +243,7 @@ def validate_scenario(card, name: str, core=None) -> ScenarioResult:
         )
         for sp, spec in sc.expect.items()
     ]
+    checks += timed_checks(traj.times, traj.species, sc.timed)
     return ScenarioResult(name=name, checks=checks)
 
 

@@ -34,6 +34,9 @@ validation:
       expect:                           # steady-state target per watched species
         P: {target: 0.0, tol: 0.01}
         ...
+      timed:                            # published values read during the run
+        - {id: peak-titer, species: V, measure: max, log10: true, target: 4.92, tol: 0.02}
+        - {id: day-8, species: V, measure: value_at, at: 8, target: 0.65, tol: 0.05}
 
   threshold:                            # optional: a published bifurcation
     variable: P                         # control variable (swept via initials)
@@ -60,6 +63,24 @@ figures:                                # optional; default is one 'outcomes' gr
 - **scenario / expect** — each scenario is run over `validation.time`; the final
   value of each `expect` species must be within `tol` of `target`. These are the
   published steady states.
+- **timed** — each entry measures one species during the run and must be within
+  `tol` of `target`. Use it for what a paper reports before the system settles.
+  A scenario needs `expect`, `timed`, or both. An undefined measure (a level never
+  reached, a time outside the run) fails. The convergence guard still applies to
+  the run as a whole.
+
+  | `measure` | Value | Also needs |
+  |---|---|---|
+  | `max` | largest value | |
+  | `time_of_max` | when it occurs | |
+  | `value_at` | value at a time | `at` |
+  | `fraction_of_max_at` | value at a time, divided by the largest value | `at` |
+  | `time_rises_to` | first rise through a level | `level` |
+  | `time_falls_to` | first fall through a level after the maximum | `level` |
+  | `time_above` | time between those two crossings | `level` |
+
+  `log10: true` compares `max` and `value_at` on a log10 scale. `after: t` ignores
+  everything before `t`, e.g. to find a second peak.
 - **threshold** — the model is run at `between[0]` and `between[1]` (overriding
   `variable`); the outcome is classified by `classify_by` (healthy iff the
   readout variable's final value is `< healthy_below`). The check passes when the

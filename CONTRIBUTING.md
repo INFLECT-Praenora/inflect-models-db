@@ -61,6 +61,7 @@ The gate passes only when all of a model's checks hold. Validation (see
 [`docs/model-card-schema.md`](./docs/model-card-schema.md)):
 
 - every scenario settles within tolerance of the published steady states;
+- every timed target (a peak, its time, a value on a given day) is within tolerance;
 - the run actually reached steady state (convergence guard);
 - any declared threshold or bifurcation reproduces;
 - if an oracle is declared (e.g. a curated BioModels SBML), the full trajectory
