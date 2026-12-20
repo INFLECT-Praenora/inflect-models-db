@@ -31,8 +31,12 @@ state_variables:                        # >= 1 required
 
 equations:                              # one per state variable, transcribed from the paper
   - state: P                            # the state_variable id this is the RHS for
-    rhs: "k_pg*P*(1 - P/p_inf) - ..."   # every term, faithful to the paper
+    rhs: "k_pg*P*(1 - P/p_inf) - ..."   # every term, as one Antimony expression (no prose)
     source: "Eq. (1), §2"               # where in the paper
+
+auxiliaries:                            # optional: sub-expressions the equations share
+  - id: R
+    rhs: "(k_nn*Nstar + k_np*P)/(1 + (C_A/c_inf)^2)"
 
 parameters:                             # every published parameter
   - id: k_pg                            # must match a parameter in model.ant
@@ -67,6 +71,14 @@ deterministic and gating:
 | `param-citation` | every declared parameter has a `source` |
 | `initials-citation` | every state has a cited initial condition |
 | `target-citation` | every declared target has a `source` (and at least one target exists) |
+| `param-values` | every parameter has the same value in `model.ant` and here |
+| `initial-values` | every initial condition has the same value in `model.ant` and here |
+| `equations` | the model's rate for every state equals the `rhs` here, at 200 random points |
+
+`equations` compiles the `rhs` lines into a second model and compares rates
+numerically, so `model.ant` may arrange the algebra differently. States, time and
+parameters all vary between points. It assumes compartments of size 1, and it does
+not compare events.
 
 Assignment-rule auxiliaries in the Antimony (e.g. `f_Nstar := ...`) are derived
 quantities, not published parameters; the grade excludes them automatically, so

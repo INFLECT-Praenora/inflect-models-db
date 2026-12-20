@@ -19,6 +19,13 @@ The grade is **deterministic** and CI-gating for any model that ships an
   value came from.
 * **initial-condition citation** — every state has a cited initial condition.
 * **target citation** — every declared validation target cites the paper.
+* **parameter values / initial values** — the compiled model holds the numbers
+  the extraction declares.
+* **equations** — the model's rates equal the extraction's right-hand sides,
+  compared numerically at random points.
+
+The last three exist because names alone prove little: a mistyped value or a
+changed exponent leaves every name in place.
 
 An optional, **non-gating** LLM-reviewer pass (paper2code's ``eval.py`` idea)
 can add a 1–5 faithfulness score; it is wired through the ``INFLECT_LLM_REVIEW_CMD``
@@ -29,7 +36,9 @@ from __future__ import annotations
 
 import dataclasses
 import json
+import math
 import os
+import random
 import re
 import subprocess
 from statistics import mean
@@ -231,6 +240,105 @@ def grade_components(
 
 
 # ----------------------------------------------------------------------------
+# Values and equations (needs tellurium)
+# ----------------------------------------------------------------------------
+
+_POINTS = 200
+_RATE_TOL = 1e-6  # relative; far above round-off, far below any transcription error
+
+
+def _value_component(name: str, pairs: list[tuple[str, float | None, float | None]]) -> GradeComponent:
+    """Compare ``(id, extraction value, model value)`` triples."""
+    bad = [
+        f"{i}: extraction {want}, model {got}"
+        for i, want, got in pairs
+        if want is None or got is None or not math.isclose(want, got, rel_tol=1e-9)
+    ]
+    detail = "; ".join(bad) if bad else f"all {len(pairs)} values match"
+    return GradeComponent(name, _frac(len(pairs) - len(bad), len(pairs)), not bad, True, detail)
+
+
+def _reference_model(ex: Extraction):
+    """Compile the extraction's own equations, independently of ``model.ant``."""
+    import tellurium as te
+
+    for item in [*ex.equations, *ex.auxiliaries]:
+        if ";" in item.rhs:
+            raise ValueError(f"rhs must be one expression: {item.rhs!r}")
+    lines = [f"species {', '.join(ex.state_ids)};"]
+    lines += [f"{a.id} := {a.rhs};" for a in ex.auxiliaries]
+    lines += [f"{e.state}' = {e.rhs};" for e in ex.equations]
+    lines += [f"{s} = 1;" for s in ex.state_ids]
+    lines += [f"{p} = 1;" for p in ex.param_ids]
+    ref = te.loadAntimonyModel("model extraction_reference\n" + "\n".join(lines) + "\nend")
+    known = {*ex.param_ids, *(a.id for a in ex.auxiliaries)}
+    unknown = sorted(set(ref.getGlobalParameterIds()) - known)
+    if unknown:
+        raise ValueError(f"symbols not declared as a state, parameter or auxiliary: {unknown}")
+    return ref
+
+
+def _rates(rr, time: float, params: dict[str, float], states: dict[str, float]) -> dict[str, float]:
+    for k, v in params.items():
+        rr.setValue(k, v)
+    for k, v in states.items():
+        rr.setValue(f"[{k}]", v)
+    rr.model.setTime(time)
+    arr = rr.getRatesOfChangeNamedArray()
+    return {c.rstrip("'"): float(v) for c, v in zip(arr.colnames, arr[0])}
+
+
+def _equations(ex: Extraction, rr) -> GradeComponent:
+    """Compare every rate at random points.
+
+    Parameters are varied too (zeros become nonzero), so a term switched off by
+    a zero, or two parameters swapped that share a value, still shows. Each time
+    point is zero or a parameter's value, which lands on the start of any dose
+    pulse. ``P^z`` style cutoffs in ``model.ant`` below 1e-4 are not seen.
+    """
+    try:
+        ref = _reference_model(ex)
+    except Exception as exc:  # noqa: BLE001 — unreadable equations are a grade failure
+        return GradeComponent("equations", 0.0, False, True,
+                              f"extraction equations do not compile: {str(exc).strip()[:300]}")
+    rng = random.Random(0)
+    ids = set(rr.getGlobalParameterIds())
+    worst = {e.state: 0.0 for e in ex.equations}
+    for _ in range(_POINTS):
+        params = {p.id: (p.value or 1.0) * rng.uniform(0.5, 2.0) for p in ex.parameters if p.id in ids}
+        states = {s: 10 ** rng.uniform(-4, 6) for s in ex.state_ids}
+        time = rng.choice([0.0, *(abs(v) for v in params.values())])
+        try:
+            want, got = _rates(ref, time, params, states), _rates(rr, time, params, states)
+        except RuntimeError as exc:  # e.g. a declared state the model lacks
+            return GradeComponent("equations", 0.0, False, True, f"cannot compare: {exc}")
+        for s in worst:
+            a, b = want.get(s, math.nan), got.get(s, math.nan)
+            diff = 0.0 if a == b else abs(a - b) / max(abs(a), abs(b))
+            worst[s] = max(worst[s], diff if math.isfinite(diff) else math.inf)
+    bad = [f"d{s}/dt differs by up to {w:.1%}" for s, w in worst.items() if w > _RATE_TOL]
+    detail = "; ".join(bad) if bad else f"all {len(worst)} rates match at {_POINTS} random points"
+    return GradeComponent("equations", _frac(len(worst) - len(bad), len(worst)), not bad, True, detail)
+
+
+def content_components(ex: Extraction, antimony: str) -> list[GradeComponent]:
+    """Does the compiled model hold the extraction's numbers and equations?"""
+    import tellurium as te
+
+    rr = te.loadAntimonyModel(antimony)
+    params = set(rr.getGlobalParameterIds())
+    species = set(rr.getFloatingSpeciesIds())
+    return [
+        _value_component("param-values", [
+            (p.id, p.value, rr.getValue(p.id) if p.id in params else None) for p in ex.parameters]),
+        _value_component("initial-values", [
+            (i.state, i.value, rr.getValue(f"init([{i.state}])") if i.state in species else None)
+            for i in ex.initial_conditions]),
+        _equations(ex, rr),
+    ]
+
+
+# ----------------------------------------------------------------------------
 # Optional LLM reviewer (non-gating)
 # ----------------------------------------------------------------------------
 
@@ -289,5 +397,6 @@ def grade_model(card, *, llm: bool = False) -> FidelityReport | None:
         return None
     species_ids, param_ids = antimony_symbols(card.antimony())
     components = grade_components(ex, species_ids, param_ids)
+    components += content_components(ex, card.antimony())
     review = run_llm_review(card, ex) if llm else None
     return FidelityReport(slug=card.slug, components=components, llm=review)

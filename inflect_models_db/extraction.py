@@ -49,6 +49,14 @@ class Equation:
 
 
 @dataclasses.dataclass(frozen=True)
+class Auxiliary:
+    """A named sub-expression the equations share (``R`` in ``s*R/(mu + R)``)."""
+
+    id: str
+    rhs: str
+
+
+@dataclasses.dataclass(frozen=True)
 class Parameter:
     id: str
     value: float | None = None
@@ -96,6 +104,7 @@ class Extraction:
     notes: str
     path: Path
     raw: dict[str, Any]
+    auxiliaries: list[Auxiliary] = dataclasses.field(default_factory=list)
 
     # --- accessors ---------------------------------------------------------
     @property
@@ -151,6 +160,11 @@ def load_extraction(path: str | Path) -> Extraction:
                  source=str(d.get("source", "")))
         for d in _list("equations")
     ]
+    auxiliaries = [
+        Auxiliary(id=_req(d, "id", slug, "auxiliaries"),
+                  rhs=str(_req(d, "rhs", slug, "auxiliaries")))
+        for d in _list("auxiliaries")
+    ]
     parameters = [
         Parameter(id=_req(d, "id", slug, "parameters"),
                   value=_as_float(d.get("value")),
@@ -184,6 +198,7 @@ def load_extraction(path: str | Path) -> Extraction:
         notes=str(raw.get("notes", "")),
         path=path.parent,
         raw=raw,
+        auxiliaries=auxiliaries,
     )
 
 

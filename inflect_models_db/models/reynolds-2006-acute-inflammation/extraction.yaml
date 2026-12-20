@@ -25,20 +25,24 @@ state_variables:
 
 equations:
   - state: P
-    rhs: "k_pg*P*(1 - P/p_inf) - k_pm*s_m*P/(mu_m + k_mp*P) - k_pn*f(Nstar)*P"
+    rhs: "k_pg*P*(1 - P/p_inf) - k_pm*s_m*P/(mu_m + k_mp*P) - k_pn*f_Nstar*P"
     source: "Reynolds 2006, Eq. for dP/dt (§2, local pathogen growth / non-specific + phagocyte killing)"
   - state: Nstar
-    rhs: "s_nr*R/(mu_nr + R) - mu_n*Nstar,  with R = (k_nn*Nstar + k_np*P + k_nd*D)/(1+(C_A/c_inf)^2)"
+    rhs: "s_nr*R/(mu_nr + R) - mu_n*Nstar"
     source: "Reynolds 2006, Eq. for dN*/dt (§2, phagocyte activation with anti-inflammatory modulation)"
   - state: D
-    rhs: "k_dn*f(Nstar)^6/(x_dn^6 + f(Nstar)^6) - mu_d*D"
+    rhs: "k_dn*f_Nstar^6/(x_dn^6 + f_Nstar^6) - mu_d*D"
     source: "Reynolds 2006, Eq. for dD/dt (§2, damage as a Hill function of activated phagocytes)"
   - state: C_A
-    rhs: "s_c + k_cn*g/(1+g) - mu_c*C_A,  with g = (Nstar + k_cnd*D)/(1+(C_A/c_inf)^2)"
+    rhs: "s_c + k_cn*g/(1+g) - mu_c*C_A"
     source: "Reynolds 2006, Eq. for dC_A/dt (§2, anti-inflammatory production + decay)"
 
-# f(Nstar) = Nstar/(1+(C_A/c_inf)^2) is the anti-inflammatory down-modulation
-# shared across equations (model.ant auxiliary f_Nstar); not an independent state.
+# Sub-expressions the equations share. f_Nstar is the paper's f(N*), the
+# anti-inflammatory down-modulation; none is an independent state.
+auxiliaries:
+  - {id: f_Nstar, rhs: "Nstar/(1+(C_A/c_inf)^2)"}
+  - {id: R,       rhs: "(k_nn*Nstar + k_np*P + k_nd*D)/(1+(C_A/c_inf)^2)"}
+  - {id: g,       rhs: "(Nstar + k_cnd*D)/(1+(C_A/c_inf)^2)"}
 
 parameters:
   - {id: k_pg,  value: 0.3,    units: "1/h",         source: "Reynolds 2006, parameter table (pathogen growth rate)"}
@@ -82,7 +86,7 @@ targets:
 
 notes: >-
   Reduced (4-variable) model from Part I of Reynolds et al. 2006. The three
-  rhs terms using f(Nstar) and the anti-inflammatory factor 1/(1+(C_A/c_inf)^2)
+  rhs terms using f_Nstar and the anti-inflammatory factor 1/(1+(C_A/c_inf)^2)
   are implemented in model.ant as assignment-rule auxiliaries (f_Nstar, f_D_hill,
   R, g_CA); those are derived quantities, not published parameters, and the grade
   excludes them from parameter reconciliation. Parameter values were cross-checked
