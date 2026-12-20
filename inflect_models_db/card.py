@@ -89,6 +89,11 @@ class ModelCard:
         raise KeyError(f"{self.slug}: no scenario named {name!r}")
 
     @property
+    def steady_state_required(self) -> bool:
+        """False only for a card that says why its runs need not settle."""
+        return bool((self.steady_state or {}).get("required", True))
+
+    @property
     def scenario_names(self) -> list[str]:
         return [sc.name for sc in self.scenarios]
 
@@ -128,7 +133,7 @@ def _require(d: dict, key: str, slug: str) -> Any:
 
 
 STEADY_STATE_MODES = ("fixed_point", "periodic")
-_STEADY_STATE_KEYS = {"rel_change_below", "mode", "period"}
+_STEADY_STATE_KEYS = {"rel_change_below", "mode", "period", "required", "reason"}
 
 
 def period_steps(time: dict, period: float, slug: str = "card") -> int:
@@ -166,6 +171,21 @@ def _steady_state(ss: Any, time: dict, slug: str) -> dict[str, Any] | None:
             f"{slug}: validation.steady_state has unknown keys {sorted(unknown)} "
             f"(have {sorted(_STEADY_STATE_KEYS)})"
         )
+    required = ss.get("required", True)
+    if not isinstance(required, bool):
+        raise CardError(f"{slug}: steady_state.required must be true or false")
+    if not required:
+        # The guard is waived, so nothing else in the block would be used.
+        if not str(ss.get("reason") or "").strip():
+            raise CardError(f"{slug}: steady_state.required: false needs a reason")
+        unused = set(ss) - {"required", "reason"}
+        if unused:
+            raise CardError(
+                f"{slug}: steady_state.required: false leaves {sorted(unused)} unused"
+            )
+        return ss
+    if "reason" in ss:
+        raise CardError(f"{slug}: steady_state.reason is only used with required: false")
     mode = ss.get("mode", "fixed_point")
     if mode not in STEADY_STATE_MODES:
         raise CardError(
@@ -241,6 +261,13 @@ def load_card(card_yaml: str | Path) -> ModelCard:
 
     val = raw["validation"]
     steady_state = _steady_state(val.get("steady_state"), time, slug)
+    if steady_state and not steady_state.get("required", True):
+        # Waiving the guard must not let an end value be read mid-transient.
+        if threshold or any(sc.expect or not sc.timed for sc in scenarios):
+            raise CardError(
+                f"{slug}: without a steady state, every scenario must use timed targets "
+                "only (no expect, no threshold)"
+            )
     oracle = val.get("oracle")
     if oracle and "file" in oracle:
         oracle_path = card_yaml.parent / oracle["file"]

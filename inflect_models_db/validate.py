@@ -147,6 +147,7 @@ class ModelReport:
     threshold: ThresholdResult | None
     convergence: list[ConvergenceResult] = dataclasses.field(default_factory=list)
     oracle: list[OracleResult] = dataclasses.field(default_factory=list)
+    steady_state_waived: str = ""  # the card's reason, when its runs need not settle
 
     @property
     def ok(self) -> bool:
@@ -165,6 +166,8 @@ class ModelReport:
                 lines.append(f"    {c}")
         for c in self.convergence:
             lines.append(f"  {c}")
+        if self.steady_state_waived:
+            lines.append(f"  [SKIP] steady state not required: {self.steady_state_waived}")
         for o in self.oracle:
             lines.append(f"  {o}")
         if self.threshold is not None:
@@ -389,7 +392,8 @@ def validate_model(card, core=None) -> ModelReport:
     core = core or build_core()
     scenarios = [validate_scenario(card, n, core=core) for n in card.scenario_names]
     threshold = check_threshold(card, core=core)
-    convergence = [check_convergence(card, n, core=core) for n in card.scenario_names]
+    needed = card.steady_state_required
+    convergence = [check_convergence(card, n, core=core) for n in card.scenario_names if needed]
     oracle = [
         o
         for n in card.scenario_names
@@ -401,6 +405,7 @@ def validate_model(card, core=None) -> ModelReport:
         threshold=threshold,
         convergence=convergence,
         oracle=oracle,
+        steady_state_waived="" if needed else card.steady_state["reason"],
     )
 
 

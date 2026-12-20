@@ -47,6 +47,9 @@ validation:
     rel_change_below: 1.0e-3            # largest relative change allowed (default 1e-3)
     mode: fixed_point                   # fixed_point (default) or periodic
     # period: 24                        # with mode: periodic, in validation.time units
+    # or, when the paper publishes only a transient, nothing but:
+    # required: false
+    # reason: "the paper reports only the first 8 days"
 
   oracle:                              # optional independent full-trajectory check
     kind: sbml                          # simulate this encoding via tellurium directly
@@ -101,6 +104,12 @@ figures:                                # optional; default is one 'outcomes' gr
 
   Both are relative to each species' largest value over the run. A non-finite
   trajectory fails in either mode. An unknown key or mode is a card error.
+
+  `required: false` switches the guard off for a paper that publishes only a
+  transient. The card must then give a `reason` and use only `timed` targets; an
+  `expect` or `threshold` is rejected, because those read the final value. No
+  other key may sit beside these two. A model that oscillates is not a case for
+  this: use `mode: periodic`.
 - **oracle** — an independent reference encoding (a deposited SBML). Validation
   simulates it directly with tellurium (a different path from the repo's
   Antimony) using each scenario's initials, and requires per-species
