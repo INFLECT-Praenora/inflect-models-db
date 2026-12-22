@@ -113,26 +113,56 @@ model:
   - peripheral_2_BMAL1N
   - peripheral_2_CLOCKBMAL1
   provenance: 'Reconstruction by a third party, not the authors; run as supplied. Source: khang4dang/inflect-hpa-models dc571b4bda14,
-    models/li_2023_scn_hpa_periphery.'
+    models/li_2023_scn_hpa_periphery. The file shown is the same model from commit c0ab3fcfc26a of that repository, which
+    carries its licence, built here with the changes stated under source.'
   origin: THIRD_PARTY_RECONSTRUCTION
   conversion: NONE
-  source: khang4dang/inflect-hpa-models dc571b4bda14, models/li_2023_scn_hpa_periphery
-  taken_from: validation/generated/hpa_li2023_supplement_small_LD12_R2.xml
-  sha256: cf54a84886f7674818af5e4f4402453a50510b9d9fe13b6f06b4cd60da6b7754
+  source: 'built here from khang4dang/inflect-hpa-models c0ab3fcfc26a, models/li_2023_scn_hpa_periphery/variants/small_verified/LD12/model.ant:
+    the constants of the supplement (run R2 of hpa_li2023_supplement.py: MOD) put into the rate laws; no other change'
+  taken_from: validation/generated_licensed/hpa_li2023_supplement_small_LD12_R2.xml
+  sha256: eef49723a7a88769d97da9eb75eca23982b6029988cc4d1e6d97a5a73239fccc
   licence:
     basis: model source github_khang4dang_inflect-hpa-models
-    stated: NOASSERTION
-    reuse: NO_LICENCE_STATED
+    stated: Apache-2.0
+    reuse: OPEN_LICENCE
+    url: https://www.apache.org/licenses/LICENSE-2.0
+    stated_since: commit 97916281921c of khang4dang/inflect-hpa-models, 2026-12-18; read at commit c0ab3fcfc26a on 2026-12-18
+    scope: 'README of that commit: "The original model implementations and documentation are licensed under the Apache License,
+      Version 2.0. Referenced publications, data and third-party code retain their respective terms." No NOTICE file.'
+    in_the_archive_held: NOASSERTION
+    check: validation/hpa_update_work/c0ab3fcfc26a/licence_check.json
+  validated_with:
+    source: khang4dang/inflect-hpa-models dc571b4bda14, models/li_2023_scn_hpa_periphery
+    file: validation/generated/hpa_li2023_supplement_small_LD12_R2.xml
+    sha256: 2d9235ee55ed032405a45aeb18f353bc437f3d2ebc0b79c385e66771db032988
+    same_model:
+      state_variables: 96
+      largest_relative_difference_in_rates_of_change: 1.2282735034217608e-13
+      largest_curve_difference: 1.83918914668858e-10
+      hours: 2400
+      limits:
+        rates_of_change: 1.0e-09
+        curves: 1.0e-06
+        random_states: 50
+      check: validation/hpa_update_work/c0ab3fcfc26a/switch_check.json
+      script: validation/hpa_licensed_files.py
+    note: The results of this card were obtained with this earlier revision of the model file, taken before its repository
+      stated a licence. The file the card carries was shown to be the same model before it replaced it.
   full_model:
-    file: collection/materials/10.1210_en.2017-00544_dc05db3952/models/github_khang4dang_inflect-hpa-models/dc571b4bda14/inflect-hpa-models.zip!models/li_2023_scn_hpa_periphery/model.xml
-    bytes: 40642896
-    sha256: 1bff9f792861d333aa132c027742ab9f14138117678631f449cf8d78ee54a01e
+    file: validation/hpa_update_work/61c685acd471/inflect-hpa-models.zip!models/li_2023_scn_hpa_periphery/model.xml
+    bytes: 40309751
+    sha256: dd0614b0f90c8e55278327bce115438a3c9603b753e2ababbd49241db08dd96a
     states: 13411
     reason: larger than 5 MB; the card shows the small example network of the same equations
   antimony:
     basis: translated here from reference/model.xml with libAntimony 3.3.0
     reference: reference/model.xml
-    reference_sha256: 2d9235ee55ed032405a45aeb18f353bc437f3d2ebc0b79c385e66771db032988
+    reference_sha256: fb5299b93730cbb33053e6721dde8d68797c84c7787ab5f32a29be46eb7b56e0
+    note: 'reference/model.xml was built here from khang4dang/inflect-hpa-models c0ab3fcfc26a, models/li_2023_scn_hpa_periphery/variants/small_verified/LD12/model.ant:
+      the constants of the supplement (run R2 of hpa_li2023_supplement.py: MOD) put into the rate laws; no other change. The
+      results of this card were obtained with the file built in the same way from the earlier revision (commit dc571b4bda14),
+      which is not in this folder; the two were shown to be the same model: rates of change differ by at most 1.2e-13, curves
+      by at most 1.8e-10 of their largest value over 2400 h (validation/hpa_licensed_files.py).'
     check:
       states: 96
       same_state_names: true
@@ -143,8 +173,8 @@ model:
         largest_relative_difference: 0.0
       curves:
         ran: true
-        largest_relative_difference: 1.758511542121492e-10
-        at: core_1_PERCRY
+        largest_relative_difference: 0.0
+        at: core_0_PerCry_mRNA
         window:
         - 0
         - 2400

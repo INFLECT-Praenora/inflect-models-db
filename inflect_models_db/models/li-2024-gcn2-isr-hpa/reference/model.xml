@@ -2,47 +2,52 @@
 <!-- Created by libAntimony version v3.3.0 with libSBML version 5.21.2. -->
 <sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" level="3" version="2">
   <model metaid="li_network" id="li_network">
+    <listOfCompartments>
+      <compartment id="system" spatialDimensions="3" size="1" constant="true"/>
+    </listOfCompartments>
+    <listOfSpecies>
+      <species id="cell0_GCN2_active" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell0_eIF2a_P" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell0_ATF4" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell0_V" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell0_PerCry_mRNA" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell0_PER_CRY" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell0_nuclear_PER_CRY" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell0_Bmal1_mRNA" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell0_BMAL1" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell0_nuclear_BMAL1" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell0_CLOCK_BMAL1" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell1_GCN2_active" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell1_eIF2a_P" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell1_ATF4" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell1_V" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell1_PerCry_mRNA" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell1_PER_CRY" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell1_nuclear_PER_CRY" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell1_Bmal1_mRNA" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell1_BMAL1" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell1_nuclear_BMAL1" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell1_CLOCK_BMAL1" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell2_GCN2_active" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell2_eIF2a_P" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell2_ATF4" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell2_V" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell2_PerCry_mRNA" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell2_PER_CRY" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell2_nuclear_PER_CRY" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell2_Bmal1_mRNA" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell2_BMAL1" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell2_nuclear_BMAL1" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="cell2_CLOCK_BMAL1" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="CRH" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="ACTH" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="CORT" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="receptor_mRNA" compartment="system" initialConcentration="25.8" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="receptor" compartment="system" initialConcentration="540.7" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="DR" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="DRN" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+    </listOfSpecies>
     <listOfParameters>
-      <parameter id="cell0_GCN2_active" value="0" constant="false"/>
-      <parameter id="cell0_eIF2a_P" value="0" constant="false"/>
-      <parameter id="cell0_ATF4" value="0" constant="false"/>
-      <parameter id="cell0_V" value="1" constant="false"/>
-      <parameter id="cell0_PerCry_mRNA" value="1" constant="false"/>
-      <parameter id="cell0_PER_CRY" value="1" constant="false"/>
-      <parameter id="cell0_nuclear_PER_CRY" value="1" constant="false"/>
-      <parameter id="cell0_Bmal1_mRNA" value="1" constant="false"/>
-      <parameter id="cell0_BMAL1" value="1" constant="false"/>
-      <parameter id="cell0_nuclear_BMAL1" value="1" constant="false"/>
-      <parameter id="cell0_CLOCK_BMAL1" value="1" constant="false"/>
-      <parameter id="cell1_GCN2_active" value="0" constant="false"/>
-      <parameter id="cell1_eIF2a_P" value="0" constant="false"/>
-      <parameter id="cell1_ATF4" value="0" constant="false"/>
-      <parameter id="cell1_V" value="1" constant="false"/>
-      <parameter id="cell1_PerCry_mRNA" value="1" constant="false"/>
-      <parameter id="cell1_PER_CRY" value="1" constant="false"/>
-      <parameter id="cell1_nuclear_PER_CRY" value="1" constant="false"/>
-      <parameter id="cell1_Bmal1_mRNA" value="1" constant="false"/>
-      <parameter id="cell1_BMAL1" value="1" constant="false"/>
-      <parameter id="cell1_nuclear_BMAL1" value="1" constant="false"/>
-      <parameter id="cell1_CLOCK_BMAL1" value="1" constant="false"/>
-      <parameter id="cell2_GCN2_active" value="0" constant="false"/>
-      <parameter id="cell2_eIF2a_P" value="0" constant="false"/>
-      <parameter id="cell2_ATF4" value="0" constant="false"/>
-      <parameter id="cell2_V" value="1" constant="false"/>
-      <parameter id="cell2_PerCry_mRNA" value="1" constant="false"/>
-      <parameter id="cell2_PER_CRY" value="1" constant="false"/>
-      <parameter id="cell2_nuclear_PER_CRY" value="1" constant="false"/>
-      <parameter id="cell2_Bmal1_mRNA" value="1" constant="false"/>
-      <parameter id="cell2_BMAL1" value="1" constant="false"/>
-      <parameter id="cell2_nuclear_BMAL1" value="1" constant="false"/>
-      <parameter id="cell2_CLOCK_BMAL1" value="1" constant="false"/>
-      <parameter id="CRH" value="1" constant="false"/>
-      <parameter id="ACTH" value="1" constant="false"/>
-      <parameter id="CORT" value="1" constant="false"/>
-      <parameter id="receptor_mRNA" value="25.8" constant="false"/>
-      <parameter id="receptor" value="540.7" constant="false"/>
-      <parameter id="DR" value="0" constant="false"/>
-      <parameter id="DRN" value="0" constant="false"/>
       <parameter id="h_ks" value="0.6" constant="true"/>
       <parameter id="h_kp1" value="0.38" constant="true"/>
       <parameter id="h_Kp1" value="6.54" constant="true"/>
@@ -110,28 +115,15 @@
       <parameter id="p0_k7p" value="0.002865" constant="true"/>
       <parameter id="p0_k7d" value="0.12415" constant="true"/>
       <parameter id="Q0" constant="false"/>
-      <parameter id="p1_kGCN2" value="3" constant="true"/>
-      <parameter id="p1_GCN2T" value="10" constant="false"/>
-      <parameter id="p1_kdGCN2" value="4" constant="true"/>
-      <parameter id="p1_keIF" value="0.25" constant="true"/>
-      <parameter id="p1_eIFT" value="15" constant="true"/>
-      <parameter id="p1_kdeIF" value="10" constant="true"/>
-      <parameter id="p1_kATF" value="3" constant="true"/>
-      <parameter id="p1_kdATF" value="3" constant="true"/>
-      <parameter id="p1_K" value="1.3" constant="false"/>
-      <parameter id="p1_d" value="0.5" constant="true"/>
-      <parameter id="p1_kvs" value="1" constant="true"/>
-      <parameter id="p1_kdv" value="4" constant="true"/>
-      <parameter id="p1_kfb" value="0.05" constant="true"/>
-      <parameter id="p1_lis" value="0.0325" constant="true"/>
       <parameter id="p1_v1b" value="8.865" constant="true"/>
-      <parameter id="p1_k1b" value="0.985" constant="true"/>
-      <parameter id="p1_k1i" value="0.5516" constant="true"/>
       <parameter id="p1_vc1" value="1" constant="true"/>
       <parameter id="p1_c" value="2" constant="true"/>
+      <parameter id="p1_k1b" value="0.985" constant="true"/>
+      <parameter id="p1_k1i" value="0.5516" constant="true"/>
       <parameter id="p1_p" value="3" constant="true"/>
       <parameter id="p1_k1d" value="0.1773" constant="true"/>
       <parameter id="p1_vl" value="1" constant="true"/>
+      <parameter id="p1_lis" value="0.0325" constant="true"/>
       <parameter id="p1_k2b" value="0.32505" constant="true"/>
       <parameter id="p1_q" value="2" constant="true"/>
       <parameter id="p1_k2d" value="0.0985" constant="true"/>
@@ -139,8 +131,8 @@
       <parameter id="p1_k3t" value="0.0197" constant="true"/>
       <parameter id="p1_k3d" value="0.1773" constant="true"/>
       <parameter id="p1_v4b" value="0.985" constant="true"/>
-      <parameter id="p1_k4b" value="2.1276" constant="true"/>
       <parameter id="p1_r" value="3" constant="true"/>
+      <parameter id="p1_k4b" value="2.1276" constant="true"/>
       <parameter id="p1_k4d" value="1.0835" constant="true"/>
       <parameter id="p1_k5b" value="0.2364" constant="true"/>
       <parameter id="p1_k5d" value="0.08865" constant="true"/>
@@ -150,29 +142,27 @@
       <parameter id="p1_k6p" value="0.08865" constant="true"/>
       <parameter id="p1_k7p" value="0.002955" constant="true"/>
       <parameter id="p1_k7d" value="0.12805" constant="true"/>
+      <parameter id="p1_kGCN2" value="3" constant="true"/>
       <parameter id="Q1" constant="false"/>
-      <parameter id="p2_kGCN2" value="3" constant="true"/>
-      <parameter id="p2_GCN2T" value="10" constant="false"/>
-      <parameter id="p2_kdGCN2" value="4" constant="true"/>
-      <parameter id="p2_keIF" value="0.25" constant="true"/>
-      <parameter id="p2_eIFT" value="15" constant="true"/>
-      <parameter id="p2_kdeIF" value="10" constant="true"/>
-      <parameter id="p2_kATF" value="3" constant="true"/>
-      <parameter id="p2_kdATF" value="3" constant="true"/>
-      <parameter id="p2_K" value="1.3" constant="false"/>
-      <parameter id="p2_d" value="0.5" constant="true"/>
-      <parameter id="p2_kvs" value="1" constant="true"/>
-      <parameter id="p2_kdv" value="4" constant="true"/>
-      <parameter id="p2_kfb" value="0.05" constant="true"/>
-      <parameter id="p2_lis" value="0.0325" constant="true"/>
+      <parameter id="p1_GCN2T" value="10" constant="false"/>
+      <parameter id="p1_kdGCN2" value="4" constant="true"/>
+      <parameter id="p1_keIF" value="0.25" constant="true"/>
+      <parameter id="p1_eIFT" value="15" constant="true"/>
+      <parameter id="p1_kdeIF" value="10" constant="true"/>
+      <parameter id="p1_kATF" value="3" constant="true"/>
+      <parameter id="p1_kdATF" value="3" constant="true"/>
+      <parameter id="p1_kvs" value="1" constant="true"/>
+      <parameter id="p1_kfb" value="0.05" constant="true"/>
+      <parameter id="p1_kdv" value="4" constant="true"/>
       <parameter id="p2_v1b" value="9" constant="true"/>
-      <parameter id="p2_k1b" value="0.97" constant="true"/>
-      <parameter id="p2_k1i" value="0.5432" constant="true"/>
       <parameter id="p2_vc1" value="1" constant="true"/>
       <parameter id="p2_c" value="2" constant="true"/>
+      <parameter id="p2_k1b" value="0.97" constant="true"/>
+      <parameter id="p2_k1i" value="0.5432" constant="true"/>
       <parameter id="p2_p" value="3" constant="true"/>
       <parameter id="p2_k1d" value="0.1746" constant="true"/>
       <parameter id="p2_vl" value="1" constant="true"/>
+      <parameter id="p2_lis" value="0.0325" constant="true"/>
       <parameter id="p2_k2b" value="0.33" constant="true"/>
       <parameter id="p2_q" value="2" constant="true"/>
       <parameter id="p2_k2d" value="0.1" constant="true"/>
@@ -180,8 +170,8 @@
       <parameter id="p2_k3t" value="0.02" constant="true"/>
       <parameter id="p2_k3d" value="0.18" constant="true"/>
       <parameter id="p2_v4b" value="1" constant="true"/>
-      <parameter id="p2_k4b" value="2.16" constant="true"/>
       <parameter id="p2_r" value="3" constant="true"/>
+      <parameter id="p2_k4b" value="2.16" constant="true"/>
       <parameter id="p2_k4d" value="1.1" constant="true"/>
       <parameter id="p2_k5b" value="0.2328" constant="true"/>
       <parameter id="p2_k5d" value="0.0873" constant="true"/>
@@ -191,8 +181,23 @@
       <parameter id="p2_k6p" value="0.0873" constant="true"/>
       <parameter id="p2_k7p" value="0.003" constant="true"/>
       <parameter id="p2_k7d" value="0.1261" constant="true"/>
+      <parameter id="p2_kGCN2" value="3" constant="true"/>
       <parameter id="Q2" constant="false"/>
+      <parameter id="p2_GCN2T" value="10" constant="false"/>
+      <parameter id="p2_kdGCN2" value="4" constant="true"/>
+      <parameter id="p2_keIF" value="0.25" constant="true"/>
+      <parameter id="p2_eIFT" value="15" constant="true"/>
+      <parameter id="p2_kdeIF" value="10" constant="true"/>
+      <parameter id="p2_kATF" value="3" constant="true"/>
+      <parameter id="p2_kdATF" value="3" constant="true"/>
+      <parameter id="p2_kvs" value="1" constant="true"/>
+      <parameter id="p2_kfb" value="0.05" constant="true"/>
+      <parameter id="p2_kdv" value="4" constant="true"/>
       <parameter id="mean_V" constant="false"/>
+      <parameter id="p1_K" value="1.3" constant="false"/>
+      <parameter id="p1_d" value="0.5" constant="true"/>
+      <parameter id="p2_K" value="1.3" constant="false"/>
+      <parameter id="p2_d" value="0.5" constant="true"/>
       <parameter id="ld" value="1" constant="true"/>
       <parameter id="sa" value="1" constant="true"/>
       <parameter id="sr" value="0" constant="true"/>
@@ -211,1203 +216,6 @@
       <parameter id="chg_mode" value="2" constant="true"/>
     </listOfParameters>
     <listOfRules>
-      <rateRule variable="cell0_GCN2_active">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> p0_kGCN2 </ci>
-              <ci> Q0 </ci>
-              <apply>
-                <minus/>
-                <ci> p0_GCN2T </ci>
-                <ci> cell0_GCN2_active </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p0_kdGCN2 </ci>
-              <ci> cell0_GCN2_active </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell0_eIF2a_P">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> p0_keIF </ci>
-              <ci> cell0_GCN2_active </ci>
-              <apply>
-                <minus/>
-                <ci> p0_eIFT </ci>
-                <ci> cell0_eIF2a_P </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p0_kdeIF </ci>
-              <ci> cell0_eIF2a_P </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell0_ATF4">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> p0_kATF </ci>
-              <ci> cell0_eIF2a_P </ci>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p0_kdATF </ci>
-              <ci> cell0_ATF4 </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell0_V">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> p0_kvs </ci>
-              <apply>
-                <plus/>
-                <cn type="integer"> 1 </cn>
-                <apply>
-                  <times/>
-                  <ci> p0_kfb </ci>
-                  <ci> CORT </ci>
-                </apply>
-              </apply>
-              <ci> cell0_PER_CRY </ci>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p0_kdv </ci>
-              <ci> cell0_V </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell0_PerCry_mRNA">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <plus/>
-            <apply>
-              <minus/>
-              <apply>
-                <divide/>
-                <apply>
-                  <times/>
-                  <ci> p0_v1b </ci>
-                  <apply>
-                    <plus/>
-                    <ci> cell0_CLOCK_BMAL1 </ci>
-                    <apply>
-                      <times/>
-                      <ci> p0_vc1 </ci>
-                      <apply>
-                        <power/>
-                        <ci> cell0_ATF4 </ci>
-                        <ci> p0_c </ci>
-                      </apply>
-                    </apply>
-                  </apply>
-                </apply>
-                <apply>
-                  <times/>
-                  <ci> p0_k1b </ci>
-                  <apply>
-                    <plus/>
-                    <cn type="integer"> 1 </cn>
-                    <apply>
-                      <power/>
-                      <apply>
-                        <divide/>
-                        <ci> cell0_nuclear_PER_CRY </ci>
-                        <ci> p0_k1i </ci>
-                      </apply>
-                      <ci> p0_p </ci>
-                    </apply>
-                    <apply>
-                      <plus/>
-                      <ci> cell0_CLOCK_BMAL1 </ci>
-                      <apply>
-                        <times/>
-                        <ci> p0_vc1 </ci>
-                        <apply>
-                          <power/>
-                          <ci> cell0_ATF4 </ci>
-                          <ci> p0_c </ci>
-                        </apply>
-                      </apply>
-                    </apply>
-                  </apply>
-                </apply>
-              </apply>
-              <apply>
-                <times/>
-                <ci> p0_k1d </ci>
-                <ci> cell0_PerCry_mRNA </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p0_vl </ci>
-              <ci> p0_lis </ci>
-              <ci> light_input </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell0_PER_CRY">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <plus/>
-            <apply>
-              <minus/>
-              <apply>
-                <times/>
-                <ci> p0_k2b </ci>
-                <apply>
-                  <power/>
-                  <ci> cell0_PerCry_mRNA </ci>
-                  <ci> p0_q </ci>
-                </apply>
-              </apply>
-              <apply>
-                <times/>
-                <apply>
-                  <plus/>
-                  <ci> p0_k2d </ci>
-                  <ci> p0_k2t </ci>
-                </apply>
-                <ci> cell0_PER_CRY </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p0_k3t </ci>
-              <ci> cell0_nuclear_PER_CRY </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell0_nuclear_PER_CRY">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> p0_k2t </ci>
-              <ci> cell0_PER_CRY </ci>
-            </apply>
-            <apply>
-              <times/>
-              <apply>
-                <plus/>
-                <ci> p0_k3t </ci>
-                <ci> p0_k3d </ci>
-              </apply>
-              <ci> cell0_nuclear_PER_CRY </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell0_Bmal1_mRNA">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <divide/>
-              <apply>
-                <times/>
-                <ci> p0_v4b </ci>
-                <apply>
-                  <power/>
-                  <ci> cell0_nuclear_PER_CRY </ci>
-                  <ci> p0_r </ci>
-                </apply>
-              </apply>
-              <apply>
-                <plus/>
-                <apply>
-                  <power/>
-                  <ci> p0_k4b </ci>
-                  <ci> p0_r </ci>
-                </apply>
-                <apply>
-                  <power/>
-                  <ci> cell0_nuclear_PER_CRY </ci>
-                  <ci> p0_r </ci>
-                </apply>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p0_k4d </ci>
-              <ci> cell0_Bmal1_mRNA </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell0_BMAL1">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <plus/>
-            <apply>
-              <minus/>
-              <apply>
-                <times/>
-                <ci> p0_k5b </ci>
-                <ci> cell0_Bmal1_mRNA </ci>
-              </apply>
-              <apply>
-                <times/>
-                <apply>
-                  <plus/>
-                  <ci> p0_k5d </ci>
-                  <ci> p0_k5t </ci>
-                </apply>
-                <ci> cell0_BMAL1 </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p0_k6t </ci>
-              <ci> cell0_nuclear_BMAL1 </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell0_nuclear_BMAL1">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <plus/>
-            <apply>
-              <minus/>
-              <apply>
-                <times/>
-                <ci> p0_k5t </ci>
-                <ci> cell0_BMAL1 </ci>
-              </apply>
-              <apply>
-                <times/>
-                <apply>
-                  <plus/>
-                  <ci> p0_k6t </ci>
-                  <ci> p0_k6d </ci>
-                  <ci> p0_k6p </ci>
-                </apply>
-                <ci> cell0_nuclear_BMAL1 </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p0_k7p </ci>
-              <ci> cell0_CLOCK_BMAL1 </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell0_CLOCK_BMAL1">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> p0_k6p </ci>
-              <ci> cell0_nuclear_BMAL1 </ci>
-            </apply>
-            <apply>
-              <times/>
-              <apply>
-                <plus/>
-                <ci> p0_k7p </ci>
-                <ci> p0_k7d </ci>
-              </apply>
-              <ci> cell0_CLOCK_BMAL1 </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell1_GCN2_active">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> p1_kGCN2 </ci>
-              <ci> Q1 </ci>
-              <apply>
-                <minus/>
-                <ci> p1_GCN2T </ci>
-                <ci> cell1_GCN2_active </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p1_kdGCN2 </ci>
-              <ci> cell1_GCN2_active </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell1_eIF2a_P">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> p1_keIF </ci>
-              <ci> cell1_GCN2_active </ci>
-              <apply>
-                <minus/>
-                <ci> p1_eIFT </ci>
-                <ci> cell1_eIF2a_P </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p1_kdeIF </ci>
-              <ci> cell1_eIF2a_P </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell1_ATF4">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> p1_kATF </ci>
-              <ci> cell1_eIF2a_P </ci>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p1_kdATF </ci>
-              <ci> cell1_ATF4 </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell1_V">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> p1_kvs </ci>
-              <apply>
-                <plus/>
-                <cn type="integer"> 1 </cn>
-                <apply>
-                  <times/>
-                  <ci> p1_kfb </ci>
-                  <ci> CORT </ci>
-                </apply>
-              </apply>
-              <ci> cell1_PER_CRY </ci>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p1_kdv </ci>
-              <ci> cell1_V </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell1_PerCry_mRNA">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <plus/>
-            <apply>
-              <minus/>
-              <apply>
-                <divide/>
-                <apply>
-                  <times/>
-                  <ci> p1_v1b </ci>
-                  <apply>
-                    <plus/>
-                    <ci> cell1_CLOCK_BMAL1 </ci>
-                    <apply>
-                      <times/>
-                      <ci> p1_vc1 </ci>
-                      <apply>
-                        <power/>
-                        <ci> cell1_ATF4 </ci>
-                        <ci> p1_c </ci>
-                      </apply>
-                    </apply>
-                  </apply>
-                </apply>
-                <apply>
-                  <times/>
-                  <ci> p1_k1b </ci>
-                  <apply>
-                    <plus/>
-                    <cn type="integer"> 1 </cn>
-                    <apply>
-                      <power/>
-                      <apply>
-                        <divide/>
-                        <ci> cell1_nuclear_PER_CRY </ci>
-                        <ci> p1_k1i </ci>
-                      </apply>
-                      <ci> p1_p </ci>
-                    </apply>
-                    <apply>
-                      <plus/>
-                      <ci> cell1_CLOCK_BMAL1 </ci>
-                      <apply>
-                        <times/>
-                        <ci> p1_vc1 </ci>
-                        <apply>
-                          <power/>
-                          <ci> cell1_ATF4 </ci>
-                          <ci> p1_c </ci>
-                        </apply>
-                      </apply>
-                    </apply>
-                  </apply>
-                </apply>
-              </apply>
-              <apply>
-                <times/>
-                <ci> p1_k1d </ci>
-                <ci> cell1_PerCry_mRNA </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p1_vl </ci>
-              <ci> p1_lis </ci>
-              <ci> light_input </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell1_PER_CRY">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <plus/>
-            <apply>
-              <minus/>
-              <apply>
-                <times/>
-                <ci> p1_k2b </ci>
-                <apply>
-                  <power/>
-                  <ci> cell1_PerCry_mRNA </ci>
-                  <ci> p1_q </ci>
-                </apply>
-              </apply>
-              <apply>
-                <times/>
-                <apply>
-                  <plus/>
-                  <ci> p1_k2d </ci>
-                  <ci> p1_k2t </ci>
-                </apply>
-                <ci> cell1_PER_CRY </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p1_k3t </ci>
-              <ci> cell1_nuclear_PER_CRY </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell1_nuclear_PER_CRY">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> p1_k2t </ci>
-              <ci> cell1_PER_CRY </ci>
-            </apply>
-            <apply>
-              <times/>
-              <apply>
-                <plus/>
-                <ci> p1_k3t </ci>
-                <ci> p1_k3d </ci>
-              </apply>
-              <ci> cell1_nuclear_PER_CRY </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell1_Bmal1_mRNA">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <divide/>
-              <apply>
-                <times/>
-                <ci> p1_v4b </ci>
-                <apply>
-                  <power/>
-                  <ci> cell1_nuclear_PER_CRY </ci>
-                  <ci> p1_r </ci>
-                </apply>
-              </apply>
-              <apply>
-                <plus/>
-                <apply>
-                  <power/>
-                  <ci> p1_k4b </ci>
-                  <ci> p1_r </ci>
-                </apply>
-                <apply>
-                  <power/>
-                  <ci> cell1_nuclear_PER_CRY </ci>
-                  <ci> p1_r </ci>
-                </apply>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p1_k4d </ci>
-              <ci> cell1_Bmal1_mRNA </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell1_BMAL1">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <plus/>
-            <apply>
-              <minus/>
-              <apply>
-                <times/>
-                <ci> p1_k5b </ci>
-                <ci> cell1_Bmal1_mRNA </ci>
-              </apply>
-              <apply>
-                <times/>
-                <apply>
-                  <plus/>
-                  <ci> p1_k5d </ci>
-                  <ci> p1_k5t </ci>
-                </apply>
-                <ci> cell1_BMAL1 </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p1_k6t </ci>
-              <ci> cell1_nuclear_BMAL1 </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell1_nuclear_BMAL1">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <plus/>
-            <apply>
-              <minus/>
-              <apply>
-                <times/>
-                <ci> p1_k5t </ci>
-                <ci> cell1_BMAL1 </ci>
-              </apply>
-              <apply>
-                <times/>
-                <apply>
-                  <plus/>
-                  <ci> p1_k6t </ci>
-                  <ci> p1_k6d </ci>
-                  <ci> p1_k6p </ci>
-                </apply>
-                <ci> cell1_nuclear_BMAL1 </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p1_k7p </ci>
-              <ci> cell1_CLOCK_BMAL1 </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell1_CLOCK_BMAL1">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> p1_k6p </ci>
-              <ci> cell1_nuclear_BMAL1 </ci>
-            </apply>
-            <apply>
-              <times/>
-              <apply>
-                <plus/>
-                <ci> p1_k7p </ci>
-                <ci> p1_k7d </ci>
-              </apply>
-              <ci> cell1_CLOCK_BMAL1 </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell2_GCN2_active">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> p2_kGCN2 </ci>
-              <ci> Q2 </ci>
-              <apply>
-                <minus/>
-                <ci> p2_GCN2T </ci>
-                <ci> cell2_GCN2_active </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p2_kdGCN2 </ci>
-              <ci> cell2_GCN2_active </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell2_eIF2a_P">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> p2_keIF </ci>
-              <ci> cell2_GCN2_active </ci>
-              <apply>
-                <minus/>
-                <ci> p2_eIFT </ci>
-                <ci> cell2_eIF2a_P </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p2_kdeIF </ci>
-              <ci> cell2_eIF2a_P </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell2_ATF4">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> p2_kATF </ci>
-              <ci> cell2_eIF2a_P </ci>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p2_kdATF </ci>
-              <ci> cell2_ATF4 </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell2_V">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> p2_kvs </ci>
-              <apply>
-                <plus/>
-                <cn type="integer"> 1 </cn>
-                <apply>
-                  <times/>
-                  <ci> p2_kfb </ci>
-                  <ci> CORT </ci>
-                </apply>
-              </apply>
-              <ci> cell2_PER_CRY </ci>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p2_kdv </ci>
-              <ci> cell2_V </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell2_PerCry_mRNA">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <plus/>
-            <apply>
-              <minus/>
-              <apply>
-                <divide/>
-                <apply>
-                  <times/>
-                  <ci> p2_v1b </ci>
-                  <apply>
-                    <plus/>
-                    <ci> cell2_CLOCK_BMAL1 </ci>
-                    <apply>
-                      <times/>
-                      <ci> p2_vc1 </ci>
-                      <apply>
-                        <power/>
-                        <ci> cell2_ATF4 </ci>
-                        <ci> p2_c </ci>
-                      </apply>
-                    </apply>
-                  </apply>
-                </apply>
-                <apply>
-                  <times/>
-                  <ci> p2_k1b </ci>
-                  <apply>
-                    <plus/>
-                    <cn type="integer"> 1 </cn>
-                    <apply>
-                      <power/>
-                      <apply>
-                        <divide/>
-                        <ci> cell2_nuclear_PER_CRY </ci>
-                        <ci> p2_k1i </ci>
-                      </apply>
-                      <ci> p2_p </ci>
-                    </apply>
-                    <apply>
-                      <plus/>
-                      <ci> cell2_CLOCK_BMAL1 </ci>
-                      <apply>
-                        <times/>
-                        <ci> p2_vc1 </ci>
-                        <apply>
-                          <power/>
-                          <ci> cell2_ATF4 </ci>
-                          <ci> p2_c </ci>
-                        </apply>
-                      </apply>
-                    </apply>
-                  </apply>
-                </apply>
-              </apply>
-              <apply>
-                <times/>
-                <ci> p2_k1d </ci>
-                <ci> cell2_PerCry_mRNA </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p2_vl </ci>
-              <ci> p2_lis </ci>
-              <ci> light_input </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell2_PER_CRY">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <plus/>
-            <apply>
-              <minus/>
-              <apply>
-                <times/>
-                <ci> p2_k2b </ci>
-                <apply>
-                  <power/>
-                  <ci> cell2_PerCry_mRNA </ci>
-                  <ci> p2_q </ci>
-                </apply>
-              </apply>
-              <apply>
-                <times/>
-                <apply>
-                  <plus/>
-                  <ci> p2_k2d </ci>
-                  <ci> p2_k2t </ci>
-                </apply>
-                <ci> cell2_PER_CRY </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p2_k3t </ci>
-              <ci> cell2_nuclear_PER_CRY </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell2_nuclear_PER_CRY">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> p2_k2t </ci>
-              <ci> cell2_PER_CRY </ci>
-            </apply>
-            <apply>
-              <times/>
-              <apply>
-                <plus/>
-                <ci> p2_k3t </ci>
-                <ci> p2_k3d </ci>
-              </apply>
-              <ci> cell2_nuclear_PER_CRY </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell2_Bmal1_mRNA">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <divide/>
-              <apply>
-                <times/>
-                <ci> p2_v4b </ci>
-                <apply>
-                  <power/>
-                  <ci> cell2_nuclear_PER_CRY </ci>
-                  <ci> p2_r </ci>
-                </apply>
-              </apply>
-              <apply>
-                <plus/>
-                <apply>
-                  <power/>
-                  <ci> p2_k4b </ci>
-                  <ci> p2_r </ci>
-                </apply>
-                <apply>
-                  <power/>
-                  <ci> cell2_nuclear_PER_CRY </ci>
-                  <ci> p2_r </ci>
-                </apply>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p2_k4d </ci>
-              <ci> cell2_Bmal1_mRNA </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell2_BMAL1">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <plus/>
-            <apply>
-              <minus/>
-              <apply>
-                <times/>
-                <ci> p2_k5b </ci>
-                <ci> cell2_Bmal1_mRNA </ci>
-              </apply>
-              <apply>
-                <times/>
-                <apply>
-                  <plus/>
-                  <ci> p2_k5d </ci>
-                  <ci> p2_k5t </ci>
-                </apply>
-                <ci> cell2_BMAL1 </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p2_k6t </ci>
-              <ci> cell2_nuclear_BMAL1 </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell2_nuclear_BMAL1">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <plus/>
-            <apply>
-              <minus/>
-              <apply>
-                <times/>
-                <ci> p2_k5t </ci>
-                <ci> cell2_BMAL1 </ci>
-              </apply>
-              <apply>
-                <times/>
-                <apply>
-                  <plus/>
-                  <ci> p2_k6t </ci>
-                  <ci> p2_k6d </ci>
-                  <ci> p2_k6p </ci>
-                </apply>
-                <ci> cell2_nuclear_BMAL1 </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> p2_k7p </ci>
-              <ci> cell2_CLOCK_BMAL1 </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="cell2_CLOCK_BMAL1">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> p2_k6p </ci>
-              <ci> cell2_nuclear_BMAL1 </ci>
-            </apply>
-            <apply>
-              <times/>
-              <apply>
-                <plus/>
-                <ci> p2_k7p </ci>
-                <ci> p2_k7d </ci>
-              </apply>
-              <ci> cell2_CLOCK_BMAL1 </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="CRH">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <divide/>
-              <apply>
-                <times/>
-                <ci> h_ks </ci>
-                <ci> stress_input </ci>
-                <ci> h_kp1 </ci>
-                <ci> h_Kp1 </ci>
-              </apply>
-              <apply>
-                <plus/>
-                <ci> h_Kp1 </ci>
-                <ci> DRN </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <apply>
-                <divide/>
-                <apply>
-                  <times/>
-                  <ci> h_Vd1 </ci>
-                  <ci> CRH </ci>
-                </apply>
-                <apply>
-                  <plus/>
-                  <ci> h_Kd1 </ci>
-                  <ci> CRH </ci>
-                </apply>
-              </apply>
-              <apply>
-                <plus/>
-                <cn type="integer"> 1 </cn>
-                <apply>
-                  <times/>
-                  <ci> h_vcoe </ci>
-                  <apply>
-                    <plus/>
-                    <cn type="integer"> 1 </cn>
-                    <ci> mean_V </ci>
-                  </apply>
-                </apply>
-              </apply>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="ACTH">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <divide/>
-              <apply>
-                <times/>
-                <ci> h_kp2 </ci>
-                <ci> h_Kp2 </ci>
-                <ci> CRH </ci>
-              </apply>
-              <apply>
-                <plus/>
-                <ci> h_Kp2 </ci>
-                <ci> DRN </ci>
-              </apply>
-            </apply>
-            <apply>
-              <divide/>
-              <apply>
-                <times/>
-                <ci> h_Vd2 </ci>
-                <ci> ACTH </ci>
-              </apply>
-              <apply>
-                <plus/>
-                <ci> h_Kd2 </ci>
-                <ci> ACTH </ci>
-              </apply>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="CORT">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> h_kp3 </ci>
-              <ci> ACTH </ci>
-            </apply>
-            <apply>
-              <divide/>
-              <apply>
-                <times/>
-                <ci> h_Vd3 </ci>
-                <ci> CORT </ci>
-              </apply>
-              <apply>
-                <plus/>
-                <ci> h_Kd3 </ci>
-                <ci> CORT </ci>
-              </apply>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="receptor_mRNA">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> h_ksynRm </ci>
-              <apply>
-                <minus/>
-                <cn type="integer"> 1 </cn>
-                <apply>
-                  <divide/>
-                  <ci> DRN </ci>
-                  <apply>
-                    <plus/>
-                    <ci> h_IC50Rm </ci>
-                    <ci> DRN </ci>
-                  </apply>
-                </apply>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> h_kdegRm </ci>
-              <ci> receptor_mRNA </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="receptor">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <minus/>
-              <apply>
-                <plus/>
-                <apply>
-                  <times/>
-                  <ci> h_ksynR </ci>
-                  <ci> receptor_mRNA </ci>
-                </apply>
-                <apply>
-                  <times/>
-                  <ci> h_rf </ci>
-                  <ci> h_kre </ci>
-                  <ci> DRN </ci>
-                </apply>
-              </apply>
-              <apply>
-                <times/>
-                <ci> h_kon </ci>
-                <ci> CORT </ci>
-                <ci> receptor </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> h_kdegR </ci>
-              <ci> receptor </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="DR">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> h_kon </ci>
-              <ci> CORT </ci>
-              <ci> receptor </ci>
-            </apply>
-            <apply>
-              <times/>
-              <ci> h_kT </ci>
-              <ci> DR </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="DRN">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> h_kT </ci>
-              <ci> DR </ci>
-            </apply>
-            <apply>
-              <times/>
-              <ci> h_rf </ci>
-              <ci> h_kre </ci>
-              <ci> DRN </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
       <assignmentRule variable="light_input">
         <math xmlns="http://www.w3.org/1998/Math/MathML">
           <apply>
@@ -1511,6 +319,1776 @@
         </math>
       </assignmentRule>
     </listOfRules>
+    <listOfReactions>
+      <reaction id="cell0_PerCry_mRNA_transcription" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell0_PerCry_mRNA" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cell0_CLOCK_BMAL1"/>
+          <modifierSpeciesReference species="cell0_ATF4"/>
+          <modifierSpeciesReference species="cell0_nuclear_PER_CRY"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> p0_v1b </ci>
+                <apply>
+                  <plus/>
+                  <ci> cell0_CLOCK_BMAL1 </ci>
+                  <apply>
+                    <times/>
+                    <ci> p0_vc1 </ci>
+                    <apply>
+                      <power/>
+                      <ci> cell0_ATF4 </ci>
+                      <ci> p0_c </ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <ci> p0_k1b </ci>
+                <apply>
+                  <plus/>
+                  <cn type="integer"> 1 </cn>
+                  <apply>
+                    <power/>
+                    <apply>
+                      <divide/>
+                      <ci> cell0_nuclear_PER_CRY </ci>
+                      <ci> p0_k1i </ci>
+                    </apply>
+                    <ci> p0_p </ci>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <ci> cell0_CLOCK_BMAL1 </ci>
+                    <apply>
+                      <times/>
+                      <ci> p0_vc1 </ci>
+                      <apply>
+                        <power/>
+                        <ci> cell0_ATF4 </ci>
+                        <ci> p0_c </ci>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_PerCry_mRNA_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell0_PerCry_mRNA" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_k1d </ci>
+              <ci> cell0_PerCry_mRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_PerCry_mRNA_light_induction" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell0_PerCry_mRNA" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_vl </ci>
+              <ci> p0_lis </ci>
+              <ci> light_input </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_PER_CRY_translation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell0_PER_CRY" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cell0_PerCry_mRNA"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_k2b </ci>
+              <apply>
+                <power/>
+                <ci> cell0_PerCry_mRNA </ci>
+                <ci> p0_q </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_PER_CRY_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell0_PER_CRY" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_k2d </ci>
+              <ci> cell0_PER_CRY </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_PER_CRY_nuclear_import" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell0_PER_CRY" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="cell0_nuclear_PER_CRY" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_k2t </ci>
+              <ci> cell0_PER_CRY </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_PER_CRY_nuclear_export" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell0_nuclear_PER_CRY" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="cell0_PER_CRY" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_k3t </ci>
+              <ci> cell0_nuclear_PER_CRY </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_nuclear_PER_CRY_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell0_nuclear_PER_CRY" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_k3d </ci>
+              <ci> cell0_nuclear_PER_CRY </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_Bmal1_mRNA_transcription" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell0_Bmal1_mRNA" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cell0_nuclear_PER_CRY"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> p0_v4b </ci>
+                <apply>
+                  <power/>
+                  <ci> cell0_nuclear_PER_CRY </ci>
+                  <ci> p0_r </ci>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <apply>
+                  <power/>
+                  <ci> p0_k4b </ci>
+                  <ci> p0_r </ci>
+                </apply>
+                <apply>
+                  <power/>
+                  <ci> cell0_nuclear_PER_CRY </ci>
+                  <ci> p0_r </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_Bmal1_mRNA_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell0_Bmal1_mRNA" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_k4d </ci>
+              <ci> cell0_Bmal1_mRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_BMAL1_translation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell0_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cell0_Bmal1_mRNA"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_k5b </ci>
+              <ci> cell0_Bmal1_mRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_BMAL1_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell0_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_k5d </ci>
+              <ci> cell0_BMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_BMAL1_nuclear_import" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell0_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="cell0_nuclear_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_k5t </ci>
+              <ci> cell0_BMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_BMAL1_nuclear_export" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell0_nuclear_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="cell0_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_k6t </ci>
+              <ci> cell0_nuclear_BMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_nuclear_BMAL1_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell0_nuclear_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_k6d </ci>
+              <ci> cell0_nuclear_BMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_CLOCK_BMAL1_formation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell0_nuclear_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="cell0_CLOCK_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_k6p </ci>
+              <ci> cell0_nuclear_BMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_CLOCK_BMAL1_dissociation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell0_CLOCK_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="cell0_nuclear_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_k7p </ci>
+              <ci> cell0_CLOCK_BMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_CLOCK_BMAL1_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell0_CLOCK_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_k7d </ci>
+              <ci> cell0_CLOCK_BMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_GCN2_active_activation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell0_GCN2_active" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_kGCN2 </ci>
+              <ci> Q0 </ci>
+              <apply>
+                <minus/>
+                <ci> p0_GCN2T </ci>
+                <ci> cell0_GCN2_active </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_GCN2_active_deactivation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell0_GCN2_active" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_kdGCN2 </ci>
+              <ci> cell0_GCN2_active </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_eIF2a_P_phosphorylation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell0_eIF2a_P" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cell0_GCN2_active"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_keIF </ci>
+              <ci> cell0_GCN2_active </ci>
+              <apply>
+                <minus/>
+                <ci> p0_eIFT </ci>
+                <ci> cell0_eIF2a_P </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_eIF2a_P_dephosphorylation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell0_eIF2a_P" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_kdeIF </ci>
+              <ci> cell0_eIF2a_P </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_ATF4_synthesis" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell0_ATF4" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cell0_eIF2a_P"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_kATF </ci>
+              <ci> cell0_eIF2a_P </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_ATF4_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell0_ATF4" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_kdATF </ci>
+              <ci> cell0_ATF4 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_V_production" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell0_V" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="CORT"/>
+          <modifierSpeciesReference species="cell0_PER_CRY"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_kvs </ci>
+              <apply>
+                <plus/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <times/>
+                  <ci> p0_kfb </ci>
+                  <ci> CORT </ci>
+                </apply>
+              </apply>
+              <ci> cell0_PER_CRY </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell0_V_clearance" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell0_V" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p0_kdv </ci>
+              <ci> cell0_V </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_PerCry_mRNA_transcription" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell1_PerCry_mRNA" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cell1_CLOCK_BMAL1"/>
+          <modifierSpeciesReference species="cell1_ATF4"/>
+          <modifierSpeciesReference species="cell1_nuclear_PER_CRY"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> p1_v1b </ci>
+                <apply>
+                  <plus/>
+                  <ci> cell1_CLOCK_BMAL1 </ci>
+                  <apply>
+                    <times/>
+                    <ci> p1_vc1 </ci>
+                    <apply>
+                      <power/>
+                      <ci> cell1_ATF4 </ci>
+                      <ci> p1_c </ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <ci> p1_k1b </ci>
+                <apply>
+                  <plus/>
+                  <cn type="integer"> 1 </cn>
+                  <apply>
+                    <power/>
+                    <apply>
+                      <divide/>
+                      <ci> cell1_nuclear_PER_CRY </ci>
+                      <ci> p1_k1i </ci>
+                    </apply>
+                    <ci> p1_p </ci>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <ci> cell1_CLOCK_BMAL1 </ci>
+                    <apply>
+                      <times/>
+                      <ci> p1_vc1 </ci>
+                      <apply>
+                        <power/>
+                        <ci> cell1_ATF4 </ci>
+                        <ci> p1_c </ci>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_PerCry_mRNA_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell1_PerCry_mRNA" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_k1d </ci>
+              <ci> cell1_PerCry_mRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_PerCry_mRNA_light_induction" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell1_PerCry_mRNA" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_vl </ci>
+              <ci> p1_lis </ci>
+              <ci> light_input </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_PER_CRY_translation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell1_PER_CRY" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cell1_PerCry_mRNA"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_k2b </ci>
+              <apply>
+                <power/>
+                <ci> cell1_PerCry_mRNA </ci>
+                <ci> p1_q </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_PER_CRY_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell1_PER_CRY" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_k2d </ci>
+              <ci> cell1_PER_CRY </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_PER_CRY_nuclear_import" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell1_PER_CRY" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="cell1_nuclear_PER_CRY" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_k2t </ci>
+              <ci> cell1_PER_CRY </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_PER_CRY_nuclear_export" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell1_nuclear_PER_CRY" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="cell1_PER_CRY" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_k3t </ci>
+              <ci> cell1_nuclear_PER_CRY </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_nuclear_PER_CRY_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell1_nuclear_PER_CRY" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_k3d </ci>
+              <ci> cell1_nuclear_PER_CRY </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_Bmal1_mRNA_transcription" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell1_Bmal1_mRNA" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cell1_nuclear_PER_CRY"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> p1_v4b </ci>
+                <apply>
+                  <power/>
+                  <ci> cell1_nuclear_PER_CRY </ci>
+                  <ci> p1_r </ci>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <apply>
+                  <power/>
+                  <ci> p1_k4b </ci>
+                  <ci> p1_r </ci>
+                </apply>
+                <apply>
+                  <power/>
+                  <ci> cell1_nuclear_PER_CRY </ci>
+                  <ci> p1_r </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_Bmal1_mRNA_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell1_Bmal1_mRNA" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_k4d </ci>
+              <ci> cell1_Bmal1_mRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_BMAL1_translation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell1_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cell1_Bmal1_mRNA"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_k5b </ci>
+              <ci> cell1_Bmal1_mRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_BMAL1_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell1_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_k5d </ci>
+              <ci> cell1_BMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_BMAL1_nuclear_import" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell1_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="cell1_nuclear_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_k5t </ci>
+              <ci> cell1_BMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_BMAL1_nuclear_export" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell1_nuclear_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="cell1_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_k6t </ci>
+              <ci> cell1_nuclear_BMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_nuclear_BMAL1_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell1_nuclear_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_k6d </ci>
+              <ci> cell1_nuclear_BMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_CLOCK_BMAL1_formation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell1_nuclear_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="cell1_CLOCK_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_k6p </ci>
+              <ci> cell1_nuclear_BMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_CLOCK_BMAL1_dissociation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell1_CLOCK_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="cell1_nuclear_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_k7p </ci>
+              <ci> cell1_CLOCK_BMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_CLOCK_BMAL1_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell1_CLOCK_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_k7d </ci>
+              <ci> cell1_CLOCK_BMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_GCN2_active_activation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell1_GCN2_active" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_kGCN2 </ci>
+              <ci> Q1 </ci>
+              <apply>
+                <minus/>
+                <ci> p1_GCN2T </ci>
+                <ci> cell1_GCN2_active </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_GCN2_active_deactivation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell1_GCN2_active" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_kdGCN2 </ci>
+              <ci> cell1_GCN2_active </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_eIF2a_P_phosphorylation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell1_eIF2a_P" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cell1_GCN2_active"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_keIF </ci>
+              <ci> cell1_GCN2_active </ci>
+              <apply>
+                <minus/>
+                <ci> p1_eIFT </ci>
+                <ci> cell1_eIF2a_P </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_eIF2a_P_dephosphorylation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell1_eIF2a_P" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_kdeIF </ci>
+              <ci> cell1_eIF2a_P </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_ATF4_synthesis" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell1_ATF4" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cell1_eIF2a_P"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_kATF </ci>
+              <ci> cell1_eIF2a_P </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_ATF4_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell1_ATF4" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_kdATF </ci>
+              <ci> cell1_ATF4 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_V_production" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell1_V" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="CORT"/>
+          <modifierSpeciesReference species="cell1_PER_CRY"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_kvs </ci>
+              <apply>
+                <plus/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <times/>
+                  <ci> p1_kfb </ci>
+                  <ci> CORT </ci>
+                </apply>
+              </apply>
+              <ci> cell1_PER_CRY </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell1_V_clearance" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell1_V" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p1_kdv </ci>
+              <ci> cell1_V </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_PerCry_mRNA_transcription" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell2_PerCry_mRNA" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cell2_CLOCK_BMAL1"/>
+          <modifierSpeciesReference species="cell2_ATF4"/>
+          <modifierSpeciesReference species="cell2_nuclear_PER_CRY"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> p2_v1b </ci>
+                <apply>
+                  <plus/>
+                  <ci> cell2_CLOCK_BMAL1 </ci>
+                  <apply>
+                    <times/>
+                    <ci> p2_vc1 </ci>
+                    <apply>
+                      <power/>
+                      <ci> cell2_ATF4 </ci>
+                      <ci> p2_c </ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <ci> p2_k1b </ci>
+                <apply>
+                  <plus/>
+                  <cn type="integer"> 1 </cn>
+                  <apply>
+                    <power/>
+                    <apply>
+                      <divide/>
+                      <ci> cell2_nuclear_PER_CRY </ci>
+                      <ci> p2_k1i </ci>
+                    </apply>
+                    <ci> p2_p </ci>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <ci> cell2_CLOCK_BMAL1 </ci>
+                    <apply>
+                      <times/>
+                      <ci> p2_vc1 </ci>
+                      <apply>
+                        <power/>
+                        <ci> cell2_ATF4 </ci>
+                        <ci> p2_c </ci>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_PerCry_mRNA_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell2_PerCry_mRNA" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_k1d </ci>
+              <ci> cell2_PerCry_mRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_PerCry_mRNA_light_induction" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell2_PerCry_mRNA" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_vl </ci>
+              <ci> p2_lis </ci>
+              <ci> light_input </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_PER_CRY_translation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell2_PER_CRY" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cell2_PerCry_mRNA"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_k2b </ci>
+              <apply>
+                <power/>
+                <ci> cell2_PerCry_mRNA </ci>
+                <ci> p2_q </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_PER_CRY_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell2_PER_CRY" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_k2d </ci>
+              <ci> cell2_PER_CRY </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_PER_CRY_nuclear_import" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell2_PER_CRY" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="cell2_nuclear_PER_CRY" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_k2t </ci>
+              <ci> cell2_PER_CRY </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_PER_CRY_nuclear_export" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell2_nuclear_PER_CRY" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="cell2_PER_CRY" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_k3t </ci>
+              <ci> cell2_nuclear_PER_CRY </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_nuclear_PER_CRY_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell2_nuclear_PER_CRY" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_k3d </ci>
+              <ci> cell2_nuclear_PER_CRY </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_Bmal1_mRNA_transcription" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell2_Bmal1_mRNA" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cell2_nuclear_PER_CRY"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> p2_v4b </ci>
+                <apply>
+                  <power/>
+                  <ci> cell2_nuclear_PER_CRY </ci>
+                  <ci> p2_r </ci>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <apply>
+                  <power/>
+                  <ci> p2_k4b </ci>
+                  <ci> p2_r </ci>
+                </apply>
+                <apply>
+                  <power/>
+                  <ci> cell2_nuclear_PER_CRY </ci>
+                  <ci> p2_r </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_Bmal1_mRNA_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell2_Bmal1_mRNA" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_k4d </ci>
+              <ci> cell2_Bmal1_mRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_BMAL1_translation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell2_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cell2_Bmal1_mRNA"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_k5b </ci>
+              <ci> cell2_Bmal1_mRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_BMAL1_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell2_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_k5d </ci>
+              <ci> cell2_BMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_BMAL1_nuclear_import" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell2_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="cell2_nuclear_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_k5t </ci>
+              <ci> cell2_BMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_BMAL1_nuclear_export" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell2_nuclear_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="cell2_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_k6t </ci>
+              <ci> cell2_nuclear_BMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_nuclear_BMAL1_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell2_nuclear_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_k6d </ci>
+              <ci> cell2_nuclear_BMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_CLOCK_BMAL1_formation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell2_nuclear_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="cell2_CLOCK_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_k6p </ci>
+              <ci> cell2_nuclear_BMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_CLOCK_BMAL1_dissociation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell2_CLOCK_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="cell2_nuclear_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_k7p </ci>
+              <ci> cell2_CLOCK_BMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_CLOCK_BMAL1_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell2_CLOCK_BMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_k7d </ci>
+              <ci> cell2_CLOCK_BMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_GCN2_active_activation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell2_GCN2_active" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_kGCN2 </ci>
+              <ci> Q2 </ci>
+              <apply>
+                <minus/>
+                <ci> p2_GCN2T </ci>
+                <ci> cell2_GCN2_active </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_GCN2_active_deactivation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell2_GCN2_active" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_kdGCN2 </ci>
+              <ci> cell2_GCN2_active </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_eIF2a_P_phosphorylation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell2_eIF2a_P" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cell2_GCN2_active"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_keIF </ci>
+              <ci> cell2_GCN2_active </ci>
+              <apply>
+                <minus/>
+                <ci> p2_eIFT </ci>
+                <ci> cell2_eIF2a_P </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_eIF2a_P_dephosphorylation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell2_eIF2a_P" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_kdeIF </ci>
+              <ci> cell2_eIF2a_P </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_ATF4_synthesis" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell2_ATF4" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cell2_eIF2a_P"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_kATF </ci>
+              <ci> cell2_eIF2a_P </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_ATF4_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell2_ATF4" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_kdATF </ci>
+              <ci> cell2_ATF4 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_V_production" reversible="false">
+        <listOfProducts>
+          <speciesReference species="cell2_V" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="CORT"/>
+          <modifierSpeciesReference species="cell2_PER_CRY"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_kvs </ci>
+              <apply>
+                <plus/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <times/>
+                  <ci> p2_kfb </ci>
+                  <ci> CORT </ci>
+                </apply>
+              </apply>
+              <ci> cell2_PER_CRY </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cell2_V_clearance" reversible="false">
+        <listOfReactants>
+          <speciesReference species="cell2_V" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> p2_kdv </ci>
+              <ci> cell2_V </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="CRH_production" reversible="false">
+        <listOfProducts>
+          <speciesReference species="CRH" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="DRN"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> h_ks </ci>
+                <ci> stress_input </ci>
+                <ci> h_kp1 </ci>
+                <ci> h_Kp1 </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> h_Kp1 </ci>
+                <ci> DRN </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="CRH_clearance" reversible="false">
+        <listOfReactants>
+          <speciesReference species="CRH" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <ci> h_Vd1 </ci>
+                  <ci> CRH </ci>
+                </apply>
+                <apply>
+                  <plus/>
+                  <ci> h_Kd1 </ci>
+                  <ci> CRH </ci>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <times/>
+                  <ci> h_vcoe </ci>
+                  <apply>
+                    <plus/>
+                    <cn type="integer"> 1 </cn>
+                    <ci> mean_V </ci>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="ACTH_production" reversible="false">
+        <listOfProducts>
+          <speciesReference species="ACTH" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="CRH"/>
+          <modifierSpeciesReference species="DRN"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> h_kp2 </ci>
+                <ci> h_Kp2 </ci>
+                <ci> CRH </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> h_Kp2 </ci>
+                <ci> DRN </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="ACTH_clearance" reversible="false">
+        <listOfReactants>
+          <speciesReference species="ACTH" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> h_Vd2 </ci>
+                <ci> ACTH </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> h_Kd2 </ci>
+                <ci> ACTH </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="CORT_production" reversible="false">
+        <listOfProducts>
+          <speciesReference species="CORT" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="ACTH"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> h_kp3 </ci>
+              <ci> ACTH </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="CORT_clearance" reversible="false">
+        <listOfReactants>
+          <speciesReference species="CORT" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> h_Vd3 </ci>
+                <ci> CORT </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> h_Kd3 </ci>
+                <ci> CORT </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="receptor_mRNA_transcription" reversible="false">
+        <listOfProducts>
+          <speciesReference species="receptor_mRNA" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="DRN"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> h_ksynRm </ci>
+              <apply>
+                <minus/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <divide/>
+                  <ci> DRN </ci>
+                  <apply>
+                    <plus/>
+                    <ci> h_IC50Rm </ci>
+                    <ci> DRN </ci>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="receptor_mRNA_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="receptor_mRNA" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> h_kdegRm </ci>
+              <ci> receptor_mRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="receptor_translation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="receptor" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="receptor_mRNA"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> h_ksynR </ci>
+              <ci> receptor_mRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="receptor_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="receptor" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> h_kdegR </ci>
+              <ci> receptor </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="receptor_binding" reversible="false">
+        <listOfReactants>
+          <speciesReference species="receptor" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="DR" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="CORT"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> h_kon </ci>
+              <ci> CORT </ci>
+              <ci> receptor </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="DR_nuclear_import" reversible="false">
+        <listOfReactants>
+          <speciesReference species="DR" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="DRN" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> h_kT </ci>
+              <ci> DR </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="receptor_recycling" reversible="false">
+        <listOfReactants>
+          <speciesReference species="DRN" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="receptor" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> h_rf </ci>
+              <ci> h_kre </ci>
+              <ci> DRN </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+    </listOfReactions>
     <listOfEvents>
       <event id="_E0" useValuesFromTriggerTime="true">
         <trigger initialValue="true" persistent="true">

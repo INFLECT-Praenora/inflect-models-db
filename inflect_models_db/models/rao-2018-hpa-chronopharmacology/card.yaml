@@ -24,13 +24,13 @@ model:
   - GR
   - GR_bound
   - GR_bound_N
+  - GC
   - GIT
   - TC1
   - TC2
   - TC3
   - TC4
   - TC5
-  - GC
   - light1
   - light2
   - light3
@@ -39,16 +39,40 @@ model:
   - dark3
   - light_effect
   provenance: 'Reconstruction by a third party, not the authors; run as supplied. Source: khang4dang/inflect-hpa-models dc571b4bda14,
-    models/rao_2018_chronopharmacology.'
+    models/rao_2018_chronopharmacology. The file shown is the same model from commit c0ab3fcfc26a of that repository, which
+    carries its licence.'
   origin: THIRD_PARTY_RECONSTRUCTION
   conversion: NONE
-  source: khang4dang/inflect-hpa-models dc571b4bda14, models/rao_2018_chronopharmacology
-  taken_from: collection/materials/10.1210_en.2017-00544_dc05db3952/models/github_khang4dang_inflect-hpa-models/dc571b4bda14/inflect-hpa-models.zip!models/rao_2018_chronopharmacology/model.xml
+  source: khang4dang/inflect-hpa-models c0ab3fcfc26a, models/rao_2018_chronopharmacology/model.xml
+  taken_from: validation/hpa_update_work/61c685acd471/inflect-hpa-models.zip!models/rao_2018_chronopharmacology/model.xml
   sha256: 27f27f338e31cbf785b7bca69102554b9c78911e8fdef85aa6b3806a9869b977
   licence:
     basis: model source github_khang4dang_inflect-hpa-models
-    stated: NOASSERTION
-    reuse: NO_LICENCE_STATED
+    stated: Apache-2.0
+    reuse: OPEN_LICENCE
+    url: https://www.apache.org/licenses/LICENSE-2.0
+    stated_since: commit 97916281921c of khang4dang/inflect-hpa-models, 2026-12-18; read at commit c0ab3fcfc26a on 2026-12-18
+    scope: 'README of that commit: "The original model implementations and documentation are licensed under the Apache License,
+      Version 2.0. Referenced publications, data and third-party code retain their respective terms." No NOTICE file.'
+    in_the_archive_held: NOASSERTION
+    check: validation/hpa_update_work/c0ab3fcfc26a/licence_check.json
+  validated_with:
+    source: khang4dang/inflect-hpa-models dc571b4bda14, models/rao_2018_chronopharmacology
+    file: collection/materials/10.1210_en.2017-00544_dc05db3952/models/github_khang4dang_inflect-hpa-models/dc571b4bda14/inflect-hpa-models.zip!models/rao_2018_chronopharmacology/model.xml
+    sha256: 95b1fedded34801289bcae500fb5791a08bb5ff14eec232ac1ba5976525e0e4f
+    same_model:
+      state_variables: 21
+      largest_relative_difference_in_rates_of_change: 4.499986524694163e-15
+      largest_curve_difference: 6.339761124770709e-13
+      hours: 72
+      limits:
+        rates_of_change: 1.0e-09
+        curves: 1.0e-06
+        random_states: 50
+      check: validation/hpa_update_work/c0ab3fcfc26a/switch_check.json
+      script: validation/hpa_licensed_files.py
+    note: The results of this card were obtained with this earlier revision of the model file, taken before its repository
+      stated a licence. The file the card carries was shown to be the same model before it replaced it.
   variants:
   - variants/hpa_rao2018_H3R_iv.xml
   - variants/hpa_rao2018_H3R_fast.xml
@@ -57,12 +81,57 @@ model:
   - variants/hpa_rao2018_H4A_fast.xml
   - variants/hpa_rao2018_H4A_slow.xml
   - variants/hpa_rao2018_H4R_iv.xml
+  variants_basis:
+    variants/hpa_rao2018_H3R_iv.xml: 'built here from khang4dang/inflect-hpa-models c0ab3fcfc26a, models/rao_2018_chronopharmacology/model.ant:
+      the event lines replaced by 170 days of light, a daily dose on days 40 to 99 and one CRH pulse, switched by constants
+      (hpa_rao2018.build); shown to be the same model as the variant the results were obtained with (validation/generated/hpa_rao2018_H3R_iv.xml,
+      built from the earlier revision): rates of change differ by at most 4.5e-15, curves by at most 1.1e-11 of their largest
+      value over 1056 h, with d0=40, d1=44, td=6, dose=1, tcrh=1000, crh_amp=1 set in both so that the added events take part
+      (validation/hpa_update_work/c0ab3fcfc26a/switch_check.json)'
+    variants/hpa_rao2018_H3R_fast.xml: 'built here from khang4dang/inflect-hpa-models c0ab3fcfc26a, models/rao_2018_chronopharmacology/variants/protocols/H3R_fast_zero/model.ant:
+      the event lines replaced by 170 days of light, a daily dose on days 40 to 99 and one CRH pulse, switched by constants
+      (hpa_rao2018.build); shown to be the same model as the variant the results were obtained with (validation/generated/hpa_rao2018_H3R_fast.xml,
+      built from the earlier revision): rates of change differ by at most 4.5e-15, curves by at most 8.6e-12 of their largest
+      value over 1056 h, with d0=40, d1=44, td=6, dose=1, tcrh=1000, crh_amp=1 set in both so that the added events take part
+      (validation/hpa_update_work/c0ab3fcfc26a/switch_check.json)'
+    variants/hpa_rao2018_H3R_slow.xml: 'built here from khang4dang/inflect-hpa-models c0ab3fcfc26a, models/rao_2018_chronopharmacology/variants/protocols/H3R_slow_zero/model.ant:
+      the event lines replaced by 170 days of light, a daily dose on days 40 to 99 and one CRH pulse, switched by constants
+      (hpa_rao2018.build); shown to be the same model as the variant the results were obtained with (validation/generated/hpa_rao2018_H3R_slow.xml,
+      built from the earlier revision): rates of change differ by at most 4.5e-15, curves by at most 8.6e-12 of their largest
+      value over 1056 h, with d0=40, d1=44, td=6, dose=1, tcrh=1000, crh_amp=1 set in both so that the added events take part
+      (validation/hpa_update_work/c0ab3fcfc26a/switch_check.json)'
+    variants/hpa_rao2018_H4A_iv.xml: 'built here from khang4dang/inflect-hpa-models c0ab3fcfc26a, models/rao_2018_chronopharmacology/variants/protocols/H4A_iv_zero/model.ant:
+      the event lines replaced by 170 days of light, a daily dose on days 40 to 99 and one CRH pulse, switched by constants
+      (hpa_rao2018.build); shown to be the same model as the variant the results were obtained with (validation/generated/hpa_rao2018_H4A_iv.xml,
+      built from the earlier revision): rates of change differ by at most 1.3e-13, curves by at most 7.4e-12 of their largest
+      value over 1056 h, with d0=40, d1=44, td=6, dose=1, tcrh=1000, crh_amp=1 set in both so that the added events take part
+      (validation/hpa_update_work/c0ab3fcfc26a/switch_check.json)'
+    variants/hpa_rao2018_H4A_fast.xml: 'built here from khang4dang/inflect-hpa-models c0ab3fcfc26a, models/rao_2018_chronopharmacology/variants/protocols/H4A_fast_zero/model.ant:
+      the event lines replaced by 170 days of light, a daily dose on days 40 to 99 and one CRH pulse, switched by constants
+      (hpa_rao2018.build); shown to be the same model as the variant the results were obtained with (validation/generated/hpa_rao2018_H4A_fast.xml,
+      built from the earlier revision): rates of change differ by at most 1.3e-13, curves by at most 7.4e-12 of their largest
+      value over 1056 h, with d0=40, d1=44, td=6, dose=1, tcrh=1000, crh_amp=1 set in both so that the added events take part
+      (validation/hpa_update_work/c0ab3fcfc26a/switch_check.json)'
+    variants/hpa_rao2018_H4A_slow.xml: 'built here from khang4dang/inflect-hpa-models c0ab3fcfc26a, models/rao_2018_chronopharmacology/variants/protocols/H4A_slow_zero/model.ant:
+      the event lines replaced by 170 days of light, a daily dose on days 40 to 99 and one CRH pulse, switched by constants
+      (hpa_rao2018.build); shown to be the same model as the variant the results were obtained with (validation/generated/hpa_rao2018_H4A_slow.xml,
+      built from the earlier revision): rates of change differ by at most 1.3e-13, curves by at most 7.4e-12 of their largest
+      value over 1056 h, with d0=40, d1=44, td=6, dose=1, tcrh=1000, crh_amp=1 set in both so that the added events take part
+      (validation/hpa_update_work/c0ab3fcfc26a/switch_check.json)'
+    variants/hpa_rao2018_H4R_iv.xml: 'built here from khang4dang/inflect-hpa-models c0ab3fcfc26a, models/rao_2018_chronopharmacology/variants/protocols/H4R_iv_zero/model.ant:
+      the event lines replaced by 170 days of light, a daily dose on days 40 to 99 and one CRH pulse, switched by constants
+      (hpa_rao2018.build); shown to be the same model as the variant the results were obtained with (validation/generated/hpa_rao2018_H4R_iv.xml,
+      built from the earlier revision): rates of change differ by at most 1.4e-15, curves by at most 9.3e-12 of their largest
+      value over 1056 h, with d0=40, d1=44, td=6, dose=1, tcrh=1000, crh_amp=1 set in both so that the added events take part
+      (validation/hpa_update_work/c0ab3fcfc26a/switch_check.json)'
   antimony:
     basis: 'the source''s own file: khang4dang/inflect-hpa-models 61c685acd471, models/rao_2018_chronopharmacology/model.ant'
     reference: reference/model.xml
-    reference_sha256: 95b1fedded34801289bcae500fb5791a08bb5ff14eec232ac1ba5976525e0e4f
-    note: The results of this card were obtained with the SBML file of commit dc571b4bda14, kept as reference/model.xml. The
-      Antimony file is from commit 61c685acd471, the newest on 2026-12-18; the check shows that it is the same model.
+    reference_sha256: 8f0b70532c7115f9feb002d3b99ee1e42d431147a2bcc618826be28e43e38d23
+    note: 'Both files are the repository''s own and identical to those of the commit that carries its licence (c0ab3fcfc26a).
+      The results of this card were obtained with the earlier revision of this model (commit dc571b4bda14), which is not in
+      this folder; it was shown to be the same model as reference/model.xml: rates of change differ by at most 4.5e-15, curves
+      by at most 6.3e-13 of their largest value over 72 h (validation/hpa_licensed_files.py).'
     check:
       states: 21
       same_state_names: true
@@ -70,11 +139,11 @@ model:
       only_in_antimony: []
       rates_of_change:
         random_states: 50
-        largest_relative_difference: 4.499986524694163e-15
+        largest_relative_difference: 0.0
       curves:
         ran: true
-        largest_relative_difference: 6.339761124770709e-13
-        at: light_effect
+        largest_relative_difference: 0.0
+        at: CRH
         window:
         - 0
         - 72

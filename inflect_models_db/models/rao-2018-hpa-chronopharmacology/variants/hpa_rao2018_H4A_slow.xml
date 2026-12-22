@@ -2,21 +2,26 @@
 <!-- Created by libAntimony version v3.3.0 with libSBML version 5.21.2. -->
 <sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" level="3" version="2">
   <model metaid="rao2018_H4A_slow_zero" id="rao2018_H4A_slow_zero">
+    <listOfCompartments>
+      <compartment id="system" spatialDimensions="3" size="1" constant="true"/>
+    </listOfCompartments>
+    <listOfSpecies>
+      <species id="CRH" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="ACTH" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="CORT" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="GR_mRNA" compartment="system" initialConcentration="25.8" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="GR" compartment="system" initialConcentration="540.7" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="GR_bound" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="GR_bound_N" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="GIT" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="TC1" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="TC2" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="TC3" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="TC4" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="TC5" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="GC" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+    </listOfSpecies>
     <listOfParameters>
-      <parameter id="CRH" value="1" constant="false"/>
-      <parameter id="ACTH" value="1" constant="false"/>
-      <parameter id="CORT" value="1" constant="false"/>
-      <parameter id="GR_mRNA" value="25.8" constant="false"/>
-      <parameter id="GR" value="540.7" constant="false"/>
-      <parameter id="GR_bound" value="0" constant="false"/>
-      <parameter id="GR_bound_N" value="0" constant="false"/>
-      <parameter id="GIT" value="0" constant="false"/>
-      <parameter id="TC1" value="0" constant="false"/>
-      <parameter id="TC2" value="0" constant="false"/>
-      <parameter id="TC3" value="0" constant="false"/>
-      <parameter id="TC4" value="0" constant="false"/>
-      <parameter id="TC5" value="0" constant="false"/>
-      <parameter id="GC" value="0" constant="false"/>
       <parameter id="light1" value="0" constant="false"/>
       <parameter id="light2" value="0" constant="false"/>
       <parameter id="light3" value="0" constant="false"/>
@@ -64,327 +69,6 @@
       <parameter id="crh_amp" value="0" constant="true"/>
     </listOfParameters>
     <listOfRules>
-      <rateRule variable="CRH">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <divide/>
-              <apply>
-                <times/>
-                <ci> kp1 </ci>
-                <ci> Kp1 </ci>
-              </apply>
-              <apply>
-                <plus/>
-                <ci> Kp1 </ci>
-                <ci> GR_bound_N </ci>
-              </apply>
-            </apply>
-            <apply>
-              <divide/>
-              <apply>
-                <times/>
-                <ci> Vd1 </ci>
-                <ci> CRH </ci>
-                <apply>
-                  <minus/>
-                  <cn type="integer"> 1 </cn>
-                  <apply>
-                    <divide/>
-                    <ci> light_effect </ci>
-                    <apply>
-                      <plus/>
-                      <cn type="integer"> 1 </cn>
-                      <ci> light_effect </ci>
-                    </apply>
-                  </apply>
-                </apply>
-              </apply>
-              <apply>
-                <plus/>
-                <ci> Kd1 </ci>
-                <ci> CRH </ci>
-              </apply>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="ACTH">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <divide/>
-              <apply>
-                <times/>
-                <ci> kp2 </ci>
-                <ci> Kp2 </ci>
-                <ci> CRH </ci>
-              </apply>
-              <apply>
-                <plus/>
-                <ci> Kp2 </ci>
-                <ci> GR_bound_N </ci>
-              </apply>
-            </apply>
-            <apply>
-              <divide/>
-              <apply>
-                <times/>
-                <ci> Vd2 </ci>
-                <ci> ACTH </ci>
-              </apply>
-              <apply>
-                <plus/>
-                <ci> Kd2 </ci>
-                <ci> ACTH </ci>
-              </apply>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="CORT">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> kp3 </ci>
-              <ci> ACTH </ci>
-            </apply>
-            <apply>
-              <divide/>
-              <apply>
-                <times/>
-                <ci> Vd3 </ci>
-                <ci> CORT </ci>
-              </apply>
-              <apply>
-                <plus/>
-                <ci> Kd3 </ci>
-                <ci> CORT </ci>
-              </apply>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="GR_mRNA">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> ksyn_mrna </ci>
-              <apply>
-                <minus/>
-                <cn type="integer"> 1 </cn>
-                <apply>
-                  <divide/>
-                  <ci> GR_bound_N </ci>
-                  <apply>
-                    <plus/>
-                    <ci> IC50 </ci>
-                    <ci> GR_bound_N </ci>
-                  </apply>
-                </apply>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <apply>
-                <divide/>
-                <ci> ksyn_mrna </ci>
-                <ci> mrna0 </ci>
-              </apply>
-              <ci> GR_mRNA </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="GR">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <minus/>
-              <apply>
-                <plus/>
-                <apply>
-                  <times/>
-                  <apply>
-                    <divide/>
-                    <apply>
-                      <times/>
-                      <ci> kdeg_receptor </ci>
-                      <ci> receptor0 </ci>
-                    </apply>
-                    <ci> mrna0 </ci>
-                  </apply>
-                  <ci> GR_mRNA </ci>
-                </apply>
-                <apply>
-                  <times/>
-                  <ci> rf </ci>
-                  <ci> kre </ci>
-                  <ci> GR_bound_N </ci>
-                </apply>
-              </apply>
-              <apply>
-                <times/>
-                <ci> kon </ci>
-                <apply>
-                  <plus/>
-                  <ci> CORT </ci>
-                  <ci> GC </ci>
-                </apply>
-                <ci> GR </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> kdeg_receptor </ci>
-              <ci> GR </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="GR_bound">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> kon </ci>
-              <apply>
-                <plus/>
-                <ci> CORT </ci>
-                <ci> GC </ci>
-              </apply>
-              <ci> GR </ci>
-            </apply>
-            <apply>
-              <times/>
-              <ci> kT </ci>
-              <ci> GR_bound </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="GR_bound_N">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> kT </ci>
-              <ci> GR_bound </ci>
-            </apply>
-            <apply>
-              <times/>
-              <ci> kre </ci>
-              <ci> GR_bound_N </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="GIT">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <times/>
-            <apply>
-              <minus/>
-              <ci> ka </ci>
-            </apply>
-            <ci> GIT </ci>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="TC1">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <times/>
-            <ci> kt_pk </ci>
-            <apply>
-              <minus/>
-              <ci> GIT </ci>
-              <ci> TC1 </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="TC2">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <times/>
-            <ci> kt_pk </ci>
-            <apply>
-              <minus/>
-              <ci> TC1 </ci>
-              <ci> TC2 </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="TC3">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <times/>
-            <ci> kt_pk </ci>
-            <apply>
-              <minus/>
-              <ci> TC2 </ci>
-              <ci> TC3 </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="TC4">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <times/>
-            <ci> kt_pk </ci>
-            <apply>
-              <minus/>
-              <ci> TC3 </ci>
-              <ci> TC4 </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="TC5">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <times/>
-            <ci> kt_pk </ci>
-            <apply>
-              <minus/>
-              <ci> TC4 </ci>
-              <ci> TC5 </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="GC">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <plus/>
-            <apply>
-              <times/>
-              <apply>
-                <minus/>
-                <ci> ke </ci>
-              </apply>
-              <ci> GC </ci>
-            </apply>
-            <apply>
-              <times/>
-              <ci> ka </ci>
-              <ci> TC5 </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
       <rateRule variable="light1">
         <math xmlns="http://www.w3.org/1998/Math/MathML">
           <apply>
@@ -540,6 +224,482 @@
         </math>
       </rateRule>
     </listOfRules>
+    <listOfReactions>
+      <reaction id="CRH_production" reversible="false">
+        <listOfProducts>
+          <speciesReference species="CRH" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="GR_bound_N"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> kp1 </ci>
+                <ci> Kp1 </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> Kp1 </ci>
+                <ci> GR_bound_N </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="CRH_clearance" reversible="false">
+        <listOfReactants>
+          <speciesReference species="CRH" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> Vd1 </ci>
+                <ci> CRH </ci>
+                <apply>
+                  <minus/>
+                  <cn type="integer"> 1 </cn>
+                  <apply>
+                    <divide/>
+                    <ci> light_effect </ci>
+                    <apply>
+                      <plus/>
+                      <cn type="integer"> 1 </cn>
+                      <ci> light_effect </ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> Kd1 </ci>
+                <ci> CRH </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="ACTH_production" reversible="false">
+        <listOfProducts>
+          <speciesReference species="ACTH" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="CRH"/>
+          <modifierSpeciesReference species="GR_bound_N"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> kp2 </ci>
+                <ci> Kp2 </ci>
+                <ci> CRH </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> Kp2 </ci>
+                <ci> GR_bound_N </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="ACTH_clearance" reversible="false">
+        <listOfReactants>
+          <speciesReference species="ACTH" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> Vd2 </ci>
+                <ci> ACTH </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> Kd2 </ci>
+                <ci> ACTH </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="CORT_production" reversible="false">
+        <listOfProducts>
+          <speciesReference species="CORT" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="ACTH"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kp3 </ci>
+              <ci> ACTH </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="CORT_clearance" reversible="false">
+        <listOfReactants>
+          <speciesReference species="CORT" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> Vd3 </ci>
+                <ci> CORT </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> Kd3 </ci>
+                <ci> CORT </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_transcription" reversible="false">
+        <listOfProducts>
+          <speciesReference species="GR_mRNA" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="GR_bound_N"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> ksyn_mrna </ci>
+              <apply>
+                <minus/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <divide/>
+                  <ci> GR_bound_N </ci>
+                  <apply>
+                    <plus/>
+                    <ci> IC50 </ci>
+                    <ci> GR_bound_N </ci>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_mRNA_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="GR_mRNA" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <apply>
+                <divide/>
+                <ci> ksyn_mrna </ci>
+                <ci> mrna0 </ci>
+              </apply>
+              <ci> GR_mRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_translation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="GR" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="GR_mRNA"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <ci> kdeg_receptor </ci>
+                  <ci> receptor0 </ci>
+                </apply>
+                <ci> mrna0 </ci>
+              </apply>
+              <ci> GR_mRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="GR" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kdeg_receptor </ci>
+              <ci> GR </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_CORT_binding" reversible="false">
+        <listOfReactants>
+          <speciesReference species="GR" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="GR_bound" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="CORT"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kon </ci>
+              <ci> CORT </ci>
+              <ci> GR </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_GC_binding" reversible="false">
+        <listOfReactants>
+          <speciesReference species="GR" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="GR_bound" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="GC"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kon </ci>
+              <ci> GC </ci>
+              <ci> GR </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_nuclear_translocation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="GR_bound" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="GR_bound_N" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kT </ci>
+              <ci> GR_bound </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_recycling" reversible="false">
+        <listOfReactants>
+          <speciesReference species="GR_bound_N" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="GR" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> rf </ci>
+              <ci> kre </ci>
+              <ci> GR_bound_N </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_unrecycled_loss" reversible="false">
+        <listOfReactants>
+          <speciesReference species="GR_bound_N" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <apply>
+                <minus/>
+                <cn type="integer"> 1 </cn>
+                <ci> rf </ci>
+              </apply>
+              <ci> kre </ci>
+              <ci> GR_bound_N </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GC_elimination" reversible="false">
+        <listOfReactants>
+          <speciesReference species="GC" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> ke </ci>
+              <ci> GC </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GC_gut_depletion" reversible="false">
+        <listOfReactants>
+          <speciesReference species="GIT" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> ka </ci>
+              <ci> GIT </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GC_transit_to_TC1" reversible="false">
+        <listOfProducts>
+          <speciesReference species="TC1" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="GIT"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kt_pk </ci>
+              <ci> GIT </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GC_transit_to_TC2" reversible="false">
+        <listOfReactants>
+          <speciesReference species="TC1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="TC2" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kt_pk </ci>
+              <ci> TC1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GC_transit_to_TC3" reversible="false">
+        <listOfReactants>
+          <speciesReference species="TC2" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="TC3" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kt_pk </ci>
+              <ci> TC2 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GC_transit_to_TC4" reversible="false">
+        <listOfReactants>
+          <speciesReference species="TC3" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="TC4" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kt_pk </ci>
+              <ci> TC3 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GC_transit_to_TC5" reversible="false">
+        <listOfReactants>
+          <speciesReference species="TC4" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="TC5" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kt_pk </ci>
+              <ci> TC4 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GC_transit_exit" reversible="false">
+        <listOfReactants>
+          <speciesReference species="TC5" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kt_pk </ci>
+              <ci> TC5 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GC_delayed_absorption" reversible="false">
+        <listOfProducts>
+          <speciesReference species="GC" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="TC5"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> ka </ci>
+              <ci> TC5 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+    </listOfReactions>
     <listOfEvents>
       <event id="Lon0" useValuesFromTriggerTime="true">
         <trigger initialValue="true" persistent="true">

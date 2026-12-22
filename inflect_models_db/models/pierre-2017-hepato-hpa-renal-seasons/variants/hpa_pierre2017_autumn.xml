@@ -2,39 +2,44 @@
 <!-- Created by libAntimony version v3.3.0 with libSBML version 5.21.2. -->
 <sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" level="3" version="2">
   <model metaid="pierre2017_full" id="pierre2017_full">
+    <listOfCompartments>
+      <compartment id="system" spatialDimensions="3" size="1" constant="true"/>
+    </listOfCompartments>
+    <listOfSpecies>
+      <species id="CRH" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="ACTH" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="Fperiphery" compartment="system" initialConcentration="0.3" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="Fcentral" compartment="system" initialConcentration="0.3" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="mRNA_Rcentral" compartment="system" initialConcentration="25.8" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="Rcentral" compartment="system" initialConcentration="540.7" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="FRcentral" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="FRNcentral" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="Pcentral" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="MR" compartment="system" initialConcentration="0.3" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="FMR" compartment="system" initialConcentration="0.1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="FMRN" compartment="system" initialConcentration="0.1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="GR" compartment="system" initialConcentration="0.3" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="FGR" compartment="system" initialConcentration="0.1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="FGRN" compartment="system" initialConcentration="0.1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="PerCry_mRNA" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="PERCRY" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="PERCRYN" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="Bmal1_mRNA" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="BMAL1" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="BMAL1N" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="CLOCKBMAL1" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="mRNA_P" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="P" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="mRNA_Rp" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="Rp" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="PR" compartment="system" initialConcentration="0.1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="HSD1_mRNA" compartment="system" initialConcentration="0.3" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="HSD1" compartment="system" initialConcentration="0.1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="HSD2_mRNA" compartment="system" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="HSD2" compartment="system" initialConcentration="10" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="E" compartment="system" initialConcentration="0.05" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+    </listOfSpecies>
     <listOfParameters>
-      <parameter id="CRH" value="1" constant="false"/>
-      <parameter id="ACTH" value="1" constant="false"/>
-      <parameter id="Fperiphery" value="0.3" constant="false"/>
-      <parameter id="Fcentral" value="0.3" constant="false"/>
-      <parameter id="mRNA_Rcentral" value="25.8" constant="false"/>
-      <parameter id="Rcentral" value="540.7" constant="false"/>
-      <parameter id="FRcentral" value="1" constant="false"/>
-      <parameter id="FRNcentral" value="1" constant="false"/>
-      <parameter id="Pcentral" value="1" constant="false"/>
-      <parameter id="MR" value="0.3" constant="false"/>
-      <parameter id="FMR" value="0.1" constant="false"/>
-      <parameter id="FMRN" value="0.1" constant="false"/>
-      <parameter id="GR" value="0.3" constant="false"/>
-      <parameter id="FGR" value="0.1" constant="false"/>
-      <parameter id="FGRN" value="0.1" constant="false"/>
-      <parameter id="PerCry_mRNA" value="1" constant="false"/>
-      <parameter id="PERCRY" value="1" constant="false"/>
-      <parameter id="PERCRYN" value="1" constant="false"/>
-      <parameter id="Bmal1_mRNA" value="1" constant="false"/>
-      <parameter id="BMAL1" value="1" constant="false"/>
-      <parameter id="BMAL1N" value="1" constant="false"/>
-      <parameter id="CLOCKBMAL1" value="1" constant="false"/>
-      <parameter id="mRNA_P" value="1" constant="false"/>
-      <parameter id="P" value="1" constant="false"/>
-      <parameter id="mRNA_Rp" value="1" constant="false"/>
-      <parameter id="Rp" value="1" constant="false"/>
-      <parameter id="PR" value="0.1" constant="false"/>
-      <parameter id="HSD1_mRNA" value="0.3" constant="false"/>
-      <parameter id="HSD1" value="0.1" constant="false"/>
-      <parameter id="HSD2_mRNA" value="1" constant="false"/>
-      <parameter id="HSD2" value="10" constant="false"/>
-      <parameter id="E" value="0.05" constant="false"/>
       <parameter id="kp1" value="0.7965" constant="true"/>
       <parameter id="InCRH" value="1" constant="true"/>
       <parameter id="Kp1" value="1.0577" constant="true"/>
@@ -168,1066 +173,6 @@
       <parameter id="inactivate" constant="false"/>
     </listOfParameters>
     <listOfRules>
-      <rateRule variable="CRH">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <divide/>
-              <apply>
-                <times/>
-                <ci> kp1 </ci>
-                <ci> InCRH </ci>
-              </apply>
-              <apply>
-                <plus/>
-                <ci> Kp1 </ci>
-                <ci> feedback </ci>
-              </apply>
-            </apply>
-            <apply>
-              <divide/>
-              <apply>
-                <times/>
-                <ci> Vd1 </ci>
-                <ci> CRH </ci>
-                <apply>
-                  <plus/>
-                  <cn type="integer"> 1 </cn>
-                  <apply>
-                    <divide/>
-                    <ci> light_input </ci>
-                    <apply>
-                      <plus/>
-                      <cn type="integer"> 1 </cn>
-                      <ci> light_input </ci>
-                    </apply>
-                  </apply>
-                </apply>
-              </apply>
-              <apply>
-                <plus/>
-                <ci> Kd1 </ci>
-                <ci> CRH </ci>
-              </apply>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="ACTH">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <apply>
-                <divide/>
-                <apply>
-                  <times/>
-                  <ci> kp2 </ci>
-                  <ci> CRH </ci>
-                </apply>
-                <apply>
-                  <plus/>
-                  <ci> Kp2 </ci>
-                  <ci> feedback </ci>
-                </apply>
-              </apply>
-              <apply>
-                <plus/>
-                <cn type="integer"> 1 </cn>
-                <apply>
-                  <times/>
-                  <ci> kfp1 </ci>
-                  <ci> Pcentral </ci>
-                </apply>
-              </apply>
-            </apply>
-            <apply>
-              <divide/>
-              <apply>
-                <times/>
-                <ci> Vd2 </ci>
-                <ci> ACTH </ci>
-              </apply>
-              <apply>
-                <plus/>
-                <ci> Kd2 </ci>
-                <ci> ACTH </ci>
-              </apply>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="Fperiphery">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <minus/>
-              <apply>
-                <plus/>
-                <apply>
-                  <times/>
-                  <apply>
-                    <divide/>
-                    <apply>
-                      <times/>
-                      <ci> kp3 </ci>
-                      <apply>
-                        <power/>
-                        <ci> ACTH </ci>
-                        <ci> nseason </ci>
-                      </apply>
-                    </apply>
-                    <apply>
-                      <plus/>
-                      <apply>
-                        <power/>
-                        <ci> Kp3 </ci>
-                        <ci> nseason </ci>
-                      </apply>
-                      <apply>
-                        <power/>
-                        <ci> ACTH </ci>
-                        <ci> nseason </ci>
-                      </apply>
-                    </apply>
-                  </apply>
-                  <apply>
-                    <plus/>
-                    <cn type="integer"> 1 </cn>
-                    <apply>
-                      <times/>
-                      <ci> kfp2 </ci>
-                      <ci> P </ci>
-                    </apply>
-                  </apply>
-                </apply>
-                <ci> activate </ci>
-              </apply>
-              <ci> inactivate </ci>
-            </apply>
-            <apply>
-              <divide/>
-              <apply>
-                <times/>
-                <ci> Vd3 </ci>
-                <ci> Fperiphery </ci>
-              </apply>
-              <apply>
-                <plus/>
-                <ci> Kd3 </ci>
-                <ci> Fperiphery </ci>
-              </apply>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="Fcentral">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <divide/>
-            <apply>
-              <minus/>
-              <ci> Fperiphery </ci>
-              <ci> Fcentral </ci>
-            </apply>
-            <ci> tau </ci>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="mRNA_Rcentral">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> ksynRm </ci>
-              <apply>
-                <minus/>
-                <cn type="integer"> 1 </cn>
-                <apply>
-                  <divide/>
-                  <ci> FRNcentral </ci>
-                  <apply>
-                    <plus/>
-                    <ci> IC50Rm </ci>
-                    <ci> FRNcentral </ci>
-                  </apply>
-                </apply>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> kdgrRm </ci>
-              <ci> mRNA_Rcentral </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="Rcentral">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <minus/>
-              <apply>
-                <plus/>
-                <apply>
-                  <times/>
-                  <ci> ksynR </ci>
-                  <ci> mRNA_Rcentral </ci>
-                </apply>
-                <apply>
-                  <times/>
-                  <ci> Rf </ci>
-                  <ci> kre </ci>
-                  <ci> FRNcentral </ci>
-                </apply>
-              </apply>
-              <apply>
-                <times/>
-                <ci> kon </ci>
-                <ci> fcbind </ci>
-                <ci> Rcentral </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> kdgrR </ci>
-              <ci> Rcentral </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="FRcentral">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> kon </ci>
-              <ci> fcbind </ci>
-              <ci> Rcentral </ci>
-            </apply>
-            <apply>
-              <times/>
-              <ci> kT </ci>
-              <ci> FRcentral </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="FRNcentral">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> kT </ci>
-              <ci> FRcentral </ci>
-            </apply>
-            <apply>
-              <times/>
-              <ci> kre </ci>
-              <ci> FRNcentral </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="Pcentral">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <divide/>
-            <apply>
-              <minus/>
-              <ci> P </ci>
-              <ci> Pcentral </ci>
-            </apply>
-            <ci> tau </ci>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="MR">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <plus/>
-            <apply>
-              <minus/>
-              <apply>
-                <minus/>
-                <apply>
-                  <divide/>
-                  <apply>
-                    <times/>
-                    <ci> kMR </ci>
-                    <apply>
-                      <plus/>
-                      <cn type="integer"> 1 </cn>
-                      <apply>
-                        <divide/>
-                        <apply>
-                          <times/>
-                          <ci> kFMR </ci>
-                          <ci> fbind </ci>
-                        </apply>
-                        <apply>
-                          <plus/>
-                          <ci> KFMR </ci>
-                          <ci> fbind </ci>
-                        </apply>
-                      </apply>
-                    </apply>
-                    <apply>
-                      <minus/>
-                      <ci> MRT </ci>
-                      <ci> MR </ci>
-                    </apply>
-                  </apply>
-                  <apply>
-                    <minus/>
-                    <apply>
-                      <plus/>
-                      <ci> KMR </ci>
-                      <ci> MRT </ci>
-                    </apply>
-                    <ci> MR </ci>
-                  </apply>
-                </apply>
-                <apply>
-                  <divide/>
-                  <apply>
-                    <times/>
-                    <ci> kMRdeg </ci>
-                    <ci> MR </ci>
-                  </apply>
-                  <apply>
-                    <plus/>
-                    <ci> KMRdeg </ci>
-                    <ci> MR </ci>
-                  </apply>
-                </apply>
-              </apply>
-              <apply>
-                <times/>
-                <ci> kbMR </ci>
-                <ci> fbind </ci>
-                <ci> MR </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> krMR </ci>
-              <ci> FMRN </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="FMR">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> konMR </ci>
-              <ci> fbind </ci>
-              <ci> MR </ci>
-            </apply>
-            <apply>
-              <times/>
-              <ci> kTMR </ci>
-              <ci> FMR </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="FMRN">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> kTMR </ci>
-              <ci> FMR </ci>
-            </apply>
-            <apply>
-              <times/>
-              <ci> kreMR </ci>
-              <ci> FMRN </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="GR">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <plus/>
-            <apply>
-              <minus/>
-              <apply>
-                <minus/>
-                <apply>
-                  <divide/>
-                  <apply>
-                    <times/>
-                    <ci> kGR </ci>
-                    <apply>
-                      <plus/>
-                      <cn type="integer"> 1 </cn>
-                      <apply>
-                        <divide/>
-                        <apply>
-                          <times/>
-                          <ci> kFGR </ci>
-                          <ci> fbind </ci>
-                        </apply>
-                        <apply>
-                          <plus/>
-                          <ci> KFGR </ci>
-                          <ci> fbind </ci>
-                        </apply>
-                      </apply>
-                    </apply>
-                    <apply>
-                      <minus/>
-                      <ci> GRT </ci>
-                      <ci> GR </ci>
-                    </apply>
-                  </apply>
-                  <apply>
-                    <minus/>
-                    <apply>
-                      <plus/>
-                      <ci> KGR </ci>
-                      <ci> GRT </ci>
-                    </apply>
-                    <ci> GR </ci>
-                  </apply>
-                </apply>
-                <apply>
-                  <divide/>
-                  <apply>
-                    <times/>
-                    <ci> kGRdeg </ci>
-                    <ci> GR </ci>
-                  </apply>
-                  <apply>
-                    <plus/>
-                    <ci> KGRdeg </ci>
-                    <ci> GR </ci>
-                  </apply>
-                </apply>
-              </apply>
-              <apply>
-                <times/>
-                <ci> kbGR </ci>
-                <ci> fbind </ci>
-                <ci> GR </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> krGR </ci>
-              <ci> FGRN </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="FGR">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> konGR </ci>
-              <ci> fbind </ci>
-              <ci> GR </ci>
-            </apply>
-            <apply>
-              <times/>
-              <ci> kTGR </ci>
-              <ci> FGR </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="FGRN">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> kTGR </ci>
-              <ci> FGR </ci>
-            </apply>
-            <apply>
-              <times/>
-              <ci> kreGR </ci>
-              <ci> FGRN </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="PerCry_mRNA">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <plus/>
-            <apply>
-              <minus/>
-              <apply>
-                <times/>
-                <apply>
-                  <divide/>
-                  <apply>
-                    <times/>
-                    <ci> v1b </ci>
-                    <apply>
-                      <plus/>
-                      <ci> CLOCKBMAL1 </ci>
-                      <ci> c </ci>
-                    </apply>
-                  </apply>
-                  <apply>
-                    <times/>
-                    <ci> k1b </ci>
-                    <apply>
-                      <plus/>
-                      <cn type="integer"> 1 </cn>
-                      <apply>
-                        <power/>
-                        <apply>
-                          <divide/>
-                          <ci> PERCRYN </ci>
-                          <ci> k1i </ci>
-                        </apply>
-                        <ci> p </ci>
-                      </apply>
-                    </apply>
-                  </apply>
-                </apply>
-                <apply>
-                  <plus/>
-                  <cn type="integer"> 1 </cn>
-                  <apply>
-                    <times/>
-                    <ci> kf </ci>
-                    <ci> cyt_clock </ci>
-                  </apply>
-                </apply>
-              </apply>
-              <apply>
-                <times/>
-                <ci> k1d </ci>
-                <ci> PerCry_mRNA </ci>
-              </apply>
-            </apply>
-            <apply>
-              <divide/>
-              <apply>
-                <times/>
-                <ci> kc </ci>
-                <ci> FGRN </ci>
-              </apply>
-              <ci> CLOCKBMAL1 </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="PERCRY">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <plus/>
-            <apply>
-              <minus/>
-              <apply>
-                <minus/>
-                <apply>
-                  <times/>
-                  <ci> k2b </ci>
-                  <apply>
-                    <power/>
-                    <ci> PerCry_mRNA </ci>
-                    <ci> q </ci>
-                  </apply>
-                </apply>
-                <apply>
-                  <times/>
-                  <ci> k2d </ci>
-                  <ci> PERCRY </ci>
-                </apply>
-              </apply>
-              <apply>
-                <times/>
-                <ci> k2t </ci>
-                <ci> PERCRY </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> k3t </ci>
-              <ci> PERCRYN </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="PERCRYN">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <minus/>
-              <apply>
-                <times/>
-                <ci> k2t </ci>
-                <ci> PERCRY </ci>
-              </apply>
-              <apply>
-                <times/>
-                <ci> k3t </ci>
-                <ci> PERCRYN </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> k3d </ci>
-              <ci> PERCRYN </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="Bmal1_mRNA">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <divide/>
-              <apply>
-                <times/>
-                <ci> v4b </ci>
-                <apply>
-                  <power/>
-                  <ci> PERCRYN </ci>
-                  <ci> r </ci>
-                </apply>
-              </apply>
-              <apply>
-                <plus/>
-                <apply>
-                  <power/>
-                  <ci> k4b </ci>
-                  <ci> r </ci>
-                </apply>
-                <apply>
-                  <power/>
-                  <ci> PERCRYN </ci>
-                  <ci> r </ci>
-                </apply>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> k4d </ci>
-              <ci> Bmal1_mRNA </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="BMAL1">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <plus/>
-            <apply>
-              <minus/>
-              <apply>
-                <minus/>
-                <apply>
-                  <times/>
-                  <ci> k5b </ci>
-                  <ci> Bmal1_mRNA </ci>
-                </apply>
-                <apply>
-                  <times/>
-                  <ci> k5d </ci>
-                  <ci> BMAL1 </ci>
-                </apply>
-              </apply>
-              <apply>
-                <times/>
-                <ci> k5t </ci>
-                <ci> BMAL1 </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> k6t </ci>
-              <ci> BMAL1N </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="BMAL1N">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <plus/>
-              <apply>
-                <minus/>
-                <apply>
-                  <minus/>
-                  <apply>
-                    <times/>
-                    <ci> k5t </ci>
-                    <ci> BMAL1 </ci>
-                  </apply>
-                  <apply>
-                    <times/>
-                    <ci> k6t </ci>
-                    <ci> BMAL1N </ci>
-                  </apply>
-                </apply>
-                <apply>
-                  <times/>
-                  <ci> k6d </ci>
-                  <ci> bmal_loss </ci>
-                </apply>
-              </apply>
-              <apply>
-                <times/>
-                <ci> k7a </ci>
-                <ci> CLOCKBMAL1 </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> k6a </ci>
-              <ci> BMAL1N </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="CLOCKBMAL1">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <minus/>
-              <apply>
-                <times/>
-                <ci> k6a </ci>
-                <ci> BMAL1N </ci>
-              </apply>
-              <apply>
-                <times/>
-                <ci> k7a </ci>
-                <ci> CLOCKBMAL1 </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> k7d </ci>
-              <ci> CLOCKBMAL1 </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="mRNA_P">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> kinmP </ci>
-              <apply>
-                <minus/>
-                <cn type="integer"> 1 </cn>
-                <apply>
-                  <divide/>
-                  <apply>
-                    <times/>
-                    <ci> kfr </ci>
-                    <ci> fgr_bulk </ci>
-                  </apply>
-                  <apply>
-                    <plus/>
-                    <ci> Kfr </ci>
-                    <ci> fgr_bulk </ci>
-                  </apply>
-                </apply>
-              </apply>
-              <apply>
-                <minus/>
-                <cn type="integer"> 1 </cn>
-                <apply>
-                  <divide/>
-                  <apply>
-                    <times/>
-                    <ci> kpc </ci>
-                    <ci> bmal_bulk </ci>
-                  </apply>
-                  <apply>
-                    <plus/>
-                    <ci> Kpc </ci>
-                    <ci> bmal_bulk </ci>
-                  </apply>
-                </apply>
-              </apply>
-              <apply>
-                <plus/>
-                <cn type="integer"> 1 </cn>
-                <ci> PR </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> koutmP </ci>
-              <ci> mRNA_P </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="P">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> kinP </ci>
-              <ci> mRNA_P </ci>
-            </apply>
-            <apply>
-              <times/>
-              <ci> koutP </ci>
-              <ci> P </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="mRNA_Rp">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> kinmRp </ci>
-              <apply>
-                <plus/>
-                <cn type="integer"> 1 </cn>
-                <apply>
-                  <divide/>
-                  <apply>
-                    <times/>
-                    <ci> kfr2 </ci>
-                    <ci> fmr_bulk </ci>
-                  </apply>
-                  <apply>
-                    <plus/>
-                    <ci> Kfr2 </ci>
-                    <ci> fmr_bulk </ci>
-                  </apply>
-                </apply>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> koutmRp </ci>
-              <ci> mRNA_Rp </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="Rp">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <minus/>
-              <apply>
-                <times/>
-                <ci> kinRp </ci>
-                <ci> mRNA_Rp </ci>
-              </apply>
-              <apply>
-                <times/>
-                <ci> koutRp </ci>
-                <ci> Rp </ci>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> kd </ci>
-              <ci> P </ci>
-              <ci> Rp </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="PR">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> kd </ci>
-              <ci> P </ci>
-              <ci> Rp </ci>
-            </apply>
-            <apply>
-              <times/>
-              <ci> koutPR </ci>
-              <ci> PR </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="HSD1_mRNA">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> k8a </ci>
-              <apply>
-                <plus/>
-                <cn type="integer"> 1 </cn>
-                <apply>
-                  <divide/>
-                  <apply>
-                    <times/>
-                    <ci> k8b </ci>
-                    <ci> fgr_bulk </ci>
-                  </apply>
-                  <apply>
-                    <plus/>
-                    <ci> K8b </ci>
-                    <ci> fgr_bulk </ci>
-                  </apply>
-                </apply>
-              </apply>
-              <apply>
-                <plus/>
-                <cn type="integer"> 1 </cn>
-                <apply>
-                  <divide/>
-                  <apply>
-                    <times/>
-                    <ci> k8c </ci>
-                    <ci> clock_bulk </ci>
-                  </apply>
-                  <apply>
-                    <plus/>
-                    <ci> K8c </ci>
-                    <ci> clock_bulk </ci>
-                  </apply>
-                </apply>
-              </apply>
-              <apply>
-                <plus/>
-                <cn type="integer"> 1 </cn>
-                <apply>
-                  <times/>
-                  <ci> k8p </ci>
-                  <ci> P </ci>
-                </apply>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> k8d </ci>
-              <ci> HSD1_mRNA </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="HSD1">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> k9a </ci>
-              <ci> HSD1_mRNA </ci>
-            </apply>
-            <apply>
-              <times/>
-              <ci> k9d </ci>
-              <ci> HSD1 </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="HSD2_mRNA">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <apply>
-                <divide/>
-                <apply>
-                  <times/>
-                  <ci> k10a </ci>
-                  <ci> fgr_bulk </ci>
-                </apply>
-                <apply>
-                  <plus/>
-                  <ci> K10a </ci>
-                  <ci> fgr_bulk </ci>
-                </apply>
-              </apply>
-              <apply>
-                <minus/>
-                <cn type="integer"> 1 </cn>
-                <apply>
-                  <times/>
-                  <ci> k10b </ci>
-                  <ci> P </ci>
-                </apply>
-              </apply>
-            </apply>
-            <apply>
-              <times/>
-              <ci> k10d </ci>
-              <ci> HSD2_mRNA </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="HSD2">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <times/>
-              <ci> k11a </ci>
-              <ci> HSD2_mRNA </ci>
-            </apply>
-            <apply>
-              <times/>
-              <ci> k11d </ci>
-              <ci> HSD2 </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
-      <rateRule variable="E">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <minus/>
-            <apply>
-              <minus/>
-              <ci> inactivate </ci>
-              <ci> activate </ci>
-            </apply>
-            <apply>
-              <times/>
-              <ci> k12d </ci>
-              <ci> E </ci>
-            </apply>
-          </apply>
-        </math>
-      </rateRule>
       <assignmentRule variable="bmal_loss">
         <math xmlns="http://www.w3.org/1998/Math/MathML">
           <piecewise>
@@ -1354,6 +299,1638 @@
         </math>
       </assignmentRule>
     </listOfRules>
+    <listOfReactions>
+      <reaction id="CRH_production" reversible="false">
+        <listOfProducts>
+          <speciesReference species="CRH" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="FRNcentral"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> kp1 </ci>
+                <ci> InCRH </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> Kp1 </ci>
+                <apply>
+                  <times/>
+                  <ci> FRNcentral </ci>
+                  <ci> signal_scale </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="CRH_clearance" reversible="false">
+        <listOfReactants>
+          <speciesReference species="CRH" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> Vd1 </ci>
+                <ci> CRH </ci>
+                <apply>
+                  <plus/>
+                  <cn type="integer"> 1 </cn>
+                  <apply>
+                    <divide/>
+                    <ci> light_input </ci>
+                    <apply>
+                      <plus/>
+                      <cn type="integer"> 1 </cn>
+                      <ci> light_input </ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> Kd1 </ci>
+                <ci> CRH </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="ACTH_production" reversible="false">
+        <listOfProducts>
+          <speciesReference species="ACTH" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="CRH"/>
+          <modifierSpeciesReference species="FRNcentral"/>
+          <modifierSpeciesReference species="Pcentral"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <ci> kp2 </ci>
+                  <ci> CRH </ci>
+                </apply>
+                <apply>
+                  <plus/>
+                  <ci> Kp2 </ci>
+                  <apply>
+                    <times/>
+                    <ci> FRNcentral </ci>
+                    <ci> signal_scale </ci>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <times/>
+                  <ci> kfp1 </ci>
+                  <ci> Pcentral </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="ACTH_clearance" reversible="false">
+        <listOfReactants>
+          <speciesReference species="ACTH" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> Vd2 </ci>
+                <ci> ACTH </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> Kd2 </ci>
+                <ci> ACTH </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cortisol_production" reversible="false">
+        <listOfProducts>
+          <speciesReference species="Fperiphery" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="ACTH"/>
+          <modifierSpeciesReference species="P"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <ci> kp3 </ci>
+                  <apply>
+                    <power/>
+                    <ci> ACTH </ci>
+                    <ci> nseason </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <apply>
+                    <power/>
+                    <ci> Kp3 </ci>
+                    <ci> nseason </ci>
+                  </apply>
+                  <apply>
+                    <power/>
+                    <ci> ACTH </ci>
+                    <ci> nseason </ci>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <times/>
+                  <ci> kfp2 </ci>
+                  <ci> P </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="HSD1_cortisone_to_cortisol" reversible="false">
+        <listOfReactants>
+          <speciesReference species="E" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Fperiphery" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="HSD1"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> kcat1 </ci>
+                <ci> HSD1 </ci>
+                <ci> E </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> KmF </ci>
+                <ci> E </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="HSD2_cortisol_to_cortisone" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Fperiphery" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="E" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="HSD2"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> kcat2 </ci>
+                <ci> HSD2 </ci>
+                <ci> Fperiphery </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> KmE </ci>
+                <ci> Fperiphery </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cortisol_clearance" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Fperiphery" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> Vd3 </ci>
+                <ci> Fperiphery </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> Kd3 </ci>
+                <ci> Fperiphery </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="cortisone_clearance" reversible="false">
+        <listOfReactants>
+          <speciesReference species="E" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k12d </ci>
+              <ci> E </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="Fcentral_input" reversible="false">
+        <listOfProducts>
+          <speciesReference species="Fcentral" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="Fperiphery"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <ci> Fperiphery </ci>
+              <ci> tau </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="Fcentral_turnover" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Fcentral" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <ci> Fcentral </ci>
+              <ci> tau </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="Pcentral_input" reversible="false">
+        <listOfProducts>
+          <speciesReference species="Pcentral" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="P"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <ci> P </ci>
+              <ci> tau </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="Pcentral_turnover" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Pcentral" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <ci> Pcentral </ci>
+              <ci> tau </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="mRNA_Rcentral_transcription" reversible="false">
+        <listOfProducts>
+          <speciesReference species="mRNA_Rcentral" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="FRNcentral"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> ksynRm </ci>
+              <apply>
+                <minus/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <divide/>
+                  <ci> FRNcentral </ci>
+                  <apply>
+                    <plus/>
+                    <ci> IC50Rm </ci>
+                    <ci> FRNcentral </ci>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="mRNA_Rcentral_decay" reversible="false">
+        <listOfReactants>
+          <speciesReference species="mRNA_Rcentral" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kdgrRm </ci>
+              <ci> mRNA_Rcentral </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="Rcentral_translation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="Rcentral" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="mRNA_Rcentral"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> ksynR </ci>
+              <ci> mRNA_Rcentral </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="Rcentral_cortisol_binding" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Rcentral" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="FRcentral" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="Fcentral"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kon </ci>
+              <apply>
+                <times/>
+                <ci> Fcentral </ci>
+                <ci> interface_scale </ci>
+              </apply>
+              <ci> Rcentral </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="Rcentral_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Rcentral" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kdgrR </ci>
+              <ci> Rcentral </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="FRcentral_nuclear_import" reversible="false">
+        <listOfReactants>
+          <speciesReference species="FRcentral" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="FRNcentral" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kT </ci>
+              <ci> FRcentral </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="Rcentral_recycling" reversible="false">
+        <listOfReactants>
+          <speciesReference species="FRNcentral" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Rcentral" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> Rf </ci>
+              <ci> kre </ci>
+              <ci> FRNcentral </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="FRNcentral_turnover" reversible="false">
+        <listOfReactants>
+          <speciesReference species="FRNcentral" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <apply>
+                <minus/>
+                <cn type="integer"> 1 </cn>
+                <ci> Rf </ci>
+              </apply>
+              <ci> kre </ci>
+              <ci> FRNcentral </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="MR_production" reversible="false">
+        <listOfProducts>
+          <speciesReference species="MR" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="Fperiphery"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> kMR </ci>
+                <apply>
+                  <plus/>
+                  <cn type="integer"> 1 </cn>
+                  <apply>
+                    <divide/>
+                    <apply>
+                      <times/>
+                      <ci> kFMR </ci>
+                      <ci> Fperiphery </ci>
+                      <ci> interface_scale </ci>
+                    </apply>
+                    <apply>
+                      <plus/>
+                      <ci> KFMR </ci>
+                      <apply>
+                        <times/>
+                        <ci> Fperiphery </ci>
+                        <ci> interface_scale </ci>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <minus/>
+                  <ci> MRT </ci>
+                  <ci> MR </ci>
+                </apply>
+              </apply>
+              <apply>
+                <minus/>
+                <apply>
+                  <plus/>
+                  <ci> KMR </ci>
+                  <ci> MRT </ci>
+                </apply>
+                <ci> MR </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="MR_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="MR" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> kMRdeg </ci>
+                <ci> MR </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> KMRdeg </ci>
+                <ci> MR </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="MR_binding_loss" reversible="false">
+        <listOfReactants>
+          <speciesReference species="MR" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfModifiers>
+          <modifierSpeciesReference species="Fperiphery"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kbMR </ci>
+              <apply>
+                <times/>
+                <ci> Fperiphery </ci>
+                <ci> interface_scale </ci>
+              </apply>
+              <ci> MR </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="FMR_formation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="FMR" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="Fperiphery"/>
+          <modifierSpeciesReference species="MR"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> konMR </ci>
+              <apply>
+                <times/>
+                <ci> Fperiphery </ci>
+                <ci> interface_scale </ci>
+              </apply>
+              <ci> MR </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="FMR_nuclear_import" reversible="false">
+        <listOfReactants>
+          <speciesReference species="FMR" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="FMRN" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kTMR </ci>
+              <ci> FMR </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="FMRN_turnover" reversible="false">
+        <listOfReactants>
+          <speciesReference species="FMRN" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kreMR </ci>
+              <ci> FMRN </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="MR_recycling" reversible="false">
+        <listOfProducts>
+          <speciesReference species="MR" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="FMRN"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> krMR </ci>
+              <ci> FMRN </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_production" reversible="false">
+        <listOfProducts>
+          <speciesReference species="GR" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="Fperiphery"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> kGR </ci>
+                <apply>
+                  <plus/>
+                  <cn type="integer"> 1 </cn>
+                  <apply>
+                    <divide/>
+                    <apply>
+                      <times/>
+                      <ci> kFGR </ci>
+                      <ci> Fperiphery </ci>
+                      <ci> interface_scale </ci>
+                    </apply>
+                    <apply>
+                      <plus/>
+                      <ci> KFGR </ci>
+                      <apply>
+                        <times/>
+                        <ci> Fperiphery </ci>
+                        <ci> interface_scale </ci>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <minus/>
+                  <ci> GRT </ci>
+                  <ci> GR </ci>
+                </apply>
+              </apply>
+              <apply>
+                <minus/>
+                <apply>
+                  <plus/>
+                  <ci> KGR </ci>
+                  <ci> GRT </ci>
+                </apply>
+                <ci> GR </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="GR" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> kGRdeg </ci>
+                <ci> GR </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> KGRdeg </ci>
+                <ci> GR </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_binding_loss" reversible="false">
+        <listOfReactants>
+          <speciesReference species="GR" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfModifiers>
+          <modifierSpeciesReference species="Fperiphery"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kbGR </ci>
+              <apply>
+                <times/>
+                <ci> Fperiphery </ci>
+                <ci> interface_scale </ci>
+              </apply>
+              <ci> GR </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="FGR_formation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="FGR" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="Fperiphery"/>
+          <modifierSpeciesReference species="GR"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> konGR </ci>
+              <apply>
+                <times/>
+                <ci> Fperiphery </ci>
+                <ci> interface_scale </ci>
+              </apply>
+              <ci> GR </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="FGR_nuclear_import" reversible="false">
+        <listOfReactants>
+          <speciesReference species="FGR" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="FGRN" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kTGR </ci>
+              <ci> FGR </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="FGRN_turnover" reversible="false">
+        <listOfReactants>
+          <speciesReference species="FGRN" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kreGR </ci>
+              <ci> FGRN </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_recycling" reversible="false">
+        <listOfProducts>
+          <speciesReference species="GR" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="FGRN"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> krGR </ci>
+              <ci> FGRN </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="PerCry_transcription" reversible="false">
+        <listOfProducts>
+          <speciesReference species="PerCry_mRNA" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="CLOCKBMAL1"/>
+          <modifierSpeciesReference species="PERCRYN"/>
+          <modifierSpeciesReference species="P"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <ci> v1b </ci>
+                  <apply>
+                    <plus/>
+                    <ci> CLOCKBMAL1 </ci>
+                    <ci> c </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> k1b </ci>
+                  <apply>
+                    <plus/>
+                    <cn type="integer"> 1 </cn>
+                    <apply>
+                      <power/>
+                      <apply>
+                        <divide/>
+                        <ci> PERCRYN </ci>
+                        <ci> k1i </ci>
+                      </apply>
+                      <ci> p </ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <times/>
+                  <ci> kf </ci>
+                  <ci> P </ci>
+                  <ci> interface_scale </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="PerCry_FGRN_stimulation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="PerCry_mRNA" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="FGRN"/>
+          <modifierSpeciesReference species="CLOCKBMAL1"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> kc </ci>
+                <ci> FGRN </ci>
+              </apply>
+              <ci> CLOCKBMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="PerCry_mRNA_decay" reversible="false">
+        <listOfReactants>
+          <speciesReference species="PerCry_mRNA" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k1d </ci>
+              <ci> PerCry_mRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="PERCRY_translation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="PERCRY" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="PerCry_mRNA"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k2b </ci>
+              <apply>
+                <power/>
+                <ci> PerCry_mRNA </ci>
+                <ci> q </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="PERCRY_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="PERCRY" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k2d </ci>
+              <ci> PERCRY </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="PERCRY_nuclear_import" reversible="false">
+        <listOfReactants>
+          <speciesReference species="PERCRY" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="PERCRYN" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k2t </ci>
+              <ci> PERCRY </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="PERCRY_nuclear_export" reversible="false">
+        <listOfReactants>
+          <speciesReference species="PERCRYN" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="PERCRY" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k3t </ci>
+              <ci> PERCRYN </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="PERCRYN_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="PERCRYN" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k3d </ci>
+              <ci> PERCRYN </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="Bmal1_mRNA_transcription" reversible="false">
+        <listOfProducts>
+          <speciesReference species="Bmal1_mRNA" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="PERCRYN"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> v4b </ci>
+                <apply>
+                  <power/>
+                  <ci> PERCRYN </ci>
+                  <ci> r </ci>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <apply>
+                  <power/>
+                  <ci> k4b </ci>
+                  <ci> r </ci>
+                </apply>
+                <apply>
+                  <power/>
+                  <ci> PERCRYN </ci>
+                  <ci> r </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="Bmal1_mRNA_decay" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Bmal1_mRNA" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k4d </ci>
+              <ci> Bmal1_mRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="BMAL1_translation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="BMAL1" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="Bmal1_mRNA"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k5b </ci>
+              <ci> Bmal1_mRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="BMAL1_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="BMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k5d </ci>
+              <ci> BMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="BMAL1_nuclear_import" reversible="false">
+        <listOfReactants>
+          <speciesReference species="BMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="BMAL1N" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k5t </ci>
+              <ci> BMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="BMAL1_nuclear_export" reversible="false">
+        <listOfReactants>
+          <speciesReference species="BMAL1N" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="BMAL1" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k6t </ci>
+              <ci> BMAL1N </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="BMAL1N_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="BMAL1N" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfModifiers>
+          <modifierSpeciesReference species="BMAL1"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k6d </ci>
+              <piecewise>
+                <piece>
+                  <ci> BMAL1N </ci>
+                  <apply>
+                    <gt/>
+                    <ci> nuclear_loss </ci>
+                    <cn type="integer"> 0 </cn>
+                  </apply>
+                </piece>
+                <otherwise>
+                  <ci> BMAL1 </ci>
+                </otherwise>
+              </piecewise>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="CLOCKBMAL1_formation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="BMAL1N" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="CLOCKBMAL1" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k6a </ci>
+              <ci> BMAL1N </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="CLOCKBMAL1_dissociation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="CLOCKBMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="BMAL1N" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k7a </ci>
+              <ci> CLOCKBMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="CLOCKBMAL1_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="CLOCKBMAL1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k7d </ci>
+              <ci> CLOCKBMAL1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="mRNA_P_transcription" reversible="false">
+        <listOfProducts>
+          <speciesReference species="mRNA_P" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="FGRN"/>
+          <modifierSpeciesReference species="BMAL1N"/>
+          <modifierSpeciesReference species="PR"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kinmP </ci>
+              <apply>
+                <minus/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <ci> kfr </ci>
+                    <ci> FGRN </ci>
+                    <ci> signal_scale </ci>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <ci> Kfr </ci>
+                    <apply>
+                      <times/>
+                      <ci> FGRN </ci>
+                      <ci> signal_scale </ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <minus/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <ci> kpc </ci>
+                    <ci> BMAL1N </ci>
+                    <ci> signal_scale </ci>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <ci> Kpc </ci>
+                    <apply>
+                      <times/>
+                      <ci> BMAL1N </ci>
+                      <ci> signal_scale </ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <cn type="integer"> 1 </cn>
+                <ci> PR </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="mRNA_P_decay" reversible="false">
+        <listOfReactants>
+          <speciesReference species="mRNA_P" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> koutmP </ci>
+              <ci> mRNA_P </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="P_translation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="P" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="mRNA_P"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kinP </ci>
+              <ci> mRNA_P </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="P_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="P" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> koutP </ci>
+              <ci> P </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="mRNA_Rp_transcription" reversible="false">
+        <listOfProducts>
+          <speciesReference species="mRNA_Rp" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="FMRN"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kinmRp </ci>
+              <apply>
+                <plus/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <ci> kfr2 </ci>
+                    <ci> FMRN </ci>
+                    <ci> signal_scale </ci>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <ci> Kfr2 </ci>
+                    <apply>
+                      <times/>
+                      <ci> FMRN </ci>
+                      <ci> signal_scale </ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="mRNA_Rp_decay" reversible="false">
+        <listOfReactants>
+          <speciesReference species="mRNA_Rp" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> koutmRp </ci>
+              <ci> mRNA_Rp </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="Rp_translation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="Rp" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="mRNA_Rp"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kinRp </ci>
+              <ci> mRNA_Rp </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="Rp_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Rp" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> koutRp </ci>
+              <ci> Rp </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="P_receptor_binding" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Rp" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="PR" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="P"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kd </ci>
+              <ci> P </ci>
+              <ci> Rp </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="PR_turnover" reversible="false">
+        <listOfReactants>
+          <speciesReference species="PR" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> koutPR </ci>
+              <ci> PR </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="HSD1_mRNA_transcription" reversible="false">
+        <listOfProducts>
+          <speciesReference species="HSD1_mRNA" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="FGRN"/>
+          <modifierSpeciesReference species="CLOCKBMAL1"/>
+          <modifierSpeciesReference species="P"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k8a </ci>
+              <apply>
+                <plus/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <ci> k8b </ci>
+                    <ci> FGRN </ci>
+                    <ci> signal_scale </ci>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <ci> K8b </ci>
+                    <apply>
+                      <times/>
+                      <ci> FGRN </ci>
+                      <ci> signal_scale </ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <ci> k8c </ci>
+                    <ci> CLOCKBMAL1 </ci>
+                    <ci> signal_scale </ci>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <ci> K8c </ci>
+                    <apply>
+                      <times/>
+                      <ci> CLOCKBMAL1 </ci>
+                      <ci> signal_scale </ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <times/>
+                  <ci> k8p </ci>
+                  <ci> P </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="HSD1_mRNA_decay" reversible="false">
+        <listOfReactants>
+          <speciesReference species="HSD1_mRNA" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k8d </ci>
+              <ci> HSD1_mRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="HSD1_translation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="HSD1" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="HSD1_mRNA"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k9a </ci>
+              <ci> HSD1_mRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="HSD1_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="HSD1" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k9d </ci>
+              <ci> HSD1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="HSD2_mRNA_transcription" reversible="false">
+        <listOfProducts>
+          <speciesReference species="HSD2_mRNA" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="FGRN"/>
+          <modifierSpeciesReference species="P"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <ci> k10a </ci>
+                  <ci> FGRN </ci>
+                  <ci> signal_scale </ci>
+                </apply>
+                <apply>
+                  <plus/>
+                  <ci> K10a </ci>
+                  <apply>
+                    <times/>
+                    <ci> FGRN </ci>
+                    <ci> signal_scale </ci>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <minus/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <times/>
+                  <ci> k10b </ci>
+                  <ci> P </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="HSD2_mRNA_decay" reversible="false">
+        <listOfReactants>
+          <speciesReference species="HSD2_mRNA" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k10d </ci>
+              <ci> HSD2_mRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="HSD2_translation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="HSD2" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="HSD2_mRNA"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k11a </ci>
+              <ci> HSD2_mRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="HSD2_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="HSD2" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k11d </ci>
+              <ci> HSD2 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+    </listOfReactions>
     <listOfEvents>
       <event id="_E0" useValuesFromTriggerTime="true">
         <trigger initialValue="true" persistent="true">

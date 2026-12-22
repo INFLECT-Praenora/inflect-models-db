@@ -24,6 +24,7 @@ model:
   - GR
   - GRbound
   - GRboundN
+  - GC
   - light1
   - light2
   - light3
@@ -31,29 +32,75 @@ model:
   - dark2
   - dark3
   - light_effect
-  - GC
   provenance: 'Reconstruction by a third party, not the authors; run as supplied. Source: khang4dang/inflect-hpa-models dc571b4bda14,
-    models/scherholz_2020_sex_chronopharm.'
+    models/scherholz_2020_sex_chronopharm. The file shown is the same model from commit c0ab3fcfc26a of that repository, which
+    carries its licence.'
   origin: THIRD_PARTY_RECONSTRUCTION
   conversion: NONE
-  source: khang4dang/inflect-hpa-models dc571b4bda14, models/scherholz_2020_sex_chronopharm
-  taken_from: collection/materials/10.1210_en.2017-00544_dc05db3952/models/github_khang4dang_inflect-hpa-models/dc571b4bda14/inflect-hpa-models.zip!models/scherholz_2020_sex_chronopharm/model.xml
+  source: khang4dang/inflect-hpa-models c0ab3fcfc26a, models/scherholz_2020_sex_chronopharm/model.xml
+  taken_from: validation/hpa_update_work/61c685acd471/inflect-hpa-models.zip!models/scherholz_2020_sex_chronopharm/model.xml
   sha256: c93678e727f287a0f226cb23ee07a2fbc5480d420d9583ac898a490931540260
   licence:
     basis: model source github_khang4dang_inflect-hpa-models
-    stated: NOASSERTION
-    reuse: NO_LICENCE_STATED
+    stated: Apache-2.0
+    reuse: OPEN_LICENCE
+    url: https://www.apache.org/licenses/LICENSE-2.0
+    stated_since: commit 97916281921c of khang4dang/inflect-hpa-models, 2026-12-18; read at commit c0ab3fcfc26a on 2026-12-18
+    scope: 'README of that commit: "The original model implementations and documentation are licensed under the Apache License,
+      Version 2.0. Referenced publications, data and third-party code retain their respective terms." No NOTICE file.'
+    in_the_archive_held: NOASSERTION
+    check: validation/hpa_update_work/c0ab3fcfc26a/licence_check.json
+  validated_with:
+    source: khang4dang/inflect-hpa-models dc571b4bda14, models/scherholz_2020_sex_chronopharm
+    file: collection/materials/10.1210_en.2017-00544_dc05db3952/models/github_khang4dang_inflect-hpa-models/dc571b4bda14/inflect-hpa-models.zip!models/scherholz_2020_sex_chronopharm/model.xml
+    sha256: dc5ec935ac9c7a570a2afd8e6a59f8d82b6b2318195c5d77b16a431a29748a27
+    same_model:
+      state_variables: 15
+      largest_relative_difference_in_rates_of_change: 1.1456690301841183e-14
+      largest_curve_difference: 2.739867617813374e-11
+      hours: 960
+      limits:
+        rates_of_change: 1.0e-09
+        curves: 1.0e-06
+        random_states: 50
+      check: validation/hpa_update_work/c0ab3fcfc26a/switch_check.json
+      script: validation/hpa_licensed_files.py
+    note: The results of this card were obtained with this earlier revision of the model file, taken before its repository
+      stated a licence. The file the card carries was shown to be the same model before it replaced it.
   variants:
   - variants/hpa_scherholz2020_B3_iv_zero_daily.xml
   - variants/hpa_scherholz2020_B3_fast_zero_daily.xml
   - variants/hpa_scherholz2020_B3_slow_zero_daily.xml
   - variants/hpa_scherholz2020_B4_iv_zero_daily.xml
+  variants_basis:
+    variants/hpa_scherholz2020_B3_iv_zero_daily.xml: 'built here from khang4dang/inflect-hpa-models c0ab3fcfc26a, models/scherholz_2020_sex_chronopharm/model.ant:
+      one recurring daily dose event added, switched off by dose_amt=0 (hpa_scherholz2020.dosing_sbml); shown to be the same
+      model as the variant the results were obtained with (validation/generated/hpa_scherholz2020_B3_iv_zero_daily.xml, built
+      from the earlier revision): rates of change differ by at most 4.2e-15, curves by at most 2.8e-10 of their largest value
+      over 960 h, with dose_amt=1 set in both so that the added events take part (validation/hpa_update_work/c0ab3fcfc26a/switch_check.json)'
+    variants/hpa_scherholz2020_B3_fast_zero_daily.xml: 'built here from khang4dang/inflect-hpa-models c0ab3fcfc26a, models/scherholz_2020_sex_chronopharm/variants/protocols/B3_fast_zero/model.ant:
+      one recurring daily dose event added, switched off by dose_amt=0 (hpa_scherholz2020.dosing_sbml); shown to be the same
+      model as the variant the results were obtained with (validation/generated/hpa_scherholz2020_B3_fast_zero_daily.xml,
+      built from the earlier revision): rates of change differ by at most 2.9e-15, curves by at most 6.5e-12 of their largest
+      value over 960 h, with dose_amt=1 set in both so that the added events take part (validation/hpa_update_work/c0ab3fcfc26a/switch_check.json)'
+    variants/hpa_scherholz2020_B3_slow_zero_daily.xml: 'built here from khang4dang/inflect-hpa-models c0ab3fcfc26a, models/scherholz_2020_sex_chronopharm/variants/protocols/B3_slow_zero/model.ant:
+      one recurring daily dose event added, switched off by dose_amt=0 (hpa_scherholz2020.dosing_sbml); shown to be the same
+      model as the variant the results were obtained with (validation/generated/hpa_scherholz2020_B3_slow_zero_daily.xml,
+      built from the earlier revision): rates of change differ by at most 1.8e-15, curves by at most 1.1e-11 of their largest
+      value over 960 h, with dose_amt=1 set in both so that the added events take part (validation/hpa_update_work/c0ab3fcfc26a/switch_check.json)'
+    variants/hpa_scherholz2020_B4_iv_zero_daily.xml: 'built here from khang4dang/inflect-hpa-models c0ab3fcfc26a, models/scherholz_2020_sex_chronopharm/variants/protocols/B4_iv_zero/model.ant:
+      one recurring daily dose event added, switched off by dose_amt=0 (hpa_scherholz2020.dosing_sbml); shown to be the same
+      model as the variant the results were obtained with (validation/generated/hpa_scherholz2020_B4_iv_zero_daily.xml, built
+      from the earlier revision): rates of change differ by at most 6.4e-15, curves by at most 9.2e-12 of their largest value
+      over 960 h, with dose_amt=1 set in both so that the added events take part (validation/hpa_update_work/c0ab3fcfc26a/switch_check.json)'
   antimony:
     basis: 'the source''s own file: khang4dang/inflect-hpa-models 61c685acd471, models/scherholz_2020_sex_chronopharm/model.ant'
     reference: reference/model.xml
-    reference_sha256: dc5ec935ac9c7a570a2afd8e6a59f8d82b6b2318195c5d77b16a431a29748a27
-    note: The results of this card were obtained with the SBML file of commit dc571b4bda14, kept as reference/model.xml. The
-      Antimony file is from commit 61c685acd471, the newest on 2026-12-18; the check shows that it is the same model.
+    reference_sha256: c4b213215fb7b2a1dbcc1857e4c3bd4836419d8262c0a2beaedf4a0eac2cb8bb
+    note: 'Both files are the repository''s own and identical to those of the commit that carries its licence (c0ab3fcfc26a).
+      The results of this card were obtained with the earlier revision of this model (commit dc571b4bda14), which is not in
+      this folder; it was shown to be the same model as reference/model.xml: rates of change differ by at most 1.1e-14, curves
+      by at most 2.7e-11 of their largest value over 960 h (validation/hpa_licensed_files.py).'
     check:
       states: 15
       same_state_names: true
@@ -61,11 +108,11 @@ model:
       only_in_antimony: []
       rates_of_change:
         random_states: 50
-        largest_relative_difference: 1.1456690301841183e-14
+        largest_relative_difference: 0.0
       curves:
         ran: true
-        largest_relative_difference: 2.739867617813374e-11
-        at: CORT
+        largest_relative_difference: 0.0
+        at: CRH
         window:
         - 0
         - 960
