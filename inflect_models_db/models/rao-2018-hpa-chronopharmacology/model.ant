@@ -3,6 +3,10 @@
 // Time-zero additive events are already folded into initial values.
 // Generated text: compiler/SBML/backend validation is a separate required gate.
 model rao2018_H3R_iv_zero()
+
+  // State variables written as rate rules, declared as species so that a run returns them:
+  species GIT, TC1, TC2, TC3, TC4, TC5, light1, light2;
+  species light3, dark1, dark2, dark3, light_effect;
   compartment system = 1;
   species CRH in system;
   species ACTH in system;

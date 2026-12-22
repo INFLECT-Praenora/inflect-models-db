@@ -44,7 +44,7 @@ model:
   conversion: NONE
   source: khang4dang/inflect-hpa-models dc571b4bda14, models/rao_2018_chronopharmacology
   taken_from: collection/materials/10.1210_en.2017-00544_dc05db3952/models/github_khang4dang_inflect-hpa-models/dc571b4bda14/inflect-hpa-models.zip!models/rao_2018_chronopharmacology/model.xml
-  sha256: 4e8788c6fd1120d943677f7b5385db6d555873800176edb8c0130d820e5d7bd4
+  sha256: 27f27f338e31cbf785b7bca69102554b9c78911e8fdef85aa6b3806a9869b977
   licence:
     basis: model source github_khang4dang_inflect-hpa-models
     stated: NOASSERTION
@@ -81,6 +81,9 @@ model:
         tolerances: absolute 1e-12, relative 1e-10
       accepted: true
     checked_with: libAntimony 3.3.0, Tellurium 2.2.13.1, libRoadRunner 2.11.0
+    changes:
+    - 13 state variables written as rate rules are declared as species, so that a run returns them; no equation or number
+      is changed
 validation:
   description: 'INFLECT validation: Partly reproduced. Partly reproduced: re-scored on 2026-12-12 under tight margins (half
     the last printed digit; printed clock hours +-0.5 h). Parameters and Fig 2 pharmacokinetics 3 of 7 (was 7 of 7); default

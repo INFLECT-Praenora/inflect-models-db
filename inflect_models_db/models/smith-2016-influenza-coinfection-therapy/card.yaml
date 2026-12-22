@@ -26,7 +26,7 @@ model:
   conversion: NONE
   source: BioModels MODEL1812040005 (non-curated)
   taken_from: validation/sbml/MODEL1812040005.xml
-  sha256: 0476976554a37432128b0d199b68e1d61120168171047608ecc7e5192459ab99
+  sha256: 3217683929df8a4c87b081f7dd5d08701752407f4e5f5d80d96884a20ad7775e
   licence:
     basis: model source biomodels_MODEL1812040005
     stated: CC0-1.0
@@ -57,6 +57,9 @@ model:
             one internal timestep or occurred with |h| = hmin.; In ?in'
       accepted: true
     checked_with: libAntimony 3.3.0, Tellurium 2.2.13.1, libRoadRunner 2.11.0
+    changes:
+    - 5 state variables written as rate rules are no longer marked as boundary species ($), so that a run returns them; no
+      equation or number is changed
 validation:
   description: 'INFLECT validation: Partly reproduced. Partly reproduced: the dose threshold, the macrophage requirement and
     the limits of the Fig 2c band pass; the Fig 3c baseline curve fails; the two 3 h percentages are mouse data and not scored.

@@ -1,6 +1,14 @@
 // Created by libAntimony v3.3.0
 model *hs()
 
+  // State variables written as rate rules, declared as species so that a run returns them:
+  species clot, blood_volume, blood_pressure_unadjusted, inactive_coag_factor, active_coag_factor, inactive_anti_coag, active_anti_coag, epal;
+  species epas, mr, tnf, il1, il10, il6, ma, nr;
+  species na, mrl, tnfl, il1l, il10l, il6l, mal, nrl;
+  species nal, eprl, mrs, tnfs, il1s, il10s, il6s, mas;
+  species nrs, nas, eprs, damp, auc_damage, analysis_bled_volume, no, rbc;
+  species platelets, pe, inos, enos;
+
   // Assignment Rules:
   plasma_infusion1 := piecewise(plasma_dose1/t_plasma_infusion_duration1, ((time + t_initial) >= ton_plasma_infusion1) && ((time + t_initial) < toff_plasma_infusion1), 0*ml_min);
   plasma_infusion2 := piecewise(plasma_dose2/t_plasma_infusion_duration2, ((time + t_initial) >= ton_plasma_infusion2) && ((time + t_initial) < toff_plasma_infusion2), 0*ml_min);

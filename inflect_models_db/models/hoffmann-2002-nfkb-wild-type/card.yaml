@@ -48,7 +48,7 @@ model:
   conversion: NONE
   source: BioModels BIOMD0000000139, BIOMD0000000140
   taken_from: validation/sbml/BIOMD0000000140.xml
-  sha256: 9c0f165428eae2532108da826f4285a42abb04de118164b23accaba35faea996
+  sha256: 1e4e7893c30146029737b8b2a7536d308723372af3b9dd5a5b67598d9d906ef7
   licence:
     basis: model source biomodels_BIOMD0000000140
     stated: CC0-1.0
@@ -75,6 +75,9 @@ model:
         tolerances: absolute 1e-12, relative 1e-10
       accepted: true
     checked_with: libAntimony 3.3.0, Tellurium 2.2.13.1, libRoadRunner 2.11.0
+    changes:
+    - 1 state variables written as rate rules are declared as species, so that a run returns them; no equation or number is
+      changed
 validation:
   description: 'INFLECT validation: Not reproduced. Not reproduced as printed: the knockout peak count matches and the wild-type
     time course agrees qualitatively only; the wild-type model curve of Fig 2F is missed by a factor of up to two. Re-scored

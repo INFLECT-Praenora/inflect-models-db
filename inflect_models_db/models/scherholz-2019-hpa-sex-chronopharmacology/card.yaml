@@ -38,7 +38,7 @@ model:
   conversion: NONE
   source: khang4dang/inflect-hpa-models dc571b4bda14, models/scherholz_2020_sex_chronopharm
   taken_from: collection/materials/10.1210_en.2017-00544_dc05db3952/models/github_khang4dang_inflect-hpa-models/dc571b4bda14/inflect-hpa-models.zip!models/scherholz_2020_sex_chronopharm/model.xml
-  sha256: 45c025a14e5568ede1473d429ba1b6f0aedcafb401fc4e49091854413e5e291a
+  sha256: c93678e727f287a0f226cb23ee07a2fbc5480d420d9583ac898a490931540260
   licence:
     basis: model source github_khang4dang_inflect-hpa-models
     stated: NOASSERTION
@@ -72,6 +72,9 @@ model:
         tolerances: absolute 1e-12, relative 1e-10
       accepted: true
     checked_with: libAntimony 3.3.0, Tellurium 2.2.13.1, libRoadRunner 2.11.0
+    changes:
+    - 7 state variables written as rate rules are declared as species, so that a run returns them; no equation or number is
+      changed
 validation:
   description: 'INFLECT validation: Partly reproduced. Partly reproduced: re-scored on 2026-12-12 under validation/RESCORE_RULES.md,
     rule 8 applied 2026-12-16: 5 of 16 checks pass, 4 fail, 7 not scored (first scoring 11 of 16). All 5 passes are exact

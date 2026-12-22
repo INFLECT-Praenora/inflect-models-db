@@ -1,6 +1,13 @@
 // Created by libAntimony v3.3.0
 model *m()
 
+  // State variables written as rate rules, declared as species so that a run returns them:
+  species il10_il10r, lps, il10ext, il10r, il10cyto, tnfaext, tnfacyto, tnfar;
+  species tnfa_tnfar, a20cyto, a20mrna, nfkbnuclear, ikba_nfkbcyto, nfkbcyto, ikbacyto, ikba_nfkbnuclear;
+  species ikka, ikbanuclear, ikbamrna, ikbaphospho, ikka_ikba_nfkbcyto, ikkn, ikki, jak1;
+  species tyk2, il10_rjt, il10mrna, stat3n, lps_tlr4, socs1cyto, socs1mrna, socs3cyto;
+  species socs3mrna, stat3a, stat3i, stat3ni, tlr4, tnfamrna, il10act;
+
   // Assignment Rules:
   kin := piecewise(1 - il10_il10r/il10max, il10_il10r < il10max, 0);
 

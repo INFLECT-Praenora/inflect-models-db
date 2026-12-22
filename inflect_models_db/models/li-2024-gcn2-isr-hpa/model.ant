@@ -1,6 +1,13 @@
 // Created by libAntimony v3.3.0
 model *li_network()
 
+  // State variables written as rate rules, declared as species so that a run returns them:
+  species cell0_GCN2_active, cell0_eIF2a_P, cell0_ATF4, cell0_V, cell0_PerCry_mRNA, cell0_PER_CRY, cell0_nuclear_PER_CRY, cell0_Bmal1_mRNA;
+  species cell0_BMAL1, cell0_nuclear_BMAL1, cell0_CLOCK_BMAL1, cell1_GCN2_active, cell1_eIF2a_P, cell1_ATF4, cell1_V, cell1_PerCry_mRNA;
+  species cell1_PER_CRY, cell1_nuclear_PER_CRY, cell1_Bmal1_mRNA, cell1_BMAL1, cell1_nuclear_BMAL1, cell1_CLOCK_BMAL1, cell2_GCN2_active, cell2_eIF2a_P;
+  species cell2_ATF4, cell2_V, cell2_PerCry_mRNA, cell2_PER_CRY, cell2_nuclear_PER_CRY, cell2_Bmal1_mRNA, cell2_BMAL1, cell2_nuclear_BMAL1;
+  species cell2_CLOCK_BMAL1, CRH, ACTH, CORT, receptor_mRNA, receptor, DR, DRN;
+
   // Assignment Rules:
   Q0 := p0_K*(0.5*cell0_V + 0.5*cell1_V);
   light_input := ld*light_base + lp;

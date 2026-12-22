@@ -1,6 +1,9 @@
 // Created by libAntimony v3.3.0
 model *Hoffmann2002_WT_IkBNFkB_Signaling()
 
+  // State variables written as rate rules, declared as species so that a run returns them:
+  species fr_after_trigger;
+
   // Compartments and Species:
   compartment cytoplasm, nucleus;
   species IkBalpha in cytoplasm, NFkB in cytoplasm, IkBalpha_NFkB in cytoplasm;
