@@ -1,0 +1,745 @@
+slug: day-2006-repeated-endotoxin
+title: Reduced acute inflammation model with repeated endotoxin doses
+source:
+  authors: Day, Rubin, Vodovotz, Chow, Reynolds, Clermont
+  year: 2006
+  title: 'A reduced mathematical model of the acute inflammatory response: II. Capturing scenarios of repeated endotoxin administration'
+  journal: Journal of Theoretical Biology
+  doi: 10.1016/j.jtbi.2006.02.015
+  volume: 242(1)
+  pages: 237-256
+  pubmed: '16616206'
+model:
+  file: model.ant
+  format: antimony
+  species:
+  - PE
+  - Nstar
+  - D
+  - CA
+  state_meaning:
+    PE: Pathogen endotoxin (LPS) load in the host
+    Nstar: Activated phagocytes (N*); early pro-inflammatory arm (phagocytes and/or cytokines such as TNF, IL-1)
+    D: Tissue damage / dysfunction; late pro-inflammatory marker and positive feedback
+    CA: Anti-inflammatory mediator (C_A; TGF-beta1-like, also IL-10 / cortisol)
+  provenance: 'Written from the paper by way of extraction.yaml. No deposited model file was used. Validation record: Written
+    in this project from the paper; written from the printed equations and values. Source: Written from Eqs 1-4, Tables 1
+    and 7. The paper says its XPPAUT code is in the journal''s supplementary materials, which are not held. validation/constructed.py.'
+  origin: CONSTRUCTED
+  conversion: FROM_EQUATIONS
+  source: Written from Eqs 1-4, Tables 1 and 7. The paper says its XPPAUT code is in the journal's supplementary materials,
+    which are not held. validation/constructed.py
+  taken_from: inflect-models-db, day-2006-repeated-endotoxin/model.ant
+  sha256: 567f05cfca17e7b1b3c228a4f17bc2254982ef5b6dad3d1e5f7d29f128420136
+  licence:
+    basis: written in this project from the paper's equations and values
+    stated: this project's LICENSE
+validation:
+  description: 'INFLECT validation: Partly reproduced. Partly reproduced: every outcome (healthy or unhealthy) matches, but
+    about half of the printed and measured values miss the tight margins. Re-scored 2026-12-13: 29 pass / 17 fail / 1 not
+    scored of 47 checks (13 qualitative or exact passes; printed numbers 4 pass / 7 fail; values measured in the figures 12
+    pass / 10 fail)'
+  time:
+    start: 0
+    end: 1500
+    n_points: 15001
+    units: hours
+  scenarios:
+  - name: healthy-6-mgkg
+    description: Single 6 mg/kg bolus at t = 0; resolves (Fig. 1a).
+    initials:
+      lambda_1: 6.0
+    expect:
+      PE:
+        target: 0.0
+        tol: 0.001
+      Nstar:
+        target: 0.0
+        tol: 0.005
+      D:
+        target: 0.0
+        tol: 0.05
+      CA:
+        target: 0.125
+        tol: 0.005
+    timed:
+    - id: lowdose-nstar-peak
+      species: Nstar
+      measure: max
+      target: 0.175
+      tol: 0.01
+    - id: lowdose-damage-peak
+      species: D
+      measure: max
+      target: 2.8
+      tol: 0.15
+    basis: inflect-models-db card
+  - name: unhealthy-17-mgkg
+    description: Single 17 mg/kg bolus; persistent inflammation. D about 17 is read from Fig. 9d, where the unhealthy branch
+      is nearly settled at 200 h.
+    initials:
+      lambda_1: 17.0
+    expect:
+      PE:
+        target: 0.0
+        tol: 0.001
+      D:
+        target: 17.0
+        tol: 1.0
+    timed:
+    - id: highdose-nstar-plateau
+      species: Nstar
+      measure: value_at
+      target: 0.21
+      tol: 0.015
+      at: 100
+    - id: highdose-damage-plateau
+      species: D
+      measure: value_at
+      target: 4.0
+      tol: 0.25
+      at: 100
+    basis: inflect-models-db card
+  - name: Fig 1a
+    description: 'Baseline parameters (Table 1); one instantaneous dose lambda1 = 6 mg/kg at t1 = 0, delta = 0.01 h; 200 h
+      shown. Image: N* peak about 0.175 near 25 h, D peak about 2.8 near 25 h, CA peak about 0.51, all returning toward baseline.
+      Simulated as: validation/constructed.py:37-38 run(''single 6'', (6, 0)), delta 0.01 (:30), start PE=N=D=0, CA=0.125
+      (:26); also models_db_check.py:36. Result: Reproduced: healthy; N* peak 0.1750 against 0.1745 measured in the image
+      (2.8 px, margin 5.5 px = half the stroke); D peak 2.834 against 2.823 (4.2 px, margin 5.5 px). Checks: 4 pass, 0 fail,
+      0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1016_j.jtbi.2006.02.015_556dfe312b.pdf#figure=1
+    checks:
+    - figure: Fig 1a
+      check: '6 mg/kg single dose: outcome'
+      kind: qualitative
+      paper: healthy (all mediators return to baseline)
+      model: healthy; D at 1500 h 7.1e-13
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 1a
+      check: '6 mg/kg: N* peak'
+      kind: image_measured
+      paper: 0.174496
+      model: 0.174972
+      margin: 0.00094905
+      difference: 0.000476338
+      result: PASS
+    - figure: Fig 1a
+      check: '6 mg/kg: D peak'
+      kind: image_measured
+      paper: 2.82309
+      model: 2.83394
+      margin: 0.0141489
+      difference: 0.010844
+      result: PASS
+    - figure: p. 243 text "lethal dose in our model is centered at 17 mg/kg"; Fig 1 caption
+      check: lethal single dose (smallest dose giving the unhealthy state)
+      kind: text
+      paper: 17.0
+      model: 16.6597
+      margin: 0.5
+      difference: -0.340332
+      result: PASS
+  - name: Fig 1b
+    description: 'Baseline parameters; one instantaneous dose lambda1 = 17 mg/kg at t1 = 0, delta = 0.01 h; 200 h. Caption:
+      doses >= 17 mg/kg are unhealthy. Image: N* plateau about 0.215 from 50 to 125 h rising to about 0.256 at 200 h; D plateau
+      about 4.0 rising to about 5.5 at 200 h; CA about 0.52. Simulated as: validation/constructed.py:37-38 run(''single 17'',
+      (17, 0)), delta 0.01; threshold bisection :39-41; doses 16.7-16.9 at :42. models_db_check.py:36 reads N* and D at 100
+      h. Result: Outcome reproduced (unhealthy); the curve is not: measured in the image, at 200 h N* 0.2949 against 0.2556
+      (153 px, margin 5.6 px) and D 7.02 against 5.49 (304 px); at 100 h N* 0.2198 against 0.2176 (8.6 px, margin 5 px) and
+      D 4.150 against 4.072 (15 px), which the first scoring counted as within margin. Lethal single dose 16.66 mg/kg against
+      the printed 17 (margin 0.5): pass. 16.85 mg/kg gives N* 0.26, D 5.65 at 200 h. Open point: The script used exactly the
+      stated dose, time and duration (17 mg/kg, t = 0, delta 0.01 h) and the Table 1 values; no dose, timing or parameter
+      change stated for this figure explains the faster late rise. 17 mg/kg lies about 2% above the model''s own threshold
+      (16.66), where the time of the late rise is extremely sensitive; the printed curve corresponds to about 16.85 mg/kg.
+      Possible causes, none confirmed: Table 1 values printed rounded, or the authors'' XPPAUT integration of the 0.01 h pulse
+      (their code is in supplementary material that is not held). The same slow curve appears again in Fig 6 (17 mg/kg at
+      24 h: D about 5 and N* about 0.25 at 200 h), so the printed behaviour is consistent within the paper. Checks: 1 pass,
+      4 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1016_j.jtbi.2006.02.015_556dfe312b.pdf#figure=1
+    suggested_check: 17 mg/kg at t = 0 integrated with a fixed-step method at XPPAUT-like steps (for example RK4 with dt 0.05
+      and 0.01 h) to see whether the 0.01 h pulse is under-delivered; observable D at 200 h, paper about 5.5.
+    checks:
+    - figure: Fig 1b
+      check: '17 mg/kg single dose: outcome'
+      kind: qualitative
+      paper: unhealthy (mediators stay elevated)
+      model: unhealthy; D at 1500 h 17.40
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 1b
+      check: '17 mg/kg: N* at 200 h'
+      kind: image_measured
+      paper: 0.255636
+      model: 0.294945
+      margin: 0.00143007
+      difference: 0.0393092
+      result: FAIL
+    - figure: Fig 1b
+      check: '17 mg/kg: D at 200 h'
+      kind: image_measured
+      paper: 5.488
+      model: 7.02193
+      margin: 0.028441
+      difference: 1.53392
+      result: FAIL
+    - figure: Fig 1b
+      check: '17 mg/kg: N* at 100 h'
+      kind: image_measured
+      paper: 0.217565
+      model: 0.21977
+      margin: 0.00128662
+      difference: 0.0022049
+      result: FAIL
+    - figure: Fig 1b
+      check: '17 mg/kg: D at 100 h'
+      kind: image_measured
+      paper: 4.07192
+      model: 4.14971
+      margin: 0.0251943
+      difference: 0.0777917
+      result: FAIL
+  - name: Fig 2a-d (scenario 1, tolerance)
+    description: 'Table 7 scenario 1: non-preconditioned lambda1 = 0 at 0 h, lambda2 = 10 mg/kg at 24 h; preconditioned lambda1
+      = 1.0 mg/kg at 0 h, lambda2 = 10 at 24 h; delta 0.01 h; 200 h. (a) maximum N* reduction 60% (arrow near 90 h). (b) bars
+      labelled 90, 150, 200 ''after the challenge'': about 0.164/0.095/0.043 vs 0.066/0.028/0.013. (c) CA at challenge about
+      0.455 (preconditioned) vs baseline 0.125. (d) D peaks about 3.3 vs about 1.75. Simulated as: validation/constructed.py:43-46
+      scenario ''1'': control (10, 24); preconditioned (1, 0), (10, 24); N* read at absolute times 90/150/200 h. models_db_check.py:36-39
+      (reduction at 90 h, CA at 24 h). Result: Outcomes reproduced (healthy -> healthy). Largest N* drop 59.3% at 98 h against
+      the printed 60% (margin 0.5 points): fail by 0.7; at 90 h it is 55.7%: fail. Bars measured in the image (margin 1 px
+      = 0.00034): at 90 h 0.1735 and 0.0769 against 0.1644 and 0.0665 (27 and 30 px): fail; at 150 h 0.0959 against 0.0953
+      (1.7 px): fail, 0.0284 against 0.0282 (0.6 px): pass; at 200 h 0.0440 against 0.0436 (1.1 px): fail, 0.0128 against
+      0.0128: pass. CA at 24 h 0.4650 against 0.4657 measured on the curve (0.5 px, margin 1.5 px): pass. Open point: Doses
+      and times match Table 7. The bar axis says ''time point after the challenge endotoxin dose'', but the 150 and 200 values
+      match absolute simulation times, which is how the script read them. The ''90'' bars are 27 and 30 px off while the others
+      are within 2 px, so the first pair may have been taken a few hours later than 90 h (uncertain). The script''s ''largest
+      drop'' is the relative drop at the time of the largest absolute drop; the paper does not say how its 60% was computed.
+      The earlier CA reading of 0.455 was the large dot, which is drawn at 22.7 h. Panel d (D) was not compared. Checks: 4
+      pass, 6 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1016_j.jtbi.2006.02.015_556dfe312b.pdf#figure=2
+    suggested_check: Read N* of both runs at 92-98 h; paper bars 0.164 and 0.066 (ratio 60%). D peak of both runs; paper about
+      3.3 and 1.75.
+    checks:
+    - figure: Fig 2a
+      check: 'scenario 1 (1 mg/kg at 0 h, 10 mg/kg at 24 h): outcomes'
+      kind: qualitative
+      paper: both return to baseline
+      model: healthy -> healthy
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 2 caption and arrow label "60% reduction"
+      check: 'scenario 1: maximum N* reduction (script: relative drop where the absolute drop is largest)'
+      kind: text
+      paper: 60.0
+      model: 59.3
+      margin: 0.5
+      difference: -0.700004
+      result: FAIL
+    - figure: Fig 2 caption "maximum reduction of 60%", arrow near 90 h
+      check: 'scenario 1: N* reduction at 90 h (models-db target scenario1-tolerance-reduction)'
+      kind: text
+      paper: 60.0
+      model: 55.6673
+      margin: 0.5
+      difference: -4.33275
+      result: FAIL
+    - figure: Fig 2b
+      check: 'scenario 1: N* bar at 90 h, non-preconditioned'
+      kind: image_measured
+      paper: 0.164376
+      model: 0.173506
+      margin: 0.000343902
+      difference: 0.00912906
+      result: FAIL
+    - figure: Fig 2b
+      check: 'scenario 1: N* bar at 90 h, preconditioned'
+      kind: image_measured
+      paper: 0.0665288
+      model: 0.0769198
+      margin: 0.000343902
+      difference: 0.010391
+      result: FAIL
+    - figure: Fig 2b
+      check: 'scenario 1: N* bar at 150 h, non-preconditioned'
+      kind: image_measured
+      paper: 0.0952972
+      model: 0.0958752
+      margin: 0.000343902
+      difference: 0.000578002
+      result: FAIL
+    - figure: Fig 2b
+      check: 'scenario 1: N* bar at 150 h, preconditioned'
+      kind: image_measured
+      paper: 0.028237
+      model: 0.028429
+      margin: 0.000343902
+      difference: 0.000192049
+      result: PASS
+    - figure: Fig 2b
+      check: 'scenario 1: N* bar at 200 h, non-preconditioned'
+      kind: image_measured
+      paper: 0.0435769
+      model: 0.0439545
+      margin: 0.000343902
+      difference: 0.000377583
+      result: FAIL
+    - figure: Fig 2b
+      check: 'scenario 1: N* bar at 200 h, preconditioned'
+      kind: image_measured
+      paper: 0.0127777
+      model: 0.0127581
+      margin: 0.000343902
+      difference: -1.96167e-05
+      result: PASS
+    - figure: Fig 2c
+      check: 'scenario 1: CA of the preconditioned run at the challenge, 24 h'
+      kind: image_measured
+      paper: 0.465683
+      model: 0.465047
+      margin: 0.00185261
+      difference: -0.000635786
+      result: PASS
+  - name: Fig 3a-c (scenarios 2a-2c)
+    description: 'Table 7: challenge 5.0 mg/kg at 26 h; preconditioning at 0 h of 0.05 (2a), 0.25 (2b), 1.0 mg/kg (2c); control
+      lambda1 = 0; delta 0.01; 200 h. Maximum N* reduction 44% / 73% / 48%. Simulated as: validation/constructed.py:43 (''2a'',
+      [(.05, 0)], 5, 26), (''2b'', [(.25, 0)], 5, 26), (''2c'', [(1, 0)], 5, 26). Result: Outcomes reproduced (all healthy).
+      Largest N* drop 43.8 / 72.2 / 47.4% against the printed 44 / 73 / 48 (margin 0.5 points): 2a passes; 2b and 2c fail
+      by 0.8 and 0.6 points. Open point: The script takes the relative drop at the time of the largest absolute drop; the
+      paper does not say how its percentages were computed. Checks: 2 pass, 2 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1016_j.jtbi.2006.02.015_556dfe312b.pdf#figure=3
+    checks:
+    - figure: Fig 3 caption
+      check: 'scenario 2a: maximum N* reduction (script definition)'
+      kind: text
+      paper: 44.0
+      model: 43.8247
+      margin: 0.5
+      difference: -0.175285
+      result: PASS
+    - figure: Fig 3 caption
+      check: 'scenario 2b: maximum N* reduction (script definition)'
+      kind: text
+      paper: 73.0
+      model: 72.2053
+      margin: 0.5
+      difference: -0.794658
+      result: FAIL
+    - figure: Fig 3 caption
+      check: 'scenario 2c: maximum N* reduction (script definition)'
+      kind: text
+      paper: 48.0
+      model: 47.3915
+      margin: 0.5
+      difference: -0.608517
+      result: FAIL
+    - figure: Fig 3
+      check: 'scenarios 2a-2c: outcomes'
+      kind: qualitative
+      paper: all return to baseline
+      model: 2a healthy -> healthy; 2b healthy -> healthy; 2c healthy -> healthy
+      margin: null
+      difference: null
+      result: PASS
+  - name: Fig 4a-c (scenarios 3a-3c)
+    description: 'Table 7: 3a 0.125 mg/kg at 0 h, 5.0 at 24 h; 3b 0.125 at 0 and 24 h, 5.0 at 48 h; 3c 0.125 at 0, 24 and
+      48 h, 5.0 at 72 h; controls with the 0.125 doses set to 0; delta 0.01; 200 h. N* reduction 70% / 68% / 65%. Simulated
+      as: validation/constructed.py:43-44 (''3a'', [(.125, 0)], 5, 24), (''3b'', [(.125, 0), (.125, 24)], 5, 48), (''3c'',
+      [(.125, 0), (.125, 24), (.125, 48)], 5, 72). Result: Outcomes reproduced (all healthy). Largest N* drop 70.0 / 67.7
+      / 64.3% against the printed 70 / 68 / 65 (margin 0.5 points): 3a and 3b pass; 3c fails by 0.7 points. Open point: The
+      script takes the relative drop at the time of the largest absolute drop; the paper does not say how its percentages
+      were computed. Checks: 3 pass, 1 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1016_j.jtbi.2006.02.015_556dfe312b.pdf#figure=4
+    checks:
+    - figure: Fig 4 caption
+      check: 'scenario 3a: maximum N* reduction (script definition)'
+      kind: text
+      paper: 70.0
+      model: 70.0191
+      margin: 0.5
+      difference: 0.0190578
+      result: PASS
+    - figure: Fig 4 caption
+      check: 'scenario 3b: maximum N* reduction (script definition)'
+      kind: text
+      paper: 68.0
+      model: 67.6861
+      margin: 0.5
+      difference: -0.313913
+      result: PASS
+    - figure: Fig 4 caption
+      check: 'scenario 3c: maximum N* reduction (script definition)'
+      kind: text
+      paper: 65.0
+      model: 64.2607
+      margin: 0.5
+      difference: -0.739347
+      result: FAIL
+    - figure: Fig 4
+      check: 'scenarios 3a-3c: outcomes'
+      kind: qualitative
+      paper: all return to baseline
+      model: 3a healthy -> healthy; 3b healthy -> healthy; 3c healthy -> healthy
+      margin: null
+      difference: null
+      result: PASS
+  - name: Fig 5 (scenario 4)
+    description: 'Table 7 ''Preconditioned 4a'' and figure legend: 2.5 mg/kg at 0 h and at 24 h, 15 mg/kg at 72 h; control
+      0, 0, 15 at 72 h; delta 0.01; 200 h; arrow ''51% reduction'' at about 200 h. Text: giving the 15 mg/kg challenge 24
+      or 26 h after the last preconditioning dose instead of 48 h ''would have led the system to the unhealthy state''. Table
+      7 also lists a row ''Preconditioned 4b'' (0.125 at 0, 24, 48 h; 5.0 at 72 h) that is identical to 3c and is not mentioned
+      in the text, Table 5 or Fig 5. Simulated as: validation/constructed.py:44 (''4'', [(2.5, 0), (2.5, 24)], 15, 72); :48
+      challenge moved to 48 and 50 h. Result: Outcomes reproduced (healthy -> healthy; 15 mg/kg at 24 or 26 h after the last
+      pre-dose: unhealthy, as in the paper). N* drop at 200 h 48.8% against the 51% printed in the figure (margin 0.5 points):
+      fail by 2.2 points. Open point: Row ''Preconditioned 4b'' of Table 7 is ambiguous (looks like a repeated 3c row); it
+      was not run as part of scenario 4, though the identical schedule was run as 3c. Checks: 1 pass, 1 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1016_j.jtbi.2006.02.015_556dfe312b.pdf#figure=5
+    checks:
+    - figure: Fig 5, label "51% Reduction" printed in the figure, arrow at 200 h
+      check: 'scenario 4: N* reduction (script definition)'
+      kind: text
+      paper: 51.0
+      model: 48.8191
+      margin: 0.5
+      difference: -2.18088
+      result: FAIL
+    - figure: Fig 5
+      check: 'scenario 4: outcomes'
+      kind: qualitative
+      paper: both healthy
+      model: healthy -> healthy
+      margin: null
+      difference: null
+      result: PASS
+  - name: Fig 6a-b (scenario 5, rescue)
+    description: 'Table 7: control 17.0 mg/kg at 24 h; preconditioned 1.25 mg/kg at 0 h then 17.0 at 24 h; delta 0.01; 200
+      h. Text p. 243: the lethal challenge is set to 17 mg/kg in the model although Berg''s experiment (Table 6) used 10 mg/kg.
+      Image: control N* about 0.21 plateau rising to about 0.25 at 200 h, D about 4 rising to about 5 at 200 h; preconditioned
+      N* back to about 0.02 and D to about 0.3 at 200 h. Simulated as: validation/constructed.py:44 (''5'', [(1.25, 0)], 17,
+      24); models_db_check.py:39 N* at 200 h for the preconditioned run; plotted in figure_data.py:75. Result: Reproduced:
+      unhealthy -> healthy; preconditioned N* at 200 h 0.01895 against 0.01881 measured in the image (0.2 px, margin 1.05
+      px = one stroke of the dashed line). Open point: The correct 17 mg/kg (not Table 6''s 10 mg/kg) was used. The control
+      curve is the same near-threshold 17 mg/kg response as Fig 1b; its value at 200 h was not compared and is expected to
+      rise faster than printed (see Fig 1b). Checks: 2 pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1016_j.jtbi.2006.02.015_556dfe312b.pdf#figure=6
+    suggested_check: 'Control run: D and N* at 200 h; paper about 5.0 and 0.25.'
+    checks:
+    - figure: Fig 6
+      check: 'scenario 5 (rescue): outcomes'
+      kind: qualitative
+      paper: unhealthy -> healthy
+      model: unhealthy -> healthy
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 6a
+      check: 'scenario 5: N* of the preconditioned run at 200 h'
+      kind: image_measured
+      paper: 0.0188084
+      model: 0.018949
+      margin: 0.00071539
+      difference: 0.000140619
+      result: PASS
+  - name: Fig 7a-b (scenario 6, sub-lethal potentiation)
+    description: 'Table 7: control 6.0 mg/kg at 24 h; preconditioned 3.0 mg/kg at 0 h then 6.0 at 24 h; delta 0.01; 200 h.
+      Bars labelled 50, 90, 175: about 0.175/0.137/0.040 (control) vs 0.21/0.19/0.093 (preconditioned). Both return to healthy.
+      Simulated as: validation/constructed.py:44, :47 (''6'', [(3, 0)], 6, 24); N* read at absolute 50/90/175 h. Result: Outcomes
+      reproduced (healthy -> healthy, N* higher with preconditioning at every time after the challenge). Bars measured in
+      the image (margin 1 px = 0.00067): control at 50/90/175 h 0.1750/0.1368/0.0400 against 0.1752/0.1369/0.0400: pass; preconditioned
+      0.2114 against 0.2109 (0.7 px): pass, 0.1937 against 0.1919 (2.8 px): fail, 0.0979 against 0.0929 (7.5 px): fail. Open
+      point: Bar axis says ''after the challenge endotoxin dose'' but the values match absolute simulation times 50/90/175
+      h, as the script assumed. Checks: 5 pass, 2 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1016_j.jtbi.2006.02.015_556dfe312b.pdf#figure=7
+    checks:
+    - figure: Fig 7a
+      check: 'scenario 6 (sub-lethal potentiation): both healthy, N* higher with preconditioning'
+      kind: qualitative
+      paper: both healthy, preconditioned N* above the control
+      model: 'healthy -> healthy; preconditioned N* above control at every output time from 24.1 to 200 h: True'
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 7b
+      check: 'scenario 6: N* bar at 50 h, non-preconditioned'
+      kind: image_measured
+      paper: 0.175202
+      model: 0.174961
+      margin: 0.000672919
+      difference: -0.000240896
+      result: PASS
+    - figure: Fig 7b
+      check: 'scenario 6: N* bar at 50 h, preconditioned'
+      kind: image_measured
+      paper: 0.210924
+      model: 0.21142
+      margin: 0.000672919
+      difference: 0.000496058
+      result: PASS
+    - figure: Fig 7b
+      check: 'scenario 6: N* bar at 90 h, non-preconditioned'
+      kind: image_measured
+      paper: 0.136916
+      model: 0.136753
+      margin: 0.000672919
+      difference: -0.000162362
+      result: PASS
+    - figure: Fig 7b
+      check: 'scenario 6: N* bar at 90 h, preconditioned'
+      kind: image_measured
+      paper: 0.191862
+      model: 0.193731
+      margin: 0.000672919
+      difference: 0.0018686
+      result: FAIL
+    - figure: Fig 7b
+      check: 'scenario 6: N* bar at 175 h, non-preconditioned'
+      kind: image_measured
+      paper: 0.0400217
+      model: 0.0399584
+      margin: 0.000672919
+      difference: -6.33562e-05
+      result: PASS
+    - figure: Fig 7b
+      check: 'scenario 6: N* bar at 175 h, preconditioned'
+      kind: image_measured
+      paper: 0.0928731
+      model: 0.0979144
+      margin: 0.000672919
+      difference: 0.00504123
+      result: FAIL
+  - name: Fig 8a-b (scenario 7, lethal potentiation)
+    description: 'Table 7: control 6.0 mg/kg at 15 h; preconditioned 3.0 mg/kg at 0 h then 6.0 at 15 h; delta 0.01; 200 h.
+      Image: preconditioned N* rises to about 0.58 and D to about 16 at 200 h; control healthy (D peak about 2.8). Simulated
+      as: validation/constructed.py:44 (''7'', [(3, 0)], 6, 15); models_db_check.py:40 D at 200 h. Result: Reproduced: healthy
+      -> unhealthy; D at 200 h 16.137 against 16.125 measured in the image (0.24 px, margin 1.1 px = one stroke of the dashed
+      line). Checks: 2 pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1016_j.jtbi.2006.02.015_556dfe312b.pdf#figure=8
+    checks:
+    - figure: Fig 8
+      check: 'scenario 7 (lethal potentiation): outcomes'
+      kind: qualitative
+      paper: healthy -> unhealthy
+      model: healthy -> unhealthy
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 8b
+      check: 'scenario 7: D of the preconditioned run at 200 h'
+      kind: image_measured
+      paper: 16.1254
+      model: 16.1368
+      margin: 0.0546611
+      difference: 0.0114048
+      result: PASS
+  - name: Fig 9a-d (scenario 8, bolus vs 24 h infusion)
+    description: 'Table 7: 3.0 mg/kg at t = 0 with delta = 0.01 h (bolus) versus delta = 24 h (rate 3/24 = 0.125 mg/kg/h).
+      Image: (b) PE plateau about 0.042 until 24 h; (c) infusion N* peaks about 0.5 near 25 h, dips to about 0.4, rises to
+      about 0.5 at 200 h, bolus N* peak about 0.17; (d) infusion D about 17 at 200 h, bolus D peak about 2. Simulated as:
+      validation/constructed.py:49 run(''8 bolus'', (3, 0)) and run(''8 infusion'', (3, 0), d=24); models_db_check.py:40 PE
+      at 15 h with delta_dose = 24. Result: Reproduced: bolus healthy, infusion unhealthy (paper healthy | unhealthy); PE
+      plateau 0.04167 against 0.04169 measured in the image (0.09 px, margin 2.3 px). N* and D curves of panels c-d not compared
+      numerically. Checks: 2 pass, 0 fail, 1 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1016_j.jtbi.2006.02.015_556dfe312b.pdf#figure=9
+    suggested_check: 'Infusion run: N* maximum near 25 h and D at 200 h; paper about 0.5 and about 17.'
+    checks:
+    - figure: 'Fig 9d (another run: 3 mg/kg over 24 h, value at 200 h)'
+      check: '17 mg/kg: D at the unhealthy steady state (card expectation 17 +- 1)'
+      kind: image_by_eye
+      paper: 17.0
+      model: 17.399
+      margin: null
+      difference: 0.398956
+      result: NOT_SCORED
+    - figure: Fig 9
+      check: 'scenario 8: 3 mg/kg at once against over 24 h'
+      kind: qualitative
+      paper: healthy | unhealthy
+      model: healthy | unhealthy
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 9b
+      check: 'scenario 8: PE plateau during the infusion (model at 15 h)'
+      kind: image_measured
+      paper: 0.0416893
+      model: 0.0416667
+      margin: 0.000615503
+      difference: -2.26216e-05
+      result: PASS
+  - name: Fig 10a-c (scenario 1 in the N*-CA phase plane)
+    description: 'Same runs as scenario 1 (0 or 1 mg/kg at 0 h, 10 mg/kg at 24 h). Markers: just before challenge, and 1,
+      2, 13, 26 h after it. Preconditioned N* falls below the control just after the 13 h marker (about 37 h). N* and CA nullclines
+      are projections; healthy fixed point N* = 0, CA = 0.125. Simulated as: Trajectories exist from validation/constructed.py:43
+      scenario ''1'' and figure_data.py:75; no phase-plane values, marker times or nullclines were extracted. Result: Simulated
+      but not compared with this figure'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/article_pdfs/10.1016_j.jtbi.2006.02.015_556dfe312b.pdf#figure=10
+    suggested_check: 'Scenario 1: time after challenge at which preconditioned N* drops below control; paper just after 13
+      h (about 37-38 h simulation time).'
+    checks: []
+  - name: Fig 11a-c (scenario 6 in the N*-CA phase plane)
+    description: 'Same runs as scenario 6 (0 or 3 mg/kg at 0 h, 6 mg/kg at 24 h); markers before challenge and 1, 2, 13, 26
+      h after, plus one near 100 h (image); preconditioned N* above control at every marker. Simulated as: Trajectories exist
+      from validation/constructed.py:44 scenario ''6''; no phase-plane comparison. Result: Simulated but not compared with
+      this figure'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/article_pdfs/10.1016_j.jtbi.2006.02.015_556dfe312b.pdf#figure=11
+    checks: []
+  - name: Fig 12a (scenario 5 in N*-D-CA space)
+    description: 'Scenario 5 runs: 1.25 mg/kg at 0 h then 17 mg/kg at 24 h, versus 0 then 17 at 24 h. Simulated as: Trajectories
+      exist from validation/constructed.py:44 scenario ''5''; no 3-D comparison. Result: Simulated but not compared with this
+      figure (outcome unhealthy -> healthy reproduced under Fig 6)'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/article_pdfs/10.1016_j.jtbi.2006.02.015_556dfe312b.pdf#figure=12
+    checks: []
+  - name: Fig 13 (tolerance vs preconditioning dose and timing)
+    description: 'Challenge 10 mg/kg; preconditioning dose 0.1, 0.2, 0.6 or 1.0 mg/kg (legend, image only) given 0 to 200
+      h before the challenge; N* read 66 h after the challenge and divided by the non-preconditioned value at the same time.
+      Text: potentiation for gaps of about 0-15 h, tolerance beyond about 15 h; at 15-20 h smaller doses give more tolerance;
+      non-monotonic in dose for 20-110 h. Image (approximate): peaks about 2.1 (1.0 mg/kg) and about 1.9 (0.6) near a 5 h
+      gap; minima about 0.15-0.25 between 30 and 80 h; at 200 h the smallest dose is back to about 0.8. Simulated as: validation/models_db_check.py:37
+      only lambda_1 = 1.0 mg/kg, gaps 1 to 40 h in 1 h steps, challenge 10 mg/kg at t_2 = gap, N* at gap + 66 h, normalised
+      by the control with the challenge at 24 h read at 90 h; reports the first gap with ratio < 1. Result: Not reproduced
+      for the one quantity tested: first gap giving tolerance 13 h on a 1 h grid against the printed 15 h (margin 0.5 h):
+      fail by 2 to 3 h (models_db_results.json). Curves not compared. Open point: Doses 0.1, 0.2 and 0.6 mg/kg and gaps 40-200
+      h were not run; the dose ordering at 15-20 h and the non-monotonic range 20-110 h were not tested.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/article_pdfs/10.1016_j.jtbi.2006.02.015_556dfe312b.pdf#figure=13
+    suggested_check: 'For each of 0.1, 0.2, 0.6, 1.0 mg/kg and gaps 0-200 h (step 2 h): N*(gap + 66 h) / control. Paper: all
+      four curves above 1 for gaps under about 10-15 h (peak about 2.1 for 1.0 mg/kg near 5 h), below 1 beyond, and at 15-20
+      h the smaller doses lower than the larger ones.'
+    checks: []
+  - name: Text, tables and other figures
+    description: Checks of the record that belong to none of the figures above. 3 pass, 1 fail, 0 not scored.
+    initials: {}
+    expect: {}
+    checks:
+    - figure: p. 240 background state (0,0,0,CA0); Table 1 s_c 0.0125, mu_c 0.1
+      check: 'healthy end state after 6 mg/kg (card: PE, N*, D -> 0, CA -> 0.125)'
+      kind: exact
+      paper: 0, 0, 0, 0.125
+      model: PE -5.1e-20, N* 3.2e-13, D 7.1e-13, CA 0.125000000 at 1500 h
+      margin: null
+      difference: null
+      result: PASS
+    - figure: p. 246 text
+      check: scenario 4 with the 15 mg/kg challenge 24 h after the last pre-dose
+      kind: qualitative
+      paper: unhealthy
+      model: unhealthy
+      margin: null
+      difference: null
+      result: PASS
+    - figure: p. 246 text
+      check: scenario 4 with the 15 mg/kg challenge 26 h after the last pre-dose
+      kind: qualitative
+      paper: unhealthy
+      model: unhealthy
+      margin: null
+      difference: null
+      result: PASS
+    - figure: p. 252 text "approximately 0-15 h ... longer than 15 h"
+      check: 'Fig 13: first gap between preconditioning (1 mg/kg) and challenge that gives tolerance'
+      kind: text
+      paper: 15.0
+      model: 13.0
+      margin: 0.5
+      difference: -2.0
+      result: FAIL
+  threshold:
+    variable: lambda_1
+    between:
+    - 16.5
+    - 17.0
+    classify_by:
+      variable: D
+      healthy_below: 1.0
+  steady_state:
+    rel_change_below: 0.001
+  db_description: A single 6 mg/kg dose resolves, 17 mg/kg does not, and the boundary lies between 16.5 and 17 mg/kg.
+  status: partly_reproduced
+  status_label: Partly reproduced
+  result:
+    pass: 29
+    partial: 0
+    fail: 17
+    not_scored: 1
+  details: 'All 8 scenarios give the paper''s healthy or unhealthy outcome (qualitative). Printed numbers, margin half a unit
+    of the last digit: lethal single dose 16.66 mg/kg against 17 passes; N* reductions 59.3/43.8/72.2/47.4/70.0/67.7/64.3/48.8%
+    against the printed 60/44/73/48/70/68/65/51%: 44, 70 and 68 pass, the other five miss by 0.6 to 2.2 points; the reduction
+    read at 90 h (55.7% against 60%) and the first gap giving tolerance (13 h against 15 h) fail. Values measured in pixels
+    in the figure images of the PDF (margin half a stroke for solid lines, one stroke for dashed lines, 1 px floor for bars):
+    pass for the Fig 1a peaks (N* 0.1750 against 0.1745, D 2.834 against 2.823), CA at the challenge (0.4650 against 0.4657
+    on the curve; the earlier reading 0.455 was a marker drawn at 22.7 h), N* at 200 h in Fig 6a, D at 200 h in Fig 8b, the
+    PE plateau of Fig 9b, and 7 of 12 bars. Fail: Fig 1b at 17 mg/kg (at 200 h N* 0.295 against 0.2556 and D 7.02 against
+    5.49, 153 and 304 px; at 100 h N* 0.2198 against 0.2176 and D 4.150 against 4.072, 8.6 and 15 px against a 5 px margin);
+    the Fig 2b bars at 90 h (0.1735 and 0.0769 against 0.1644 and 0.0665, 27 and 30 px) and its black bars at 150 and 200
+    h by 1.7 and 1.1 px (margin 1 px, close calls); the preconditioned bars of Fig 7b at 90 and 175 h (2.8 and 7.5 px). 17
+    mg/kg lies 2% above the model''s own threshold, where the late rise is very sensitive to the dose. Not scored: the card''s
+    steady-state D of 17, read by eye from another run. inflect-models-db entry day-2006-repeated-endotoxin (local): validate,
+    grade and simulator contract pass; its 13 targets were within the old margins. Table: validation/rescore/day2006.txt.
+    Rule 9 (2026-12-18) does not apply: Table 1 gives the values as those "used in simulations", and the nine marked "Estimated"
+    are round numbers set by hand (k_nn 0.01, k_cn 0.04, k_npe 9), not the output of a fit, so the print is not a rounding.
+    A test was run for information under the bounds of the rule (the five one-digit values held): 0 of the 17 failed checks
+    would meet it. In 16 the rounding of one value alone (c_N, printed as 0.28) moves the result by more than 5% of the paper''s
+    value, up to 10 times it, which the rule treats as too sensitive for the test to show anything; for 7 the value is also
+    more than 5% from the paper''s. The 17 stay FAIL. validation/rescore/rule9/day2006.txt.'
+  engines: 28 runs, all within 0.1%; SciPy within 0.013%
+  scoring: validation/RESCORE_RULES.md
+  checks_file: checks.json
+  not_simulated:
+  - figure: Fig 12b (rescue with the separatrix)
+    change: 'Caption says only ''a slightly different but similar simulation to scenario 5''; the values are in the figure
+      legend only: preconditioned 1 mg/kg at 0 h, 30 mg/kg at 72 h; non-preconditioned 0 mg/kg at 0 h, 30 mg/kg at 72 h. Preconditioned
+      stays on the healthy side of the stable manifold of the saddle; control goes to the unhealthy fixed point. Not in Table
+      7. Separatrix computed in MATLAB (exact only for PE = 0).'
+figures:
+- name: outcomes
+  kind: outcome-scenarios
+  file: figures/outcomes.png
+  caption: Card scenarios.
+- name: validation
+  kind: validation-page
+  file: figures/validation.png
+  caption: 'Day 2006 repeated endotoxin model: model against the paper, and every scored check. Partly reproduced. Drawn by
+    validation/figures.py.'

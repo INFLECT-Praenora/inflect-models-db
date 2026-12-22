@@ -1,0 +1,662 @@
+slug: torres-2019-macrophage-polarization
+title: Torres 2019 macrophage model
+source:
+  authors:
+  - Marcella Torres
+  - Jing Wang
+  - Paul J. Yannie
+  - Shobha Ghosh
+  - Rebecca A. Segal
+  - Angela M. Reynolds
+  year: 2019
+  title: Identifying important parameters in the inflammatory process with a mathematical model of immune cell influx and
+    macrophage polarization
+  journal: PLOS Computational Biology
+  volume: 15(7)
+  pages: e1007172
+  doi: 10.1371/journal.pcbi.1007172
+  pubmed: '31365522'
+model:
+  file: model.ant
+  format: antimony
+  species:
+  - P
+  - M1
+  - M2
+  - N
+  - AN
+  - B
+  provenance: 'Model file from the paper''s supplement; run as supplied. Source: Journal supplement SBML, compared with the
+    supplied MATLAB.'
+  origin: PAPER_SUPPLEMENT
+  conversion: NONE
+  source: Journal supplement SBML, compared with the supplied MATLAB
+  taken_from: collection/materials/10.1371_journal.pcbi.1007172_aa01735bc3/PMC6690555.1/0045_media.xml
+  sha256: bb45d4edea4506bc1ddf2f33acd5492a05560de546f908057c93792599b3c5f6
+  licence:
+    basis: supplement file of the article
+    stated: http://creativecommons.org/licenses/by/4.0/
+  antimony:
+    basis: translated here from reference/model.xml with libAntimony 3.3.0
+    reference: reference/model.xml
+    reference_sha256: 708cc37316867e0279fafe53c7ff89ab9009a00dde29a85c9b84db473357fbc1
+    changes:
+    - '18 modifier declarations added before translation: the file names species in rate laws without listing them in the
+      reaction, which libAntimony refuses; the mathematics is unchanged'
+    check:
+      states: 6
+      same_state_names: true
+      only_in_sbml: []
+      only_in_antimony: []
+      rates_of_change:
+        random_states: 50
+        largest_relative_difference: 0.0
+      curves:
+        ran: true
+        largest_relative_difference: 0.0
+        at: P
+        window:
+        - 0
+        - 10
+        tolerances: absolute 1e-12, relative 1e-10
+      accepted: true
+    checked_with: libAntimony 3.3.0, Tellurium 2.2.13.1, libRoadRunner 2.11.0
+validation:
+  description: 'INFLECT validation: Partly reproduced. Partly reproduced: the baseline curves (Figs 6-8) agree except for
+    the chi-square and the two printed peak times; the curves of Figs 9-12 fit the SBML as published (B0 = 10000), not the
+    corrected run the record quotes. Re-scored: 21 pass, 24 fail, 7 not scored of 52 (3 of the passes qualitative).'
+  time:
+    start: 0
+    end: 10
+    n_points: 1001
+    units: days
+    basis: torres.py:46-53
+  scenarios:
+  - name: Fig 6 (and Table 5 chi-square)
+    description: 'Baseline set (Table 1 fixed values + Table 4 estimates: um1 = 6.83, km1m2 = 8.62, km2m2 = 1.59, snr = 16.4,
+      knp = 3.10, kanm2 = 91.0). Initial values: P0 = p_inf = 0.003, B0 = 1000 (Table 1; image right axis for broth tops at
+      1000), M1 = M2 = N = AN = 0. 0-7 days for M1, M2, N with data at 10 time points; 0-4 days for AN, P, B. Error model
+      sigma_i = 0.05 y_i + 0.1 max(y). Table 5: identifiable model chi-square 15.473, p = 0.906, AIC 82.61. Simulated as:
+      validation/torres.py:46-53: supplement SBML as published (B = 10000, um1 = 6.879), with B = 1000, with um1 = 6.82554344214172,
+      with both (FIX), and the MATLAB values in SciPy; 10 days; chi-square with the stated error model (torres.py:36-38).
+      figure_data.py:36-37 plots the FIX run against the data. torres_chi2.py:8-15 tries six error models over 0-7 days with
+      B0 = 1000. Result: Chi-square not reproduced: 10.157 corrected (N 4.26, M1 2.82, M2 3.08), 10.043 SBML as published,
+      9.914 MATLAB values, against the printed 15.473 (margin 0.0005). N curve measured in the figure (600 dpi render, stroke
+      5.1 px, margin 2.6 px): peak 1.1380 against 1.1377 (0.1 px) at 0.313 against 0.318 d (0.8 px), pass; the as-published
+      SBML (peak 1.186) is 21 px off. M1 and M2: see Figs 7 and 8. Re-scored 2026-12-13: validation/rescore/torres2019.txt.
+      Open point: Set-up agrees with the paper once B0 = 1000 is used (the SBML''s 10000 contradicts Table 1 and the Fig 6
+      broth axis). The chi-square gap (10.157 against 15.473) is unexplained; swapping the two error-model coefficients gives
+      15.348, which also fails at the printed precision. Checks: 2 pass, 4 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.1371_journal.pcbi.1007172_aa01735bc3/PMC6690555.1/0000_xml.xml#figure=6
+    checks:
+    - figure: Table 5
+      check: chi-square, SBML with B0 and um1 corrected
+      kind: text
+      paper: 15.473
+      model: 10.157
+      margin: 0.0005
+      difference: -5.3159
+      result: FAIL
+    - figure: Table 5
+      check: chi-square, SBML as published
+      kind: text
+      paper: 15.473
+      model: 10.043
+      margin: 0.0005
+      difference: -5.4304
+      result: FAIL
+    - figure: Table 5
+      check: chi-square, MATLAB script values (SciPy)
+      kind: text
+      paper: 15.473
+      model: 9.9138
+      margin: 0.0005
+      difference: -5.5592
+      result: FAIL
+    - figure: Table 5
+      check: chi-square with the two error-model coefficients swapped
+      kind: text
+      paper: 15.473
+      model: 15.348
+      margin: 0.0005
+      difference: -0.12516
+      result: FAIL
+    - figure: Fig 6
+      check: N peak height, baseline (10^7 cells)
+      kind: image_measured
+      paper: 1.1377
+      model: 1.138
+      margin: 0.0059697
+      difference: 0.00026519
+      result: PASS
+    - figure: Fig 6
+      check: N peak time, baseline (days)
+      kind: image_measured
+      paper: 0.31765
+      model: 0.3128
+      margin: 0.016505
+      difference: -0.0048451
+      result: PASS
+  - name: Fig 7 (M1 characteristics and sensitivities)
+    description: 'Baseline set (Tables 1 and 4), 0-7 days. Image, top-left panel: M1 peak amplitude 0.924, time of peak 0.933
+      d, last value (day 7) 0.051, total over time 2.051. Bar panels: relative sensitivity s = (f(1.001 p) - f(p))/(1.001
+      p - p) * p/f of peak amplitude, total over time and peak time, each parameter increased one at a time by a factor 1.001
+      (largest: snr, about +2.3 for peak amplitude, about +12 for total and for peak time; n_inf negative). Y axis label says
+      10^6 cells here but 10^7 cells in Figs 6 and 9-12 (paper inconsistency). Simulated as: validation/torres.py:51 (FIX:
+      B = 1000, um1 = 6.8255, 10 days) and torres.py:55-57 ''baseline'' (40 days, day-7 value printed). No 1.001 perturbation
+      runs, no integral over 0-7 d. Result: Printed characteristics, margin 0.0005: peak amplitude 0.92442 against 0.924 pass;
+      last value 0.05091 against 0.051 pass; time of peak 0.9385 against 0.933 d fail (0.0055 d; the first scoring accepted
+      0.94). Total over time (2.051) and all sensitivity bars: not simulated. The as-published SBML gives M1 peak 1.005 at
+      0.30 d: fail. Re-scored 2026-12-13: validation/rescore/torres2019.txt. Open point: Missed part: the x1.001 one-at-a-time
+      sensitivity analysis and the ''total over time'' characteristic. Checks: 2 pass, 2 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.1371_journal.pcbi.1007172_aa01735bc3/PMC6690555.1/0000_xml.xml#figure=7
+    suggested_check: 'FIX values, 7 days: integrate M1 over 0-7 d (paper 2.051); then multiply snr by 1.001 and compute s
+      for peak amplitude, integral and peak time (paper bars for snr roughly +2.3, +12, +11, read from the image, approximate)
+      and for n_inf (negative in all three).'
+    checks:
+    - figure: Fig 7
+      check: M1 peak amplitude, baseline
+      kind: text
+      paper: 0.924
+      model: 0.92442
+      margin: 0.0005
+      difference: 0.00042493
+      result: PASS
+    - figure: Fig 7
+      check: M1 time of peak, baseline (days)
+      kind: text
+      paper: 0.933
+      model: 0.93853
+      margin: 0.0005
+      difference: 0.0055284
+      result: FAIL
+    - figure: Fig 7
+      check: M1 last value (day 7), baseline
+      kind: text
+      paper: 0.051
+      model: 0.050911
+      margin: 0.0005
+      difference: -8.8954e-05
+      result: PASS
+    - figure: Fig 7
+      check: M1 peak amplitude, SBML as published
+      kind: text
+      paper: 0.924
+      model: 1.0051
+      margin: 0.0005
+      difference: 0.081094
+      result: FAIL
+  - name: Fig 8 (M2 characteristics and sensitivities)
+    description: 'Baseline set (Tables 1 and 4), 0-7 days. Image: M2 peak amplitude 0.402, time of peak 1.826 d, last value
+      0.062, total over time 1.31. Sensitivity bars as in Fig 7 (factor 1.001): peak amplitude most sensitive to um2 (about
+      -1.3, read from image), total to snr (about +10), peak time to knp (about +9). Simulated as: Same runs as Fig 7: validation/torres.py:51
+      and :55-57. Result: Printed characteristics, margin 0.0005: peak amplitude 0.40222 against 0.402 pass; last value 0.06249
+      against 0.062 pass (0.00001 inside the margin); time of peak 1.8266 against 1.826 d fail (0.0006 d). Total over time
+      (1.31) and sensitivity bars: not simulated. Re-scored 2026-12-13: validation/rescore/torres2019.txt. Open point: Missed
+      part: the x1.001 sensitivity analysis and the integral. Checks: 2 pass, 1 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.1371_journal.pcbi.1007172_aa01735bc3/PMC6690555.1/0000_xml.xml#figure=8
+    suggested_check: 'FIX values, 7 days: integral of M2 over 0-7 d (paper 1.31); um2 x 1.001 and report s for the M2 peak
+      amplitude (paper about -1.3, read from the image).'
+    checks:
+    - figure: Fig 8
+      check: M2 peak amplitude, baseline
+      kind: text
+      paper: 0.402
+      model: 0.40222
+      margin: 0.0005
+      difference: 0.00022098
+      result: PASS
+    - figure: Fig 8
+      check: M2 time of peak, baseline (days)
+      kind: text
+      paper: 1.826
+      model: 1.8266
+      margin: 0.0005
+      difference: 0.00063193
+      result: FAIL
+    - figure: Fig 8
+      check: M2 last value (day 7), baseline
+      kind: text
+      paper: 0.062
+      model: 0.062487
+      margin: 0.0005
+      difference: 0.00048717
+      result: PASS
+  - name: Fig 9
+    description: 'kan (neutrophil apoptosis rate, baseline 7.108) set to 0, 1.1, 5.56, 6.67 and 10 (values are only in the
+      image labels, not in caption or text apart from 0 and 5.56); all other parameters baseline; 0-10 days; M1, M2, N. Image:
+      kan = 5.56 sustained (M1 ~1.33, M2 ~0.34, N ~1.4); kan = 6.67 resolves at about day 5-6; kan = 10 short response with
+      M2 peak ~0.47 near day 1; kan = 1.1 M1 rises to ~2.0 and N to ~8.7 by day 10; kan = 0 N ~6.9 at day 10 with M1 and M2
+      near 0. The baseline 7.108 curve is not drawn. Simulated as: kan = 0, 1.1, 5.56, 6.67, 10 (the figure''s values), others
+      baseline, 10 days; B0 = 1000 corrected and as published. Result: Measured in the figure (600 dpi render; strokes 4.1-4.3
+      px, margin 2.0-2.2 px; day-10 values read at day 9.86), corrected run against image: kan = 0 N 6.818/6.896 fail (5.4
+      px); kan = 1.1 N 8.765/8.688 fail (5.4 px), M1 2.027/2.012 fail (4.1 px); kan = 5.56 N 1.406/1.414 pass, M1 1.337/1.334
+      pass, M2 0.3411/0.3391 fail (2.8 px); kan = 6.67 N at day 5 0.299/0.364 fail (4.4 px), at day 7 not scored (hidden under
+      other curves); kan = 10 M2 peak 0.4748/0.4777 fail (4.0 px) at day 1.009/1.006 pass. kan = 0 M1, M2 near 0: pass (qualitative).
+      With the SBML as published all of these except kan = 1.1 N are inside the margin. Re-scored 2026-12-13: validation/rescore/torres2019.txt.
+      Open point: The figure was drawn with a run that matches the SBML as published (B0 = 10000), not the corrected run (B0
+      = 1000) the record quoted; with neither does kan = 1.1 N at day 10 fall inside the margin. kan values other than 0 and
+      5.56 are image labels. Checks: 4 pass, 6 fail, 1 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.1371_journal.pcbi.1007172_aa01735bc3/PMC6690555.1/0000_xml.xml#figure=9
+    checks:
+    - figure: Fig 9
+      check: 'kan = 0: N at day 10'
+      kind: image_measured
+      paper: 6.8963
+      model: 6.8177
+      margin: 0.029664
+      difference: -0.078518
+      result: FAIL
+    - figure: Fig 9
+      check: 'kan = 0: M1 and M2 stay near 0'
+      kind: qualitative
+      paper: near 0
+      model: M1 0.105, M2 0.024 at day 10
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 9
+      check: 'kan = 1.1: N at day 10'
+      kind: image_measured
+      paper: 8.6878
+      model: 8.7654
+      margin: 0.029761
+      difference: 0.077555
+      result: FAIL
+    - figure: Fig 9
+      check: 'kan = 1.1: M1 at day 10'
+      kind: image_measured
+      paper: 2.0117
+      model: 2.0266
+      margin: 0.0078664
+      difference: 0.014931
+      result: FAIL
+    - figure: Fig 9
+      check: 'kan = 5.56: N at day 10 (sustained)'
+      kind: image_measured
+      paper: 1.4135
+      model: 1.4056
+      margin: 0.029687
+      difference: -0.0078491
+      result: PASS
+    - figure: Fig 9
+      check: 'kan = 5.56: M1 at day 10 (sustained)'
+      kind: image_measured
+      paper: 1.3339
+      model: 1.3366
+      margin: 0.0077946
+      difference: 0.0027393
+      result: PASS
+    - figure: Fig 9
+      check: 'kan = 5.56: M2 at day 10 (sustained)'
+      kind: image_measured
+      paper: 0.33907
+      model: 0.3411
+      margin: 0.0015483
+      difference: 0.0020277
+      result: FAIL
+    - figure: Fig 9
+      check: 'kan = 6.67: N at day 5 (resolving)'
+      kind: image_measured
+      paper: 0.36385
+      model: 0.29945
+      margin: 0.029318
+      difference: -0.064405
+      result: FAIL
+    - figure: Fig 9
+      check: 'kan = 6.67: N at day 7 (resolved)'
+      kind: image_measured
+      paper: null
+      model: 0.060035
+      margin: null
+      difference: null
+      result: NOT_SCORED
+    - figure: Fig 9
+      check: 'kan = 10: M2 peak height'
+      kind: image_measured
+      paper: 0.4777
+      model: 0.47479
+      margin: 0.0015462
+      difference: -0.0029141
+      result: FAIL
+    - figure: Fig 9
+      check: 'kan = 10: M2 peak time (days)'
+      kind: image_measured
+      paper: 1.0063
+      model: 1.0093
+      margin: 0.018481
+      difference: 0.0030443
+      result: PASS
+  - name: Fig 10
+    description: 'Healthy: all parameters baseline (kan = 7.108). Unhealthy: kan = 5.56, all others baseline. M1 and M2 over
+      0-7 days; bar charts: sensitivity of the day-7 M1 and M2 values to each parameter (factor 1.001) in both cases. Text:
+      in the unhealthy case day-7 M1 becomes strongly positively sensitive to snr and day-7 M2 negatively sensitive to um2.
+      Simulated as: validation/torres.py:55-57 ''baseline'' and ''kan 5.56'' (FIX and published), 40 days, day-7 values printed.
+      No sensitivity runs. Result: Transients measured in the embedded image (1779 x 949 px; strokes 2.9-3.8 px; day-7 values
+      read at day 6.87), model against image: healthy M1 0.0514/0.0600 pass (1.6 against 1.8 px), healthy M2 0.0631/0.0566
+      fail (3.8 against 1.5 px), unhealthy M1 1.3335/1.3324 pass, unhealthy M2 0.3399/0.3372 pass (1.6 against 1.8 px). Sensitivity
+      bars: not simulated. Re-scored 2026-12-13: validation/rescore/torres2019.txt. Open point: Missed part: the day-7 sensitivities
+      in the healthy vs unhealthy case. Checks: 3 pass, 1 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.1371_journal.pcbi.1007172_aa01735bc3/PMC6690555.1/0000_xml.xml#figure=10
+    suggested_check: 'kan = 5.56, 7 days: snr x 1.001 and um2 x 1.001; s of M1(day 7) to snr should be positive (about +3.5
+      in the image) while negative in the healthy case; s of M2(day 7) to um2 negative (about -0.8 in the image); values read
+      from the image, approximate.'
+    checks:
+    - figure: Fig 10
+      check: 'healthy (kan 7.108): M1 at day 7'
+      kind: image_measured
+      paper: 0.06001
+      model: 0.051428
+      margin: 0.0095123
+      difference: -0.0085818
+      result: PASS
+    - figure: Fig 10
+      check: 'healthy (kan 7.108): M2 at day 7'
+      kind: image_measured
+      paper: 0.056585
+      model: 0.063106
+      margin: 0.0024826
+      difference: 0.0065216
+      result: FAIL
+    - figure: Fig 10
+      check: 'unhealthy (kan 5.56): M1 at day 7'
+      kind: image_measured
+      paper: 1.3324
+      model: 1.3335
+      margin: 0.0098202
+      difference: 0.0010513
+      result: PASS
+    - figure: Fig 10
+      check: 'unhealthy (kan 5.56): M2 at day 7'
+      kind: image_measured
+      paper: 0.3372
+      model: 0.33985
+      margin: 0.0030626
+      difference: 0.0026536
+      result: PASS
+  - name: Fig 11
+    description: 'Reference (''baseline'' in the legend) is the delayed-apoptosis case, kan = 5.56 (value stated in the text,
+      not in the caption). Three separate changes, values only in the image legend: um2 = 6.5 (down from 8.271), unr = 4.5
+      (up from 3.978), snr = 14 (down from 16.402); 0-15 days. Image: snr = 14 resolves by about day 4-5; unr = 4.5 by about
+      day 7-8; um2 = 6.5 by about day 10 with M2 persisting at ~0.15 at day 15 (other cells near 0). Simulated as: kan = 5.56
+      with, one at a time, snr = 14, unr = 4.5, um2 = 6.5 (the legend values); 15 days; B0 = 1000 with um1 corrected, and
+      the SBML as published. Tellurium and COPASI within 0.03%. Result: Measured in the embedded image (1474 x 949 px; strokes
+      3.8-4.5 px, margin about 2 px), corrected run against image, N at day 5 / 7 / 15: snr = 14: 0.0711/0.0712 pass, 0.0601/0.0606
+      pass, day 15 not scored (hidden); unr = 4.5: 0.763/0.796 fail (7 px), 0.215/0.322 fail (23 px), 0.0388/0.0372 pass;
+      um2 = 6.5: 1.071/1.095 fail (5 px), 0.910/0.958 fail (11 px), 0.0242/0.0259 pass. M2 at day 15: unr 0.0437/0.0436 pass,
+      um2 0.1601/0.1603 pass, snr not scored (too few clear places to measure the stroke). With the SBML as published every
+      measured value is inside the margin (e.g. unr = 4.5 N at day 7 0.321). Re-scored 2026-12-13: validation/rescore/torres2019.txt.
+      Open point: The figure matches the SBML as published (B0 = 10000), not the corrected run: the two differ during the
+      resolution phase (days 5-10). Legend values were read from the image. Checks: 6 pass, 4 fail, 2 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.1371_journal.pcbi.1007172_aa01735bc3/PMC6690555.1/0000_xml.xml#figure=11
+    checks:
+    - figure: Fig 11
+      check: 'kan 5.56, snr = 14: N at day 5'
+      kind: image_measured
+      paper: 0.07116
+      model: 0.071117
+      margin: 0.0086815
+      difference: -4.2742e-05
+      result: PASS
+    - figure: Fig 11
+      check: 'kan 5.56, snr = 14: N at day 7'
+      kind: image_measured
+      paper: 0.06056
+      model: 0.060147
+      margin: 0.0086815
+      difference: -0.00041317
+      result: PASS
+    - figure: Fig 11
+      check: 'kan 5.56, snr = 14: N at day 15'
+      kind: image_measured
+      paper: null
+      model: 0.036138
+      margin: null
+      difference: null
+      result: NOT_SCORED
+    - figure: Fig 11
+      check: 'kan 5.56, snr = 14: M2 at day 15'
+      kind: image_measured
+      paper: null
+      model: 0.042408
+      margin: null
+      difference: null
+      result: NOT_SCORED
+    - figure: Fig 11
+      check: 'kan 5.56, unr = 4.5: N at day 5'
+      kind: image_measured
+      paper: 0.79623
+      model: 0.76336
+      margin: 0.0093445
+      difference: -0.032864
+      result: FAIL
+    - figure: Fig 11
+      check: 'kan 5.56, unr = 4.5: N at day 7'
+      kind: image_measured
+      paper: 0.32169
+      model: 0.21505
+      margin: 0.0093445
+      difference: -0.10665
+      result: FAIL
+    - figure: Fig 11
+      check: 'kan 5.56, unr = 4.5: N at day 15'
+      kind: image_measured
+      paper: 0.037186
+      model: 0.0388
+      margin: 0.0093445
+      difference: 0.0016143
+      result: PASS
+    - figure: Fig 11
+      check: 'kan 5.56, unr = 4.5: M2 at day 15'
+      kind: image_measured
+      paper: 0.043565
+      model: 0.043725
+      margin: 0.0034897
+      difference: 0.00015906
+      result: PASS
+    - figure: Fig 11
+      check: 'kan 5.56, um2 = 6.5: N at day 5'
+      kind: image_measured
+      paper: 1.0947
+      model: 1.0713
+      margin: 0.0090109
+      difference: -0.023361
+      result: FAIL
+    - figure: Fig 11
+      check: 'kan 5.56, um2 = 6.5: N at day 7'
+      kind: image_measured
+      paper: 0.95781
+      model: 0.90961
+      margin: 0.0090109
+      difference: -0.048201
+      result: FAIL
+    - figure: Fig 11
+      check: 'kan 5.56, um2 = 6.5: N at day 15'
+      kind: image_measured
+      paper: 0.025928
+      model: 0.02423
+      margin: 0.0090109
+      difference: -0.0016987
+      result: PASS
+    - figure: Fig 11
+      check: 'kan 5.56, um2 = 6.5: M2 at day 15'
+      kind: image_measured
+      paper: 0.16029
+      model: 0.16014
+      margin: 0.0030662
+      difference: -0.00014438
+      result: PASS
+  - name: Fig 12
+    description: 'Baseline parameters; smr (21.440) reduced by 1/2 (to 10.72) from t = 16 hours, or from t = 5 days, compared
+      with constant smr; 0-10 days. Image: 16 h case sustained (N ~1.14, M2 ~0.2, M1 above 0.6; the M1 axis in the image is
+      unevenly labelled so the M1 level is uncertain); 5 d case: N rises to ~0.15 instead of ~0.07, M1 and M2 dip slightly
+      below the constant case then rejoin. Simulated as: validation/torres.py:58-62 and figure_data.py:38: SBML event sets
+      smr = sp[''smr'']/2 at t >= 16/24 d or 5.0 d; FIX and published; 40 days; day 7, 10, 40 printed. Result: Measured in
+      the figure (600 dpi render; strokes 5.9-6.0 px, margin 3.0 px; day-10 values read at day 9.86), corrected run against
+      image: 16 h: N 1.128/1.140 fail (6.8 px), M2 0.205/0.199 fail (9.9 px); 5 d: N 0.115/0.133 fail (10.3 px); N peak 1.138/1.1845
+      fail (26 px; as published 1.186, 1.0 px). M1 panel not scored: its tick marks labelled 0.2 and 0.6 sit at 0.167 and
+      0.499 of the axis height. 5 d M2 not scored (merged with the dashed curve). Qualitative: sustained after the 16 h cut,
+      pass; neutrophils higher after the 5 d cut than with constant smr (0.114 against 0.046 at day 10), pass. Re-scored 2026-12-13:
+      validation/rescore/torres2019.txt. Open point: The day-10 levels are outside the margin with the corrected run and with
+      the SBML as published (16 h: N 1.130, M2 0.204; 5 d: N 0.115), so the event set-up (smr halved from 16 h or 5 d) does
+      not reproduce the drawn levels to line thickness; the N peak shows the figure was drawn with B0 = 10000. The M1 axis
+      of the figure is inconsistent with its labels. Checks: 2 pass, 4 fail, 4 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.1371_journal.pcbi.1007172_aa01735bc3/PMC6690555.1/0000_xml.xml#figure=12
+    suggested_check: 'Print baseline N, M1, M2 at day 10 (10-day run already made at torres.py:47-51) beside the 5 d case
+      (0.114/0.056/0.041) to confirm N is higher than baseline (figure: ~0.15 vs ~0.07).'
+    checks:
+    - figure: Fig 12
+      check: 'smr halved at 16 h: N at day 10'
+      kind: image_measured
+      paper: 1.1398
+      model: 1.1276
+      margin: 0.0052952
+      difference: -0.012145
+      result: FAIL
+    - figure: Fig 12
+      check: 'smr halved at 16 h: M1 at day 10'
+      kind: image_measured
+      paper: null
+      model: 0.63117
+      margin: null
+      difference: null
+      result: NOT_SCORED
+    - figure: Fig 12
+      check: 'smr halved at 16 h: M2 at day 10'
+      kind: image_measured
+      paper: 0.19885
+      model: 0.20471
+      margin: 0.0017616
+      difference: 0.0058645
+      result: FAIL
+    - figure: Fig 12
+      check: 'smr halved at 5 d: N at day 10'
+      kind: image_measured
+      paper: 0.13313
+      model: 0.11471
+      margin: 0.0053316
+      difference: -0.018421
+      result: FAIL
+    - figure: Fig 12
+      check: 'smr halved at 5 d: M1 at day 10'
+      kind: image_measured
+      paper: null
+      model: 0.055661
+      margin: null
+      difference: null
+      result: NOT_SCORED
+    - figure: Fig 12
+      check: 'smr halved at 5 d: M2 at day 10'
+      kind: image_measured
+      paper: null
+      model: 0.041304
+      margin: null
+      difference: null
+      result: NOT_SCORED
+    - figure: Fig 12 (caption)
+      check: 'smr halved at 16 h: inflammation is sustained'
+      kind: qualitative
+      paper: sustained inflammation
+      model: 'N 1.127 at day 10 (log: 1.1134 at day 40)'
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 12 (caption)
+      check: 'smr halved at 5 d: neutrophils higher than with constant smr'
+      kind: qualitative
+      paper: increase in neutrophils
+      model: N 0.114 against 0.046 (constant smr) at day 10
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 12
+      check: N peak height in Fig 12 (constant smr until 16 h)
+      kind: image_measured
+      paper: 1.1845
+      model: 1.138
+      margin: 0.0052846
+      difference: -0.046504
+      result: FAIL
+    - figure: Fig 12
+      check: M1 early spike height in Fig 12
+      kind: image_measured
+      paper: null
+      model: 0.916
+      margin: null
+      difference: null
+      result: NOT_SCORED
+  - name: Text, tables and other figures
+    description: Checks of the record that belong to none of the figures above. 0 pass, 2 fail, 0 not scored.
+    initials: {}
+    expect: {}
+    checks:
+    - figure: Table 1
+      check: SBML initial nutrient broth B0 against Table 1
+      kind: exact
+      paper: 1000
+      model: 10000
+      margin: 0
+      difference: 9000
+      result: FAIL
+    - figure: Table 4
+      check: SBML um1 against Table 4
+      kind: text
+      paper: 6.83
+      model: 6.8794
+      margin: 0.005
+      difference: 0.049423
+      result: FAIL
+  status: partly_reproduced
+  status_label: Partly reproduced
+  result:
+    pass: 21
+    partial: 0
+    fail: 24
+    not_scored: 7
+  details: 'Re-scored 2026-12-13 under RESCORE_RULES.md, 52 rows (first scoring: 41 pass, 6 fail, 5 unjudged). Printed numbers
+    (half a unit of the last digit): chi-square 10.157 against 15.473 fails, as do the other variants (swapped error model
+    15.348); Fig 7 and 8 peak amplitudes and day-7 values pass (0.92442/0.924, 0.05091/0.051, 0.40222/0.402, 0.06249/0.062);
+    both peak times fail (0.9385 against 0.933 d; 1.8266 against 1.826 d, 0.0001 d outside the margin). SBML file: B0 = 10000
+    against Table 1''s 1000 and um1 = 6.879 against 6.83 fail. Curves measured in pixels (axes from tick marks, residuals
+    up to 0.74 px; margin half the stroke, 1.5 to 3 px): Fig 6 N peak passes (1.1380 against 1.1377; 0.313 against 0.318 d).
+    Of the 27 values measured in Figs 9-12, 12 are inside the margin with the corrected run (B0 = 1000, um1 = 6.8255) and
+    22 with the SBML as published, so these figures are consistent with B0 = 10000; examples: Fig 12 N peak 1.1845 (corrected
+    1.138, as published 1.186); Fig 11 unr = 4.5, N at day 7 0.322 (0.215; 0.321). Outside the margin with either run: Fig
+    9 kan = 1.1 N at day 10 (model 8.765, image 8.688), Fig 10 healthy M2 at day 7 (0.0631, 0.0566), Fig 12 at day 10 (16
+    h: N 1.128 against 1.140, M2 0.205 against 0.199; 5 d: N 0.115 against 0.133). Not scored: Fig 12 M1 (its tick marks do
+    not fit their labels; 3 rows), curves hidden under or merged with others (4 rows). Qualitative statements pass (kan =
+    0: M1, M2 near 0; smr cut at 16 h sustained; cut at 5 d raises neutrophils, 0.114 against 0.046 at day 10).'
+  engines: Agree within 0.1%
+  scoring: validation/RESCORE_RULES.md
+  checks_file: checks.json
+  not_simulated:
+  - figure: Fig 4 and Fig 5
+    change: 'Full model (24 estimated parameters, before reduction; full-model fitted values are not the Table 1/4 set). Fig
+      4: RMS sensitivity of N, M1, M2 to each parameter, threshold 5% of the maximum RMS, 8 parameters insensitive; inset
+      for the identifiable model. Fig 5: correlation matrix from the Fisher information matrix, correlations > 0.7 flagged.'
+figures:
+- name: validation
+  kind: validation-page
+  file: figures/validation.png
+  caption: 'Torres 2019 macrophage model: model against the paper, and every scored check. Partly reproduced. Drawn by validation/figures.py.'

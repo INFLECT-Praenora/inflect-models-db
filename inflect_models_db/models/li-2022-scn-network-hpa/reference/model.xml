@@ -1,0 +1,2915 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" level="3" version="2">
+  <model metaid="li2022_scn_hpa_fixed_ld12_small" id="li2022_scn_hpa_fixed_ld12_small" substanceUnits="dimensionless" timeUnits="hour" extentUnits="dimensionless">
+    <listOfUnitDefinitions>
+      <unitDefinition id="hour">
+        <listOfUnits>
+          <unit kind="second" exponent="1" scale="3" multiplier="3.6"/>
+        </listOfUnits>
+      </unitDefinition>
+    </listOfUnitDefinitions>
+    <listOfCompartments>
+      <compartment id="system" spatialDimensions="3" size="1" units="dimensionless" constant="true"/>
+    </listOfCompartments>
+    <listOfSpecies>
+      <species id="core_0_PerCry_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_0_PERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_0_nucPERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_0_Bmal1_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_0_BMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_0_nucBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_0_CLOCKBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_0_VIP" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_1_PerCry_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_1_PERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_1_nucPERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_1_Bmal1_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_1_BMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_1_nucBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_1_CLOCKBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_1_VIP" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_0_PerCry_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_0_PERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_0_nucPERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_0_Bmal1_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_0_BMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_0_nucBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_0_CLOCKBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_0_AVP" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_1_PerCry_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_1_PERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_1_nucPERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_1_Bmal1_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_1_BMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_1_nucBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_1_CLOCKBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_1_AVP" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_2_PerCry_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_2_PERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_2_nucPERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_2_Bmal1_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_2_BMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_2_nucBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_2_CLOCKBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_2_AVP" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_3_PerCry_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_3_PERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_3_nucPERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_3_Bmal1_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_3_BMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_3_nucBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_3_CLOCKBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_3_AVP" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_4_PerCry_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_4_PERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_4_nucPERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_4_Bmal1_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_4_BMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_4_nucBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_4_CLOCKBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_4_AVP" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_5_PerCry_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_5_PERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_5_nucPERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_5_Bmal1_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_5_BMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_5_nucBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_5_CLOCKBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_5_AVP" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="hpa_CRH" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="hpa_ACTH" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="hpa_CORT" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="hpa_GR_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="hpa_GR" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="hpa_DR" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="hpa_DRN" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+    </listOfSpecies>
+    <listOfParameters>
+      <parameter id="hour_scale" value="1" units="hour" constant="true"/>
+      <parameter id="light_intensity" value="1" units="dimensionless" constant="true"/>
+      <parameter id="light" value="1" units="dimensionless" constant="false"/>
+      <parameter id="period" value="24" units="hour" constant="true"/>
+      <parameter id="photoperiod" value="12" units="hour" constant="true"/>
+      <parameter id="next_switch" value="12" units="hour" constant="false"/>
+      <parameter id="is_day" value="1" units="dimensionless" constant="false"/>
+      <parameter id="core_0_intra" units="dimensionless" constant="false"/>
+      <parameter id="core_1_intra" units="dimensionless" constant="false"/>
+      <parameter id="shell_0_intra" units="dimensionless" constant="false"/>
+      <parameter id="shell_0_core_signal" value="0" units="dimensionless" constant="false"/>
+      <parameter id="shell_1_intra" units="dimensionless" constant="false"/>
+      <parameter id="shell_1_core_signal" units="dimensionless" constant="false"/>
+      <parameter id="shell_2_intra" units="dimensionless" constant="false"/>
+      <parameter id="shell_2_core_signal" value="0" units="dimensionless" constant="false"/>
+      <parameter id="shell_3_intra" units="dimensionless" constant="false"/>
+      <parameter id="shell_3_core_signal" value="0" units="dimensionless" constant="false"/>
+      <parameter id="shell_4_intra" units="dimensionless" constant="false"/>
+      <parameter id="shell_4_core_signal" value="0" units="dimensionless" constant="false"/>
+      <parameter id="shell_5_intra" units="dimensionless" constant="false"/>
+      <parameter id="shell_5_core_signal" value="0" units="dimensionless" constant="false"/>
+      <parameter id="mean_shell_AVP" units="dimensionless" constant="false"/>
+    </listOfParameters>
+    <listOfRules>
+      <rateRule variable="core_0_PerCry_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <cn sbml:units="dimensionless"> 8.7669 </cn>
+                    <apply>
+                      <plus/>
+                      <ci> core_0_CLOCKBMAL1 </ci>
+                      <apply>
+                        <times/>
+                        <cn sbml:units="dimensionless" type="integer"> 5 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> core_0_intra </ci>
+                            <cn sbml:units="dimensionless" type="integer"> 2 </cn>
+                          </apply>
+                          <cn sbml:units="dimensionless" type="integer"> 8 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <times/>
+                      <cn sbml:units="dimensionless"> 0.9741 </cn>
+                      <apply>
+                        <plus/>
+                        <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> core_0_nucPERCRY </ci>
+                            <cn sbml:units="dimensionless"> 0.545496 </cn>
+                          </apply>
+                          <cn sbml:units="dimensionless" type="integer"> 8 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> core_0_CLOCKBMAL1 </ci>
+                    <apply>
+                      <times/>
+                      <cn sbml:units="dimensionless" type="integer"> 5 </cn>
+                      <apply>
+                        <power/>
+                        <ci> core_0_intra </ci>
+                        <cn sbml:units="dimensionless" type="integer"> 8 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.116892 </cn>
+                  <ci> core_0_PerCry_mRNA </ci>
+                </apply>
+              </apply>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.25 </cn>
+                  <ci> light </ci>
+                </apply>
+                <apply>
+                  <plus/>
+                  <ci> light </ci>
+                  <cn sbml:units="dimensionless" type="integer"> 50 </cn>
+                </apply>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_0_PERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.29223 </cn>
+                  <apply>
+                    <power/>
+                    <ci> core_0_PerCry_mRNA </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 2 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.048705 </cn>
+                    <cn sbml:units="dimensionless"> 0.233784 </cn>
+                  </apply>
+                  <ci> core_0_PERCRY </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.019482 </cn>
+                <ci> core_0_nucPERCRY </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_0_nucPERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.233784 </cn>
+                <ci> core_0_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 0.019482 </cn>
+                  <cn sbml:units="dimensionless"> 0.116892 </cn>
+                </apply>
+                <ci> core_0_nucPERCRY </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_0_Bmal1_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 3.50676 </cn>
+                  <apply>
+                    <power/>
+                    <ci> core_0_nucPERCRY </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 2.104056 </cn>
+                  <apply>
+                    <power/>
+                    <ci> core_0_nucPERCRY </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.730575 </cn>
+                <ci> core_0_Bmal1_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_0_BMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.233784 </cn>
+                  <ci> core_0_Bmal1_mRNA </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.058446 </cn>
+                    <cn sbml:units="dimensionless"> 0.438345 </cn>
+                  </apply>
+                  <ci> core_0_BMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.058446 </cn>
+                <ci> core_0_nucBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_0_nucBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.438345 </cn>
+                  <ci> core_0_BMAL1 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.058446 </cn>
+                    <cn sbml:units="dimensionless"> 0.116892 </cn>
+                    <cn sbml:units="dimensionless"> 0.087669 </cn>
+                  </apply>
+                  <ci> core_0_nucBMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.0029223 </cn>
+                <ci> core_0_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_0_CLOCKBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.087669 </cn>
+                <ci> core_0_nucBMAL1 </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 0.0029223 </cn>
+                  <cn sbml:units="dimensionless"> 0.0087669 </cn>
+                </apply>
+                <ci> core_0_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_0_VIP">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 1.5 </cn>
+                <ci> core_0_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 1.5 </cn>
+                <ci> core_0_VIP </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_1_PerCry_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <cn sbml:units="dimensionless"> 9.0423 </cn>
+                    <apply>
+                      <plus/>
+                      <ci> core_1_CLOCKBMAL1 </ci>
+                      <apply>
+                        <times/>
+                        <cn sbml:units="dimensionless" type="integer"> 5 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> core_1_intra </ci>
+                            <cn sbml:units="dimensionless" type="integer"> 2 </cn>
+                          </apply>
+                          <cn sbml:units="dimensionless" type="integer"> 8 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <times/>
+                      <cn sbml:units="dimensionless"> 1.0047 </cn>
+                      <apply>
+                        <plus/>
+                        <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> core_1_nucPERCRY </ci>
+                            <cn sbml:units="dimensionless"> 0.562632 </cn>
+                          </apply>
+                          <cn sbml:units="dimensionless" type="integer"> 8 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> core_1_CLOCKBMAL1 </ci>
+                    <apply>
+                      <times/>
+                      <cn sbml:units="dimensionless" type="integer"> 5 </cn>
+                      <apply>
+                        <power/>
+                        <ci> core_1_intra </ci>
+                        <cn sbml:units="dimensionless" type="integer"> 8 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.120564 </cn>
+                  <ci> core_1_PerCry_mRNA </ci>
+                </apply>
+              </apply>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.25 </cn>
+                  <ci> light </ci>
+                </apply>
+                <apply>
+                  <plus/>
+                  <ci> light </ci>
+                  <cn sbml:units="dimensionless" type="integer"> 50 </cn>
+                </apply>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_1_PERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.30141 </cn>
+                  <apply>
+                    <power/>
+                    <ci> core_1_PerCry_mRNA </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 2 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.050235 </cn>
+                    <cn sbml:units="dimensionless"> 0.241128 </cn>
+                  </apply>
+                  <ci> core_1_PERCRY </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.020094 </cn>
+                <ci> core_1_nucPERCRY </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_1_nucPERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.241128 </cn>
+                <ci> core_1_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 0.020094 </cn>
+                  <cn sbml:units="dimensionless"> 0.120564 </cn>
+                </apply>
+                <ci> core_1_nucPERCRY </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_1_Bmal1_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 3.61692 </cn>
+                  <apply>
+                    <power/>
+                    <ci> core_1_nucPERCRY </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 2.170152 </cn>
+                  <apply>
+                    <power/>
+                    <ci> core_1_nucPERCRY </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.753525 </cn>
+                <ci> core_1_Bmal1_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_1_BMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.241128 </cn>
+                  <ci> core_1_Bmal1_mRNA </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.060282 </cn>
+                    <cn sbml:units="dimensionless"> 0.452115 </cn>
+                  </apply>
+                  <ci> core_1_BMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.060282 </cn>
+                <ci> core_1_nucBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_1_nucBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.452115 </cn>
+                  <ci> core_1_BMAL1 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.060282 </cn>
+                    <cn sbml:units="dimensionless"> 0.120564 </cn>
+                    <cn sbml:units="dimensionless"> 0.090423 </cn>
+                  </apply>
+                  <ci> core_1_nucBMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.0030141 </cn>
+                <ci> core_1_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_1_CLOCKBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.090423 </cn>
+                <ci> core_1_nucBMAL1 </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 0.0030141 </cn>
+                  <cn sbml:units="dimensionless"> 0.0090423 </cn>
+                </apply>
+                <ci> core_1_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_1_VIP">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 1.5 </cn>
+                <ci> core_1_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 1.5 </cn>
+                <ci> core_1_VIP </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_0_PerCry_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <cn sbml:units="dimensionless"> 8.90442 </cn>
+                    <apply>
+                      <plus/>
+                      <ci> shell_0_CLOCKBMAL1 </ci>
+                      <apply>
+                        <times/>
+                        <cn sbml:units="dimensionless" type="integer"> 5 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_0_intra </ci>
+                            <cn sbml:units="dimensionless" type="integer"> 2 </cn>
+                          </apply>
+                          <cn sbml:units="dimensionless" type="integer"> 6 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <times/>
+                      <cn sbml:units="dimensionless"> 0.98938 </cn>
+                      <apply>
+                        <plus/>
+                        <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_0_nucPERCRY </ci>
+                            <cn sbml:units="dimensionless"> 0.5540528 </cn>
+                          </apply>
+                          <cn sbml:units="dimensionless" type="integer"> 8 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> shell_0_CLOCKBMAL1 </ci>
+                    <apply>
+                      <times/>
+                      <cn sbml:units="dimensionless" type="integer"> 5 </cn>
+                      <apply>
+                        <power/>
+                        <ci> shell_0_intra </ci>
+                        <cn sbml:units="dimensionless" type="integer"> 6 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.1187256 </cn>
+                  <ci> shell_0_PerCry_mRNA </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.00666666666666667 </cn>
+                <ci> shell_0_core_signal </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_0_PERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.296814 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_0_PerCry_mRNA </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 2 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.049469 </cn>
+                    <cn sbml:units="dimensionless"> 0.2374512 </cn>
+                  </apply>
+                  <ci> shell_0_PERCRY </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.0197876 </cn>
+                <ci> shell_0_nucPERCRY </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_0_nucPERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.2374512 </cn>
+                <ci> shell_0_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 0.0197876 </cn>
+                  <cn sbml:units="dimensionless"> 0.1187256 </cn>
+                </apply>
+                <ci> shell_0_nucPERCRY </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_0_Bmal1_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 3.561768 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_0_nucPERCRY </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 2.1370608 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_0_nucPERCRY </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.742035 </cn>
+                <ci> shell_0_Bmal1_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_0_BMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.2374512 </cn>
+                  <ci> shell_0_Bmal1_mRNA </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.0593628 </cn>
+                    <cn sbml:units="dimensionless"> 0.445221 </cn>
+                  </apply>
+                  <ci> shell_0_BMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.0593628 </cn>
+                <ci> shell_0_nucBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_0_nucBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.445221 </cn>
+                  <ci> shell_0_BMAL1 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.0593628 </cn>
+                    <cn sbml:units="dimensionless"> 0.1187256 </cn>
+                    <cn sbml:units="dimensionless"> 0.0890442 </cn>
+                  </apply>
+                  <ci> shell_0_nucBMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.00296814 </cn>
+                <ci> shell_0_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_0_CLOCKBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.0890442 </cn>
+                <ci> shell_0_nucBMAL1 </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 0.00296814 </cn>
+                  <cn sbml:units="dimensionless"> 0.00890442 </cn>
+                </apply>
+                <ci> shell_0_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_0_AVP">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 1.5 </cn>
+                <ci> shell_0_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 1.5 </cn>
+                <ci> shell_0_AVP </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_1_PerCry_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <cn sbml:units="dimensionless"> 9.18414 </cn>
+                    <apply>
+                      <plus/>
+                      <ci> shell_1_CLOCKBMAL1 </ci>
+                      <apply>
+                        <times/>
+                        <cn sbml:units="dimensionless" type="integer"> 5 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_1_intra </ci>
+                            <cn sbml:units="dimensionless" type="integer"> 2 </cn>
+                          </apply>
+                          <cn sbml:units="dimensionless" type="integer"> 6 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <times/>
+                      <cn sbml:units="dimensionless"> 1.02046 </cn>
+                      <apply>
+                        <plus/>
+                        <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_1_nucPERCRY </ci>
+                            <cn sbml:units="dimensionless"> 0.5714576 </cn>
+                          </apply>
+                          <cn sbml:units="dimensionless" type="integer"> 8 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> shell_1_CLOCKBMAL1 </ci>
+                    <apply>
+                      <times/>
+                      <cn sbml:units="dimensionless" type="integer"> 5 </cn>
+                      <apply>
+                        <power/>
+                        <ci> shell_1_intra </ci>
+                        <cn sbml:units="dimensionless" type="integer"> 6 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.1224552 </cn>
+                  <ci> shell_1_PerCry_mRNA </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.00666666666666667 </cn>
+                <ci> shell_1_core_signal </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_1_PERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.306138 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_1_PerCry_mRNA </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 2 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.051023 </cn>
+                    <cn sbml:units="dimensionless"> 0.2449104 </cn>
+                  </apply>
+                  <ci> shell_1_PERCRY </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.0204092 </cn>
+                <ci> shell_1_nucPERCRY </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_1_nucPERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.2449104 </cn>
+                <ci> shell_1_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 0.0204092 </cn>
+                  <cn sbml:units="dimensionless"> 0.1224552 </cn>
+                </apply>
+                <ci> shell_1_nucPERCRY </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_1_Bmal1_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 3.673656 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_1_nucPERCRY </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 2.2041936 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_1_nucPERCRY </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.765345 </cn>
+                <ci> shell_1_Bmal1_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_1_BMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.2449104 </cn>
+                  <ci> shell_1_Bmal1_mRNA </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.0612276 </cn>
+                    <cn sbml:units="dimensionless"> 0.459207 </cn>
+                  </apply>
+                  <ci> shell_1_BMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.0612276 </cn>
+                <ci> shell_1_nucBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_1_nucBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.459207 </cn>
+                  <ci> shell_1_BMAL1 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.0612276 </cn>
+                    <cn sbml:units="dimensionless"> 0.1224552 </cn>
+                    <cn sbml:units="dimensionless"> 0.0918414 </cn>
+                  </apply>
+                  <ci> shell_1_nucBMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.00306138 </cn>
+                <ci> shell_1_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_1_CLOCKBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.0918414 </cn>
+                <ci> shell_1_nucBMAL1 </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 0.00306138 </cn>
+                  <cn sbml:units="dimensionless"> 0.00918414 </cn>
+                </apply>
+                <ci> shell_1_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_1_AVP">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 1.5 </cn>
+                <ci> shell_1_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 1.5 </cn>
+                <ci> shell_1_AVP </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_2_PerCry_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <cn sbml:units="dimensionless"> 9.04428 </cn>
+                    <apply>
+                      <plus/>
+                      <ci> shell_2_CLOCKBMAL1 </ci>
+                      <apply>
+                        <times/>
+                        <cn sbml:units="dimensionless" type="integer"> 5 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_2_intra </ci>
+                            <cn sbml:units="dimensionless" type="integer"> 2 </cn>
+                          </apply>
+                          <cn sbml:units="dimensionless" type="integer"> 6 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <times/>
+                      <cn sbml:units="dimensionless"> 1.036 </cn>
+                      <apply>
+                        <plus/>
+                        <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_2_nucPERCRY </ci>
+                            <cn sbml:units="dimensionless"> 0.5627552 </cn>
+                          </apply>
+                          <cn sbml:units="dimensionless" type="integer"> 8 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> shell_2_CLOCKBMAL1 </ci>
+                    <apply>
+                      <times/>
+                      <cn sbml:units="dimensionless" type="integer"> 5 </cn>
+                      <apply>
+                        <power/>
+                        <ci> shell_2_intra </ci>
+                        <cn sbml:units="dimensionless" type="integer"> 6 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.12432 </cn>
+                  <ci> shell_2_PerCry_mRNA </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.00666666666666667 </cn>
+                <ci> shell_2_core_signal </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_2_PERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.301476 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_2_PerCry_mRNA </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 2 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.0518 </cn>
+                    <cn sbml:units="dimensionless"> 0.24864 </cn>
+                  </apply>
+                  <ci> shell_2_PERCRY </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.02072 </cn>
+                <ci> shell_2_nucPERCRY </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_2_nucPERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.24864 </cn>
+                <ci> shell_2_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 0.02072 </cn>
+                  <cn sbml:units="dimensionless"> 0.1205904 </cn>
+                </apply>
+                <ci> shell_2_nucPERCRY </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_2_Bmal1_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 3.617712 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_2_nucPERCRY </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 2.23776 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_2_nucPERCRY </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.75369 </cn>
+                <ci> shell_2_Bmal1_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_2_BMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.24864 </cn>
+                  <ci> shell_2_Bmal1_mRNA </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.0602952 </cn>
+                    <cn sbml:units="dimensionless"> 0.452214 </cn>
+                  </apply>
+                  <ci> shell_2_BMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.0602952 </cn>
+                <ci> shell_2_nucBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_2_nucBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.452214 </cn>
+                  <ci> shell_2_BMAL1 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.0602952 </cn>
+                    <cn sbml:units="dimensionless"> 0.12432 </cn>
+                    <cn sbml:units="dimensionless"> 0.09324 </cn>
+                  </apply>
+                  <ci> shell_2_nucBMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.00301476 </cn>
+                <ci> shell_2_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_2_CLOCKBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.09324 </cn>
+                <ci> shell_2_nucBMAL1 </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 0.00301476 </cn>
+                  <cn sbml:units="dimensionless"> 0.009324 </cn>
+                </apply>
+                <ci> shell_2_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_2_AVP">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 1.5 </cn>
+                <ci> shell_2_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 1.5 </cn>
+                <ci> shell_2_AVP </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_3_PerCry_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <cn sbml:units="dimensionless"> 9.324 </cn>
+                    <apply>
+                      <plus/>
+                      <ci> shell_3_CLOCKBMAL1 </ci>
+                      <apply>
+                        <times/>
+                        <cn sbml:units="dimensionless" type="integer"> 5 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_3_intra </ci>
+                            <cn sbml:units="dimensionless" type="integer"> 2 </cn>
+                          </apply>
+                          <cn sbml:units="dimensionless" type="integer"> 6 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <times/>
+                      <cn sbml:units="dimensionless"> 1.00492 </cn>
+                      <apply>
+                        <plus/>
+                        <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_3_nucPERCRY </ci>
+                            <cn sbml:units="dimensionless"> 0.58016 </cn>
+                          </apply>
+                          <cn sbml:units="dimensionless" type="integer"> 8 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> shell_3_CLOCKBMAL1 </ci>
+                    <apply>
+                      <times/>
+                      <cn sbml:units="dimensionless" type="integer"> 5 </cn>
+                      <apply>
+                        <power/>
+                        <ci> shell_3_intra </ci>
+                        <cn sbml:units="dimensionless" type="integer"> 6 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.1205904 </cn>
+                  <ci> shell_3_PerCry_mRNA </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.00666666666666667 </cn>
+                <ci> shell_3_core_signal </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_3_PERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.3108 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_3_PerCry_mRNA </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 2 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.050246 </cn>
+                    <cn sbml:units="dimensionless"> 0.2411808 </cn>
+                  </apply>
+                  <ci> shell_3_PERCRY </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.0200984 </cn>
+                <ci> shell_3_nucPERCRY </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_3_nucPERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.2411808 </cn>
+                <ci> shell_3_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 0.0200984 </cn>
+                  <cn sbml:units="dimensionless"> 0.12432 </cn>
+                </apply>
+                <ci> shell_3_nucPERCRY </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_3_Bmal1_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 3.7296 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_3_nucPERCRY </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 2.1706272 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_3_nucPERCRY </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.777 </cn>
+                <ci> shell_3_Bmal1_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_3_BMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.2411808 </cn>
+                  <ci> shell_3_Bmal1_mRNA </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.06216 </cn>
+                    <cn sbml:units="dimensionless"> 0.4662 </cn>
+                  </apply>
+                  <ci> shell_3_BMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.06216 </cn>
+                <ci> shell_3_nucBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_3_nucBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.4662 </cn>
+                  <ci> shell_3_BMAL1 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.06216 </cn>
+                    <cn sbml:units="dimensionless"> 0.1205904 </cn>
+                    <cn sbml:units="dimensionless"> 0.0904428 </cn>
+                  </apply>
+                  <ci> shell_3_nucBMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.003108 </cn>
+                <ci> shell_3_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_3_CLOCKBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.0904428 </cn>
+                <ci> shell_3_nucBMAL1 </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 0.003108 </cn>
+                  <cn sbml:units="dimensionless"> 0.00904428 </cn>
+                </apply>
+                <ci> shell_3_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_3_AVP">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 1.5 </cn>
+                <ci> shell_3_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 1.5 </cn>
+                <ci> shell_3_AVP </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_4_PerCry_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <cn sbml:units="dimensionless"> 8.97435 </cn>
+                    <apply>
+                      <plus/>
+                      <ci> shell_4_CLOCKBMAL1 </ci>
+                      <apply>
+                        <times/>
+                        <cn sbml:units="dimensionless" type="integer"> 5 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_4_intra </ci>
+                            <cn sbml:units="dimensionless" type="integer"> 2 </cn>
+                          </apply>
+                          <cn sbml:units="dimensionless" type="integer"> 6 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <times/>
+                      <cn sbml:units="dimensionless"> 1.02823 </cn>
+                      <apply>
+                        <plus/>
+                        <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_4_nucPERCRY </ci>
+                            <cn sbml:units="dimensionless"> 0.5845112 </cn>
+                          </apply>
+                          <cn sbml:units="dimensionless" type="integer"> 8 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> shell_4_CLOCKBMAL1 </ci>
+                    <apply>
+                      <times/>
+                      <cn sbml:units="dimensionless" type="integer"> 5 </cn>
+                      <apply>
+                        <power/>
+                        <ci> shell_4_intra </ci>
+                        <cn sbml:units="dimensionless" type="integer"> 6 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.1252524 </cn>
+                  <ci> shell_4_PerCry_mRNA </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.00666666666666667 </cn>
+                <ci> shell_4_core_signal </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_4_PERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.308469 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_4_PerCry_mRNA </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 2 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.0498575 </cn>
+                    <cn sbml:units="dimensionless"> 0.2430456 </cn>
+                  </apply>
+                  <ci> shell_4_PERCRY </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.0208754 </cn>
+                <ci> shell_4_nucPERCRY </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_4_nucPERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.2430456 </cn>
+                <ci> shell_4_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 0.0208754 </cn>
+                  <cn sbml:units="dimensionless"> 0.1215228 </cn>
+                </apply>
+                <ci> shell_4_nucPERCRY </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_4_Bmal1_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 3.701628 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_4_nucPERCRY </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 2.2209768 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_4_nucPERCRY </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.7828275 </cn>
+                <ci> shell_4_Bmal1_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_4_BMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.2505048 </cn>
+                  <ci> shell_4_Bmal1_mRNA </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.059829 </cn>
+                    <cn sbml:units="dimensionless"> 0.4557105 </cn>
+                  </apply>
+                  <ci> shell_4_BMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.0626262 </cn>
+                <ci> shell_4_nucBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_4_nucBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.4557105 </cn>
+                  <ci> shell_4_BMAL1 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.0626262 </cn>
+                    <cn sbml:units="dimensionless"> 0.1215228 </cn>
+                    <cn sbml:units="dimensionless"> 0.0925407 </cn>
+                  </apply>
+                  <ci> shell_4_nucBMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.00299145 </cn>
+                <ci> shell_4_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_4_CLOCKBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.0925407 </cn>
+                <ci> shell_4_nucBMAL1 </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 0.00299145 </cn>
+                  <cn sbml:units="dimensionless"> 0.00897435 </cn>
+                </apply>
+                <ci> shell_4_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_4_AVP">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 1.5 </cn>
+                <ci> shell_4_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 1.5 </cn>
+                <ci> shell_4_AVP </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_5_PerCry_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <cn sbml:units="dimensionless"> 9.25407 </cn>
+                    <apply>
+                      <plus/>
+                      <ci> shell_5_CLOCKBMAL1 </ci>
+                      <apply>
+                        <times/>
+                        <cn sbml:units="dimensionless" type="integer"> 5 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_5_intra </ci>
+                            <cn sbml:units="dimensionless" type="integer"> 2 </cn>
+                          </apply>
+                          <cn sbml:units="dimensionless" type="integer"> 6 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <times/>
+                      <cn sbml:units="dimensionless"> 0.99715 </cn>
+                      <apply>
+                        <plus/>
+                        <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_5_nucPERCRY </ci>
+                            <cn sbml:units="dimensionless"> 0.5671064 </cn>
+                          </apply>
+                          <cn sbml:units="dimensionless" type="integer"> 8 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> shell_5_CLOCKBMAL1 </ci>
+                    <apply>
+                      <times/>
+                      <cn sbml:units="dimensionless" type="integer"> 5 </cn>
+                      <apply>
+                        <power/>
+                        <ci> shell_5_intra </ci>
+                        <cn sbml:units="dimensionless" type="integer"> 6 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.1215228 </cn>
+                  <ci> shell_5_PerCry_mRNA </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.00666666666666667 </cn>
+                <ci> shell_5_core_signal </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_5_PERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.299145 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_5_PerCry_mRNA </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 2 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.0514115 </cn>
+                    <cn sbml:units="dimensionless"> 0.2505048 </cn>
+                  </apply>
+                  <ci> shell_5_PERCRY </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.0202538 </cn>
+                <ci> shell_5_nucPERCRY </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_5_nucPERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.2505048 </cn>
+                <ci> shell_5_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 0.0202538 </cn>
+                  <cn sbml:units="dimensionless"> 0.1252524 </cn>
+                </apply>
+                <ci> shell_5_nucPERCRY </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_5_Bmal1_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 3.58974 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_5_nucPERCRY </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 2.153844 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_5_nucPERCRY </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.7595175 </cn>
+                <ci> shell_5_Bmal1_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_5_BMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.2430456 </cn>
+                  <ci> shell_5_Bmal1_mRNA </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.0616938 </cn>
+                    <cn sbml:units="dimensionless"> 0.4696965 </cn>
+                  </apply>
+                  <ci> shell_5_BMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.0607614 </cn>
+                <ci> shell_5_nucBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_5_nucBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.4696965 </cn>
+                  <ci> shell_5_BMAL1 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless"> 0.0607614 </cn>
+                    <cn sbml:units="dimensionless"> 0.1252524 </cn>
+                    <cn sbml:units="dimensionless"> 0.0897435 </cn>
+                  </apply>
+                  <ci> shell_5_nucBMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.00308469 </cn>
+                <ci> shell_5_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_5_CLOCKBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.0897435 </cn>
+                <ci> shell_5_nucBMAL1 </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 0.00308469 </cn>
+                  <cn sbml:units="dimensionless"> 0.00925407 </cn>
+                </apply>
+                <ci> shell_5_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_5_AVP">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 1.5 </cn>
+                <ci> shell_5_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 1.5 </cn>
+                <ci> shell_5_AVP </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="hpa_CRH">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.381925841634067 </cn>
+                  <cn sbml:units="dimensionless"> 6.53671910362268 </cn>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 6.53671910362268 </cn>
+                  <ci> hpa_DRN </ci>
+                </apply>
+              </apply>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.349160115657042 </cn>
+                  <ci> hpa_CRH </ci>
+                  <apply>
+                    <plus/>
+                    <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+                    <apply>
+                      <times/>
+                      <cn sbml:units="dimensionless" type="integer"> 8 </cn>
+                      <ci> mean_shell_AVP </ci>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 4.3875119800207 </cn>
+                  <ci> hpa_CRH </ci>
+                </apply>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="hpa_ACTH">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.456119328338128 </cn>
+                  <cn sbml:units="dimensionless"> 1.62794580266537 </cn>
+                  <ci> hpa_CRH </ci>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 1.62794580266537 </cn>
+                  <ci> hpa_DRN </ci>
+                </apply>
+              </apply>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 1.00149445116453 </cn>
+                  <ci> hpa_ACTH </ci>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 0.848751479345601 </cn>
+                  <ci> hpa_ACTH </ci>
+                </apply>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="hpa_CORT">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.72812286397091 </cn>
+                <ci> hpa_ACTH </ci>
+              </apply>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.724499581144526 </cn>
+                  <ci> hpa_CORT </ci>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn sbml:units="dimensionless"> 0.180743285128964 </cn>
+                  <ci> hpa_CORT </ci>
+                </apply>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="hpa_GR_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 2.9 </cn>
+                <apply>
+                  <minus/>
+                  <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+                  <apply>
+                    <divide/>
+                    <ci> hpa_DRN </ci>
+                    <apply>
+                      <plus/>
+                      <cn sbml:units="dimensionless"> 26.2 </cn>
+                      <ci> hpa_DRN </ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.112403101 </cn>
+                <ci> hpa_GR_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="hpa_GR">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <plus/>
+                  <apply>
+                    <times/>
+                    <cn sbml:units="dimensionless"> 1.19876124 </cn>
+                    <ci> hpa_GR_mRNA </ci>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <cn sbml:units="dimensionless"> 0.49 </cn>
+                    <cn sbml:units="dimensionless"> 0.57 </cn>
+                    <ci> hpa_DRN </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn sbml:units="dimensionless"> 0.00329 </cn>
+                  <ci> hpa_CORT </ci>
+                  <ci> hpa_GR </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.0572 </cn>
+                <ci> hpa_GR </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="hpa_DR">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.00329 </cn>
+                <ci> hpa_CORT </ci>
+                <ci> hpa_GR </ci>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.63 </cn>
+                <ci> hpa_DR </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="hpa_DRN">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.63 </cn>
+                <ci> hpa_DR </ci>
+              </apply>
+              <apply>
+                <times/>
+                <cn sbml:units="dimensionless"> 0.57 </cn>
+                <ci> hpa_DRN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <assignmentRule variable="core_0_intra">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <times/>
+            <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+            <ci> core_0_VIP </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="core_1_intra">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <times/>
+            <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+            <ci> core_1_VIP </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_0_intra">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <cn sbml:units="dimensionless"> 0.333333333333333 </cn>
+              <ci> shell_0_AVP </ci>
+            </apply>
+            <apply>
+              <times/>
+              <cn sbml:units="dimensionless"> 0.333333333333333 </cn>
+              <ci> shell_3_AVP </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_0_core_signal">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <cn sbml:units="dimensionless" type="integer"> 0 </cn>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_1_intra">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <cn sbml:units="dimensionless"> 0.333333333333333 </cn>
+              <ci> shell_1_AVP </ci>
+            </apply>
+            <apply>
+              <times/>
+              <cn sbml:units="dimensionless"> 0.333333333333333 </cn>
+              <ci> shell_2_AVP </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_1_core_signal">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <times/>
+            <cn sbml:units="dimensionless"> 0.5 </cn>
+            <ci> core_1_VIP </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_2_intra">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <cn sbml:units="dimensionless"> 0.333333333333333 </cn>
+              <ci> shell_1_AVP </ci>
+            </apply>
+            <apply>
+              <times/>
+              <cn sbml:units="dimensionless"> 0.333333333333333 </cn>
+              <ci> shell_2_AVP </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_2_core_signal">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <cn sbml:units="dimensionless" type="integer"> 0 </cn>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_3_intra">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <cn sbml:units="dimensionless"> 0.333333333333333 </cn>
+              <ci> shell_0_AVP </ci>
+            </apply>
+            <apply>
+              <times/>
+              <cn sbml:units="dimensionless"> 0.333333333333333 </cn>
+              <ci> shell_3_AVP </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_3_core_signal">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <cn sbml:units="dimensionless" type="integer"> 0 </cn>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_4_intra">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <cn sbml:units="dimensionless"> 0.333333333333333 </cn>
+              <ci> shell_4_AVP </ci>
+            </apply>
+            <apply>
+              <times/>
+              <cn sbml:units="dimensionless"> 0.333333333333333 </cn>
+              <ci> shell_5_AVP </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_4_core_signal">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <cn sbml:units="dimensionless" type="integer"> 0 </cn>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_5_intra">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <cn sbml:units="dimensionless"> 0.333333333333333 </cn>
+              <ci> shell_4_AVP </ci>
+            </apply>
+            <apply>
+              <times/>
+              <cn sbml:units="dimensionless"> 0.333333333333333 </cn>
+              <ci> shell_5_AVP </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_5_core_signal">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <cn sbml:units="dimensionless" type="integer"> 0 </cn>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="mean_shell_AVP">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <ci> shell_0_AVP </ci>
+              <ci> shell_1_AVP </ci>
+              <ci> shell_2_AVP </ci>
+              <ci> shell_3_AVP </ci>
+              <ci> shell_4_AVP </ci>
+              <ci> shell_5_AVP </ci>
+            </apply>
+            <cn sbml:units="dimensionless" type="integer"> 6 </cn>
+          </apply>
+        </math>
+      </assignmentRule>
+    </listOfRules>
+    <listOfEvents>
+      <event id="light_switch" useValuesFromTriggerTime="true">
+        <trigger initialValue="false" persistent="true">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <geq/>
+              <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/time"> time </csymbol>
+              <ci> next_switch </ci>
+            </apply>
+          </math>
+        </trigger>
+        <listOfEventAssignments>
+          <eventAssignment variable="light">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+              <piecewise>
+                <piece>
+                  <cn sbml:units="dimensionless" type="integer"> 0 </cn>
+                  <apply>
+                    <gt/>
+                    <ci> is_day </ci>
+                    <cn sbml:units="dimensionless" type="integer"> 0 </cn>
+                  </apply>
+                </piece>
+                <otherwise>
+                  <ci> light_intensity </ci>
+                </otherwise>
+              </piecewise>
+            </math>
+          </eventAssignment>
+          <eventAssignment variable="next_switch">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+              <apply>
+                <plus/>
+                <ci> next_switch </ci>
+                <piecewise>
+                  <piece>
+                    <apply>
+                      <minus/>
+                      <ci> period </ci>
+                      <ci> photoperiod </ci>
+                    </apply>
+                    <apply>
+                      <gt/>
+                      <ci> is_day </ci>
+                      <cn sbml:units="dimensionless" type="integer"> 0 </cn>
+                    </apply>
+                  </piece>
+                  <otherwise>
+                    <ci> photoperiod </ci>
+                  </otherwise>
+                </piecewise>
+              </apply>
+            </math>
+          </eventAssignment>
+          <eventAssignment variable="is_day">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" xmlns:sbml="http://www.sbml.org/sbml/level3/version2/core">
+              <apply>
+                <minus/>
+                <cn sbml:units="dimensionless" type="integer"> 1 </cn>
+                <ci> is_day </ci>
+              </apply>
+            </math>
+          </eventAssignment>
+        </listOfEventAssignments>
+      </event>
+    </listOfEvents>
+  </model>
+</sbml>

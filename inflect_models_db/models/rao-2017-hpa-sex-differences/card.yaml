@@ -1,0 +1,631 @@
+slug: rao-2017-hpa-sex-differences
+title: Rao 2017 HPA sex-difference model (inflect-hpa-models reconstruction)
+source:
+  authors:
+  - Rohit T Rao
+  - Ioannis P Androulakis
+  year: 2017
+  title: Modeling the Sex Differences and Interindividual Variability in the Activity of the Hypothalamic-Pituitary-Adrenal
+    Axis
+  journal: Endocrinology
+  volume: 158(11)
+  pages: 4017-4037
+  doi: 10.1210/en.2017-00544
+  pubmed: '28938475'
+model:
+  file: model.ant
+  format: antimony
+  species:
+  - CRH
+  - ACTH
+  - CORT
+  - GRmRNA
+  - GR
+  - DR
+  - DRN
+  - light1
+  - light2
+  - light3
+  - light4
+  - dark1
+  - dark2
+  - dark3
+  - dark4
+  - light_effect
+  - stressor
+  state_meaning:
+    CORT: Corticosterone
+  provenance: 'Reconstruction by a third party, not the authors; run as supplied. Source: khang4dang/inflect-hpa-models 61c685acd471,
+    models/rao_2017_hpa_variability.'
+  origin: THIRD_PARTY_RECONSTRUCTION
+  conversion: NONE
+  source: khang4dang/inflect-hpa-models 61c685acd471, models/rao_2017_hpa_variability
+  taken_from: validation/hpa_update_work/61c685acd471/files/models/rao_2017_hpa_variability/model.xml
+  sha256: 4a3b8f79164ee8779216dc6c7dd078d532d95d1141b0b0a01ce45f55b203b19c
+  licence:
+    basis: model source github_khang4dang_inflect-hpa-models
+    stated: NOASSERTION
+    reuse: NO_LICENCE_STATED
+  antimony:
+    basis: 'the source''s own file: khang4dang/inflect-hpa-models 61c685acd471, models/rao_2017_hpa_variability/model.ant'
+    reference: reference/model.xml
+    reference_sha256: d497e6d4ccdd763e15adaf5725bf799926d9aacc595ec00791843fbc9f4c355f
+    note: Both files are the repository's own, from commit 61c685acd471, the newest on 2026-12-18, and the results of this
+      card were obtained with the SBML file of that commit, kept as reference/model.xml. The repository changed this model
+      after commit dc571b4bda14, with which the earlier results were obtained (15 state variables then, 17 now; curves differ
+      by up to 144% of their largest value).
+    check:
+      states: 17
+      same_state_names: true
+      only_in_sbml: []
+      only_in_antimony: []
+      rates_of_change:
+        random_states: 50
+        largest_relative_difference: 0.0
+      curves:
+        ran: true
+        largest_relative_difference: 0.0
+        at: CRH
+        window:
+        - 0
+        - 2400
+        tolerances: absolute 1e-12, relative 1e-10
+      accepted: true
+    checked_with: libAntimony 3.3.0, Tellurium 2.2.13.1, libRoadRunner 2.11.0
+validation:
+  description: 'INFLECT validation: Partly reproduced. Partly reproduced: qualitatively. Validated again on 2026-12-18 with
+    the repository''s newer model (commit 61c685acd471), which is another model than the one validated before, run for 100
+    days before the rhythm is measured: 23 of 26 checks pass (2 exact, 2 against printed table values, 19 qualitative), 3
+    fail (the male population is smaller than the pre-set share of the sample; the ordering of variability in Fig 7 does not
+    hold in males; the range of Kp1 does not narrow at every step of chronic stress, Fig 10), none is unscored. With the earlier
+    model (commit dc571b4bda14): 5 pass, 2 fail, 19 not scored.'
+  time:
+    start: 0
+    end: 2400
+    n_points: 1001
+    units: hours
+    basis: hpa_rao2017.py with HPA_RAO2017_DAYS=100 (RESCORE_RULES.md rule 10)
+  scenarios:
+  - name: Fig 2 and Tables 1-2
+    description: 'Schematic of the model variables; Table 2 lists 24 numeric parameter values common to both sexes; Table
+      1 gives the cosinor criteria (male mean 1+-0.2, amplitude 1.01+-0.19, phase 21.3+-0.3 h; female 2.40+-0.14, 2.2+-0.42,
+      20.7+-0.9 h) and sampling bounds (Kp1 0-6, Kp2 0-20, kp3 0-1.5); 14 h light / 10 h dark. Simulated as: validation/hpa_rao2017.py
+      sections 1-3: model.xml of commit 61c685acd471 as supplied, 48 h and 100 days, no changes. Result: All 24 Table 2 values
+      agree with the print: 16 are identical, and the eight fitted coefficients, which the file holds at about 15 significant
+      digits, each round to the printed four decimals (printed numbers, pass; as an exact comparison it would fail). Light
+      is on 14 h per day (07:00-21:00; exact, pass); the supplied Kp1=1.796, Kp2=2.589, kp3=0.318 lie inside the bounds (exact,
+      pass). The supplied set entrains (day-to-day difference 5.6e-08 after 100 days; qualitative, pass) with CORT cosinor
+      mean 1.129, amplitude 1.161, phase 21.11 h (range 0.0900-2.3726, peak 21:30). Against the Table 1 ranges used as printed
+      it is male (inside by 0.071, 0.038, 0.11 h): pass. Open point: The new file is not the printed model in three places,
+      each stated by the repository and seen in the file: four light and four dark transit stages where the supplement''s
+      Eqs 2 to 5 have three; the dark signal enters the clearance of the light effect squared (1 + 25 dark4^2) where the print
+      is linear; and the nuclear complex leaves at the full rate kre, of which the fraction rf returns to free receptor, where
+      printed Eq. 13 has rf kre as the whole exit rate. Significant figures: the eight fitted coefficients differ from the
+      printed values by up to 0.024% (Kd3), within the rounding of the print; the model is run with the file''s values. kdeg_mrna
+      and ksyn_receptor are stored as numbers (0.112403101, 1.19876124) that equal the Table 2 formulas to 9 digits. Not printed
+      in the paper: KM (0.1 in the model), IC50 (26.2), any single Kp1/Kp2/kp3 set, clock times of the light schedule, stressor
+      pulse size (1), initial states other than GR(0) and GRmRNA(0). The 1% day-to-day threshold for entrainment is the first
+      agent''s own; the Table 1 ranges are the paper''s and are used as printed. Checks: 3 pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1210_en.2017-00544_dc05db3952.pdf#page=5
+    suggested_check: 'The repository says this model follows the authors'' archived simulation code and saved workspace, which
+      are not in the repository, not in the paper and not held here; ask the authors for them. Not printed in the paper: IC50,
+      KM, the run length before the rhythm is measured, the size of the sample and the sets accepted.'
+    checks:
+    - figure: Table 2
+      check: Table 2 values in the model
+      kind: table
+      paper: 24 printed parameter values
+      model: '24 of 24 agree with the print: 16 identical; 8 (kp1, Vd1, Kd1, kp2, Vd2, Kd2, Vd3, Kd3) held at about 15 significant
+        digits, each rounding to the printed four decimals'
+      margin: 'half a unit of the last printed digit (rule 1, by rule 5 as amended 2026-12-18): +-0.00005 for the eight values
+        printed to four decimals'
+      difference: 'in units of the last printed digit (limit 0.5): Kd2 0.49, Kd3 0.43, Vd1 0.40, kp1 0.26, kp2 0.19, Kd1 0.12,
+        Vd2 0.06, Vd3 0.004'
+      result: PASS
+    - figure: Table 1
+      check: supplied Kp1, Kp2, kp3 lie inside the Table 1 sampling bounds
+      kind: exact
+      paper: Kp1 0-6, Kp2 0-20, kp3 0-1.5 (printed bounds)
+      model: Kp1=1.79638 Kp2=2.58928 kp3=0.318482
+      margin: printed bounds used as printed, no added margin
+      difference: inside by at least 1.796 (Kp1), 2.589 (Kp2), 0.318 (kp3)
+      result: PASS
+    - figure: Table 1
+      check: supplied set is a "male" or "female" profile by Table 1
+      kind: table
+      paper: 'male: mean 1+-0.2 (0.8-1.2), amplitude 1.01+-0.19 (0.82-1.20), phase 21.3+-0.3 h (21.0-21.6); female: mean 2.40+-0.14
+        (2.26-2.54), amplitude 2.2+-0.42 (1.78-2.62), phase 20.7+-0.9 h (19.8-21.6); all three required'
+      model: mean 1.1289, amplitude 1.1615, phase 21.11 h -> male
+      margin: the paper's printed +-1 SD ranges used as printed (rule 1, printed range); no added margin
+      difference: inside the male ranges by 0.0711 (mean), 0.0385 (amplitude), 0.11 h (phase)
+      result: PASS
+  - name: Fig 3
+    description: 'Male and female parameter subspaces of (Kp1, Kp2, kp3): sets sampled inside the Table 1 bounds whose CORT
+      cosinor lies within +-1 SD of the scaled experimental values. Text: subspaces are distinct; kp3 and Kp1 higher in females,
+      Kp2 higher in males with overlap; Kp1 and Kp2 inversely related within each sex. Simulated as: validation/hpa_rao2017.py
+      --sobol with the model.xml of commit 61c685acd471 (validation/hpa_update_work/61c685acd471/files) and the screens of
+      validation/hpa_rao2017_screen.py: 50,000 scrambled Sobol sets (seed 2017) of Kp1 0-6, Kp2 0-20, kp3 0-1.5, 100 days
+      from the file''s start values (HPA_RAO2017_DAYS=100), last day classified by the Table 1 cosinor criteria, sets kept
+      if the last day repeats the day before within 1%; time 0 taken as clock 00:00, lights 07:00-21:00. Pulses on day 101
+      for every accepted set. Result: 50,000 Sobol sets, 100 days: 24 male (Kp1 0.86-3.16, Kp2 0.96-10.23, kp3 0.163-0.871;
+      cosinor 1.079 / 0.953 / 21.29 h) and 40 female (Kp1 3.54-5.97, Kp2 1.38-2.84, kp3 0.520-0.876; cosinor 2.390 / 2.035
+      / 20.52 h). Against the pre-set 38 sets the female subspace passes, narrowly, and the male one fails. The four comparisons
+      hold (qualitative, pass): kp3 female 0.731, male 0.567; Kp1 female 4.810, male 1.293; Kp2 female 2.081, male 6.230;
+      Kp1 against Kp2 rho female -0.907, male -0.943. With 15 days before the measured day: 10 male and 21 female sets (both
+      subspace checks fail), and the four comparisons hold. With the earlier model: 43 male sets, no female set. Open point:
+      The supplement prints no sample size for this stage; 50,000, its first-stage size, was used. The threshold of 38 sets
+      and the rule that the rhythm repeats from day to day are ours. The new file starts far from its rhythm: 13,605 of the
+      50,000 sets repeat within 1% on day 15 and 25,110 on day 100, so the run is 100 days (RESCORE_RULES.md rule 10). The
+      upper female Kp1 values lie at the printed bound of 6. Surfaces and their triangulation were not built. Checks: 5 pass,
+      1 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1210_en.2017-00544_dc05db3952.pdf#page=7
+    suggested_check: 'The repository says this model follows the authors'' archived simulation code and saved workspace, which
+      are not in the repository, not in the paper and not held here; ask the authors for them. Not printed in the paper: IC50,
+      KM, the run length before the rhythm is measured, the size of the sample and the sets accepted.'
+    checks:
+    - figure: Fig 3
+      check: 'Fig 3: a male parameter subspace exists'
+      kind: qualitative
+      paper: sets inside the Table 1 bounds reproduce the male cosinor within +-1 SD (a male subspace exists)
+      model: 24 of 50000 sampled sets (mean 1.079 / 0.953 / 21.29 h)
+      margin: null
+      difference: null
+      result: FAIL
+    - figure: Fig 3
+      check: 'Fig 3: a female parameter subspace exists'
+      kind: qualitative
+      paper: sets inside the Table 1 bounds reproduce the female cosinor within +-1 SD (a female subspace exists)
+      model: 40 of 50000 sampled sets (mean 2.390 / 2.035 / 20.52 h)
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 3
+      check: 'Fig 3: adrenal sensitivity kp3 higher in females'
+      kind: qualitative
+      paper: female mean kp3 > male mean kp3
+      model: female 0.731, male 0.567
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 3
+      check: 'Fig 3: Kp1 higher in females (weaker CRH inhibition)'
+      kind: qualitative
+      paper: female Kp1 > male Kp1
+      model: female 4.810, male 1.293
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 3
+      check: 'Fig 3: Kp2 higher in males (weaker ACTH inhibition), with overlap'
+      kind: qualitative
+      paper: male Kp2 > female Kp2
+      model: female 2.081, male 6.230
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 3
+      check: 'Fig 3: inverse relation of Kp1 and Kp2 within each sex'
+      kind: qualitative
+      paper: inverse relationship, both sexes
+      model: rho female -0.907, male -0.943
+      margin: null
+      difference: null
+      result: PASS
+  - name: Fig 4a-b
+    description: 'Mean and SD of simulated CORT profiles of the male (a) and female (b) sets against the scaled experimental
+      cosinors. Simulated as: validation/hpa_rao2017.py --sobol with the model.xml of commit 61c685acd471 (validation/hpa_update_work/61c685acd471/files)
+      and the screens of validation/hpa_rao2017_screen.py: 50,000 scrambled Sobol sets (seed 2017) of Kp1 0-6, Kp2 0-20, kp3
+      0-1.5, 100 days from the file''s start values (HPA_RAO2017_DAYS=100), last day classified by the Table 1 cosinor criteria,
+      sets kept if the last day repeats the day before within 1%; time 0 taken as clock 00:00, lights 07:00-21:00. Pulses
+      on day 101 for every accepted set. Result: Cosinor mean / amplitude / phase, mean +- SD over the accepted sets. Male
+      (24 sets): 1.0787 +- 0.0862 / 0.9526 +- 0.0955 / 21.2905 +- 0.2042 h; Table S1 prints 1.0236 +- 0.0885 / 1.0273 +- 0.0978
+      / 21.2775 +- 0.1666 h. Female (40 sets): 2.3904 +- 0.0761 / 2.0354 +- 0.1510 / 20.5218 +- 0.4646 h; Table S1 prints
+      2.4171 +- 0.0850 / 2.2100 +- 0.1991 / 20.6952 +- 0.5133 h. Not scored: a statistic of a random sample whose size is
+      not printed. With 15 days: male 1.0732 +- 0.1020 / 1.0173 +- 0.0814 / 21.2363 +- 0.1817 h; female 2.3812 +- 0.0841 /
+      1.9245 +- 0.1193 / 20.5244 +- 0.3975 h. Open point: The female amplitude is 2.04 here against 2.21 in Table S1 and the
+      male amplitude 0.95 against 1.03; the other four means are within 0.06 (0.17 h for phase) of the printed ones. The populations
+      are 24 male and 40 female sets of 50,000; a comparison is scored with at least 3 sets of each sex, as set before the
+      first run. Figure image not read.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1210_en.2017-00544_dc05db3952.pdf#page=8
+    suggested_check: 'The repository says this model follows the authors'' archived simulation code and saved workspace, which
+      are not in the repository, not in the paper and not held here; ask the authors for them. Not printed in the paper: IC50,
+      KM, the run length before the rhythm is measured, the size of the sample and the sets accepted.'
+    checks: []
+  - name: Fig 5a-b
+    description: 'Mean ACTH of each male (a) and female (b) set against its position on the surface. Text: mean ACTH falls
+      with rising kp3 in both sexes and is lower in females for most sets. Simulated as: validation/hpa_rao2017.py --sobol
+      with the model.xml of commit 61c685acd471 (validation/hpa_update_work/61c685acd471/files) and the screens of validation/hpa_rao2017_screen.py:
+      50,000 scrambled Sobol sets (seed 2017) of Kp1 0-6, Kp2 0-20, kp3 0-1.5, 100 days from the file''s start values (HPA_RAO2017_DAYS=100),
+      last day classified by the Table 1 cosinor criteria, sets kept if the last day repeats the day before within 1%; time
+      0 taken as clock 00:00, lights 07:00-21:00. Pulses on day 101 for every accepted set. Result: mean ACTH falls as kp3
+      rises within each sex: rho female -0.996, male -1.000 (qualitative, pass). mean ACTH lower in females: female 0.890,
+      male 1.232 (qualitative, pass). With 15 days before the measured day: mean ACTH falls as kp3 rises within each sex held
+      (rho female -0.974, male -1.000); mean ACTH lower in females held (female 0.829, male 1.426). Supplied single set: mean
+      ACTH 1.711. With the earlier model: not scored, no female population. Open point: The populations are 24 male and 40
+      female sets of 50,000; a comparison is scored with at least 3 sets of each sex, as set before the first run. Figure
+      image not read. Checks: 2 pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1210_en.2017-00544_dc05db3952.pdf#page=9
+    suggested_check: 'The repository says this model follows the authors'' archived simulation code and saved workspace, which
+      are not in the repository, not in the paper and not held here; ask the authors for them. Not printed in the paper: IC50,
+      KM, the run length before the rhythm is measured, the size of the sample and the sets accepted.'
+    checks:
+    - figure: Fig 5
+      check: 'Fig 5: mean ACTH falls as kp3 rises within each sex'
+      kind: qualitative
+      paper: mean ACTH decreases with increasing kp3, both sexes
+      model: rho female -0.996, male -1.000
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 5
+      check: 'Fig 5: mean ACTH lower in females'
+      kind: qualitative
+      paper: female mean ACTH < male for most sets
+      model: female 0.890, male 1.232
+      margin: null
+      difference: null
+      result: PASS
+  - name: Fig 6a-b
+    description: 'Circadian CRH, ACTH and CORT, mean and SD of cosinors, male (a) and female (b). Text: CRH greater in females;
+      ACTH peak higher in males. Simulated as: validation/hpa_rao2017.py --sobol with the model.xml of commit 61c685acd471
+      (validation/hpa_update_work/61c685acd471/files) and the screens of validation/hpa_rao2017_screen.py: 50,000 scrambled
+      Sobol sets (seed 2017) of Kp1 0-6, Kp2 0-20, kp3 0-1.5, 100 days from the file''s start values (HPA_RAO2017_DAYS=100),
+      last day classified by the Table 1 cosinor criteria, sets kept if the last day repeats the day before within 1%; time
+      0 taken as clock 00:00, lights 07:00-21:00. Pulses on day 101 for every accepted set. Result: CRH greater in females:
+      female 3.260, male 1.937 (qualitative, pass). ACTH peak higher in males: female 1.834, male 1.969 (qualitative, pass).
+      With 15 days before the measured day: CRH greater in females held (female 3.009, male 2.166); ACTH peak higher in males
+      held (female 1.639, male 2.342). Supplied single set: mean CRH 2.634. With the earlier model: not scored, no female
+      population. Open point: The populations are 24 male and 40 female sets of 50,000; a comparison is scored with at least
+      3 sets of each sex, as set before the first run. Figure image not read. Checks: 2 pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1210_en.2017-00544_dc05db3952.pdf#page=10
+    suggested_check: 'The repository says this model follows the authors'' archived simulation code and saved workspace, which
+      are not in the repository, not in the paper and not held here; ask the authors for them. Not printed in the paper: IC50,
+      KM, the run length before the rhythm is measured, the size of the sample and the sets accepted.'
+    checks:
+    - figure: Fig 6
+      check: 'Fig 6: CRH greater in females'
+      kind: qualitative
+      paper: on average CRH greater in females
+      model: female 3.260, male 1.937
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 6
+      check: 'Fig 6: ACTH peak higher in males'
+      kind: qualitative
+      paper: ACTH tends to a higher peak in males
+      model: female 1.834, male 1.969
+      margin: null
+      difference: null
+      result: PASS
+  - name: Fig 7a-b
+    description: 'Distribution of 24 h AUC of CRH, ACTH and CORT over the male (a) and female (b) sets. Text: CRH and ACTH
+      vary much more than CORT, CRH most. Simulated as: validation/hpa_rao2017.py --sobol with the model.xml of commit 61c685acd471
+      (validation/hpa_update_work/61c685acd471/files) and the screens of validation/hpa_rao2017_screen.py: 50,000 scrambled
+      Sobol sets (seed 2017) of Kp1 0-6, Kp2 0-20, kp3 0-1.5, 100 days from the file''s start values (HPA_RAO2017_DAYS=100),
+      last day classified by the Table 1 cosinor criteria, sets kept if the last day repeats the day before within 1%; time
+      0 taken as clock 00:00, lights 07:00-21:00. Pulses on day 101 for every accepted set. Result: AUC variability CRH >
+      ACTH > CORT in each sex: male CV CRH 0.462 ACTH 0.534 CORT 0.078; female CV CRH 0.120 ACTH 0.110 CORT 0.031 (qualitative,
+      fail). With 15 days before the measured day: AUC variability CRH > ACTH > CORT in each sex did not hold (male CV CRH
+      0.326 ACTH 0.387 CORT 0.090; female CV CRH 0.106 ACTH 0.054 CORT 0.034). With the earlier model: not scored, no female
+      population. Open point: The populations are 24 male and 40 female sets of 50,000; a comparison is scored with at least
+      3 sets of each sex, as set before the first run. Figure image not read. In males the coefficient of variation of ACTH
+      is larger than that of CRH, against the paper''s ordering; CORT varies least in both sexes, as in the paper. Checks:
+      0 pass, 1 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1210_en.2017-00544_dc05db3952.pdf#page=11
+    suggested_check: 'The repository says this model follows the authors'' archived simulation code and saved workspace, which
+      are not in the repository, not in the paper and not held here; ask the authors for them. Not printed in the paper: IC50,
+      KM, the run length before the rhythm is measured, the size of the sample and the sets accepted.'
+    checks:
+    - figure: Fig 7
+      check: 'Fig 7: AUC variability CRH > ACTH > CORT in each sex'
+      kind: qualitative
+      paper: more variability in ACTH and CRH than CORT, CRH greatest
+      model: male CV CRH 0.462 ACTH 0.534 CORT 0.078; female CV CRH 0.120 ACTH 0.110 CORT 0.031
+      margin: null
+      difference: null
+      result: FAIL
+  - name: Fig 8a-b
+    description: 'Circadian DR(N), mean and SD, male (a) and female (b). Text: mean DR(N) generally higher in females. Simulated
+      as: validation/hpa_rao2017.py --sobol with the model.xml of commit 61c685acd471 (validation/hpa_update_work/61c685acd471/files)
+      and the screens of validation/hpa_rao2017_screen.py: 50,000 scrambled Sobol sets (seed 2017) of Kp1 0-6, Kp2 0-20, kp3
+      0-1.5, 100 days from the file''s start values (HPA_RAO2017_DAYS=100), last day classified by the Table 1 cosinor criteria,
+      sets kept if the last day repeats the day before within 1%; time 0 taken as clock 00:00, lights 07:00-21:00. Pulses
+      on day 101 for every accepted set. Result: mean DR(N) higher in females: female 5.762, male 2.942 (qualitative, pass).
+      With 15 days before the measured day: mean DR(N) higher in females held (female 5.740, male 2.929). Supplied single
+      set: mean DR(N) 3.067. With the earlier model: not scored, no female population. Open point: The populations are 24
+      male and 40 female sets of 50,000; a comparison is scored with at least 3 sets of each sex, as set before the first
+      run. Figure image not read. Checks: 1 pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1210_en.2017-00544_dc05db3952.pdf#page=12
+    suggested_check: 'The repository says this model follows the authors'' archived simulation code and saved workspace, which
+      are not in the repository, not in the paper and not held here; ask the authors for them. Not printed in the paper: IC50,
+      KM, the run length before the rhythm is measured, the size of the sample and the sets accepted.'
+    checks:
+    - figure: Fig 8
+      check: 'Fig 8: mean DR(N) higher in females'
+      kind: qualitative
+      paper: DR(N) generally higher in females
+      model: female 5.762, male 2.942
+      margin: null
+      difference: null
+      result: PASS
+  - name: Fig 9
+    description: 'ACTH bolus (single pulse added to ACTH; Table 2 kimp = 0.5) at several times of day for every male and female
+      set; difference in CORT AUC over the next 4 h. Text: female response greater at all times (P < 0.01); response maximal
+      at or near the CORT peak. Pulse times are only in the figure image. Simulated as: validation/hpa_rao2017.py --sobol
+      with the model.xml of commit 61c685acd471 (validation/hpa_update_work/61c685acd471/files) and the screens of validation/hpa_rao2017_screen.py:
+      50,000 scrambled Sobol sets (seed 2017) of Kp1 0-6, Kp2 0-20, kp3 0-1.5, 100 days from the file''s start values (HPA_RAO2017_DAYS=100),
+      last day classified by the Table 1 cosinor criteria, sets kept if the last day repeats the day before within 1%; time
+      0 taken as clock 00:00, lights 07:00-21:00. Pulses on day 101 for every accepted set. ACTH_time1 set to day 100 plus
+      0, 4, ..., 20 h; the first 3 sets of each sex also in COPASI. Result: CORT response to ACTH bolus greater in females
+      at every time: female/male ratio 00:00 1.11 04:00 1.45 08:00 1.65 12:00 1.53 16:00 1.37 20:00 1.19 (qualitative, pass).
+      ACTH response maximal at or near the CORT peak: female 16:00, male 16:00 (qualitative, pass). With 15 days before the
+      measured day: CORT response to ACTH bolus greater in females at every time held (female/male ratio 00:00 1.43 04:00
+      2.21 08:00 2.58 12:00 1.98 16:00 1.73 20:00 1.50); ACTH response maximal at or near the CORT peak held (female 16:00,
+      male 16:00). Supplied single set, ACTH +0.5: AUC difference 0.9490 (00:00), 0.3918 (04:00), 0.3889 (08:00), 0.9156 (12:00),
+      1.1254 (16:00), 1.1156 (20:00) (reported, not a check). Open point: The populations are 24 male and 40 female sets of
+      50,000; a comparison is scored with at least 3 sets of each sex, as set before the first run. Figure image not read.
+      The pulse times (every 4 h) are my choice. Checks: 2 pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1210_en.2017-00544_dc05db3952.pdf#page=12
+    suggested_check: 'The repository says this model follows the authors'' archived simulation code and saved workspace, which
+      are not in the repository, not in the paper and not held here; ask the authors for them. Not printed in the paper: IC50,
+      KM, the run length before the rhythm is measured, the size of the sample and the sets accepted.'
+    checks:
+    - figure: Fig 9
+      check: 'Fig 9: CORT response to ACTH bolus greater in females at every time'
+      kind: qualitative
+      paper: female response greater at all time points
+      model: female/male ratio 00:00 1.11 04:00 1.45 08:00 1.65 12:00 1.53 16:00 1.37 20:00 1.19
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 9
+      check: 'Fig 9: ACTH response maximal at or near the CORT peak'
+      kind: qualitative
+      paper: maximal during or near the peak of the circadian rhythm (cosinor phase 21.3 male, 20.7 female)
+      model: female 16:00, male 16:00
+      margin: null
+      difference: null
+      result: PASS
+  - name: Fig 10a-b
+    description: 'Male and female parameter surfaces after adaptation to chronic stress: kp1 raised to an "intermediate" and
+      a "high" value, the three parameters resampled and reclassified. Caption: surface areas male 0.3736 / 0.1278 / 0.108
+      a.u., female 0.7702 / 0.5108 / 0.2216 a.u. Simulated as: validation/hpa_rao2017.py --sobol, section 9, model.xml of
+      commit 61c685acd471: kp1 x 1, x 1.5, x 2, 50,000 sets each, 100 days; stress pulse at 12:00, CORT AUC difference over
+      4 h. Result: Mean Kp1 falls with chronic stress, as in the paper: male 1.293 -> 0.521 -> 0.361; female 4.810 -> 2.201
+      -> 1.324 (qualitative, pass). Mean kp3 is higher under stress, as in the paper: male 0.567 -> 0.651 -> 0.644; female
+      0.731 -> 0.805 -> 0.861 (pass). The range of Kp1 does not narrow at every step: male 2.297 -> 0.347 -> 0.539 (does not
+      hold); female 2.438 -> 3.878 -> 1.109 (does not hold) (fail); it is smaller at kp1 x 2 than at x 1 in both sexes. Surface
+      areas not computed. Open point: Populations after 100 days: male 24, 13, 11 sets, female 40, 31, 23 (kp1 x 1, x 1.5,
+      x 2). With 15 days (male 10, 3, 1; female 21, 22, 15) the statements about both sexes were not scored. The paper gives
+      surface areas (male 0.3736 / 0.1278 / 0.108, female 0.7702 / 0.5108 / 0.2216), which fall at every step; the range used
+      here rests on the two extreme sets of each population. Checks: 2 pass, 1 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/article_pdfs/10.1210_en.2017-00544_dc05db3952.pdf#page=13
+    suggested_check: 'The repository says this model follows the authors'' archived simulation code and saved workspace, which
+      are not in the repository, not in the paper and not held here; ask the authors for them. Not printed in the paper: IC50,
+      KM, the run length before the rhythm is measured, the size of the sample and the sets accepted.'
+    checks:
+    - figure: Fig 10
+      check: 'Fig 10: Kp1 shifts lower as chronic stress rises'
+      kind: qualitative
+      paper: progressively lower Kp1
+      model: male 1.293 -> 0.521 -> 0.361; female 4.810 -> 2.201 -> 1.324
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 10
+      check: 'Fig 10: the range of Kp1 narrows as chronic stress rises'
+      kind: qualitative
+      paper: substantial decrease in the range of Kp1
+      model: male 2.297 -> 0.347 -> 0.539 (does not hold); female 2.438 -> 3.878 -> 1.109 (does not hold)
+      margin: null
+      difference: null
+      result: FAIL
+    - figure: Fig 10
+      check: 'Fig 10: kp3 higher in the stressed populations'
+      kind: qualitative
+      paper: increased kp3 against nominal
+      model: male 0.567 -> 0.651 -> 0.644; female 0.731 -> 0.805 -> 0.861
+      margin: null
+      difference: null
+      result: PASS
+  - name: Fig 11a-b
+    description: 'Acute stressor (transient rise in CRH synthesis; Table 2 ks = 40, kstress,out = 6.79 /h) at several times
+      of day for the nominal and two chronically stressed surfaces; difference in CORT AUC over 4 h. Text: response greater
+      in the light phase; at the 12-hour point it rises with chronic stress. Simulated as: validation/hpa_rao2017.py --sobol,
+      section 9, model.xml of commit 61c685acd471: kp1 x 1, x 1.5, x 2, 50,000 sets each, 100 days; stress pulse at 12:00,
+      CORT AUC difference over 4 h. Nominal kp1: validation/hpa_rao2017.py --sobol with the model.xml of commit 61c685acd471
+      (validation/hpa_update_work/61c685acd471/files) and the screens of validation/hpa_rao2017_screen.py: 50,000 scrambled
+      Sobol sets (seed 2017) of Kp1 0-6, Kp2 0-20, kp3 0-1.5, 100 days from the file''s start values (HPA_RAO2017_DAYS=100),
+      last day classified by the Table 1 cosinor criteria, sets kept if the last day repeats the day before within 1%; time
+      0 taken as clock 00:00, lights 07:00-21:00. Pulses on day 101 for every accepted set. Result: Nominal kp1, both sexes:
+      male light 1.1017 dark 0.3325; female light 1.1709 dark 0.3262 (qualitative, pass). Stress at 12:00 rises with chronic
+      stress, as in the paper: male 1.826 -> 2.273 -> 2.361; female 2.253 -> 2.867 -> 3.208 (pass). Other times of day not
+      run for the stressed populations. Supplied single set, stressor +1: 0.1649 (00:00), 0.1114 (04:00), 0.5653 (08:00),
+      1.4442 (12:00), 0.7891 (16:00), 0.2848 (20:00) (reported, not a check). Open point: Populations after 100 days: male
+      24, 13, 11 sets, female 40, 31, 23 (kp1 x 1, x 1.5, x 2). With 15 days (male 10, 3, 1; female 21, 22, 15) the statements
+      about both sexes were not scored. Checks: 2 pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/article_pdfs/10.1210_en.2017-00544_dc05db3952.pdf#page=14
+    suggested_check: 'The repository says this model follows the authors'' archived simulation code and saved workspace, which
+      are not in the repository, not in the paper and not held here; ask the authors for them. Not printed in the paper: IC50,
+      KM, the run length before the rhythm is measured, the size of the sample and the sets accepted.'
+    checks:
+    - figure: Fig 11, Fig 13
+      check: 'Fig 11/13 (nominal kp1): acute stress response greater in the light phase'
+      kind: qualitative
+      paper: in general greater during the inactive (light) phase than the dark phase
+      model: male light 1.1017 dark 0.3325; female light 1.1709 dark 0.3262
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 11
+      check: 'Fig 11: the response to stress at 12:00 rises with chronic stress'
+      kind: qualitative
+      paper: response increases with kp1
+      model: male 1.826 -> 2.273 -> 2.361; female 2.253 -> 2.867 -> 3.208
+      margin: null
+      difference: null
+      result: PASS
+  - name: Fig 12a-b
+    description: 'Symbolic (SAX) partition of the 12-hour acute stress response over the nominal and stressed surfaces. Text:
+      response correlates with kp3 and rises with chronic stress. Simulated as: validation/hpa_rao2017.py --sobol, section
+      9, model.xml of commit 61c685acd471: kp1 x 1, x 1.5, x 2, 50,000 sets each, 100 days; stress pulse at 12:00, CORT AUC
+      difference over 4 h. Result: The response at 12:00 rises with kp3 in every population: male rho 0.90, 0.90, 0.89; female
+      rho 0.51, 0.24, 0.28 (direction, pass). The paper speaks of a strong correlation; it is strong in males and weak in
+      females. The symbolic partition was not built. Open point: Populations after 100 days: male 24, 13, 11 sets, female
+      40, 31, 23 (kp1 x 1, x 1.5, x 2). With 15 days (male 10, 3, 1; female 21, 22, 15) the statements about both sexes were
+      not scored. Checks: 1 pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/article_pdfs/10.1210_en.2017-00544_dc05db3952.pdf#page=15
+    suggested_check: 'The repository says this model follows the authors'' archived simulation code and saved workspace, which
+      are not in the repository, not in the paper and not held here; ask the authors for them. Not printed in the paper: IC50,
+      KM, the run length before the rhythm is measured, the size of the sample and the sets accepted.'
+    checks:
+    - figure: Fig 12
+      check: 'Fig 12: the response at 12:00 rises with kp3 within each population'
+      kind: qualitative
+      paper: strong correlation with kp3
+      model: male rho 0.90, 0.90, 0.89; female rho 0.51, 0.24, 0.28
+      margin: null
+      difference: null
+      result: PASS
+  - name: Fig 13
+    description: 'Acute stressor at several times of day, nominal kp1, males against females; difference in CORT AUC over
+      4 h. Text: females respond more strongly near the dark-to-light transition; the difference is very small at the end
+      of the light phase and early dark phase. Simulated as: validation/hpa_rao2017.py --sobol with the model.xml of commit
+      61c685acd471 (validation/hpa_update_work/61c685acd471/files) and the screens of validation/hpa_rao2017_screen.py: 50,000
+      scrambled Sobol sets (seed 2017) of Kp1 0-6, Kp2 0-20, kp3 0-1.5, 100 days from the file''s start values (HPA_RAO2017_DAYS=100),
+      last day classified by the Table 1 cosinor criteria, sets kept if the last day repeats the day before within 1%; time
+      0 taken as clock 00:00, lights 07:00-21:00. Pulses on day 101 for every accepted set. Result: sex difference in the
+      stress response largest around dark-to-light transition: female-male 00:00 -0.0881 04:00 +0.0754 08:00 +0.3200 12:00
+      +0.4263 16:00 -0.2621 20:00 -0.2070 (qualitative, pass). With 15 days before the measured day: sex difference in the
+      stress response largest around dark-to-light transition held (female-male 00:00 +0.0293 04:00 +0.2372 08:00 +0.5340
+      12:00 +0.6252 16:00 -0.0098 20:00 -0.0519). Single-set stressor responses are listed under Fig 11. With the earlier
+      model: not scored, no female population. Open point: The populations are 24 male and 40 female sets of 50,000; a comparison
+      is scored with at least 3 sets of each sex, as set before the first run. Figure image not read. Checks: 1 pass, 0 fail,
+      0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1210_en.2017-00544_dc05db3952.pdf#page=16
+    suggested_check: 'The repository says this model follows the authors'' archived simulation code and saved workspace, which
+      are not in the repository, not in the paper and not held here; ask the authors for them. Not printed in the paper: IC50,
+      KM, the run length before the rhythm is measured, the size of the sample and the sets accepted.'
+    checks:
+    - figure: Fig 13
+      check: 'Fig 13: sex difference in the stress response largest around dark-to-light transition'
+      kind: qualitative
+      paper: females stronger near the end of the active and early inactive phase; difference very small at the end of the
+        inactive and early active phase
+      model: female-male 00:00 -0.0881 04:00 +0.0754 08:00 +0.3200 12:00 +0.4263 16:00 -0.2621 20:00 -0.2070
+      margin: null
+      difference: null
+      result: PASS
+  - name: Text, tables and other figures
+    description: Checks of the record that belong to none of the figures above. 2 pass, 0 fail, 0 not scored.
+    initials: {}
+    expect: {}
+    checks:
+    - figure: text p.4 (Methods)
+      check: light schedule
+      kind: exact
+      paper: 14-hour light/10-hour dark
+      model: on 7 h, off 21 h, repeating every 24 h = 14 h light / 10 h dark
+      margin: exact (0 h); as a printed text number rule 1 would give +-0.5 h
+      difference: 0 h
+      result: PASS
+    - figure: text p.4 (Methods)
+      check: 'supplied set: entrained 24 h rhythm'
+      kind: qualitative
+      paper: HPA axis entrained to the light schedule (statement, no number)
+      model: day-to-day CORT difference 5.6e-08 of the daily range after 100 days
+      margin: null
+      difference: null
+      result: PASS
+  status: partly_reproduced
+  status_label: Partly reproduced
+  result:
+    pass: 23
+    partial: 0
+    fail: 3
+    not_scored: 0
+  details: 'The repository changed this model after commit dc571b4bda14; the record is now for commit 61c685acd471 (2026-12-17),
+    read on 2026-12-18. The file has 17 state variables (15 before), named reactions, and the default set Kp1 1.796, Kp2 2.589,
+    kp3 0.318 (before: 1.5, 5, 0.375). It is not the printed model in three places: four light and four dark transit stages
+    (the supplement''s Eqs 2 to 5 have three), the dark signal squared in the clearance of the light effect (printed: linear),
+    and nuclear exit at the full rate kre with the fraction rf recycled (printed Eq. 13: rf kre). The repository says these
+    follow the authors'' archived simulation code and saved workspace; neither is in the repository or the paper, so this
+    cannot be checked here. The earlier file had the printed forms and gave no female set locked to the light cycle. Two decisions
+    of the project owner of 2026-12-18, made after the results were known (RESCORE_RULES.md rules 10 and 5). First, the rhythm
+    is measured after 100 days, not 15: the new file starts with the hormones at zero, not on its rhythm, and 13,605 of the
+    50,000 sampled sets repeat within 1% on day 15 against 25,110 on day 100; the repeat test itself is unchanged. Second,
+    the Table 2 values are compared as printed numbers: 16 of 24 are identical, and the eight fitted coefficients, held in
+    the file at about 15 significant digits, each round to the printed four decimals (largest distance 0.49 of a unit of the
+    last printed digit, Kd2; largest relative difference 0.024%, Kd3). As an exact comparison that check fails. With 15 days
+    and the exact comparison the score was 17 pass, 4 fail, 5 not scored. Supplied set: mean 1.129, amplitude 1.161, phase
+    21.11 h, a male profile by Table 1. Populations (scrambled Sobol, 50,000 sets, seed 2017, printed Table 1 bounds, repeat
+    within 1%): 24 male and 40 female sets against the pre-set 38, so the female subspace passes narrowly and the male one
+    fails. Their cosinor means are 1.0787 +- 0.0862 / 0.9526 +- 0.0955 / 21.2905 +- 0.2042 h (male) and 2.3904 +- 0.0761 /
+    2.0354 +- 0.1510 / 20.5218 +- 0.4646 h (female), beside 1.0236 +- 0.0885 / 1.0273 +- 0.0978 / 21.2775 +- 0.1666 h and
+    2.4171 +- 0.0850 / 2.2100 +- 0.1991 / 20.6952 +- 0.5133 h in Table S1 (a sample statistic, not scored). Of the 14 sex
+    comparisons 13 hold; the ordering of variability CRH > ACTH > CORT (Fig 7) does not hold in males. Chronic stress (kp1
+    x 1.5, x 2; male 24, 13, 11 sets, female 40, 31, 23): mean Kp1 falls, kp3 rises, and the response to stress at 12:00 rises
+    and follows kp3, as in the paper; the range of Kp1 is smaller at x 2 than at x 1 but does not narrow at every step, so
+    that check fails. The repository''s own check: its six example sets (male and female at kp1 x 1, x 1.5, x 2) give its
+    reference values here to 2e-05 in the day from hour 4800; on day 15 three of the six have not settled. Its female example
+    at x 1 has Kp1 11.5, outside the printed Table 1 bound of 6, and by the repository''s own account lies just outside the
+    female criteria. Lead, not scored: the repository infers from Fig 10 that the paper sampled Kp1 over 0.1-20 and Kp2 over
+    0.1-6, not the printed 0-6 and 0-20. Sampled so, 12 male and 55 female sets on day 100 (14 of the 55 have Kp1 above 6);
+    12 and 25 on day 15. The archive of commit 61c685acd471 is kept in validation/hpa_update_work/61c685acd471 (inflect-hpa-models.zip,
+    SHA-256 00f2062bae7c0005c82f1fd8a27d02834ab8122bf18d308b4d78d290e9ccf467), outside the collection, whose archive is the
+    earlier commit and serves the other six records. Logs: validation/hpa_update_work/61c685acd471/hpa_rao2017_sobol_new_100d.txt
+    (counted), hpa_rao2017_sobol_new.txt (15 days), hpa_rao2017_examples.txt, lead_fig10_intervals.txt; for the earlier model
+    validation/hpa_rao2017_sobol.txt, leads_rao2017.txt, hpa_rao2017.txt. Rule 9 (2026-12-18) does not apply: the model is
+    not built from the paper''s printed estimates, and its three failed checks are qualitative.'
+  engines: 'Tellurium and COPASI agree in all cross-checked runs (115 runs: default model and variant, 100-day basal runs,
+    20 accepted sampled sets, 72 pulse runs of accepted sets, single-set pulse runs); largest relative difference 2e-04, none
+    over 0.1%. In the 15-day runs the largest difference is 2e-05. The screening runs (50,000 sets at each of three kp1 values)
+    used Tellurium alone.'
+  scoring: validation/RESCORE_RULES.md
+  checks_file: checks.json
+  not_simulated:
+  - figure: Fig 1
+    change: 'Schematic of the hypothesis: sex differences lumped into Kp1, Kp2 (feedback strength) and kp3 (adrenal sensitivity).'
+figures:
+- name: validation
+  kind: validation-page
+  file: figures/validation.png
+  caption: 'Rao 2017 HPA sex-difference model (inflect-hpa-models reconstruction): model against the paper, and every scored
+    check. Partly reproduced. Drawn by validation/figures.py.'

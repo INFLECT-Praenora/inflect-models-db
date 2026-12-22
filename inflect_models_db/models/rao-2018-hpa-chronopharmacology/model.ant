@@ -1,0 +1,105 @@
+// Conditional Rao2018 full coupled model; source numerical units unresolved.
+// Finite experiment valid only from0 to72 source hours.
+// Time-zero additive events are already folded into initial values.
+// Generated text: compiler/SBML/backend validation is a separate required gate.
+model rao2018_H3R_iv_zero()
+  compartment system = 1;
+  species CRH in system;
+  species ACTH in system;
+  species CORT in system;
+  species GR_mRNA in system;
+  species GR in system;
+  species GR_bound in system;
+  species GR_bound_N in system;
+  species GC in system;
+  CRH = 1;
+  ACTH = 1;
+  CORT = 1;
+  GR_mRNA = 25.800000000000001;
+  GR = 540.70000000000005;
+  GR_bound = 0;
+  GR_bound_N = 0;
+  GIT = 0;
+  TC1 = 0;
+  TC2 = 0;
+  TC3 = 0;
+  TC4 = 0;
+  TC5 = 0;
+  GC = 0;
+  light1 = 0;
+  light2 = 0;
+  light3 = 0;
+  dark1 = 1;
+  dark2 = 1;
+  dark3 = 1;
+  light_effect = 0;
+  kp1 = 0.28643000000000002;
+  Kp1 = 1.4911000000000001;
+  Vd1 = 0.34920000000000001;
+  Kd1 = 4.3875000000000002;
+  kp2 = 0.43330000000000002;
+  Kp2 = 4.7662000000000004;
+  Vd2 = 1.0015000000000001;
+  Kd2 = 0.8488;
+  kp3 = 0.55700000000000005;
+  Vd3 = 0.72450000000000003;
+  Kd3 = 0.1807;
+  ksyn_mrna = 2.8999999999999999;
+  mrna0 = 25.800000000000001;
+  receptor0 = 540.70000000000005;
+  rf = 0.48999999999999999;
+  kre = 0.56999999999999995;
+  kon = 0.00329;
+  kdeg_receptor = 0.057200000000000001;
+  kT = 0.63;
+  ka = 0.41999999999999998;
+  ke = 0.33000000000000002;
+  kt_pk = 1;
+  IC50 = 26.199999999999999;
+  kt_light = 0.92000000000000004;
+  kus = 1;
+  KM = 0.10000000000000001;
+  hill = 2;
+  kdeg_effect = 0.92000000000000004;
+  keff = 25;
+  light_signal = 0;
+
+  // Biological processes
+  CRH_production: => CRH; kp1*Kp1/(Kp1+GR_bound_N);
+  CRH_clearance: CRH =>; Vd1*CRH*(1-light_effect/(1+light_effect))/(Kd1+CRH);
+  ACTH_production: => ACTH; kp2*Kp2*CRH/(Kp2+GR_bound_N);
+  ACTH_clearance: ACTH =>; Vd2*ACTH/(Kd2+ACTH);
+  CORT_production: => CORT; kp3*ACTH;
+  CORT_clearance: CORT =>; Vd3*CORT/(Kd3+CORT);
+  GR_transcription: => GR_mRNA; ksyn_mrna*(1-GR_bound_N/(IC50+GR_bound_N));
+  GR_mRNA_degradation: GR_mRNA =>; ksyn_mrna/mrna0*GR_mRNA;
+  GR_translation: => GR; kdeg_receptor*receptor0/mrna0*GR_mRNA;
+  GR_degradation: GR =>; kdeg_receptor*GR;
+  GR_CORT_binding: GR => GR_bound; kon*CORT*GR;
+  GR_GC_binding: GR => GR_bound; kon*GC*GR;
+  GR_nuclear_translocation: GR_bound => GR_bound_N; kT*GR_bound;
+  GR_recycling: GR_bound_N => GR; rf*kre*GR_bound_N;
+  GC_elimination: GC =>; ke*GC;
+
+  // Signal dynamics and inactive protocol states
+  GIT' = 0;
+  TC1' = 0;
+  TC2' = 0;
+  TC3' = 0;
+  TC4' = 0;
+  TC5' = 0;
+  light1' = kt_light*(light_signal-light1);
+  light2' = kt_light*(light1-light2);
+  light3' = kt_light*(light2-light3);
+  dark1' = kt_light*((1-light_signal)-dark1);
+  dark2' = kt_light*(dark1-dark2);
+  dark3' = kt_light*(dark2-dark3);
+  light_effect' = kus*light3^hill/(KM^hill+light3^hill)-kdeg_effect*light_effect*(1+keff*dark3);
+
+  event_0000: at(time>=6): light_signal=1;
+  event_0001: at(time>=18): light_signal=0;
+  event_0002: at(time>=30): light_signal=1;
+  event_0003: at(time>=42): light_signal=0;
+  event_0004: at(time>=54): light_signal=1;
+  event_0005: at(time>=66): light_signal=0;
+end

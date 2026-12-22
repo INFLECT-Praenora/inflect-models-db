@@ -1,0 +1,89 @@
+// Original independent [72] Eqs1-21 transcription; source hypotheses remain explicit.
+// B3 / iv; unresolved hormone/receptor units; not clinical validation.
+model scherholz2020_B3_iv()
+  compartment system = 1;
+  species CRH in system;
+  species ACTH in system;
+  species CORT in system;
+  species GRmRNA in system;
+  species GR in system;
+  species GRbound in system;
+  species GRboundN in system;
+  species GC in system;
+  unit hour=3600 second; unit time_unit=hour;
+  CRH=1.8921212635597411;
+  ACTH=1.0698430508945702;
+  CORT=0.72913803426253543;
+  GRmRNA=22.843313945176003;
+  GR=483.49551109524515;
+  GRbound=2.3046492263746057;
+  GRboundN=5.1968676483783449;
+  light1=0.063291607102144098;
+  light2=0.23797436539096584;
+  light3=0.4790203299871123;
+  dark1=0.9367083928978559;
+  dark2=0.76202563460903361;
+  dark3=0.52097967001288692;
+  light_effect=0.080177311492941272;
+  GC=0;
+  kp1=0.38190000000000002;
+  Vd1=0.34920000000000001;
+  Kd1=4.3875000000000002;
+  kp2=0.45610000000000001;
+  Vd2=1.0015000000000001;
+  Kd2=0.8488;
+  Vd3=0.72450000000000003;
+  Kd3=0.1807;
+  GR0=540.70000000000005;
+  GRmRNA0=25.800000000000001;
+  ksyn_mrna=2.8999999999999999;
+  rf=0.48999999999999999;
+  kre=0.56999999999999995;
+  kon=0.00329;
+  kdeg_GR=0.057200000000000001;
+  kT=0.63;
+  kt=0.92000000000000004;
+  kus=1;
+  n=2;
+  kdeg_effect=0.92000000000000004;
+  keff=24;
+  ka=0.41999999999999998;
+  ke=0.33000000000000002;
+  kt_drug=1;
+  IC50=26.199999999999999;
+  KM=0.10000000000000001;
+  Kp1=1.5;
+  Kp2=5;
+  kp3=0.375;
+  stress_multiplier=1;
+  light_input=0; next_on=7; next_off=21;
+
+  // Biological processes
+  CRH_production: => CRH; kp1*stress_multiplier*Kp1/(Kp1+GRboundN);
+  CRH_clearance: CRH =>; Vd1*CRH*(1+light_effect/(1+light_effect))/(Kd1+CRH);
+  ACTH_production: => ACTH; kp2*Kp2*CRH/(Kp2+GRboundN);
+  ACTH_clearance: ACTH =>; Vd2*ACTH/(Kd2+ACTH);
+  CORT_production: => CORT; kp3*ACTH;
+  CORT_clearance: CORT =>; Vd3*CORT/(Kd3+CORT);
+  GR_transcription: => GRmRNA; ksyn_mrna*(1-GRboundN/(IC50+GRboundN));
+  GR_mRNA_degradation: GRmRNA =>; ksyn_mrna/GRmRNA0*GRmRNA;
+  GR_translation: => GR; GR0*kdeg_GR/GRmRNA0*GRmRNA;
+  GR_degradation: GR =>; kdeg_GR*GR;
+  GR_CORT_binding: GR => GRbound; kon*CORT*GR;
+  GR_GC_binding: GR => GRbound; kon*GC*GR;
+  GR_nuclear_translocation: GRbound => GRboundN; kT*GRbound;
+  GR_recycling: GRboundN => GR; rf*kre*GRboundN;
+  GC_elimination: GC =>; ke*GC;
+
+  // Signal dynamics and inactive protocol states
+  light1' = kt*(light_input-light1);
+  light2' = kt*(light1-light2);
+  light3' = kt*(light2-light3);
+  dark1' = kt*(1-light_input-dark1);
+  dark2' = kt*(dark1-dark2);
+  dark3' = kt*(dark2-dark3);
+  light_effect' = kus*light3^n/(KM^n+light3^n)-kdeg_effect*light_effect*(1+keff*dark3);
+
+  light_on: at(time>=next_on):light_input=1,next_on=next_on+24;
+  light_off: at(time>=next_off):light_input=0,next_off=next_off+24;
+end

@@ -1,0 +1,101 @@
+// Rao and Androulakis (2017), doi:10.1210/en.2017-00544
+// Active HPA and light pathways. Time is in hours. See MODEL_CARD.md.
+model rao2017_hpa()
+  compartment system = 1;
+  species CRH in system, ACTH in system, CORT in system;
+  species GRmRNA in system, GR in system, DR in system, DRN in system;
+  species light1 in system, light2 in system, light3 in system, light4 in system;
+  species dark1 in system, dark2 in system, dark3 in system, dark4 in system;
+  species light_effect in system, stressor in system;
+
+  // Initial state at midnight, before equilibration.
+  CRH = 0; ACTH = 0; CORT = 0;
+  GRmRNA = 25.8; GR = 540.7; DR = 0; DRN = 0;
+  light1 = 0; light2 = 0; light3 = 0; light4 = 0;
+  dark1 = 0; dark2 = 1; dark3 = 1; dark4 = 1;
+  light_effect = 1; stressor = 0;
+
+  // Common HPA coefficients. The chronic multiplier acts on lowercase kp1.
+  kp1 = 0.3819258416340674; Vd1 = 0.34916011565704164; Kd1 = 4.3875119800207045;
+  kp2 = 0.4561193283381277; Vd2 = 1.0014944511645296; Kd2 = 0.8487514793456011;
+  Vd3 = 0.7244995811445261; Kd3 = 0.1807432851289637;
+
+  // One baseline male. Preserve each fitted triple when changing individuals.
+  Kp1 = 1.7963767976167269; Kp2 = 2.5892834337377693; kp3 = 0.3184818533359743;
+  chronic_factor = 1;
+
+  // Population inputs. The inferred sampling intervals describe the saved plots.
+  kp1 is "Basal CRH synthesis coefficient";
+  Kp1 is "Nuclear receptor feedback on CRH synthesis";
+  Kp2 is "Nuclear receptor feedback on ACTH synthesis";
+  kp3 is "Adrenal corticosterone response to ACTH";
+  chronic_factor is "Chronic multiplier of CRH synthesis";
+  Kp1 notes "Set Kp1, Kp2 and kp3 together for one individual. Inferred Kp1 ranges for the Figure 10 coordinates are 0.1 to 20 for females and baseline males, 0.1 to 9 for males at 1.5-fold drive and 0.1 to 5 for males at twofold drive.";
+  Kp2 notes "The inferred Kp2 range is 0.1 to 6 across the Figure 10 groups. The inferred ranges describe sampling and impose no kinetic limits.";
+  kp3 notes "Preserve the supplied adrenal coefficient with its feedback parameters. Fitted surfaces describe the plotted coordinates. The response of an individual uses its own kp3.";
+  chronic_factor notes "Use 1, 1.5 or 2 with the corresponding population. Keep the same factor and parameter triple in each challenge and its untreated control.";
+
+  // Receptor turnover, binding and recycling.
+  ksyn_mrna = 2.9; IC50 = 26.2; kdeg_mrna = 0.112403101;
+  ksyn_receptor = 1.19876124; kdeg_receptor = 0.0572;
+  kon = 0.00329; kT = 0.63; kre = 0.57; rf = 0.49;
+
+  // Photoperiod and challenges. Trigger times are absolute simulation hours.
+  kt = 0.92; kus = 1; KM = 0.1; hill = 2; kdeg_effect = 0.92; keff = 25;
+  light_signal = 0; next_on = 7; next_off = 21;
+  // A pulse u(0) = 40 in 1 + u corresponds to a unit stressor increment.
+  // The gain ks converts the normalized pulse to excess CRH drive.
+  ks = 40; kstress_out = 6.79;
+  ACTH_time1 = 1e9; ACTH_time2 = 1e9; ACTH_amount = 0.5;
+  stress_time1 = 1e9; stress_time2 = 1e9; stress_amount = 1;
+
+  // Hormone synthesis and clearance. DRN mediates negative feedback.
+  // Eq. 15: total synthesis is the sum of the ongoing and acute contributions.
+  // Both experience the same chronic drive and nuclear receptor feedback.
+  CRH_production: => CRH; kp1*chronic_factor*Kp1/(Kp1+DRN);
+  CRH_stress_production: => CRH; kp1*chronic_factor*ks*stressor*Kp1/(Kp1+DRN);
+  CRH_clearance: CRH =>; Vd1*CRH*(1+light_effect/(1+light_effect))/(Kd1+CRH);
+  ACTH_production: => ACTH; kp2*Kp2*CRH/(Kp2+DRN);
+  ACTH_clearance: ACTH =>; Vd2*ACTH/(Kd2+ACTH);
+  CORT_production: => CORT; kp3*ACTH;
+  CORT_clearance: CORT =>; Vd3*CORT/(Kd3+CORT);
+
+  CRH_production is "Ongoing CRH synthesis under nuclear feedback";
+  CRH_stress_production is "Additional CRH synthesis during acute stress";
+  ACTH_production is "CRH-stimulated ACTH synthesis under nuclear feedback";
+  CORT_production is "ACTH-stimulated adrenal corticosterone synthesis";
+  CORT is "Corticosterone";
+
+  // CORT modulates binding without being removed from the circulating pool.
+  GR_transcription: => GRmRNA; ksyn_mrna*IC50/(IC50+DRN);
+  GR_mRNA_degradation: GRmRNA =>; kdeg_mrna*GRmRNA;
+  GR_translation: => GR; ksyn_receptor*GRmRNA;
+  GR_degradation: GR =>; kdeg_receptor*GR;
+  GR_CORT_binding: GR => DR; kon*CORT*GR;
+  GR_nuclear_translocation: DR => DRN; kT*DR;
+  GR_recycling: DRN => GR; rf*kre*DRN;
+  GR_unrecycled_loss: DRN =>; (1-rf)*kre*DRN;
+
+  // The fourth stage in each chain drives the light effect.
+  light_input: => light1; kt*light_signal;
+  light_transit_12: light1 => light2; kt*light1;
+  light_transit_23: light2 => light3; kt*light2;
+  light_transit_34: light3 => light4; kt*light3;
+  light_exit: light4 =>; kt*light4;
+  dark_input: => dark1; kt*(1-light_signal);
+  dark_transit_12: dark1 => dark2; kt*dark1;
+  dark_transit_23: dark2 => dark3; kt*dark2;
+  dark_transit_34: dark3 => dark4; kt*dark3;
+  dark_exit: dark4 =>; kt*dark4;
+  light_effect_production: => light_effect; kus*light4^hill/(KM^hill+light4^hill);
+  light_effect_clearance: light_effect =>; kdeg_effect*light_effect*(1+keff*dark4^2);
+  stress_clearance: stressor =>; kstress_out*stressor;
+
+  light_on: at(time>=next_on): light_signal=1, next_on=next_on+24;
+  light_off: at(time>=next_off): light_signal=0, next_off=next_off+24;
+  // Each independent challenge is compared with a pulse-free run at the same drive.
+  ACTH_pulse1: at(time>=ACTH_time1): ACTH=ACTH+ACTH_amount;
+  ACTH_pulse2: at(time>=ACTH_time2): ACTH=ACTH+ACTH_amount;
+  stress_pulse1: at(time>=stress_time1): stressor=stressor+stress_amount;
+  stress_pulse2: at(time>=stress_time2): stressor=stressor+stress_amount;
+end

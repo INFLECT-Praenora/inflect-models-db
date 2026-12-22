@@ -1,0 +1,344 @@
+slug: cannon-2024-trauma-haemorrhage
+title: Trauma model, generic human and pig files (44 ODEs)
+source:
+  authors:
+  - Jeremy W. Cannon
+  - Danielle S. Gruen
+  - Ruben Zamora
+  - Noah Brostoff
+  - Kelly Hurst
+  - John H. Harn
+  - Fayten El-Dehaibi
+  - Zhi Geng
+  - Rami Namas
+  - Jason L. Sperry
+  - John B. Holcomb
+  - Bryan A. Cotton
+  - Jason J. Nam
+  - Samantha Underwood
+  - Martin A. Schreiber
+  - Kevin K. Chung
+  - Andriy I. Batchinsky
+  - Leopoldo C. Cancio
+  - Andrew J. Benjamin
+  - Erin E. Fox
+  - Steven C. Chang
+  - Andrew P. Cap
+  - Yoram Vodovotz
+  year: 2024
+  title: Digital twin mathematical models suggest individualized hemorrhagic shock resuscitation strategies
+  journal: Communications Medicine
+  volume: 4(1)
+  doi: 10.1038/s43856-024-00535-6
+  pubmed: '38867000'
+model:
+  file: model.ant
+  format: antimony
+  species:
+  - clot
+  - blood_volume
+  - blood_pressure_unadjusted
+  - inactive_coag_factor
+  - active_coag_factor
+  - inactive_anti_coag
+  - active_anti_coag
+  - epal
+  - epas
+  - mr
+  - tnf
+  - il1
+  - il10
+  - il6
+  - ma
+  - nr
+  - na
+  - mrl
+  - tnfl
+  - il1l
+  - il10l
+  - il6l
+  - mal
+  - nrl
+  - nal
+  - eprl
+  - mrs
+  - tnfs
+  - il1s
+  - il10s
+  - il6s
+  - mas
+  - nrs
+  - nas
+  - eprs
+  - damp
+  - auc_damage
+  - analysis_bled_volume
+  - 'no'
+  - rbc
+  - platelets
+  - pe
+  - inos
+  - enos
+  provenance: 'Model file from a public repository; translated to SBML from the source language. Source: Zenodo 10595454 (XPP-like
+    text).'
+  origin: PUBLIC_REPOSITORY
+  conversion: TRANSLATED
+  source: Zenodo 10595454 (XPP-like text)
+  taken_from: validation/generated/cannon2024_human.xml
+  sha256: c0d8d00c431efdea315b94236fd1f2fd9ab019ef6f59a882c05d10137669647f
+  licence:
+    basis: model source zenodo_10595453
+    stated: cc-by-4.0
+    reuse: OPEN_LICENCE
+  variants:
+  - variants/cannon2024_pig.xml
+  antimony:
+    basis: translated here from reference/model.xml with libAntimony 3.3.0
+    reference: reference/model.xml
+    reference_sha256: 9d7ac62c9614e130635f18d4526cb3dda42ae5b691f0a26dc658d7d557987f9b
+    check:
+      states: 44
+      same_state_names: true
+      only_in_sbml: []
+      only_in_antimony: []
+      rates_of_change:
+        random_states: 50
+        largest_relative_difference: 0.0
+      curves:
+        ran: true
+        largest_relative_difference: 4.0133737103751545e-09
+        at: inos
+        window:
+        - 0
+        - 1440
+        tolerances: absolute 1e-12, relative 1e-10
+      accepted: true
+    checked_with: libAntimony 3.3.0, Tellurium 2.2.13.1, libRoadRunner 2.11.0
+validation:
+  description: 'INFLECT validation: Not tested against the paper. Runs; patient results cannot be tested. Of 14 checks 8 pass
+    (2 printed initial values, 6 directions, qualitatively only), 0 fail, 6 printed effect sizes not scored (means over fitted
+    patients against one generic patient)'
+  time:
+    start: 0
+    end: 1440
+    n_points: 1001
+    units: minutes
+    basis: cannon2024.py:44
+  scenarios:
+  - name: Fig 5B (Experiment 1, pre-hospital plasma)
+    description: 'Same 10 patients; one plasma infusion added 15 min post-injury (Fig 2D image: ''T=15 min'' after T initial),
+      in addition to the unchanged in-hospital schedule; volume and duration = the selected patients'' average actual first
+      plasma infusion (numeric value not stated). Reported per patient vs baseline: bled volume +5.2% +/- 1.2%; survival time
+      of non-survivors +4.7% +/- 4.5%; AUC_DAMAGE of survivors -2.7% +/- 1.9%. Simulated as: Human file, generic patient,
+      ISS 25 and ISS 50; 600 mL plasma over 30 min starting 15 min after injury (ton = t_initial + 15 = -6; the first script
+      used ton = 15, which is 36 min after injury); no other infusion; death threshold 400 as in the file. Tellurium and COPASI
+      within 0.001%. Result: Same direction as the paper (qualitative only, 6 passes); the printed sizes are not scored (rule
+      8: means over fitted patients against one generic patient). Plasma 15 min after injury: bled volume at 6 h +11.78% (ISS
+      25) and +12.49% (ISS 50) against the paper''s 5.2% (+/- 1.2 is the spread over patients, not an acceptance range): NOT_SCORED;
+      time to the damage threshold +4.06% and +2.82% against 4.7% (non-survivors): NOT_SCORED; AUC damage at 6 h -2.70% and
+      -0.78% against the survivors'' 2.7% decrease: NOT_SCORED, because the generic patient is not a survivor. With the first
+      script''s later start the bleeding change was smaller (+6.1%, +9.1%). Open point: Still not the paper''s experiment:
+      one generic patient in place of 10 fitted ones, no in-hospital schedule, and a dose chosen here (the paper''s is the
+      patients'' average first infusion, not stated). Both generic patients cross the file''s placeholder threshold (400),
+      so there is no survivor to compare AUC damage with. With the supplement''s threshold 276.53 the change in time to threshold
+      is +3.56% (ISS 25) and +2.31% (ISS 50), also outside the margin. Checks: 6 pass, 0 fail, 6 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.1038_s43856-024-00535-6_d23ea66980/PMC11169363.1/0000_xml.xml#figure=5
+    checks:
+    - figure: text (Experiment 1, Fig 5B)
+      check: 'ISS 25: early plasma increases bled volume'
+      kind: qualitative
+      paper: increase
+      model: +11.78%
+      margin: null
+      difference: null
+      result: PASS
+    - figure: text (Experiment 1, Fig 5B)
+      check: 'ISS 25: early plasma lengthens time to the death threshold'
+      kind: qualitative
+      paper: increase (non-survivors)
+      model: +4.06%
+      margin: null
+      difference: null
+      result: PASS
+    - figure: text (Experiment 1, Fig 5B)
+      check: 'ISS 25: early plasma lowers AUC damage at 6 h'
+      kind: qualitative
+      paper: decrease (survivors)
+      model: -2.70%
+      margin: null
+      difference: null
+      result: PASS
+    - figure: text (Experiment 1, Fig 5B)
+      check: 'ISS 25: size of the bled-volume change (%)'
+      kind: text
+      paper: 5.2
+      model: 11.7838
+      margin: 0.05
+      difference: 6.58
+      result: NOT_SCORED
+    - figure: text (Experiment 1, Fig 5B)
+      check: 'ISS 25: size of the change in time to the death threshold (%)'
+      kind: text
+      paper: 4.7
+      model: 4.05788
+      margin: 0.05
+      difference: 0.642
+      result: NOT_SCORED
+    - figure: text (Experiment 1, Fig 5B)
+      check: 'ISS 25: size of the AUC-damage change at 6 h (%)'
+      kind: text
+      paper: -2.7
+      model: -2.70376
+      margin: 0.05
+      difference: 0.00376
+      result: NOT_SCORED
+    - figure: text (Experiment 1, Fig 5B)
+      check: 'ISS 50: early plasma increases bled volume'
+      kind: qualitative
+      paper: increase
+      model: +12.49%
+      margin: null
+      difference: null
+      result: PASS
+    - figure: text (Experiment 1, Fig 5B)
+      check: 'ISS 50: early plasma lengthens time to the death threshold'
+      kind: qualitative
+      paper: increase (non-survivors)
+      model: +2.82%
+      margin: null
+      difference: null
+      result: PASS
+    - figure: text (Experiment 1, Fig 5B)
+      check: 'ISS 50: early plasma lowers AUC damage at 6 h'
+      kind: qualitative
+      paper: decrease (survivors)
+      model: -0.78%
+      margin: null
+      difference: null
+      result: PASS
+    - figure: text (Experiment 1, Fig 5B)
+      check: 'ISS 50: size of the bled-volume change (%)'
+      kind: text
+      paper: 5.2
+      model: 12.4898
+      margin: 0.05
+      difference: 7.29
+      result: NOT_SCORED
+    - figure: text (Experiment 1, Fig 5B)
+      check: 'ISS 50: size of the change in time to the death threshold (%)'
+      kind: text
+      paper: 4.7
+      model: 2.81617
+      margin: 0.05
+      difference: 1.88
+      result: NOT_SCORED
+    - figure: text (Experiment 1, Fig 5B)
+      check: 'ISS 50: size of the AUC-damage change at 6 h (%)'
+      kind: text
+      paper: -2.7
+      model: -0.783384
+      margin: 0.05
+      difference: 1.92
+      result: NOT_SCORED
+  - name: Supplementary Figs 7 and 8 (Fig 2C virtual pig populations)
+    description: '7 virtual pig populations, 100 animals each, parameters sampled uniformly from the ranges of locally fitted
+      values (ranges not published). Arms (Fig 2C image): standard care with crystalloid/colloid, plasma, or plasma + RBC;
+      pre-hospital 300 mL plasma followed by plasma or plasma + RBC; pre-hospital 1250 mL plasma followed by plasma or plasma
+      + RBC. Pre-hospital time ~45 min. Supp Fig 7: low-volume arm has higher damage on arrival and higher AUC damage at 4
+      h with low arrival blood pressure; 1250 mL arm has higher IL-1, IL-6, IL-10 at 4 h when followed by plasma only. Supp
+      Fig 8 (0-250 min): clot (0-3000, unitless) highest and K_bleed (0-0.025 1/min) lowest for RBC + plasma vs plasma vs
+      crystalloid/colloid. Simulated as: validation/cannon2024.py:53: pig and human files, ISS 50, single 600 mL/30 min infusion
+      at t = 15 of plasma, plasma + RBC (600 mL each), or fluid; one parameter set, no population; clot is in the observable
+      list (cannon2024.py:39) but is not printed. Result: Simulated but not compared with this figure. Pig log: all three
+      infusion arms identical (AUC damage 1539.0, bled 182 mL, BP 0.0), i.e. the collapsed pig model shows no treatment effect.
+      Human log: bled 5295 (plasma), 5750 (plasma + RBC), 5358 (fluid) mL vs 4852 untreated. Open point: Doses (paper 300
+      and 1250 mL pre-hospital plasma; script 600 mL), timing (~45 min pre-hospital), pig injury protocol and the population
+      sampling all differ. In the human file plasma + RBC bleeds most (5750 mL), opposite in sign to Supp Fig 8''s ''reduced
+      bleeding'' for RBC + plasma in pigs, but this is a different species file, twice the infused volume and no clot / k_bleed
+      output, so it is not a test of the figure.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: 'materials/10.1038_s43856-024-00535-6_d23ea66980/PMC11169363.1/0009_media.pdf#page=8 and #page=9 (supplement;
+      not in the scenario sheet, sheet is read from 0000_xml.xml)'
+    suggested_check: 'After the pig file is made to run (see Fig 3 entry): pig protocol, three standard-care arms with equal
+      total volume (fluid, plasma, 1:1 plasma + RBC) starting at 60 min, 250 min; observables clot and k_bleed; expected ordering
+      clot RBC+plasma > plasma > crystalloid and k_bleed the reverse (Supp Fig 8).'
+    checks: []
+  - name: Text, tables and other figures
+    description: Checks of the record that belong to none of the figures above. 2 pass, 0 fail, 0 not scored.
+    initials: {}
+    expect: {}
+    checks:
+    - figure: Supplement (0009_media.pdf p. 25, Initial Conditions table)
+      check: Baseline NO, pig file (umol/L)
+      kind: text
+      paper: 0.969491085
+      model: 0.9694910850447276
+      margin: 5.0e-10
+      difference: 4.47e-11
+      result: PASS
+    - figure: Supplement (0009_media.pdf p. 25, Initial Conditions table)
+      check: Baseline NO, human file (umol/L)
+      kind: text
+      paper: 100.6506298
+      model: 100.65062976925782
+      margin: 5.0e-08
+      difference: 3.07e-08
+      result: PASS
+  status: not_tested
+  status_label: Not tested against the paper
+  result:
+    pass: 8
+    partial: 0
+    fail: 0
+    not_scored: 6
+  details: 'Re-scored 2026-12-13 (validation/rescore/cannon2024.txt); no value is read from an image. Patient and animal scenarios
+    and fits are not published. Baseline NO equals the supplement''s printed values to half the last digit: pig 0.96949108504
+    (0.969491085 +-5e-10), human 100.65062977 (100.6506298 +-5e-8); these are initial values of the files. Experiment 1 (plasma
+    15 min after injury), generic human patient at ISS 25 and ISS 50 with 600 mL plasma and no in-hospital schedule: the directions
+    agree with the paper, qualitatively only (bleeding up, time to the death threshold up, AUC damage down; 6 passes). The
+    printed sizes are not scored. Rule 8 (2026-12-16): the paper prints the mean over 10 fitted patients, the model value
+    is one generic patient; they were scored as 4 fails at +-0.05 points before. For information: bled volume +11.78% and
+    +12.49% against 5.2%; time to threshold +4.06% and +2.82% against 4.7% (threshold 400 as in the file; +3.56% and +2.31%
+    with the supplement''s 276.53). The AUC-damage size (-2.70% and -0.78% against the survivors'' 2.7% decrease) is not scored:
+    the generic patient crosses the death threshold, so there is no model survivor. The set-up is not the paper''s (10 fitted
+    patients, their own schedules and dose). Human file: stable uninjured; at ISS 50 it crosses the 276.53 threshold at 56
+    min. The pig file collapses even when essentially uninjured. No SciPy check.'
+  engines: 14 runs, all within 0.1%
+  scoring: validation/RESCORE_RULES.md
+  checks_file: checks.json
+  not_simulated:
+  - figure: Fig 3 (A-I) and Supplementary Fig 3
+    change: 'Pig protocol (Methods + Fig 2A image): t_initial = 10 min before femur fracture, line placement ISS = 1; femur
+      fracture + controlled bleed 60% with ISS = 15 (second trauma); 30 min shock; ~1250 mL cold saline hemodilution; 15 min
+      stabilisation; grade V liver injury ISS = 9 at Time = 0 (third trauma, ISS total 25), 30 s bleed; experimental infusions
+      from 1 h (plasma, or plasma + RBC given 1:1 as 1/4 RBC, 1/4 plasma, 1/4 RBC, 1/4 plasma; coagulation factors in plasma
+      reduced by 15%); observed to 4 h. Per-animal fitted parameters; Fig 3 = verification animals (n = 2 per group), Supp
+      Fig 3 = training (n = 6 per group). Supplement parameter table gives pig ISS = 1, Second_Trauma_ISS_par = 15, Third_Trauma_ISS_par
+      = 9. Infusion volumes, timings of second/third trauma in model time and per-animal parameters: not stated.'
+  - figure: Fig 4 (A-J), Table 1, Supplementary Figs 4 and 5
+    change: 'Per-patient fits to PROMMTT patients (training n = 35, verification n = 17, hold-out validation n = 10 survivors
+      + 6 non-survivors): each patient''s own ISS (Fig 2B: ISS ~25; Supp Table 1 median 26, validation 25.5), transport time
+      (t_initial), true in-hospital infusion schedule and fitted parameters. Table 1 hold-out: AUC damage 215 +/- 57 vs 442
+      +/- 138; bled volume 2733 +/- 1047 vs 1718 +/- 295 mL; SBP 96 +/- 15 vs 93 +/- 29 mmHg; O2Sat 93 +/- 6 vs 95 +/- 5 %;
+      total damage 0.51 +/- 0.15 vs 1.06 +/- 0.36; time of death predicted within 0.67 +/- 0.82 min. damage_death_threshold
+      = 276.53 (supplement table). Per-patient values are not published.'
+  - figure: Fig 5A
+    change: 'Baseline: 10 calibration patients (5 survivors, 5 non-survivors, all with at least one plasma infusion), each
+      with their true in-hospital infusion schedule and fitted parameters; plotted from about -100 to 350 min (x axis in image),
+      outputs bled volume, blood pressure, BP_DAMAGE, DAMAGE, AUC_DAMAGE, IL-6_DAMAGE. Per-patient values not published.'
+  - figure: Fig 5C-F (Experiments 2-5, in-hospital resuscitation shifted)
+    change: 'Same 10 patients; all in-hospital infusion start times shifted relative to each patient''s T resus: C -30 min,
+      D -10 min, E +10 min, F +30 min; doses unchanged. Reported: earlier start prolongs survival ''by several min'' without
+      more blood loss in non-survivors; later start has a small detrimental effect on AUC_DAMAGE and survival time and no
+      effect on bleeding. No numbers given.'
+figures:
+- name: validation
+  kind: validation-page
+  file: figures/validation.png
+  caption: 'Trauma model, generic human and pig files (44 ODEs): model against the paper, and every scored check. Not tested
+    against the paper. Drawn by validation/figures.py.'
