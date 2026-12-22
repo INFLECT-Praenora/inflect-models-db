@@ -48,6 +48,7 @@ validation:
     end: 8
     n_points: 801
     units: days
+    basis: the paper reports only the first 8 days, which are transient
   scenarios:
   - name: population
     description: Population estimates of Table 1.
@@ -347,9 +348,6 @@ validation:
       margin: 0.05
       difference: -0.0369
       result: PASS
-  steady_state:
-    required: false
-    reason: the paper reports only the first 8 days, which are transient
   db_description: Published time course over 8 days (Fig. 3 and Results), as timed targets.
   status: partly_reproduced
   status_label: Partly reproduced
