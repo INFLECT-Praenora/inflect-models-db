@@ -61,6 +61,7 @@ set than the one packaged in the wheel.
 is driven off `card.yaml`:
 
 - Each scenario settles within tolerance of the published steady state.
+- Any timed target (a peak, its time, a value on a given day) is within tolerance.
 - A convergence guard confirms the run actually reached steady state, so a target
   isn't read mid-transient.
 - Any declared threshold or bifurcation reproduces.
@@ -82,6 +83,7 @@ Antimony against `extraction.yaml`:
 - The model's parameters and the extracted parameters are the same set
   (assignment-rule helpers like `f(N*)` are excluded).
 - Every parameter, initial condition, and target cites the paper.
+- Parameter values, initial values and equations are the same in both.
 
 It's deterministic and gates CI for any model that ships an `extraction.yaml`.
 An optional LLM reviewer (`--llm`, via `INFLECT_LLM_REVIEW_CMD`) can add a 1–5

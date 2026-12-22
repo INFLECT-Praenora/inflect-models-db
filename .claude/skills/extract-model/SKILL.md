@@ -62,7 +62,8 @@ with a pointer to where in the paper it came from:
 
 - **`state_variables`** — id, meaning, units.
 - **`equations`** — one right-hand side per state variable, every term, with its
-  source (equation number / section).
+  source (equation number / section). Write each as one Antimony expression: the
+  grade compiles it. Put shared sub-expressions under **`auxiliaries`**.
 - **`parameters`** — every parameter, published value + units + `source` (table /
   page). The grade fails if any parameter is uncited.
 - **`initial_conditions`** — per state, with a source.
@@ -123,8 +124,13 @@ be meaningful.
 
 **Make the validation strong — add these to the card when you can:**
 
+- `timed` targets for published peaks, peak times and values on a given day.
 - `steady_state: {rel_change_below: 1.0e-3}` — a convergence guard so the
-  endpoint targets can't be read mid-transient. Add it for every model.
+  endpoint targets can't be read mid-transient. Add it for every model. For a
+  model that oscillates by design, use
+  `steady_state: {mode: periodic, period: 24, rel_change_below: 1.0e-3}`: the
+  last two cycles must agree, so run long enough for the rhythm to settle and
+  choose `n_points` so that the period is a whole number of output steps.
 - `oracle: {kind: sbml, file: reference/<id>.xml, nrmse_below: 1.0e-3}` — if the
   model is deposited in BioModels (CC0) or ships a reference SBML, commit it to
   `reference/` and declare it. Validation simulates that encoding independently
@@ -165,6 +171,8 @@ few iterations rather than fudging):
      never declared.
    - *param/initials/target-citation* — add the missing `source:` to
      `extraction.yaml`.
+   - *param-values / initial-values / equations* — a number or term differs.
+     Go back to the paper to see which side is wrong; never copy one to the other.
    Fix whichever side is wrong — usually the extraction and the Antimony drifted
    apart and one of them is the mistake.
 3. Re-run both. Repeat.

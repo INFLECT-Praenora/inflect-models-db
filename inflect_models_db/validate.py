@@ -1,9 +1,11 @@
 """Validate a model's output against the published results in its card.
 
-Two kinds of check, both driven off ``card.yaml``:
+Three kinds of check, all driven off ``card.yaml``:
 
 * **scenario steady state** — run each named scenario and assert every watched
   species settles within ``tol`` of the published ``target``.
+* **timed** — compare values read during the run (a peak, its time, a value on a
+  given day) with the published ones. Many papers only report these.
 * **threshold** — sweep the control variable across the published boundary and
   assert the outcome *flips* (healthy below the bracket, non-healthy above),
   reproducing the paper's bistability.
@@ -15,8 +17,10 @@ eyeball the reproduction next to the paper's figure.
 from __future__ import annotations
 
 import dataclasses
+import math
 from pathlib import Path
 
+from inflect_models_db.card import period_steps
 from inflect_models_db.run import Trajectory, build_core, run_model, run_scenario
 
 
@@ -79,13 +83,30 @@ class ConvergenceResult:
     scenario: str
     max_rel_change: float
     threshold: float
+    mode: str = "fixed_point"
+    finite: bool = True
+    period: float | None = None
 
     @property
     def ok(self) -> bool:
+        # A non-finite trajectory (NaN/Inf) is never acceptable, whatever the mode.
+        if not self.finite:
+            return False
+        # Both modes ask the same question — has the run settled? — of a different
+        # quantity: the final window for a fixed point, the last two cycles for an
+        # oscillator. ``max_rel_change`` holds whichever applies.
         return self.max_rel_change <= self.threshold
 
     def __str__(self) -> str:
         mark = "PASS" if self.ok else "FAIL"
+        if not self.finite:
+            return f"[{mark}] {self.scenario}: non-finite trajectory (NaN/Inf)"
+        if self.mode == "periodic":
+            return (
+                f"[{mark}] {self.scenario}: periodic, period {self.period:g} "
+                f"(max rel. change between the last two cycles = "
+                f"{self.max_rel_change:.2e} {'<=' if self.ok else '>'} {self.threshold:.0e})"
+            )
         return (
             f"[{mark}] {self.scenario}: converged "
             f"(max rel. change over final window = {self.max_rel_change:.2e} "
@@ -151,6 +172,65 @@ class ModelReport:
         return "\n".join(lines)
 
 
+def measure(times, series, spec: dict) -> float:
+    """One timed quantity of a trajectory; ``nan`` (a failed check) if undefined.
+
+    ``after`` ignores everything before that time. Level crossings and
+    ``value_at`` interpolate linearly; ``time_falls_to`` is the first fall
+    through ``level`` after the maximum, ``time_above`` runs from the first rise
+    to that fall. ``log10`` applies to ``max`` and ``value_at``.
+    """
+    import numpy as np
+
+    t, y = np.asarray(times, dtype=float), np.asarray(series, dtype=float)
+    keep = t >= spec.get("after", -math.inf)
+    t, y = t[keep], y[keep]
+    if not t.size or not np.all(np.isfinite(y)):
+        return math.nan
+    kind, peak = spec["measure"], int(y.argmax())
+
+    def crossing(start: int, sign: int) -> float:
+        s = sign * (y[start:] - spec["level"])
+        hits = np.flatnonzero((s[:-1] < 0) & (s[1:] >= 0))
+        if not hits.size:
+            return math.nan
+        i = int(hits[0])
+        return float(t[start + i] + (t[start + i + 1] - t[start + i]) * s[i] / (s[i] - s[i + 1]))
+
+    if kind == "time_of_max":
+        return float(t[peak])
+    if kind == "time_rises_to":
+        return crossing(0, 1)
+    if kind == "time_falls_to":
+        return crossing(peak, -1)
+    if kind == "time_above":
+        return crossing(peak, -1) - crossing(0, 1)
+    if kind == "max":
+        value = float(y[peak])
+    else:
+        if not t[0] <= spec["at"] <= t[-1] + 1e-9 * abs(t[-1]):
+            return math.nan
+        value = float(np.interp(spec["at"], t, y))
+        if kind == "fraction_of_max_at":
+            return value / float(y[peak]) if y[peak] else math.nan
+    if spec.get("log10"):
+        return math.log10(value) if value > 0 else math.nan
+    return value
+
+
+def timed_checks(times, species: dict, timed: list[dict]) -> list[Check]:
+    """Grade a trajectory against a scenario's ``timed`` targets."""
+    return [
+        Check(
+            species=f"{t['id']} ({t['measure']} {t['species']})",
+            observed=measure(times, species[t["species"]], t) if species.get(t["species"]) else math.nan,
+            target=t["target"],
+            tol=t["tol"],
+        )
+        for t in timed
+    ]
+
+
 def validate_scenario(card, name: str, core=None) -> ScenarioResult:
     traj = run_scenario(card, name, core=core)
     sc = card.scenario(name)
@@ -163,6 +243,7 @@ def validate_scenario(card, name: str, core=None) -> ScenarioResult:
         )
         for sp, spec in sc.expect.items()
     ]
+    checks += timed_checks(traj.times, traj.species, sc.timed)
     return ScenarioResult(name=name, checks=checks)
 
 
@@ -202,25 +283,65 @@ def check_threshold(card, core=None) -> ThresholdResult | None:
     )
 
 
+def window_change(series: list[float], window: int) -> float:
+    """Spread of the final ``window`` samples, relative to the series' largest value."""
+    tail = series[-window:]
+    scale = max(abs(v) for v in series) or 1.0
+    return (max(tail) - min(tail)) / scale
+
+
+def cycle_change(series: list[float], steps: int) -> float:
+    """Largest difference between the last cycle and the one before it, sample
+    by sample (``steps`` output steps apart), relative to the series' largest
+    value. Zero for a rhythm that repeats; large while it still drifts, grows,
+    decays, or runs at another period."""
+    if len(series) < 2 * steps + 1:
+        raise ValueError(f"two cycles of {steps} steps need {2 * steps + 1} samples, got {len(series)}")
+    last, before = series[-(steps + 1):], series[-(2 * steps + 1):-steps]
+    scale = max(abs(v) for v in series) or 1.0
+    return max(abs(a - b) for a, b in zip(last, before)) / scale
+
+
 def check_convergence(card, name: str, core=None) -> ConvergenceResult:
-    """Confirm the scenario reached steady state: the largest relative change
-    of any species across the final 10% of the trajectory is below the card's
-    ``steady_state.rel_change_below`` (default 1e-3). Guards against reading a
-    target mid-transient (e.g. too short a time span)."""
+    """Confirm the scenario has settled, so that no target is read mid-transient
+    (e.g. from too short a time span). The largest relative change of any
+    species must be below the card's ``steady_state.rel_change_below``
+    (default 1e-3).
+
+    * ``mode: fixed_point`` (default) — the change across the final 10% of the
+      trajectory.
+    * ``mode: periodic`` — for models that oscillate by design (circadian/HPA)
+      and never reach a fixed point: the change between the last cycle and the
+      one before it, ``steady_state.period`` apart. A rhythm that is still
+      drifting, or a card that is not an oscillator at that period, fails.
+
+    A non-finite trajectory fails in either mode."""
     ss = card.steady_state or {}
     thr = float(ss.get("rel_change_below", 1e-3))
+    mode = str(ss.get("mode", "fixed_point"))
+    period = float(ss["period"]) if mode == "periodic" else None
+    steps = period_steps(card.time, period, card.slug) if period else 0
     traj = run_scenario(card, name, core=core)
     n = len(traj.times)
     window = max(2, n // 10)
     watched = card.species or list(traj.species)
     worst = 0.0
+    finite = True
     for sp in watched:
         series = traj.series(sp)
-        tail = series[-window:]
-        scale = max(abs(v) for v in series) or 1.0
-        rel = (max(tail) - min(tail)) / scale
+        if not all(math.isfinite(v) for v in series):
+            finite = False
+            continue
+        rel = cycle_change(series, steps) if period else window_change(series, window)
         worst = max(worst, rel)
-    return ConvergenceResult(scenario=name, max_rel_change=worst, threshold=thr)
+    return ConvergenceResult(
+        scenario=name,
+        max_rel_change=worst,
+        threshold=thr,
+        mode=mode,
+        finite=finite,
+        period=period,
+    )
 
 
 def check_oracle(card, name: str, core=None) -> OracleResult | None:

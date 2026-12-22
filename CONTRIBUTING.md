@@ -61,6 +61,7 @@ The gate passes only when all of a model's checks hold. Validation (see
 [`docs/model-card-schema.md`](./docs/model-card-schema.md)):
 
 - every scenario settles within tolerance of the published steady states;
+- every timed target (a peak, its time, a value on a given day) is within tolerance;
 - the run actually reached steady state (convergence guard);
 - any declared threshold or bifurcation reproduces;
 - if an oracle is declared (e.g. a curated BioModels SBML), the full trajectory
@@ -71,7 +72,9 @@ for any model with an `extraction.yaml`:
 
 - every state has a species and an equation, with no undeclared species;
 - the model's parameters and the extracted parameters are the same set;
-- every parameter, initial condition, and target cites the paper.
+- every parameter, initial condition, and target cites the paper;
+- parameter values, initial values and equations in `model.ant` equal the extracted
+  ones.
 
 When CI is green, a maintainer merges to `main`. Never widen a tolerance to get a
 pass. A failing check means the Antimony or the target is wrong; fix the model,
