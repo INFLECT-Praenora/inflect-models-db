@@ -125,7 +125,11 @@ be meaningful.
 **Make the validation strong — add these to the card when you can:**
 
 - `steady_state: {rel_change_below: 1.0e-3}` — a convergence guard so the
-  endpoint targets can't be read mid-transient. Add it for every model.
+  endpoint targets can't be read mid-transient. Add it for every model. For a
+  model that oscillates by design, use
+  `steady_state: {mode: periodic, period: 24, rel_change_below: 1.0e-3}`: the
+  last two cycles must agree, so run long enough for the rhythm to settle and
+  choose `n_points` so that the period is a whole number of output steps.
 - `oracle: {kind: sbml, file: reference/<id>.xml, nrmse_below: 1.0e-3}` — if the
   model is deposited in BioModels (CC0) or ships a reference SBML, commit it to
   `reference/` and declare it. Validation simulates that encoding independently
