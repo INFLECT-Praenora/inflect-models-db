@@ -43,8 +43,10 @@ validation:
     between: [1.0, 1.2]                 # the boundary lies in this bracket
     classify_by: {variable: D, healthy_below: 1.0}
 
-  steady_state:                         # optional convergence guard (recommended)
-    rel_change_below: 1.0e-3            # max rel. change over the final 10% window
+  steady_state:                         # optional settling guard (recommended)
+    rel_change_below: 1.0e-3            # largest relative change allowed (default 1e-3)
+    mode: fixed_point                   # fixed_point (default) or periodic
+    # period: 24                        # with mode: periodic, in validation.time units
 
   oracle:                              # optional independent full-trajectory check
     kind: sbml                          # simulate this encoding via tellurium directly
@@ -86,8 +88,19 @@ figures:                                # optional; default is one 'outcomes' gr
   readout variable's final value is `< healthy_below`). The check passes when the
   low value is healthy and the high value is not — i.e. the boundary is bracketed.
 - **steady_state** — after each scenario runs, the largest relative change of any
-  species across the final 10% of the trajectory must be `< rel_change_below`.
-  Guards against reading targets before the system has settled.
+  species must be `<= rel_change_below`. Guards against reading targets before
+  the system has settled. What "change" means depends on `mode`:
+  - `fixed_point` (default): the spread across the final 10% of the trajectory.
+  - `periodic`: for models that oscillate by design (circadian, HPA) and never
+    reach a fixed point. The last cycle is compared with the one before it,
+    sample by sample, `period` apart. A rhythm that is still drifting, growing
+    or decaying fails, and so does a model that does not repeat at that period.
+    `period` is required, must be a whole number of output steps (choose
+    `time.n_points` accordingly, e.g. 2400 h with 1001 points gives 10 steps per
+    24 h), and the run must hold at least two periods.
+
+  Both are relative to each species' largest value over the run. A non-finite
+  trajectory fails in either mode. An unknown key or mode is a card error.
 - **oracle** — an independent reference encoding (a deposited SBML). Validation
   simulates it directly with tellurium (a different path from the repo's
   Antimony) using each scenario's initials, and requires per-species
