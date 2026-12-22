@@ -124,6 +124,7 @@ be meaningful.
 
 **Make the validation strong — add these to the card when you can:**
 
+- `timed` targets for published peaks, peak times and values on a given day.
 - `steady_state: {rel_change_below: 1.0e-3}` — a convergence guard so the
   endpoint targets can't be read mid-transient. Add it for every model. For a
   model that oscillates by design, use
