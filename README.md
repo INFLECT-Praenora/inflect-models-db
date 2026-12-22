@@ -61,6 +61,7 @@ set than the one packaged in the wheel.
 is driven off `card.yaml`:
 
 - Each scenario settles within tolerance of the published steady state.
+- Any timed target (a peak, its time, a value on a given day) is within tolerance.
 - A convergence guard confirms the run actually reached steady state, so a target
   isn't read mid-transient.
 - Any declared threshold or bifurcation reproduces.
