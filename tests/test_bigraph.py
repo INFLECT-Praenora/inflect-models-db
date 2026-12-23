@@ -5,6 +5,7 @@ This is the contract that lets a model drop into the simulation-core (or any
 process-bigraph document) as a registered composite — not just a script.
 """
 
+import pytest
 from process_bigraph.composite_spec import all_specs, clear_registry
 from process_bigraph.composite_spec import get as get_spec
 
@@ -44,6 +45,8 @@ def test_register_all_registers_every_model():
 def test_card_to_generator_builds_runnable_composite(card):
     """The registered composite builds a document for each scenario and, run as a
     composite, reproduces the card's published steady-state targets."""
+    if B.has_delay(card.antimony()):
+        pytest.skip("a delay model does not run in libroadrunner, so it has no composite")
     clear_registry()
     B.card_to_generator(card)
     sid = next(s for s in all_specs() if s.endswith("." + B.generator_name(card.slug)))

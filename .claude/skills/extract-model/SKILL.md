@@ -108,6 +108,12 @@ end
 Keep a header comment citing the paper. Reaction form is also fine when the
 paper is written as a reaction network.
 
+If an equation uses an earlier value of a state, `x(t - tau)`, write it
+`delay(x, tau)`. Such a model must be in rate-rule form, and it runs in
+`inflect_models_db.delay`, not in libroadrunner. List each delay under `delays`
+and the states before the run under `history` in `extraction.yaml`. What a delay
+model may hold is in `docs/model-card-schema.md`, "Models with delays".
+
 ### 4. Choose validation targets from the paper's results
 
 Pick what the paper actually claims and that this model can reproduce

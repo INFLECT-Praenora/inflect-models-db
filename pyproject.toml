@@ -17,6 +17,7 @@ dependencies = [
     # so it never conflicts with a consumer's process-bigraph source).
     "viva-tellurium @ git+https://github.com/vivarium-collective/viva-tellurium@2d07d068bb4dd713c9ed61f59747d21b49498cc2",
     "numpy",
+    "scipy",  # integrates the models libroadrunner refuses (delay equations)
     "pyyaml",
     "matplotlib",
 ]

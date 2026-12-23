@@ -105,6 +105,10 @@ module, not a standalone script. Each also exposes a composite generator named
 observables, time window). It takes a `scenario` knob and emits the card's
 observable species.
 
+A model with a delayed term (`delay(x, tau)`) is the exception: libroadrunner
+refuses it. It is validated and graded with `inflect_models_db.delay`, and it has
+no composite ([details](docs/model-card-schema.md#models-with-delays)).
+
 ```bash
 inflect-models composites        # the composite and scenarios each model exposes
 ```

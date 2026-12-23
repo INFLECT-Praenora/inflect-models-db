@@ -24,6 +24,7 @@ from typing import Any, Callable
 from process_bigraph.composite_generator import composite_generator
 
 from inflect_models_db.card import ModelCard
+from inflect_models_db.delay import has_delay
 from inflect_models_db.registry import all_cards
 
 GENERATOR_PREFIX = "modelsdb_"
@@ -90,7 +91,16 @@ def card_to_generator(card: ModelCard) -> Callable[..., dict]:
     chosen scenario's initial conditions applied. ``scenario`` selects one of the
     card's named scenarios (default: the first); ``interval`` overrides the
     per-update step (default derived from the card's time block).
+
+    A model with a delayed term has no composite, because the process is
+    libroadrunner, which refuses it. It raises :class:`NotImplementedError`
+    here, so :func:`register_all` leaves it out.
     """
+    if has_delay(card.antimony()):
+        raise NotImplementedError(
+            f"{card.slug}: a model with delay(...) terms has no process-bigraph "
+            "composite (libroadrunner does not support delay equations)"
+        )
     scenarios = {sc.name: sc for sc in card.scenarios}
     default_scenario = card.scenario_names[0]
     interval_default = card_interval(card)
@@ -143,7 +153,8 @@ def register_all(cards: list[ModelCard] | None = None) -> list[str]:
     """Register every curated model as a composite generator.
 
     Returns the generator names registered. A malformed card is skipped so it
-    never blocks the rest. Registration keys on the generator name, so calling
+    never blocks the rest, and so is a model with a delayed term (see
+    :func:`card_to_generator`). Registration keys on the generator name, so calling
     this more than once is harmless (re-registers the same ids).
     """
     names: list[str] = []

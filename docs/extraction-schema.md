@@ -38,6 +38,15 @@ auxiliaries:                            # optional: sub-expressions the equation
   - id: R
     rhs: "(k_nn*Nstar + k_np*P)/(1 + (C_A/c_inf)^2)"
 
+delays:                                 # only for a model with delay(state, tau) terms
+  - id: tau                             # the length as model.ant writes it (a parameter id)
+    delayed_states: [V]                 # every state this delay is applied to
+    source: "Eq. (3)"                   # REQUIRED
+
+history:                                # required with delays: the states before the run starts
+  kind: constant                        # every state at its initial value (the only kind there is)
+  source: "Methods, §2.1"               # REQUIRED
+
 parameters:                             # every published parameter
   - id: k_pg                            # must match a parameter in model.ant
     value: 0.3
@@ -79,6 +88,28 @@ deterministic and gating:
 numerically, so `model.ant` may arrange the algebra differently. States, time and
 parameters all vary between points. It assumes compartments of size 1, and it does
 not compare events.
+
+### A model with delays
+
+A model with a delayed term, `delay(state, tau)`, cannot be loaded by
+libroadrunner. The grade reads it with `inflect_models_db.delay` instead and
+computes the components above in the same way. A delayed value is written
+`delay(V, tau)` in an `rhs`, as in `model.ant`. Two components are added, both
+gating:
+
+| Component | Passes when |
+|---|---|
+| `delay-terms` | the model delays exactly the states listed under `delays`, by the delays listed there, and every delay has a `source` |
+| `history` | `history` says `kind: constant` and has a `source` |
+
+In `equations`, each delayed value gets a random number of its own, fixed by the
+state and by the length of the delay at that point. Two rates agree only if they
+delay the same state by the same amount, so a dropped delay, the wrong delay and
+the wrong state all fail, and so do two delays swapped that share a value.
+
+The grade takes this road when the model has a delayed term or the extraction
+lists `delays`. A delay parameter is a parameter like any other: list it under
+`parameters` too.
 
 Assignment-rule auxiliaries in the Antimony (e.g. `f_Nstar := ...`) are derived
 quantities, not published parameters; the grade excludes them automatically, so
