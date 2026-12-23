@@ -1,0 +1,4109 @@
+slug: li-2022-covid-19-multicompartment-immunity
+title: Multicompartment model of the immune response to SARS-CoV-2
+source:
+  authors: Li, Wu, Zhang, Tang, Mei, Hu, Li
+  year: 2022
+  title: A multicompartment mathematical model based on host immunity for dissecting COVID-19 heterogeneity
+  journal: Heliyon
+  doi: 10.1016/j.heliyon.2022.e09488
+  volume: '8'
+  pubmed: '35600458'
+model:
+  file: model.ant
+  format: antimony
+  species:
+  - DCV_1
+  - DCBac_1
+  - CD4nT_1
+  - CD8nT_1
+  - nB_1
+  - nsnT_1
+  - nsnB_1
+  - nsT_1
+  - nsB_1
+  - NK_1
+  - Th1_1
+  - Th2_1
+  - Th17_1
+  - iTreg_1
+  - CTL_1
+  - ASC_1
+  - Ig_1
+  - IFNg_1
+  - IL2_1
+  - IL4_1
+  - IL6_1
+  - IL10_1
+  - TGFb_1
+  - TNFa_1
+  - IFNI_1
+  - DCV_4
+  - DCBac_4
+  - CD4nT_4
+  - CD8nT_4
+  - nB_4
+  - nsnT_4
+  - nsnB_4
+  - nsT_4
+  - nsB_4
+  - NK_4
+  - Th1_4
+  - Th2_4
+  - Th17_4
+  - iTreg_4
+  - CTL_4
+  - ASC_4
+  - Ig_4
+  - IFNg_4
+  - IL2_4
+  - IL4_4
+  - IL6_4
+  - IL10_4
+  - TGFb_4
+  - TNFa_4
+  - IFNI_4
+  - CD4nT_2
+  - CD8nT_2
+  - nB_2
+  - nsnT_2
+  - nsnB_2
+  - nsT_2
+  - nsB_2
+  - Th1_2
+  - Th2_2
+  - Th17_2
+  - iTreg_2
+  - CTL_2
+  - ASC_2
+  - Neut_2
+  - Mono_2
+  - DCV_2
+  - DCBac_2
+  - NK_2
+  - MMDSC_2
+  - GMDSC_2
+  - Ig_2
+  - IFNg_2
+  - IL2_2
+  - IL4_2
+  - IL6_2
+  - IL10_2
+  - TGFb_2
+  - TNFa_2
+  - IFNI_2
+  - V
+  - Bac
+  - I
+  - H
+  - D
+  - nsT_3
+  - nsB_3
+  - Th1_3
+  - Th2_3
+  - Th17_3
+  - iTreg_3
+  - CTL_3
+  - ASC_3
+  - Neut_3
+  - Mono_3
+  - DCV_3
+  - DCBac_3
+  - Mphi_3
+  - NK_3
+  - MMDSC_3
+  - GMDSC_3
+  - Ig_3
+  - IFNg_3
+  - IL2_3
+  - IL4_3
+  - IL6_3
+  - IL10_3
+  - TGFb_3
+  - TNFa_3
+  - IFNI_3
+  state_meaning:
+    DCV_1: Dendritic cells presenting SARS-CoV-2 antigen, draining lymph nodes (1e9/L)
+    DCBac_1: Dendritic cells presenting bacterial antigen, draining lymph nodes (1e9/L)
+    CD4nT_1: SARS-CoV-2-specific naive CD4+ T cells, draining lymph nodes (1e9/L)
+    CD8nT_1: SARS-CoV-2-specific naive CD8+ T cells, draining lymph nodes (1e9/L)
+    nB_1: SARS-CoV-2-specific naive B cells, draining lymph nodes (1e9/L)
+    nsnT_1: Non-SARS-CoV-2-specific naive T cells, draining lymph nodes (1e9/L)
+    nsnB_1: Non-SARS-CoV-2-specific naive B cells, draining lymph nodes (1e9/L)
+    nsT_1: Non-SARS-CoV-2-specific effector T cells, draining lymph nodes (1e9/L)
+    nsB_1: Non-SARS-CoV-2-specific effector B cells, draining lymph nodes (1e9/L)
+    NK_1: Natural killer cells, draining lymph nodes (1e9/L)
+    Th1_1: Th1 cells, draining lymph nodes (1e9/L)
+    Th2_1: Th2 cells, draining lymph nodes (1e9/L)
+    Th17_1: Th17 cells, draining lymph nodes (1e9/L)
+    iTreg_1: Inducible regulatory T cells, draining lymph nodes (1e9/L)
+    CTL_1: Cytotoxic T cells, draining lymph nodes (1e9/L)
+    ASC_1: Antibody-secreting cells, draining lymph nodes (1e9/L)
+    Ig_1: SARS-CoV-2-specific immunoglobulin, draining lymph nodes (ug/mL)
+    IFNg_1: Interferon-gamma, draining lymph nodes (pg/mL)
+    IL2_1: Interleukin-2, draining lymph nodes (pg/mL)
+    IL4_1: Interleukin-4, draining lymph nodes (pg/mL)
+    IL6_1: Interleukin-6, draining lymph nodes (pg/mL)
+    IL10_1: Interleukin-10, draining lymph nodes (pg/mL)
+    TGFb_1: Transforming growth factor-beta, draining lymph nodes (pg/mL)
+    TNFa_1: Tumour necrosis factor-alpha, draining lymph nodes (pg/mL)
+    IFNI_1: Type I interferon, draining lymph nodes (pg/mL)
+    DCV_4: Dendritic cells presenting SARS-CoV-2 antigen, distant lymph nodes and spleen (1e9/L)
+    DCBac_4: Dendritic cells presenting bacterial antigen, distant lymph nodes and spleen (1e9/L)
+    CD4nT_4: SARS-CoV-2-specific naive CD4+ T cells, distant lymph nodes and spleen (1e9/L)
+    CD8nT_4: SARS-CoV-2-specific naive CD8+ T cells, distant lymph nodes and spleen (1e9/L)
+    nB_4: SARS-CoV-2-specific naive B cells, distant lymph nodes and spleen (1e9/L)
+    nsnT_4: Non-SARS-CoV-2-specific naive T cells, distant lymph nodes and spleen (1e9/L)
+    nsnB_4: Non-SARS-CoV-2-specific naive B cells, distant lymph nodes and spleen (1e9/L)
+    nsT_4: Non-SARS-CoV-2-specific effector T cells, distant lymph nodes and spleen (1e9/L)
+    nsB_4: Non-SARS-CoV-2-specific effector B cells, distant lymph nodes and spleen (1e9/L)
+    NK_4: Natural killer cells, distant lymph nodes and spleen (1e9/L)
+    Th1_4: Th1 cells, distant lymph nodes and spleen (1e9/L)
+    Th2_4: Th2 cells, distant lymph nodes and spleen (1e9/L)
+    Th17_4: Th17 cells, distant lymph nodes and spleen (1e9/L)
+    iTreg_4: Inducible regulatory T cells, distant lymph nodes and spleen (1e9/L)
+    CTL_4: Cytotoxic T cells, distant lymph nodes and spleen (1e9/L)
+    ASC_4: Antibody-secreting cells, distant lymph nodes and spleen (1e9/L)
+    Ig_4: SARS-CoV-2-specific immunoglobulin, distant lymph nodes and spleen (ug/mL)
+    IFNg_4: Interferon-gamma, distant lymph nodes and spleen (pg/mL)
+    IL2_4: Interleukin-2, distant lymph nodes and spleen (pg/mL)
+    IL4_4: Interleukin-4, distant lymph nodes and spleen (pg/mL)
+    IL6_4: Interleukin-6, distant lymph nodes and spleen (pg/mL)
+    IL10_4: Interleukin-10, distant lymph nodes and spleen (pg/mL)
+    TGFb_4: Transforming growth factor-beta, distant lymph nodes and spleen (pg/mL)
+    TNFa_4: Tumour necrosis factor-alpha, distant lymph nodes and spleen (pg/mL)
+    IFNI_4: Type I interferon, distant lymph nodes and spleen (pg/mL)
+    CD4nT_2: SARS-CoV-2-specific naive CD4+ T cells, peripheral blood (1e9/L)
+    CD8nT_2: SARS-CoV-2-specific naive CD8+ T cells, peripheral blood (1e9/L)
+    nB_2: SARS-CoV-2-specific naive B cells, peripheral blood (1e9/L)
+    nsnT_2: Non-SARS-CoV-2-specific naive T cells, peripheral blood (1e9/L)
+    nsnB_2: Non-SARS-CoV-2-specific naive B cells, peripheral blood (1e9/L)
+    nsT_2: Non-SARS-CoV-2-specific effector T cells, peripheral blood (1e9/L)
+    nsB_2: Non-SARS-CoV-2-specific effector B cells, peripheral blood (1e9/L)
+    Th1_2: Th1 cells, peripheral blood (1e9/L)
+    Th2_2: Th2 cells, peripheral blood (1e9/L)
+    Th17_2: Th17 cells, peripheral blood (1e9/L)
+    iTreg_2: Inducible regulatory T cells, peripheral blood (1e9/L)
+    CTL_2: Cytotoxic T cells, peripheral blood (1e9/L)
+    ASC_2: Antibody-secreting cells, peripheral blood (1e9/L)
+    Neut_2: Neutrophils, peripheral blood (1e9/L)
+    Mono_2: Monocytes, peripheral blood (1e9/L)
+    DCV_2: Dendritic cells presenting SARS-CoV-2 antigen, peripheral blood (1e9/L)
+    DCBac_2: Dendritic cells presenting bacterial antigen, peripheral blood (1e9/L)
+    NK_2: Natural killer cells, peripheral blood (1e9/L)
+    MMDSC_2: Monocytic myeloid-derived suppressor cells, peripheral blood (1e9/L)
+    GMDSC_2: Granulocytic myeloid-derived suppressor cells, peripheral blood (1e9/L)
+    Ig_2: SARS-CoV-2-specific immunoglobulin, peripheral blood (ug/mL)
+    IFNg_2: Interferon-gamma, peripheral blood (pg/mL)
+    IL2_2: Interleukin-2, peripheral blood (pg/mL)
+    IL4_2: Interleukin-4, peripheral blood (pg/mL)
+    IL6_2: Interleukin-6, peripheral blood (pg/mL)
+    IL10_2: Interleukin-10, peripheral blood (pg/mL)
+    TGFb_2: Transforming growth factor-beta, peripheral blood (pg/mL)
+    TNFa_2: Tumour necrosis factor-alpha, peripheral blood (pg/mL)
+    IFNI_2: Type I interferon, peripheral blood (pg/mL)
+    V: SARS-CoV-2, lungs (1e9/L)
+    Bac: Bacteria, lungs (1e9/L)
+    I: Epithelial cells infected by SARS-CoV-2, lungs (1e9/L)
+    H: Epithelial cells not infected by SARS-CoV-2, lungs (1e9/L)
+    D: Dead epithelial cells, lungs (1e9/L)
+    nsT_3: Non-SARS-CoV-2-specific effector T cells, lungs (1e9/L)
+    nsB_3: Non-SARS-CoV-2-specific effector B cells, lungs (1e9/L)
+    Th1_3: Th1 cells, lungs (1e9/L)
+    Th2_3: Th2 cells, lungs (1e9/L)
+    Th17_3: Th17 cells, lungs (1e9/L)
+    iTreg_3: Inducible regulatory T cells, lungs (1e9/L)
+    CTL_3: Cytotoxic T cells, lungs (1e9/L)
+    ASC_3: Antibody-secreting cells, lungs (1e9/L)
+    Neut_3: Neutrophils, lungs (1e9/L)
+    Mono_3: Monocytes, lungs (1e9/L)
+    DCV_3: Dendritic cells presenting SARS-CoV-2 antigen, lungs (1e9/L)
+    DCBac_3: Dendritic cells presenting bacterial antigen, lungs (1e9/L)
+    Mphi_3: Macrophages, lungs (1e9/L)
+    NK_3: Natural killer cells, lungs (1e9/L)
+    MMDSC_3: Monocytic myeloid-derived suppressor cells, lungs (1e9/L)
+    GMDSC_3: Granulocytic myeloid-derived suppressor cells, lungs (1e9/L)
+    Ig_3: SARS-CoV-2-specific immunoglobulin, lungs (ug/mL)
+    IFNg_3: Interferon-gamma, lungs (pg/mL)
+    IL2_3: Interleukin-2, lungs (pg/mL)
+    IL4_3: Interleukin-4, lungs (pg/mL)
+    IL6_3: Interleukin-6, lungs (pg/mL)
+    IL10_3: Interleukin-10, lungs (pg/mL)
+    TGFb_3: Transforming growth factor-beta, lungs (pg/mL)
+    TNFa_3: Tumour necrosis factor-alpha, lungs (pg/mL)
+    IFNI_3: Type I interferon, lungs (pg/mL)
+  provenance: 'Written from the paper by way of extraction.yaml: the 109 equations of Supplementary Section II, the parameter
+    values of Table S3 (mild/moderate patients) and starting values read off the first points of the paper''s own vector curves.
+    No model file or code is published with the article. Fourteen right-hand sides differ from the print (misprints, listed
+    in extraction.yaml), and five constants the paper does not print were recovered from its curves.'
+  origin: CONSTRUCTED
+  conversion: FROM_EQUATIONS
+  source: Written from Supplementary Section II and Tables S2 and S3 of the article (CC BY-NC-ND 4.0)
+  taken_from: inflect-models-db, li-2022-covid-19-multicompartment-immunity/model.ant
+  sha256: e4f03b307d52b8ff9196882be7aa23e14ff6e5ec8536401f4c506712151be021
+  licence:
+    basis: written in this project from the equations and values of the article and its supplement, which are published under
+      CC BY-NC-ND 4.0; no passage of text and no figure of the article is in this folder
+    stated: 'not settled: whether a file written from a CC BY-NC-ND article can carry this repository''s licence is for the
+      project owner to decide (LICENCE.md)'
+validation:
+  description: 'INFLECT validation: Partly reproduced. With the printed equations and values the model lies on all 352 drawn
+    curves of Supplementary Figures S3 to S6 (largest distance 0.36 px), on 10 of the 16 curves of Figure S7, and on the curves
+    of Fig 4a and 4e. It does not give the viral load and infected cells of Figure S7 for severe and critically ill patients,
+    which the paper draws 6 to 12% higher than its own Figure S10 implies; Fig 4d for the parameter set the caption names
+    (it was drawn with the non-survivor set); and the statement that the run starts from a steady state. 417 checks: 399 pass
+    (392 measured on the figures, 7 qualitative), 0 partial, 15 fail, 3 not scored'
+  time:
+    start: 0
+    end: 28
+    n_points: 2801
+    units: days
+    basis: the paper's runs and figures cover 28 days; its curves are drawn from output every 0.1 day
+  scenarios:
+  - name: mild
+    description: 'Mild/moderate patients: the parameter set of Table S3, which is the set in model.ant. Virus 0.01e9/L at
+      day 0, 28 days. Model: viral load peaks at 759.3e9/L on day 7.3; IL-6 in blood up to 97 pg/mL (day 7.8); healthy epithelium
+      down to 115e9/L from 124.2; no bacterial growth; blood lymphocytes 2.00 -> 0.75 -> 1.99e9/L (start, lowest, day 28).
+      The viral load falls to 0.0027e9/L on day 19.9 and then grows again, to 1.35e9/L on day 28; on the paper''s linear axis
+      that is a hundredth of a pixel. Measured on the vector curves of Figures S3 to S7: 92 of 92 drawn curves within the
+      margin of 1.333 px (largest distance of those 0.36 px). Checks: 101 pass, 1 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    timed:
+    - id: mild-virus-peak
+      species: V
+      measure: value_at
+      target: 771.33
+      tol: 172.2
+      at: 7.4
+    - id: mild-blood-il6-peak
+      species: IL6_2
+      measure: value_at
+      target: 96.5983
+      tol: 5.217
+      at: 7.8
+    - id: mild-lung-ctl-peak
+      species: CTL_3
+      measure: value_at
+      target: 0.276352
+      tol: 0.005015
+      at: 9.9
+    - id: mild-blood-ig-end
+      species: Ig_2
+      measure: value_at
+      target: 39.6508
+      tol: 0.8342
+      at: 27.9
+    - id: mild-epithelium-lowest
+      species: H
+      measure: value_at
+      target: 115.025
+      tol: 1.129
+      at: 10.2
+    status: SIMULATED
+    paper_source: materials/10.1016_j.heliyon.2022.e09488_db394a1594/PMC9116108.2/0008_media.docx
+    basis: Table S3; starting values from the first points of the drawn curves (extraction.yaml); targets measured on the
+      vector figures of the supplement and on Fig 4 (reference/README.md)
+    checks:
+    - figure: Supplementary Figure S3, panel 'Neut'
+      check: 'Mild/moderate: Figure S3 ''Neut'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 18 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'Mono'
+      check: 'Mild/moderate: Figure S3 ''Mono'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 38 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.21 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'NK'
+      check: 'Mild/moderate: Figure S3 ''NK'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 45 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.08 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'ns'
+      check: 'Mild/moderate: Figure S3 ''ns'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 41 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'Th1'
+      check: 'Mild/moderate: Figure S3 ''Th1'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 47 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'Th2'
+      check: 'Mild/moderate: Figure S3 ''Th2'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 47 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'CTL'
+      check: 'Mild/moderate: Figure S3 ''CTL'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 46 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'ASC'
+      check: 'Mild/moderate: Figure S3 ''ASC'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 47 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'Mϕ'
+      check: 'Mild/moderate: Figure S3 ''Mϕ'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 33 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'MDSC'
+      check: 'Mild/moderate: Figure S3 ''MDSC'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 13 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'DCvirus'
+      check: 'Mild/moderate: Figure S3 ''DCvirus'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 45 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.22 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'DCBac'
+      check: 'Mild/moderate: Figure S3 ''DCBac'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 3 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.01 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'Ig'
+      check: 'Mild/moderate: Figure S3 ''Ig'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 36 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.14 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IFN-γ'
+      check: 'Mild/moderate: Figure S3 ''IFN-γ'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 55 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IL-2'
+      check: 'Mild/moderate: Figure S3 ''IL-2'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 52 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IL-4'
+      check: 'Mild/moderate: Figure S3 ''IL-4'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 52 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IL-6'
+      check: 'Mild/moderate: Figure S3 ''IL-6'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 34 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IL-10'
+      check: 'Mild/moderate: Figure S3 ''IL-10'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 19 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'TGF-β'
+      check: 'Mild/moderate: Figure S3 ''TGF-β'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 19 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'TNF-α'
+      check: 'Mild/moderate: Figure S3 ''TNF-α'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 51 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IFN-I'
+      check: 'Mild/moderate: Figure S3 ''IFN-I'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 34 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'CD4+nT'
+      check: 'Mild/moderate: Figure S4 ''CD4+nT'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 35 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.24 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'CD8+nT'
+      check: 'Mild/moderate: Figure S4 ''CD8+nT'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 29 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.23 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'nB'
+      check: 'Mild/moderate: Figure S4 ''nB'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 26 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.23 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'ns'
+      check: 'Mild/moderate: Figure S4 ''ns'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 30 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.29 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'Th1'
+      check: 'Mild/moderate: Figure S4 ''Th1'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 47 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'Th2'
+      check: 'Mild/moderate: Figure S4 ''Th2'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 47 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'Th17'
+      check: 'Mild/moderate: Figure S4 ''Th17'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 46 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'iTreg'
+      check: 'Mild/moderate: Figure S4 ''iTreg'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 47 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.26 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'CTL'
+      check: 'Mild/moderate: Figure S4 ''CTL'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 47 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'ASC'
+      check: 'Mild/moderate: Figure S4 ''ASC'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 46 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'DCvirus'
+      check: 'Mild/moderate: Figure S4 ''DCvirus'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 46 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.19 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'NK'
+      check: 'Mild/moderate: Figure S4 ''NK'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 23 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.36 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'Ig'
+      check: 'Mild/moderate: Figure S4 ''Ig'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 36 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IFN-γ'
+      check: 'Mild/moderate: Figure S4 ''IFN-γ'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 54 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IL-2'
+      check: 'Mild/moderate: Figure S4 ''IL-2'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 51 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IL-4'
+      check: 'Mild/moderate: Figure S4 ''IL-4'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 51 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IL-6'
+      check: 'Mild/moderate: Figure S4 ''IL-6'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 37 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IL-10'
+      check: 'Mild/moderate: Figure S4 ''IL-10'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 20 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'TGF-β'
+      check: 'Mild/moderate: Figure S4 ''TGF-β'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 20 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'TNF-α'
+      check: 'Mild/moderate: Figure S4 ''TNF-α'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.2 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IFN-I'
+      check: 'Mild/moderate: Figure S4 ''IFN-I'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 35 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.23 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'CD4+nT'
+      check: 'Mild/moderate: Figure S5 ''CD4+nT'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 37 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'CD8+nT'
+      check: 'Mild/moderate: Figure S5 ''CD8+nT'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 31 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'nB'
+      check: 'Mild/moderate: Figure S5 ''nB'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 26 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.19 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'ns'
+      check: 'Mild/moderate: Figure S5 ''ns'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 43 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.25 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Th1'
+      check: 'Mild/moderate: Figure S5 ''Th1'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 46 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.08 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Th2'
+      check: 'Mild/moderate: Figure S5 ''Th2'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 46 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.08 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Th17'
+      check: 'Mild/moderate: Figure S5 ''Th17'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 46 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.07 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'iTreg'
+      check: 'Mild/moderate: Figure S5 ''iTreg'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.22 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'CTL'
+      check: 'Mild/moderate: Figure S5 ''CTL'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 47 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'ASC'
+      check: 'Mild/moderate: Figure S5 ''ASC'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 46 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'DCvirus'
+      check: 'Mild/moderate: Figure S5 ''DCvirus'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 46 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.08 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'NK'
+      check: 'Mild/moderate: Figure S5 ''NK'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 44 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.21 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Neut'
+      check: 'Mild/moderate: Figure S5 ''Neut'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 40 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.19 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Mono'
+      check: 'Mild/moderate: Figure S5 ''Mono'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 43 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'NK'
+      check: 'Mild/moderate: Figure S5 ''NK'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 65 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'MDSC'
+      check: 'Mild/moderate: Figure S5 ''MDSC'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 27 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.08 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Ig'
+      check: 'Mild/moderate: Figure S5 ''Ig'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 36 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IFN-γ'
+      check: 'Mild/moderate: Figure S5 ''IFN-γ'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 55 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IL-2'
+      check: 'Mild/moderate: Figure S5 ''IL-2'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 51 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IL-4'
+      check: 'Mild/moderate: Figure S5 ''IL-4'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 50 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IL-6'
+      check: 'Mild/moderate: Figure S5 ''IL-6'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 37 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IL-10'
+      check: 'Mild/moderate: Figure S5 ''IL-10'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 20 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'TGF-β'
+      check: 'Mild/moderate: Figure S5 ''TGF-β'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 20 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'TNF-α'
+      check: 'Mild/moderate: Figure S5 ''TNF-α'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 50 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IFN-I'
+      check: 'Mild/moderate: Figure S5 ''IFN-I'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 36 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'CD4+nT'
+      check: 'Mild/moderate: Figure S6 ''CD4+nT'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 35 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.19 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'CD8+nT'
+      check: 'Mild/moderate: Figure S6 ''CD8+nT'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 29 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.18 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'nB'
+      check: 'Mild/moderate: Figure S6 ''nB'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 24 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.18 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'ns'
+      check: 'Mild/moderate: Figure S6 ''ns'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 34 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.08 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'Th1'
+      check: 'Mild/moderate: Figure S6 ''Th1'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 46 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.08 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'Th2'
+      check: 'Mild/moderate: Figure S6 ''Th2'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'Th17'
+      check: 'Mild/moderate: Figure S6 ''Th17'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 46 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.08 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'iTreg'
+      check: 'Mild/moderate: Figure S6 ''iTreg'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.22 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'CTL'
+      check: 'Mild/moderate: Figure S6 ''CTL'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 47 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'ASC'
+      check: 'Mild/moderate: Figure S6 ''ASC'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 46 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.07 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'DCvirus'
+      check: 'Mild/moderate: Figure S6 ''DCvirus'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 45 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'NK'
+      check: 'Mild/moderate: Figure S6 ''NK'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 29 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'Ig'
+      check: 'Mild/moderate: Figure S6 ''Ig'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 36 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IFN-γ'
+      check: 'Mild/moderate: Figure S6 ''IFN-γ'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 55 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.08 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IL-2'
+      check: 'Mild/moderate: Figure S6 ''IL-2'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 50 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.15 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IL-4'
+      check: 'Mild/moderate: Figure S6 ''IL-4'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 50 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IL-6'
+      check: 'Mild/moderate: Figure S6 ''IL-6'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 37 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IL-10'
+      check: 'Mild/moderate: Figure S6 ''IL-10'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 20 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'TGF-β'
+      check: 'Mild/moderate: Figure S6 ''TGF-β'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 20 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'TNF-α'
+      check: 'Mild/moderate: Figure S6 ''TNF-α'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.2 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IFN-I'
+      check: 'Mild/moderate: Figure S6 ''IFN-I'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 37 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S7, panel 'Virus'
+      check: 'Mild/moderate: Figure S7 ''Virus'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 22 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S7, panel 'H'
+      check: 'Mild/moderate: Figure S7 ''H'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 18 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.19 px
+      result: PASS
+    - figure: Supplementary Figure S7, panel 'I'
+      check: 'Mild/moderate: Figure S7 ''I'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 22 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S7, panel 'Bac'
+      check: 'Mild/moderate: Figure S7 ''Bac'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 3 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.01 px
+      result: PASS
+    - figure: Supplementary Figure S7, panel 'Virus'
+      check: 'Mild/moderate: viral load in the lungs on the day of the highest drawn vertex (day 7.4)'
+      kind: image_measured
+      paper: 771.33
+      model: 756.604
+      margin: 172.2
+      difference: -14.73
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IL-6'
+      check: 'Mild/moderate: iL-6 in peripheral blood on the day of the highest drawn vertex (day 7.8)'
+      kind: image_measured
+      paper: 96.5983
+      model: 96.5833
+      margin: 5.217
+      difference: -0.01495
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'CTL'
+      check: 'Mild/moderate: cytotoxic T cells in the lungs on the day of the highest drawn vertex (day 9.9)'
+      kind: image_measured
+      paper: 0.276352
+      model: 0.276348
+      margin: 0.005015
+      difference: -4.046e-06
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Ig'
+      check: 'Mild/moderate: immunoglobulin in peripheral blood at the last drawn vertex (day 27.9)'
+      kind: image_measured
+      paper: 39.6508
+      model: 39.6439
+      margin: 0.8342
+      difference: -0.006876
+      result: PASS
+    - figure: Supplementary Figure S7, panel 'H'
+      check: 'Mild/moderate: healthy epithelial cells on the day of the lowest drawn vertex (day 10.2)'
+      kind: image_measured
+      paper: 115.025
+      model: 114.919
+      margin: 1.129
+      difference: -0.1061
+      result: PASS
+    - figure: Fig 4a, left plot
+      check: 'Mild/moderate: innate immune strength e_innate, whole drawn curve'
+      kind: image_measured
+      paper: centre line of the green curve, 166 points
+      model: model curve of e_innate
+      margin: 1.39 px
+      difference: 0.45 px
+      result: PASS
+    - figure: Fig 4a, right plot
+      check: 'Mild/moderate: adaptive immune strength e_adaptive, whole drawn curve'
+      kind: image_measured
+      paper: centre line of the green curve, 81 points
+      model: model curve of e_adaptive
+      margin: 1.3 px
+      difference: 0.18 px
+      result: PASS
+    - figure: Results 2.2; Fig 3b
+      check: Mild/moderate patients show transient lymphopenia in peripheral blood
+      kind: qualitative
+      paper: transient lymphopenia
+      model: lymphocytes 2.00 -> 0.75 (day 7.2) -> 1.99e9/L on day 28
+      margin: qualitative, no margin
+      difference: null
+      result: PASS
+    - figure: Results 2.3; Fig 4a
+      check: Mild/moderate patients have the quickest innate activation and the highest adaptive immune strength; with more
+        severe disease both are activated later
+      kind: qualitative
+      paper: order mild/moderate, severe, critically ill survivor, non-survivor
+      model: e_adaptive maximum 11.6, 6.78, 2.15, 1.14; day e_innate doubles 6.19, 7.26, 7.53, 7.56; day e_adaptive reaches
+        0.1 7.36, 8.99, 10.02, 10.49
+      margin: qualitative, no margin
+      difference: null
+      result: PASS
+    - figure: Supplementary Section III
+      check: The run starts from the steady state before infection
+      kind: qualitative
+      paper: starting values are the steady state without infection
+      model: without virus 17 of the 40 non-zero starting values move by more than 1%
+      margin: qualitative, no margin
+      difference: null
+      result: FAIL
+  - name: severe
+    description: 'Severe patients: Table S3 with the values Table S2 gives for ''Severe'' (8 parameters) and the nine starting
+      values of the naive specific cells that follow K. Virus 0.01e9/L at day 0, 28 days. Model: viral load peaks at 7729e9/L
+      on day 8.9; IL-6 in blood up to 133 pg/mL (day 9.4); healthy epithelium down to 55.1e9/L from 124.2; no bacterial growth;
+      blood lymphocytes 1.99 -> 0.46 -> 1.98e9/L (start, lowest, day 28). Measured on the vector curves of Figures S3 to S7:
+      90 of 92 drawn curves within the margin of 1.333 px (largest distance of those 0.54 px); outside it: ''Virus'' of Figure
+      S7 (3.76 px), ''I'' of Figure S7 (1.57 px). Checks: 97 pass, 3 fail, 0 not scored.'
+    initials:
+      K_I: 8.0
+      K_CD4nT_1: 0.045
+      K_CD8nT_1: 0.045
+      K_nB_1: 0.045
+      K_CD4nT_4: 0.045
+      K_CD8nT_4: 0.045
+      K_nB_4: 0.045
+      b_CTL_I: 30.0
+      CD4nT_1: 0.0405
+      CD8nT_1: 0.0405
+      nB_1: 0.0405
+      CD4nT_4: 0.0405
+      CD8nT_4: 0.0405
+      nB_4: 0.0405
+      CD4nT_2: 0.001395
+      CD8nT_2: 0.001395
+      nB_2: 0.001395
+    expect: {}
+    timed:
+    - id: severe-blood-il6-peak
+      species: IL6_2
+      measure: value_at
+      target: 133.371
+      tol: 5.217
+      at: 9.4
+    - id: severe-lung-ctl-peak
+      species: CTL_3
+      measure: value_at
+      target: 0.392397
+      tol: 0.005015
+      at: 11.6
+    - id: severe-blood-ig-end
+      species: Ig_2
+      measure: value_at
+      target: 56.8817
+      tol: 0.8342
+      at: 27.9
+    - id: severe-epithelium-lowest
+      species: H
+      measure: value_at
+      target: 55.4113
+      tol: 1.129
+      at: 11.9
+    status: SIMULATED
+    paper_source: materials/10.1016_j.heliyon.2022.e09488_db394a1594/PMC9116108.2/0008_media.docx
+    basis: Table S3 and Table S2; starting values from the first points of the drawn curves (extraction.yaml); targets measured
+      on the vector figures of the supplement and on Fig 4 (reference/README.md)
+    checks:
+    - figure: Supplementary Figure S3, panel 'Neut'
+      check: 'Severe: Figure S3 ''Neut'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 27 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.19 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'Mono'
+      check: 'Severe: Figure S3 ''Mono'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 47 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.22 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'NK'
+      check: 'Severe: Figure S3 ''NK'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 50 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.08 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'ns'
+      check: 'Severe: Figure S3 ''ns'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 49 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.14 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'Th1'
+      check: 'Severe: Figure S3 ''Th1'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'Th2'
+      check: 'Severe: Figure S3 ''Th2'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'CTL'
+      check: 'Severe: Figure S3 ''CTL'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.17 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'ASC'
+      check: 'Severe: Figure S3 ''ASC'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.2 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'Mϕ'
+      check: 'Severe: Figure S3 ''Mϕ'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 36 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.16 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'MDSC'
+      check: 'Severe: Figure S3 ''MDSC'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 17 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'DCvirus'
+      check: 'Severe: Figure S3 ''DCvirus'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 50 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'DCBac'
+      check: 'Severe: Figure S3 ''DCBac'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 3 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.01 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'Ig'
+      check: 'Severe: Figure S3 ''Ig'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 38 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.18 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IFN-γ'
+      check: 'Severe: Figure S3 ''IFN-γ'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 58 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IL-2'
+      check: 'Severe: Figure S3 ''IL-2'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 53 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.07 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IL-4'
+      check: 'Severe: Figure S3 ''IL-4'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 53 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.08 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IL-6'
+      check: 'Severe: Figure S3 ''IL-6'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 37 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.19 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IL-10'
+      check: 'Severe: Figure S3 ''IL-10'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 20 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'TGF-β'
+      check: 'Severe: Figure S3 ''TGF-β'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 20 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'TNF-α'
+      check: 'Severe: Figure S3 ''TNF-α'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 52 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IFN-I'
+      check: 'Severe: Figure S3 ''IFN-I'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 45 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'CD4+nT'
+      check: 'Severe: Figure S4 ''CD4+nT'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 39 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.22 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'CD8+nT'
+      check: 'Severe: Figure S4 ''CD8+nT'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 33 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.23 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'nB'
+      check: 'Severe: Figure S4 ''nB'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 28 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.24 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'ns'
+      check: 'Severe: Figure S4 ''ns'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 40 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.29 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'Th1'
+      check: 'Severe: Figure S4 ''Th1'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'Th2'
+      check: 'Severe: Figure S4 ''Th2'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'Th17'
+      check: 'Severe: Figure S4 ''Th17'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 47 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'iTreg'
+      check: 'Severe: Figure S4 ''iTreg'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 49 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'CTL'
+      check: 'Severe: Figure S4 ''CTL'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 49 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'ASC'
+      check: 'Severe: Figure S4 ''ASC'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 47 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.23 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'DCvirus'
+      check: 'Severe: Figure S4 ''DCvirus'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 51 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.26 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'NK'
+      check: 'Severe: Figure S4 ''NK'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 34 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.29 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'Ig'
+      check: 'Severe: Figure S4 ''Ig'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 40 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IFN-γ'
+      check: 'Severe: Figure S4 ''IFN-γ'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 56 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IL-2'
+      check: 'Severe: Figure S4 ''IL-2'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 52 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IL-4'
+      check: 'Severe: Figure S4 ''IL-4'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 52 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IL-6'
+      check: 'Severe: Figure S4 ''IL-6'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 39 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IL-10'
+      check: 'Severe: Figure S4 ''IL-10'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 23 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'TGF-β'
+      check: 'Severe: Figure S4 ''TGF-β'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 23 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'TNF-α'
+      check: 'Severe: Figure S4 ''TNF-α'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 51 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.14 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IFN-I'
+      check: 'Severe: Figure S4 ''IFN-I'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 45 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.19 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'CD4+nT'
+      check: 'Severe: Figure S5 ''CD4+nT'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 40 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.2 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'CD8+nT'
+      check: 'Severe: Figure S5 ''CD8+nT'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 35 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.16 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'nB'
+      check: 'Severe: Figure S5 ''nB'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 30 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.17 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'ns'
+      check: 'Severe: Figure S5 ''ns'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 52 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.07 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Th1'
+      check: 'Severe: Figure S5 ''Th1'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Th2'
+      check: 'Severe: Figure S5 ''Th2'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Th17'
+      check: 'Severe: Figure S5 ''Th17'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.16 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'iTreg'
+      check: 'Severe: Figure S5 ''iTreg'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'CTL'
+      check: 'Severe: Figure S5 ''CTL'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 50 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.08 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'ASC'
+      check: 'Severe: Figure S5 ''ASC'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 50 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'DCvirus'
+      check: 'Severe: Figure S5 ''DCvirus'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 51 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'NK'
+      check: 'Severe: Figure S5 ''NK'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.08 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Neut'
+      check: 'Severe: Figure S5 ''Neut'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 47 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.17 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Mono'
+      check: 'Severe: Figure S5 ''Mono'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 64 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.08 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'NK'
+      check: 'Severe: Figure S5 ''NK'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 69 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'MDSC'
+      check: 'Severe: Figure S5 ''MDSC'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 32 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.16 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Ig'
+      check: 'Severe: Figure S5 ''Ig'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 41 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IFN-γ'
+      check: 'Severe: Figure S5 ''IFN-γ'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 55 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.18 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IL-2'
+      check: 'Severe: Figure S5 ''IL-2'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 53 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IL-4'
+      check: 'Severe: Figure S5 ''IL-4'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 52 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IL-6'
+      check: 'Severe: Figure S5 ''IL-6'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 39 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.18 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IL-10'
+      check: 'Severe: Figure S5 ''IL-10'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 23 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'TGF-β'
+      check: 'Severe: Figure S5 ''TGF-β'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 23 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'TNF-α'
+      check: 'Severe: Figure S5 ''TNF-α'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 52 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IFN-I'
+      check: 'Severe: Figure S5 ''IFN-I'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 47 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'CD4+nT'
+      check: 'Severe: Figure S6 ''CD4+nT'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 38 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.17 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'CD8+nT'
+      check: 'Severe: Figure S6 ''CD8+nT'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 33 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.19 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'nB'
+      check: 'Severe: Figure S6 ''nB'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 28 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.19 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'ns'
+      check: 'Severe: Figure S6 ''ns'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 42 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'Th1'
+      check: 'Severe: Figure S6 ''Th1'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'Th2'
+      check: 'Severe: Figure S6 ''Th2'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'Th17'
+      check: 'Severe: Figure S6 ''Th17'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 47 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'iTreg'
+      check: 'Severe: Figure S6 ''iTreg'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 49 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.16 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'CTL'
+      check: 'Severe: Figure S6 ''CTL'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 49 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'ASC'
+      check: 'Severe: Figure S6 ''ASC'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 47 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.2 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'DCvirus'
+      check: 'Severe: Figure S6 ''DCvirus'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'NK'
+      check: 'Severe: Figure S6 ''NK'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 36 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'Ig'
+      check: 'Severe: Figure S6 ''Ig'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 40 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IFN-γ'
+      check: 'Severe: Figure S6 ''IFN-γ'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 56 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IL-2'
+      check: 'Severe: Figure S6 ''IL-2'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 52 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IL-4'
+      check: 'Severe: Figure S6 ''IL-4'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 52 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IL-6'
+      check: 'Severe: Figure S6 ''IL-6'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 39 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IL-10'
+      check: 'Severe: Figure S6 ''IL-10'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 23 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'TGF-β'
+      check: 'Severe: Figure S6 ''TGF-β'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 23 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'TNF-α'
+      check: 'Severe: Figure S6 ''TNF-α'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 50 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.16 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IFN-I'
+      check: 'Severe: Figure S6 ''IFN-I'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 45 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.2 px
+      result: PASS
+    - figure: Supplementary Figure S7, panel 'Virus'
+      check: 'Severe: Figure S7 ''Virus'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 43 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 3.76 px
+      result: FAIL
+    - figure: Supplementary Figure S7, panel 'H'
+      check: 'Severe: Figure S7 ''H'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 36 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.54 px
+      result: PASS
+    - figure: Supplementary Figure S7, panel 'I'
+      check: 'Severe: Figure S7 ''I'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 39 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 1.57 px
+      result: FAIL
+    - figure: Supplementary Figure S7, panel 'Bac'
+      check: 'Severe: Figure S7 ''Bac'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 3 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.01 px
+      result: PASS
+    - figure: Supplementary Figure S7, panel 'Virus'
+      check: 'Severe: viral load in the lungs on the day of the highest drawn vertex (day 8.9)'
+      kind: image_measured
+      paper: 8204.03
+      model: 7718.52
+      margin: 172.2
+      difference: -485.5
+      result: FAIL
+    - figure: Supplementary Figure S5, panel 'IL-6'
+      check: 'Severe: iL-6 in peripheral blood on the day of the highest drawn vertex (day 9.4)'
+      kind: image_measured
+      paper: 133.371
+      model: 133.356
+      margin: 5.217
+      difference: -0.01515
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'CTL'
+      check: 'Severe: cytotoxic T cells in the lungs on the day of the highest drawn vertex (day 11.6)'
+      kind: image_measured
+      paper: 0.392397
+      model: 0.392418
+      margin: 0.005015
+      difference: 2.053e-05
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Ig'
+      check: 'Severe: immunoglobulin in peripheral blood at the last drawn vertex (day 27.9)'
+      kind: image_measured
+      paper: 56.8817
+      model: 56.8826
+      margin: 0.8342
+      difference: 0.000929
+      result: PASS
+    - figure: Supplementary Figure S7, panel 'H'
+      check: 'Severe: healthy epithelial cells on the day of the lowest drawn vertex (day 11.9)'
+      kind: image_measured
+      paper: 55.4113
+      model: 55.1215
+      margin: 1.129
+      difference: -0.2897
+      result: PASS
+    - figure: Fig 4a, left plot
+      check: 'Severe: innate immune strength e_innate, whole drawn curve'
+      kind: image_measured
+      paper: centre line of the blue curve, 11 points
+      model: model curve of e_innate
+      margin: 3.15 px
+      difference: 0.35 px
+      result: PASS
+    - figure: Fig 4a, right plot
+      check: 'Severe: adaptive immune strength e_adaptive, whole drawn curve'
+      kind: image_measured
+      paper: centre line of the blue curve, 51 points
+      model: model curve of e_adaptive
+      margin: 3.29 px
+      difference: 0.32 px
+      result: PASS
+    - figure: Results 2.2; Fig 3b
+      check: Severe patients have a longer period of lymphopenia than mild/moderate patients
+      kind: qualitative
+      paper: longer period of lymphopenia
+      model: '3.3 days below half the starting level (mild/moderate 2.0); day 28: 1.98e9/L'
+      margin: qualitative, no margin
+      difference: null
+      result: PASS
+  - name: critical-survivor
+    description: 'Critically ill (survivor) patients: Table S3 with the values Table S2 gives for ''Critical (survivors)''
+      (8 parameters) and the nine starting values of the naive specific cells that follow K. Virus 0.01e9/L at day 0, 28 days.
+      Model: viral load peaks at 1.477e+04e9/L on day 9.4; IL-6 in blood up to 202 pg/mL (day 16.3); healthy epithelium down
+      to 23e9/L from 124.2; bacteria up to 0.605e9/L; blood lymphocytes 1.99 -> 0.36 -> 0.91e9/L (start, lowest, day 28).
+      Measured on the vector curves of Figures S3 to S7: 90 of 92 drawn curves within the margin of 1.333 px (largest distance
+      of those 0.92 px); outside it: ''Virus'' of Figure S7 (11.79 px), ''I'' of Figure S7 (3.47 px). Checks: 98 pass, 5 fail,
+      0 not scored.'
+    initials:
+      K_I: 24.0
+      K_CD4nT_1: 0.035
+      K_CD8nT_1: 0.035
+      K_nB_1: 0.035
+      K_CD4nT_4: 0.035
+      K_CD8nT_4: 0.035
+      K_nB_4: 0.035
+      b_CTL_I: 30.0
+      CD4nT_1: 0.0315
+      CD8nT_1: 0.0315
+      nB_1: 0.0315
+      CD4nT_4: 0.0315
+      CD8nT_4: 0.0315
+      nB_4: 0.0315
+      CD4nT_2: 0.001085
+      CD8nT_2: 0.001085
+      nB_2: 0.001085
+    expect: {}
+    timed:
+    - id: critical-survivor-blood-il6-peak
+      species: IL6_2
+      measure: value_at
+      target: 202.085
+      tol: 5.217
+      at: 16.0
+    - id: critical-survivor-lung-ctl-peak
+      species: CTL_3
+      measure: value_at
+      target: 0.233635
+      tol: 0.005015
+      at: 12.0
+    - id: critical-survivor-blood-ig-end
+      species: Ig_2
+      measure: value_at
+      target: 31.0096
+      tol: 0.8342
+      at: 27.9
+    - id: critical-survivor-epithelium-lowest
+      species: H
+      measure: value_at
+      target: 22.744
+      tol: 1.129
+      at: 13.0
+    status: SIMULATED
+    paper_source: materials/10.1016_j.heliyon.2022.e09488_db394a1594/PMC9116108.2/0008_media.docx
+    basis: Table S3 and Table S2; starting values from the first points of the drawn curves (extraction.yaml); targets measured
+      on the vector figures of the supplement and on Fig 4 (reference/README.md)
+    checks:
+    - figure: Supplementary Figure S3, panel 'Neut'
+      check: 'Critically ill (survivor): Figure S3 ''Neut'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 44 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'Mono'
+      check: 'Critically ill (survivor): Figure S3 ''Mono'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 54 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.21 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'NK'
+      check: 'Critically ill (survivor): Figure S3 ''NK'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 58 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'ns'
+      check: 'Critically ill (survivor): Figure S3 ''ns'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 56 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'Th1'
+      check: 'Critically ill (survivor): Figure S3 ''Th1'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 45 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'Th2'
+      check: 'Critically ill (survivor): Figure S3 ''Th2'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 45 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'CTL'
+      check: 'Critically ill (survivor): Figure S3 ''CTL'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 45 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.18 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'ASC'
+      check: 'Critically ill (survivor): Figure S3 ''ASC'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 44 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.16 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'Mϕ'
+      check: 'Critically ill (survivor): Figure S3 ''Mϕ'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.19 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'MDSC'
+      check: 'Critically ill (survivor): Figure S3 ''MDSC'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 28 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.18 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'DCvirus'
+      check: 'Critically ill (survivor): Figure S3 ''DCvirus'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'DCBac'
+      check: 'Critically ill (survivor): Figure S3 ''DCBac'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 36 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'Ig'
+      check: 'Critically ill (survivor): Figure S3 ''Ig'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 34 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IFN-γ'
+      check: 'Critically ill (survivor): Figure S3 ''IFN-γ'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 53 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IL-2'
+      check: 'Critically ill (survivor): Figure S3 ''IL-2'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 47 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.16 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IL-4'
+      check: 'Critically ill (survivor): Figure S3 ''IL-4'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.16 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IL-6'
+      check: 'Critically ill (survivor): Figure S3 ''IL-6'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 51 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IL-10'
+      check: 'Critically ill (survivor): Figure S3 ''IL-10'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 27 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'TGF-β'
+      check: 'Critically ill (survivor): Figure S3 ''TGF-β'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 27 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.14 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'TNF-α'
+      check: 'Critically ill (survivor): Figure S3 ''TNF-α'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IFN-I'
+      check: 'Critically ill (survivor): Figure S3 ''IFN-I'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 61 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.16 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'CD4+nT'
+      check: 'Critically ill (survivor): Figure S4 ''CD4+nT'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 35 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.18 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'CD8+nT'
+      check: 'Critically ill (survivor): Figure S4 ''CD8+nT'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 26 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.19 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'nB'
+      check: 'Critically ill (survivor): Figure S4 ''nB'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 24 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.19 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'ns'
+      check: 'Critically ill (survivor): Figure S4 ''ns'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 55 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.29 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'Th1'
+      check: 'Critically ill (survivor): Figure S4 ''Th1'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 46 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'Th2'
+      check: 'Critically ill (survivor): Figure S4 ''Th2'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 46 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'Th17'
+      check: 'Critically ill (survivor): Figure S4 ''Th17'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 46 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'iTreg'
+      check: 'Critically ill (survivor): Figure S4 ''iTreg'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 40 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'CTL'
+      check: 'Critically ill (survivor): Figure S4 ''CTL'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 44 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.18 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'ASC'
+      check: 'Critically ill (survivor): Figure S4 ''ASC'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 44 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.2 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'DCvirus'
+      check: 'Critically ill (survivor): Figure S4 ''DCvirus'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 45 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.22 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'NK'
+      check: 'Critically ill (survivor): Figure S4 ''NK'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 53 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.36 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'Ig'
+      check: 'Critically ill (survivor): Figure S4 ''Ig'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 33 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IFN-γ'
+      check: 'Critically ill (survivor): Figure S4 ''IFN-γ'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 54 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IL-2'
+      check: 'Critically ill (survivor): Figure S4 ''IL-2'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 49 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IL-4'
+      check: 'Critically ill (survivor): Figure S4 ''IL-4'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 50 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.08 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IL-6'
+      check: 'Critically ill (survivor): Figure S4 ''IL-6'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 51 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.17 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IL-10'
+      check: 'Critically ill (survivor): Figure S4 ''IL-10'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 28 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.21 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'TGF-β'
+      check: 'Critically ill (survivor): Figure S4 ''TGF-β'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 28 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.21 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'TNF-α'
+      check: 'Critically ill (survivor): Figure S4 ''TNF-α'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 49 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IFN-I'
+      check: 'Critically ill (survivor): Figure S4 ''IFN-I'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 61 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.17 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'CD4+nT'
+      check: 'Critically ill (survivor): Figure S5 ''CD4+nT'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 36 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.18 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'CD8+nT'
+      check: 'Critically ill (survivor): Figure S5 ''CD8+nT'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 29 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.15 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'nB'
+      check: 'Critically ill (survivor): Figure S5 ''nB'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 26 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'ns'
+      check: 'Critically ill (survivor): Figure S5 ''ns'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 61 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Th1'
+      check: 'Critically ill (survivor): Figure S5 ''Th1'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 45 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Th2'
+      check: 'Critically ill (survivor): Figure S5 ''Th2'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 45 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Th17'
+      check: 'Critically ill (survivor): Figure S5 ''Th17'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 45 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'iTreg'
+      check: 'Critically ill (survivor): Figure S5 ''iTreg'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 42 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'CTL'
+      check: 'Critically ill (survivor): Figure S5 ''CTL'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 44 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'ASC'
+      check: 'Critically ill (survivor): Figure S5 ''ASC'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 44 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.18 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'DCvirus'
+      check: 'Critically ill (survivor): Figure S5 ''DCvirus'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 47 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'NK'
+      check: 'Critically ill (survivor): Figure S5 ''NK'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 62 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Neut'
+      check: 'Critically ill (survivor): Figure S5 ''Neut'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 69 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.17 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Mono'
+      check: 'Critically ill (survivor): Figure S5 ''Mono'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 79 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.14 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'NK'
+      check: 'Critically ill (survivor): Figure S5 ''NK'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 84 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'MDSC'
+      check: 'Critically ill (survivor): Figure S5 ''MDSC'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 54 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.16 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Ig'
+      check: 'Critically ill (survivor): Figure S5 ''Ig'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 33 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IFN-γ'
+      check: 'Critically ill (survivor): Figure S5 ''IFN-γ'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 52 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.18 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IL-2'
+      check: 'Critically ill (survivor): Figure S5 ''IL-2'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 49 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IL-4'
+      check: 'Critically ill (survivor): Figure S5 ''IL-4'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 50 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.08 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IL-6'
+      check: 'Critically ill (survivor): Figure S5 ''IL-6'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 54 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IL-10'
+      check: 'Critically ill (survivor): Figure S5 ''IL-10'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 28 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.18 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'TGF-β'
+      check: 'Critically ill (survivor): Figure S5 ''TGF-β'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 28 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.18 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'TNF-α'
+      check: 'Critically ill (survivor): Figure S5 ''TNF-α'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 49 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IFN-I'
+      check: 'Critically ill (survivor): Figure S5 ''IFN-I'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 62 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'CD4+nT'
+      check: 'Critically ill (survivor): Figure S6 ''CD4+nT'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 36 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.14 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'CD8+nT'
+      check: 'Critically ill (survivor): Figure S6 ''CD8+nT'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 26 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.21 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'nB'
+      check: 'Critically ill (survivor): Figure S6 ''nB'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 23 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.15 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'ns'
+      check: 'Critically ill (survivor): Figure S6 ''ns'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 54 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.2 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'Th1'
+      check: 'Critically ill (survivor): Figure S6 ''Th1'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 45 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'Th2'
+      check: 'Critically ill (survivor): Figure S6 ''Th2'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 45 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'Th17'
+      check: 'Critically ill (survivor): Figure S6 ''Th17'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 45 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'iTreg'
+      check: 'Critically ill (survivor): Figure S6 ''iTreg'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 41 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'CTL'
+      check: 'Critically ill (survivor): Figure S6 ''CTL'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 44 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.16 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'ASC'
+      check: 'Critically ill (survivor): Figure S6 ''ASC'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 44 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.18 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'DCvirus'
+      check: 'Critically ill (survivor): Figure S6 ''DCvirus'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 47 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'NK'
+      check: 'Critically ill (survivor): Figure S6 ''NK'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 53 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.17 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'Ig'
+      check: 'Critically ill (survivor): Figure S6 ''Ig'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 33 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IFN-γ'
+      check: 'Critically ill (survivor): Figure S6 ''IFN-γ'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 54 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IL-2'
+      check: 'Critically ill (survivor): Figure S6 ''IL-2'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 49 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IL-4'
+      check: 'Critically ill (survivor): Figure S6 ''IL-4'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 49 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IL-6'
+      check: 'Critically ill (survivor): Figure S6 ''IL-6'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 51 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.16 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IL-10'
+      check: 'Critically ill (survivor): Figure S6 ''IL-10'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 27 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.21 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'TGF-β'
+      check: 'Critically ill (survivor): Figure S6 ''TGF-β'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 27 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.21 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'TNF-α'
+      check: 'Critically ill (survivor): Figure S6 ''TNF-α'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 49 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IFN-I'
+      check: 'Critically ill (survivor): Figure S6 ''IFN-I'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 61 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.16 px
+      result: PASS
+    - figure: Supplementary Figure S7, panel 'Virus'
+      check: 'Critically ill (survivor): Figure S7 ''Virus'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 46 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 11.79 px
+      result: FAIL
+    - figure: Supplementary Figure S7, panel 'H'
+      check: 'Critically ill (survivor): Figure S7 ''H'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 42 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.92 px
+      result: PASS
+    - figure: Supplementary Figure S7, panel 'I'
+      check: 'Critically ill (survivor): Figure S7 ''I'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 43 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 3.47 px
+      result: FAIL
+    - figure: Supplementary Figure S7, panel 'Bac'
+      check: 'Critically ill (survivor): Figure S7 ''Bac'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 13 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.29 px
+      result: PASS
+    - figure: Supplementary Figure S7, panel 'Virus'
+      check: 'Critically ill (survivor): viral load in the lungs on the day of the highest drawn vertex (day 9.4)'
+      kind: image_measured
+      paper: 16290.1
+      model: 14767.8
+      margin: 172.2
+      difference: -1522.0
+      result: FAIL
+    - figure: Supplementary Figure S5, panel 'IL-6'
+      check: 'Critically ill (survivor): iL-6 in peripheral blood on the day of the highest drawn vertex (day 16)'
+      kind: image_measured
+      paper: 202.085
+      model: 202.038
+      margin: 5.217
+      difference: -0.04682
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'CTL'
+      check: 'Critically ill (survivor): cytotoxic T cells in the lungs on the day of the highest drawn vertex (day 12)'
+      kind: image_measured
+      paper: 0.233635
+      model: 0.233647
+      margin: 0.005015
+      difference: 1.183e-05
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Ig'
+      check: 'Critically ill (survivor): immunoglobulin in peripheral blood at the last drawn vertex (day 27.9)'
+      kind: image_measured
+      paper: 31.0096
+      model: 31.0125
+      margin: 0.8342
+      difference: 0.002856
+      result: PASS
+    - figure: Supplementary Figure S7, panel 'H'
+      check: 'Critically ill (survivor): healthy epithelial cells on the day of the lowest drawn vertex (day 13)'
+      kind: image_measured
+      paper: 22.744
+      model: 22.9623
+      margin: 1.129
+      difference: 0.2182
+      result: PASS
+    - figure: Fig 4a, left plot
+      check: 'Critically ill (survivor): innate immune strength e_innate, whole drawn curve'
+      kind: image_measured
+      paper: centre line of the purple curve, 71 points
+      model: model curve of e_innate
+      margin: 3.04 px
+      difference: 0.18 px
+      result: PASS
+    - figure: Fig 4a, right plot
+      check: 'Critically ill (survivor): adaptive immune strength e_adaptive, whole drawn curve'
+      kind: image_measured
+      paper: centre line of the purple curve, 37 points
+      model: model curve of e_adaptive
+      margin: 3.06 px
+      difference: 0.3 px
+      result: PASS
+    - figure: Fig 4d
+      check: 'Fig 4d, high bacteria (h_1 = 80), as the paper describes it (critically ill survivor set): IL-6 in peripheral
+        blood, whole drawn curve'
+      kind: image_measured
+      paper: centre line of the red curve, 119 points
+      model: model curve of IL6_2
+      margin: 3.04 px
+      difference: 92.88 px
+      result: FAIL
+    - figure: Fig 4e
+      check: 'Fig 4e, median MDSC (K_MDSC = 400): total number of lymphocytes in all compartments, whole drawn curve'
+      kind: image_measured
+      paper: centre line of the purple curve, 66 points
+      model: 'model: L_1*V_1 + L_2*V_2 + L_3*V_3 + L_4*V_4'
+      margin: 3.05 px
+      difference: 0.21 px
+      result: PASS
+    - figure: Fig 4d
+      check: 'Fig 4d, high bacteria (h_1 = 80), as the paper describes it (critically ill survivor set): IL-6 in peripheral
+        blood on day 27.02'
+      kind: image_measured
+      paper: 405.0
+      model: 78.57
+      margin: 9.59
+      difference: -326.4
+      result: FAIL
+    - figure: Results 2.2; Fig 3b
+      check: Critically ill (survivor) patients have a longer period of lymphopenia than mild/moderate patients
+      kind: qualitative
+      paper: longer period of lymphopenia
+      model: '20.5 days below half the starting level (mild/moderate 2.0); day 28: 0.91e9/L'
+      margin: qualitative, no margin
+      difference: null
+      result: PASS
+  - name: critical-non-survivor
+    description: 'Critically ill (non-survivor) patients: Table S3 with the values Table S2 gives for ''Critical (non-survivors)''
+      (10 parameters) and the nine starting values of the naive specific cells that follow K. Virus 0.01e9/L at day 0, 28
+      days. Model: viral load peaks at 1.696e+04e9/L on day 9.6; IL-6 in blood up to 409 pg/mL (day 28.0); healthy epithelium
+      down to 3.39e-07e9/L from 124.2; bacteria up to 12.3e9/L; blood lymphocytes 1.99 -> 0.27 -> 0.27e9/L (start, lowest,
+      day 28). Measured on the vector curves of Figures S3 to S7: 90 of 92 drawn curves within the margin of 1.333 px (largest
+      distance of those 0.44 px); outside it: ''Virus'' of Figure S7 (15.54 px), ''I'' of Figure S7 (3.75 px). Checks: 97
+      pass, 3 fail, 1 not scored.'
+    initials:
+      K_I: 32.0
+      K_CD4nT_1: 0.03
+      K_CD8nT_1: 0.03
+      K_nB_1: 0.03
+      K_CD4nT_4: 0.03
+      K_CD8nT_4: 0.03
+      K_nB_4: 0.03
+      b_CTL_I: 30.0
+      b_Neut_Bac: 0.05
+      b_M_Bac: 0.08
+      CD4nT_1: 0.027
+      CD8nT_1: 0.027
+      nB_1: 0.027
+      CD4nT_4: 0.027
+      CD8nT_4: 0.027
+      nB_4: 0.027
+      CD4nT_2: 0.00093
+      CD8nT_2: 0.00093
+      nB_2: 0.00093
+    expect: {}
+    timed:
+    - id: critical-non-survivor-blood-il6-peak
+      species: IL6_2
+      measure: value_at
+      target: 408.447
+      tol: 5.217
+      at: 27.9
+    - id: critical-non-survivor-lung-ctl-peak
+      species: CTL_3
+      measure: value_at
+      target: 0.17471
+      tol: 0.005015
+      at: 12.2
+    - id: critical-non-survivor-blood-ig-end
+      species: Ig_2
+      measure: value_at
+      target: 19.5754
+      tol: 0.8342
+      at: 27.9
+    - id: critical-non-survivor-epithelium-lowest
+      species: H
+      measure: value_at
+      target: -0.000112941
+      tol: 1.129
+      at: 27.9
+    status: SIMULATED
+    paper_source: materials/10.1016_j.heliyon.2022.e09488_db394a1594/PMC9116108.2/0008_media.docx
+    basis: Table S3 and Table S2; starting values from the first points of the drawn curves (extraction.yaml); targets measured
+      on the vector figures of the supplement and on Fig 4 (reference/README.md)
+    checks:
+    - figure: Supplementary Figure S3, panel 'Neut'
+      check: 'Critically ill (non-survivor): Figure S3 ''Neut'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 42 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'Mono'
+      check: 'Critically ill (non-survivor): Figure S3 ''Mono'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 54 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.18 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'NK'
+      check: 'Critically ill (non-survivor): Figure S3 ''NK'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 59 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'ns'
+      check: 'Critically ill (non-survivor): Figure S3 ''ns'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 57 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.08 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'Th1'
+      check: 'Critically ill (non-survivor): Figure S3 ''Th1'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 44 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'Th2'
+      check: 'Critically ill (non-survivor): Figure S3 ''Th2'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 45 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'CTL'
+      check: 'Critically ill (non-survivor): Figure S3 ''CTL'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 42 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'ASC'
+      check: 'Critically ill (non-survivor): Figure S3 ''ASC'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 42 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'Mϕ'
+      check: 'Critically ill (non-survivor): Figure S3 ''Mϕ'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 39 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'MDSC'
+      check: 'Critically ill (non-survivor): Figure S3 ''MDSC'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 27 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'DCvirus'
+      check: 'Critically ill (non-survivor): Figure S3 ''DCvirus'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 44 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.15 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'DCBac'
+      check: 'Critically ill (non-survivor): Figure S3 ''DCBac'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 34 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'Ig'
+      check: 'Critically ill (non-survivor): Figure S3 ''Ig'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 30 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IFN-γ'
+      check: 'Critically ill (non-survivor): Figure S3 ''IFN-γ'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 51 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.08 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IL-2'
+      check: 'Critically ill (non-survivor): Figure S3 ''IL-2'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 47 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.08 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IL-4'
+      check: 'Critically ill (non-survivor): Figure S3 ''IL-4'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 47 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.08 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IL-6'
+      check: 'Critically ill (non-survivor): Figure S3 ''IL-6'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 44 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IL-10'
+      check: 'Critically ill (non-survivor): Figure S3 ''IL-10'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 22 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'TGF-β'
+      check: 'Critically ill (non-survivor): Figure S3 ''TGF-β'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 22 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'TNF-α'
+      check: 'Critically ill (non-survivor): Figure S3 ''TNF-α'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 47 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'IFN-I'
+      check: 'Critically ill (non-survivor): Figure S3 ''IFN-I'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 51 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.15 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'CD4+nT'
+      check: 'Critically ill (non-survivor): Figure S4 ''CD4+nT'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 31 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.17 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'CD8+nT'
+      check: 'Critically ill (non-survivor): Figure S4 ''CD8+nT'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 26 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.18 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'nB'
+      check: 'Critically ill (non-survivor): Figure S4 ''nB'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 22 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.19 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'ns'
+      check: 'Critically ill (non-survivor): Figure S4 ''ns'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 53 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.29 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'Th1'
+      check: 'Critically ill (non-survivor): Figure S4 ''Th1'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 43 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.08 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'Th2'
+      check: 'Critically ill (non-survivor): Figure S4 ''Th2'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 43 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.08 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'Th17'
+      check: 'Critically ill (non-survivor): Figure S4 ''Th17'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 43 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'iTreg'
+      check: 'Critically ill (non-survivor): Figure S4 ''iTreg'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 35 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.22 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'CTL'
+      check: 'Critically ill (non-survivor): Figure S4 ''CTL'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 41 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'ASC'
+      check: 'Critically ill (non-survivor): Figure S4 ''ASC'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 42 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'DCvirus'
+      check: 'Critically ill (non-survivor): Figure S4 ''DCvirus'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 45 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.2 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'NK'
+      check: 'Critically ill (non-survivor): Figure S4 ''NK'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 52 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.28 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'Ig'
+      check: 'Critically ill (non-survivor): Figure S4 ''Ig'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 29 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IFN-γ'
+      check: 'Critically ill (non-survivor): Figure S4 ''IFN-γ'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.23 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IL-2'
+      check: 'Critically ill (non-survivor): Figure S4 ''IL-2'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 44 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.19 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IL-4'
+      check: 'Critically ill (non-survivor): Figure S4 ''IL-4'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 44 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.19 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IL-6'
+      check: 'Critically ill (non-survivor): Figure S4 ''IL-6'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 43 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.14 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IL-10'
+      check: 'Critically ill (non-survivor): Figure S4 ''IL-10'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 28 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.17 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'TGF-β'
+      check: 'Critically ill (non-survivor): Figure S4 ''TGF-β'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 28 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.17 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'TNF-α'
+      check: 'Critically ill (non-survivor): Figure S4 ''TNF-α'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 43 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.23 px
+      result: PASS
+    - figure: Supplementary Figure S4, panel 'IFN-I'
+      check: 'Critically ill (non-survivor): Figure S4 ''IFN-I'' (draining lymph nodes), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 54 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.08 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'CD4+nT'
+      check: 'Critically ill (non-survivor): Figure S5 ''CD4+nT'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 32 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'CD8+nT'
+      check: 'Critically ill (non-survivor): Figure S5 ''CD8+nT'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 25 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.18 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'nB'
+      check: 'Critically ill (non-survivor): Figure S5 ''nB'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 24 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.07 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'ns'
+      check: 'Critically ill (non-survivor): Figure S5 ''ns'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 46 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.18 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Th1'
+      check: 'Critically ill (non-survivor): Figure S5 ''Th1'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 43 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Th2'
+      check: 'Critically ill (non-survivor): Figure S5 ''Th2'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 43 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Th17'
+      check: 'Critically ill (non-survivor): Figure S5 ''Th17'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 42 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'iTreg'
+      check: 'Critically ill (non-survivor): Figure S5 ''iTreg'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 38 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'CTL'
+      check: 'Critically ill (non-survivor): Figure S5 ''CTL'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 41 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'ASC'
+      check: 'Critically ill (non-survivor): Figure S5 ''ASC'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 41 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'DCvirus'
+      check: 'Critically ill (non-survivor): Figure S5 ''DCvirus'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 46 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'NK'
+      check: 'Critically ill (non-survivor): Figure S5 ''NK'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 47 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Neut'
+      check: 'Critically ill (non-survivor): Figure S5 ''Neut'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 62 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Mono'
+      check: 'Critically ill (non-survivor): Figure S5 ''Mono'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 77 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'NK'
+      check: 'Critically ill (non-survivor): Figure S5 ''NK'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 66 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.21 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'MDSC'
+      check: 'Critically ill (non-survivor): Figure S5 ''MDSC'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 46 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Ig'
+      check: 'Critically ill (non-survivor): Figure S5 ''Ig'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 28 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IFN-γ'
+      check: 'Critically ill (non-survivor): Figure S5 ''IFN-γ'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 51 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.1 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IL-2'
+      check: 'Critically ill (non-survivor): Figure S5 ''IL-2'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 45 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IL-4'
+      check: 'Critically ill (non-survivor): Figure S5 ''IL-4'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 45 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IL-6'
+      check: 'Critically ill (non-survivor): Figure S5 ''IL-6'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 45 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.14 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IL-10'
+      check: 'Critically ill (non-survivor): Figure S5 ''IL-10'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 29 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'TGF-β'
+      check: 'Critically ill (non-survivor): Figure S5 ''TGF-β'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 29 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'TNF-α'
+      check: 'Critically ill (non-survivor): Figure S5 ''TNF-α'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 44 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.16 px
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'IFN-I'
+      check: 'Critically ill (non-survivor): Figure S5 ''IFN-I'' (peripheral blood), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 54 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.14 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'CD4+nT'
+      check: 'Critically ill (non-survivor): Figure S6 ''CD4+nT'' (distant lymph nodes and spleen), days 0 to 27.9, whole
+        drawn curve'
+      kind: image_measured
+      paper: drawn curve, 30 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.18 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'CD8+nT'
+      check: 'Critically ill (non-survivor): Figure S6 ''CD8+nT'' (distant lymph nodes and spleen), days 0 to 27.9, whole
+        drawn curve'
+      kind: image_measured
+      paper: drawn curve, 26 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.15 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'nB'
+      check: 'Critically ill (non-survivor): Figure S6 ''nB'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 22 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.15 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'ns'
+      check: 'Critically ill (non-survivor): Figure S6 ''ns'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 54 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'Th1'
+      check: 'Critically ill (non-survivor): Figure S6 ''Th1'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 43 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'Th2'
+      check: 'Critically ill (non-survivor): Figure S6 ''Th2'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 43 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.13 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'Th17'
+      check: 'Critically ill (non-survivor): Figure S6 ''Th17'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 43 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'iTreg'
+      check: 'Critically ill (non-survivor): Figure S6 ''iTreg'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 35 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.2 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'CTL'
+      check: 'Critically ill (non-survivor): Figure S6 ''CTL'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 41 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.09 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'ASC'
+      check: 'Critically ill (non-survivor): Figure S6 ''ASC'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 42 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'DCvirus'
+      check: 'Critically ill (non-survivor): Figure S6 ''DCvirus'' (distant lymph nodes and spleen), days 0 to 27.9, whole
+        drawn curve'
+      kind: image_measured
+      paper: drawn curve, 46 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'NK'
+      check: 'Critically ill (non-survivor): Figure S6 ''NK'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 51 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.16 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'Ig'
+      check: 'Critically ill (non-survivor): Figure S6 ''Ig'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 27 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.23 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IFN-γ'
+      check: 'Critically ill (non-survivor): Figure S6 ''IFN-γ'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.2 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IL-2'
+      check: 'Critically ill (non-survivor): Figure S6 ''IL-2'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 44 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.17 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IL-4'
+      check: 'Critically ill (non-survivor): Figure S6 ''IL-4'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 44 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.16 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IL-6'
+      check: 'Critically ill (non-survivor): Figure S6 ''IL-6'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 43 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.21 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IL-10'
+      check: 'Critically ill (non-survivor): Figure S6 ''IL-10'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 29 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'TGF-β'
+      check: 'Critically ill (non-survivor): Figure S6 ''TGF-β'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 29 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'TNF-α'
+      check: 'Critically ill (non-survivor): Figure S6 ''TNF-α'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 45 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.2 px
+      result: PASS
+    - figure: Supplementary Figure S6, panel 'IFN-I'
+      check: 'Critically ill (non-survivor): Figure S6 ''IFN-I'' (distant lymph nodes and spleen), days 0 to 27.9, whole drawn
+        curve'
+      kind: image_measured
+      paper: drawn curve, 54 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.11 px
+      result: PASS
+    - figure: Supplementary Figure S7, panel 'Virus'
+      check: 'Critically ill (non-survivor): Figure S7 ''Virus'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 48 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 15.54 px
+      result: FAIL
+    - figure: Supplementary Figure S7, panel 'H'
+      check: 'Critically ill (non-survivor): Figure S7 ''H'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 39 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.44 px
+      result: PASS
+    - figure: Supplementary Figure S7, panel 'I'
+      check: 'Critically ill (non-survivor): Figure S7 ''I'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 41 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 3.75 px
+      result: FAIL
+    - figure: Supplementary Figure S7, panel 'Bac'
+      check: 'Critically ill (non-survivor): Figure S7 ''Bac'' (lungs), days 0 to 27.9, whole drawn curve'
+      kind: image_measured
+      paper: drawn curve, 38 vertices
+      model: model curve, 0.1-day steps
+      margin: 1.333 px
+      difference: 0.42 px
+      result: PASS
+    - figure: Supplementary Figure S7, panel 'Virus'
+      check: 'Critically ill (non-survivor): viral load in the lungs on the day of the highest drawn vertex (day 9.6)'
+      kind: image_measured
+      paper: 18937.2
+      model: 16929.3
+      margin: 172.2
+      difference: -2008.0
+      result: FAIL
+    - figure: Supplementary Figure S5, panel 'IL-6'
+      check: 'Critically ill (non-survivor): iL-6 in peripheral blood on the day of the highest drawn vertex (day 27.9)'
+      kind: image_measured
+      paper: 408.447
+      model: 408.449
+      margin: 5.217
+      difference: 0.002044
+      result: PASS
+    - figure: Supplementary Figure S3, panel 'CTL'
+      check: 'Critically ill (non-survivor): cytotoxic T cells in the lungs on the day of the highest drawn vertex (day 12.2)'
+      kind: image_measured
+      paper: 0.17471
+      model: 0.174723
+      margin: 0.005015
+      difference: 1.286e-05
+      result: PASS
+    - figure: Supplementary Figure S5, panel 'Ig'
+      check: 'Critically ill (non-survivor): immunoglobulin in peripheral blood at the last drawn vertex (day 27.9)'
+      kind: image_measured
+      paper: 19.5754
+      model: 19.5765
+      margin: 0.8342
+      difference: 0.001163
+      result: PASS
+    - figure: Supplementary Figure S7, panel 'H'
+      check: 'Critically ill (non-survivor): healthy epithelial cells on the day of the lowest drawn vertex (day 27.9)'
+      kind: image_measured
+      paper: -0.000112941
+      model: 3.75493e-07
+      margin: 1.129
+      difference: 0.0001133
+      result: PASS
+    - figure: Fig 4a, left plot
+      check: 'Critically ill (non-survivor): innate immune strength e_innate, whole drawn curve'
+      kind: image_measured
+      paper: centre line of the red curve, 97 points
+      model: model curve of e_innate
+      margin: 3.06 px
+      difference: 0.33 px
+      result: PASS
+    - figure: Fig 4a, right plot
+      check: 'Critically ill (non-survivor): adaptive immune strength e_adaptive, whole drawn curve'
+      kind: image_measured
+      paper: centre line of the red curve, 37 points
+      model: model curve of e_adaptive
+      margin: 3.04 px
+      difference: 0.19 px
+      result: PASS
+    - figure: Fig 4d
+      check: 'Fig 4d, high bacteria (h_1 = 80), with the critically ill non-survivor set: IL-6 in peripheral blood, whole
+        drawn curve'
+      kind: image_measured
+      paper: centre line of the red curve, 119 points
+      model: model curve of IL6_2
+      margin: 3.04 px
+      difference: 0.18 px
+      result: NOT_SCORED
+    - figure: Results 2.2 and 2.3; Fig 3b
+      check: Critically ill non-survivors show continuous lymphopenia
+      kind: qualitative
+      paper: continuous lymphopenia
+      model: lymphocytes 1.99 -> 0.27e9/L on day 28, still falling
+      margin: qualitative, no margin
+      difference: null
+      result: PASS
+  - name: fig4d-no-bacteria
+    description: 'Fig 4d as caption and text describe it: critically ill survivor set with h_1 = 0 (no bacterial growth).
+      The blue curve of the panel agrees with this run and with the same run on the non-survivor set alike (0.8 px each):
+      without bacteria the two sets differ little after day 12. Checks: 2 pass, 0 fail, 0 not scored.'
+    initials:
+      h_1: 0.0
+      K_I: 24.0
+      K_CD4nT_1: 0.035
+      K_CD8nT_1: 0.035
+      K_nB_1: 0.035
+      K_CD4nT_4: 0.035
+      K_CD8nT_4: 0.035
+      K_nB_4: 0.035
+      b_CTL_I: 30.0
+      CD4nT_1: 0.0315
+      CD8nT_1: 0.0315
+      nB_1: 0.0315
+      CD4nT_4: 0.0315
+      CD8nT_4: 0.0315
+      nB_4: 0.0315
+      CD4nT_2: 0.001085
+      CD8nT_2: 0.001085
+      nB_2: 0.001085
+    expect: {}
+    timed:
+    - id: fig4d-no-bacteria-il6-late
+      species: IL6_2
+      measure: value_at
+      target: 6.832
+      tol: 9.61
+      at: 21.291
+    status: SIMULATED
+    paper_source: materials/10.1016_j.heliyon.2022.e09488_db394a1594/PMC9116108.2/0006_media.jpg
+    basis: Fig 4 caption; Results 2.3
+    checks:
+    - figure: Fig 4d
+      check: 'Fig 4d, no bacteria (h_1 = 0), as the paper describes it (critically ill survivor set): IL-6 in peripheral blood,
+        whole drawn curve'
+      kind: image_measured
+      paper: centre line of the blue curve, 40 points
+      model: model curve of IL6_2
+      margin: 3.04 px
+      difference: 0.77 px
+      result: PASS
+    - figure: Fig 4d
+      check: 'Fig 4d, no bacteria (h_1 = 0), as the paper describes it (critically ill survivor set): IL-6 in peripheral blood
+        on day 21.29'
+      kind: image_measured
+      paper: 6.832
+      model: 4.394
+      margin: 9.61
+      difference: -2.438
+      result: PASS
+  - name: fig4d-low-bacteria
+    description: 'Fig 4d as caption and text describe it: critically ill survivor set with h_1 = 5 (''low bacterial load'').
+      The model does not give the purple curve of the panel: bacteria stay below 0.06e9/L and IL-6 has no second maximum.
+      The curve is that of the non-survivor set (next scenario but one). Checks: 1 pass, 3 fail, 0 not scored.'
+    initials:
+      h_1: 5.0
+      K_I: 24.0
+      K_CD4nT_1: 0.035
+      K_CD8nT_1: 0.035
+      K_nB_1: 0.035
+      K_CD4nT_4: 0.035
+      K_CD8nT_4: 0.035
+      K_nB_4: 0.035
+      b_CTL_I: 30.0
+      CD4nT_1: 0.0315
+      CD8nT_1: 0.0315
+      nB_1: 0.0315
+      CD4nT_4: 0.0315
+      CD8nT_4: 0.0315
+      nB_4: 0.0315
+      CD4nT_2: 0.001085
+      CD8nT_2: 0.001085
+      nB_2: 0.001085
+    expect: {}
+    timed: []
+    status: SIMULATED
+    paper_source: materials/10.1016_j.heliyon.2022.e09488_db394a1594/PMC9116108.2/0006_media.jpg
+    basis: Fig 4 caption; Results 2.3
+    checks:
+    - figure: Fig 4d
+      check: 'Fig 4d, low bacteria (h_1 = 5), as the paper describes it (critically ill survivor set): IL-6 in peripheral
+        blood, whole drawn curve'
+      kind: image_measured
+      paper: centre line of the purple curve, 81 points
+      model: model curve of IL6_2
+      margin: 3.05 px
+      difference: 45.47 px
+      result: FAIL
+    - figure: Fig 4d
+      check: 'Fig 4d, low bacteria (h_1 = 5), as the paper describes it (critically ill survivor set): IL-6 in peripheral
+        blood on day 15.73'
+      kind: image_measured
+      paper: 165.0
+      model: 25.59
+      margin: 9.64
+      difference: -139.4
+      result: FAIL
+    - figure: Results 2.3; Fig 4d
+      check: 'Fig 4d: serum IL-6 rises with the bacterial load in the lungs'
+      kind: qualitative
+      paper: IL-6 higher with higher bacterial load
+      model: 'survivor set, h_1 = 0, 5, 80: bacteria up to 0, 0.0545, 0.605e9/L; IL-6 on day 28 0.877, 1.02, 61 pg/mL'
+      margin: qualitative, no margin
+      difference: null
+      result: PASS
+    - figure: Results 2.3; Fig 4d
+      check: 'Fig 4d: a low bacterial load (h_1 = 5) causes a second peak of serum IL-6'
+      kind: qualitative
+      paper: second peak of IL-6
+      model: 'survivor set, h_1 = 5: 1 maximum (day 9.9, 113.5 pg/mL)'
+      margin: qualitative, no margin
+      difference: null
+      result: FAIL
+  - name: fig4d-no-bacteria-non-survivor-set
+    description: 'Fig 4d with the set the panel was drawn with: critically ill non-survivor set with h_1 = 0. For information;
+      not scored, because the paper names the survivor set. Checks: 0 pass, 0 fail, 1 not scored.'
+    initials:
+      h_1: 0.0
+      K_I: 32.0
+      K_CD4nT_1: 0.03
+      K_CD8nT_1: 0.03
+      K_nB_1: 0.03
+      K_CD4nT_4: 0.03
+      K_CD8nT_4: 0.03
+      K_nB_4: 0.03
+      b_CTL_I: 30.0
+      b_Neut_Bac: 0.05
+      b_M_Bac: 0.08
+      CD4nT_1: 0.027
+      CD8nT_1: 0.027
+      nB_1: 0.027
+      CD4nT_4: 0.027
+      CD8nT_4: 0.027
+      nB_4: 0.027
+      CD4nT_2: 0.00093
+      CD8nT_2: 0.00093
+      nB_2: 0.00093
+    expect: {}
+    timed: []
+    status: SIMULATED
+    paper_source: materials/10.1016_j.heliyon.2022.e09488_db394a1594/PMC9116108.2/0006_media.jpg
+    basis: Fig 4d, measured
+    checks:
+    - figure: Fig 4d
+      check: 'Fig 4d, no bacteria (h_1 = 0), with the critically ill non-survivor set: IL-6 in peripheral blood, whole drawn
+        curve'
+      kind: image_measured
+      paper: centre line of the blue curve, 40 points
+      model: model curve of IL6_2
+      margin: 3.04 px
+      difference: 0.8 px
+      result: NOT_SCORED
+  - name: fig4d-low-bacteria-non-survivor-set
+    description: 'Fig 4d with the set the panel was drawn with: critically ill non-survivor set with h_1 = 5. The model lies
+      on the purple curve (second IL-6 maximum of 165 pg/mL on day 15.7). For information; not scored, because the paper names
+      the survivor set. Checks: 0 pass, 0 fail, 1 not scored.'
+    initials:
+      h_1: 5.0
+      K_I: 32.0
+      K_CD4nT_1: 0.03
+      K_CD8nT_1: 0.03
+      K_nB_1: 0.03
+      K_CD4nT_4: 0.03
+      K_CD8nT_4: 0.03
+      K_nB_4: 0.03
+      b_CTL_I: 30.0
+      b_Neut_Bac: 0.05
+      b_M_Bac: 0.08
+      CD4nT_1: 0.027
+      CD8nT_1: 0.027
+      nB_1: 0.027
+      CD4nT_4: 0.027
+      CD8nT_4: 0.027
+      nB_4: 0.027
+      CD4nT_2: 0.00093
+      CD8nT_2: 0.00093
+      nB_2: 0.00093
+    expect: {}
+    timed: []
+    status: SIMULATED
+    paper_source: materials/10.1016_j.heliyon.2022.e09488_db394a1594/PMC9116108.2/0006_media.jpg
+    basis: Fig 4d, measured
+    checks:
+    - figure: Fig 4d
+      check: 'Fig 4d, low bacteria (h_1 = 5), with the critically ill non-survivor set: IL-6 in peripheral blood, whole drawn
+        curve'
+      kind: image_measured
+      paper: centre line of the purple curve, 81 points
+      model: model curve of IL6_2
+      margin: 3.05 px
+      difference: 0.19 px
+      result: NOT_SCORED
+  - name: fig4e-low-mdsc
+    description: 'Fig 4e, low MDSC level: critically ill survivor set with K_MDSC = 1000 pg/mL. The plotted quantity, the
+      number of lymphocytes in all compartments, is a sum over compartments and no single model variable, so the card holds
+      no target for it; it is scored in checks.json. Checks: 1 pass, 0 fail, 0 not scored.'
+    initials:
+      K_MDSC: 1000.0
+      K_I: 24.0
+      K_CD4nT_1: 0.035
+      K_CD8nT_1: 0.035
+      K_nB_1: 0.035
+      K_CD4nT_4: 0.035
+      K_CD8nT_4: 0.035
+      K_nB_4: 0.035
+      b_CTL_I: 30.0
+      CD4nT_1: 0.0315
+      CD8nT_1: 0.0315
+      nB_1: 0.0315
+      CD4nT_4: 0.0315
+      CD8nT_4: 0.0315
+      nB_4: 0.0315
+      CD4nT_2: 0.001085
+      CD8nT_2: 0.001085
+      nB_2: 0.001085
+    expect: {}
+    timed: []
+    status: SIMULATED
+    paper_source: materials/10.1016_j.heliyon.2022.e09488_db394a1594/PMC9116108.2/0006_media.jpg
+    basis: Fig 4 caption; Results 2.3
+    checks:
+    - figure: Fig 4e
+      check: 'Fig 4e, low MDSC (K_MDSC = 1000): total number of lymphocytes in all compartments, whole drawn curve'
+      kind: image_measured
+      paper: centre line of the blue curve, 51 points
+      model: 'model: L_1*V_1 + L_2*V_2 + L_3*V_3 + L_4*V_4'
+      margin: 3.02 px
+      difference: 0.23 px
+      result: PASS
+  - name: fig4e-high-mdsc
+    description: 'Fig 4e, high MDSC level: critically ill survivor set with K_MDSC = 100 pg/mL. See fig4e-low-mdsc. Checks:
+      2 pass, 0 fail, 0 not scored.'
+    initials:
+      K_MDSC: 100.0
+      K_I: 24.0
+      K_CD4nT_1: 0.035
+      K_CD8nT_1: 0.035
+      K_nB_1: 0.035
+      K_CD4nT_4: 0.035
+      K_CD8nT_4: 0.035
+      K_nB_4: 0.035
+      b_CTL_I: 30.0
+      CD4nT_1: 0.0315
+      CD8nT_1: 0.0315
+      nB_1: 0.0315
+      CD4nT_4: 0.0315
+      CD8nT_4: 0.0315
+      nB_4: 0.0315
+      CD4nT_2: 0.001085
+      CD8nT_2: 0.001085
+      nB_2: 0.001085
+    expect: {}
+    timed: []
+    status: SIMULATED
+    paper_source: materials/10.1016_j.heliyon.2022.e09488_db394a1594/PMC9116108.2/0006_media.jpg
+    basis: Fig 4 caption; Results 2.3
+    checks:
+    - figure: Fig 4e
+      check: 'Fig 4e, high MDSC (K_MDSC = 100): total number of lymphocytes in all compartments, whole drawn curve'
+      kind: image_measured
+      paper: centre line of the red curve, 126 points
+      model: 'model: L_1*V_1 + L_2*V_2 + L_3*V_3 + L_4*V_4'
+      margin: 3.06 px
+      difference: 0.67 px
+      result: PASS
+    - figure: Results 2.3; Fig 4e
+      check: 'Fig 4e: the more MDSCs, the fewer lymphocytes in all compartments'
+      kind: qualitative
+      paper: MDSCs negatively correlated with the total number of lymphocytes
+      model: 'K_MDSC = 1000, 400, 100: MDSCs in blood up to 0.178, 0.922, 3.71e9/L; lymphocytes on day 28 34.9, 31.7, 20.0e9'
+      margin: qualitative, no margin
+      difference: null
+      result: PASS
+  steady_state:
+    rel_change_below: 0.001
+  db_description: 'A SARS-CoV-2 infection in four compartments (lymph nodes, blood, lungs, spleen): viral and bacterial load,
+    immune cells and cytokines over 28 days for four typical patients, from mild to fatal.'
+  status: partly_reproduced
+  status_label: Partly reproduced
+  result:
+    pass: 399
+    partial: 0
+    fail: 15
+    not_scored: 3
+  details: 'Scored 2026-12-22 under validation/RESCORE_RULES.md. The paper prints no numbers for single runs. Its Supplementary
+    Figures S3 to S7 are vector graphics, so each of their 368 curves (92 panels, four patient types) was read exactly and
+    compared with the model as a whole: the check is the largest distance between the drawn curve and the model curve in the
+    figure''s pixels (96 px per inch), the margin half the stroke thickness, 1.333 px of a 2.667 px stroke. Pass: 362 of 368
+    curves; all 352 of Figures S3 to S6, largest distance 0.36 px, median 0.12 px. Fail: six curves of Figure S7 (viral load
+    and infected cells of the severe, critically ill survivor and non-survivor types, 1.6 to 15.5 px); the paper''s Figure
+    S10 shows the same viral load normalised and agrees with the model within 0.13 px. Twenty single values (five per patient
+    type, fixed before scoring) on drawn vertices: 17 pass and are card targets, the three viral load peaks of Figure S7 fail.
+    Fig 4 of the article is a 745 x 707 px image: its curves were located in pixels, axes calibrated on the tick marks (residual
+    at most 0.08 px), margin one stroke thickness for dashed lines (about 3 px) and half for solid ones. Fig 4a (immune strengths,
+    8 curves) and Fig 4e (3 curves) pass within 0.67 px. Fig 4d as the paper describes it (survivor set) fails for h_1 = 5
+    and 80 by 45 and 93 px; with the non-survivor set the three curves agree within 0.8 px (not scored). Nine qualitative
+    statements: seven pass; a second IL-6 peak at low bacterial load does not appear with the survivor set, and the starting
+    values are not a steady state (they are the first points of the paper''s own curves, which move in the same way). Limits
+    of what the checks show: four cell volumes and one secretion rate are not printed and were recovered from the same curves
+    (extraction.yaml, notes), and the starting values come from the curves'' first points; the checks test the 109 equations
+    and the 225 printed values. Settling guard of inflect-models validate: fails for every scenario (change over the last
+    2.8 days 6.5%, 6.3%, 28%, 11%, 6.6%, 6.5%, 6.7%, 25%, 28%, 9.6% of each state''s maximum, in the order of the scenarios),
+    because the paper''s results are a 28-day transient. All 18 targets of the card pass.'
+  engines: Tellurium (CVODE) and COPASI agree within 5.0e-05 (largest relative difference reported by inflect-sim-core) for
+    all 109 states and all four patient types over 28 days; the sim-core run is within 4.7e-05 of the scoring run made with
+    tolerances 1e-13 and 1e-11
+  scoring: validation/RESCORE_RULES.md
+  checks_file: checks.json
+  not_simulated:
+  - figure: Fig 2, Fig 3, Fig 4b-c
+    change: The same four runs drawn again in the main text (time courses in the lungs, lymphocytes per compartment, phase
+      planes of IL-6 and lymphocytes against the immune strengths). Not measured a second time on the raster images; Supplementary
+      Figures S3 to S7 hold the same curves as vector graphics.
+  - figure: Fig 5, Fig S12, Table S8
+    change: 'K (carrying capacities of the naive specific T and B cells) and K_I changed relative to the critically ill survivor
+      set: maps of the average viral load, bacterial load and Ig (Fig 5a-c), pseudopotentials for the three sets of Table
+      S8 (Fig 5d-f), and normalised curves and trajectories (Fig S12; its panels c-d on the severe set). Not run.'
+  - figure: Fig S8, Fig S9, Fig S14
+    change: Sensitivity analysis of all parameters, and populations with every parameter perturbed at random (log-normal,
+      standard deviation 0.05). The random sets are not published.
+  - figure: Fig S10
+    change: 'The four runs over 30 days, each quantity divided by its largest value over the four patient types; the figure
+      has no value axis and is not scored. Compared for information: viral load within 0.13 px, bacterial load within 0.04
+      px, e_adaptive within 0.05 px. Its line ''e'' was not matched: it peaks on day 11.4 for mild/moderate patients, e_kill*e_clear
+      of the model on day 8.9.'
+  - figure: Fig S11, Fig S13
+    change: Accumulated proliferation and apoptosis of lymphocytes by cause, and a pseudopotential landscape of lymphocytes
+      and IL-6. Quantities derived from the runs; not computed.
+  - figure: Fig S1, Fig S2, Table S1
+    change: Clinical data of 194 patients (cell counts, cytokines, MDSC flow cytometry). Not model output.
+figures:
+- name: outcomes
+  kind: outcome-scenarios
+  file: figures/outcomes.png
+  caption: 'The four patient types over 28 days: virus, bacteria and epithelium in the lungs, cells and cytokines in blood
+    and lungs, and the immune strengths.'
+- name: validation
+  kind: validation-page
+  file: figures/validation.png
+  caption: 'Li 2022 multicompartment COVID-19 model: distance of the model from every drawn curve of the paper, and the single
+    values scored. Partly reproduced.'
