@@ -1,0 +1,606 @@
+# Structured reading of Zhou et al. 2023, "Dynamical modelling of viral infection and
+# cooperative immune protection in COVID-19 patients", PLoS Comput Biol 19(9): e1011383.
+# Read from the article and its supplement (CC BY 4.0): S1 Text section 2.4 (the 32 ODEs,
+# read off the page images), S2 Table (fixed values and sampling ranges), S3 Table
+# (variables and initial values), S5 Table (geometric mean parameter sets of Modes 1-4).
+# `parameters` holds the Mode 3 set, the one the paper analyses as a single case (Fig 3B-C);
+# `alternative_parameters` holds the Mode 1, 2 and 4 sets (only the 54 sampled values differ).
+# The authors' code (github.com/John-king-zhou/COVID, commit acbac80b40bf, no licence stated)
+# was read as a cross-check only; no value or text is taken from it.
+slug: zhou-2023-covid-19-immune-protection
+
+source:
+  authors: "Zhou, Li, Zhao, Shi, Wu, Li, Zhang, Gui, Zhang, Ouyang, Mei, Hu, Li"
+  year: 2023
+  doi: 10.1371/journal.pcbi.1011383
+
+state_variables:
+  - {id: nCoV, meaning: "SARS-CoV-2 viral load", units: "1e6/mL"}
+  - {id: If, meaning: "Infected lung epithelial cells", units: "1e6/mL"}
+  - {id: H, meaning: "Healthy lung epithelial cells", units: "1e6/mL"}
+  - {id: D, meaning: "Dead infected cells (damage signal, DAMP)", units: "1e6/mL"}
+  - {id: A, meaning: "Antibody affinity for the antigen (0 to 1)", units: "dimensionless"}
+  - {id: APCl, meaning: "Antigen-loaded antigen-presenting cells", units: "1e6/mL"}
+  - {id: APCu, meaning: "Unloaded antigen-presenting cells", units: "1e6/mL"}
+  - {id: NK, meaning: "Natural killer cells", units: "1e6/mL"}
+  - {id: Neut, meaning: "Neutrophils", units: "1e6/mL"}
+  - {id: CD4Tn, meaning: "Naive SARS-CoV-2-specific CD4+ T cells", units: "1e6/mL"}
+  - {id: CD4Ta, meaning: "Activated SARS-CoV-2-specific CD4+ T cells", units: "1e6/mL"}
+  - {id: Th1, meaning: "T helper 1 cells", units: "1e6/mL"}
+  - {id: Th2, meaning: "T helper 2 cells", units: "1e6/mL"}
+  - {id: Th17, meaning: "T helper 17 cells", units: "1e6/mL"}
+  - {id: Tfh, meaning: "Follicular T helper cells", units: "1e6/mL"}
+  - {id: Trega, meaning: "Activated regulatory T cells", units: "1e6/mL"}
+  - {id: Tregr, meaning: "Resting regulatory T cells", units: "1e6/mL"}
+  - {id: CD4Tm, meaning: "Memory SARS-CoV-2-specific CD4+ T cells", units: "1e6/mL"}
+  - {id: CD8Tn, meaning: "Naive SARS-CoV-2-specific CD8+ T cells", units: "1e6/mL"}
+  - {id: CD8Ta, meaning: "Activated SARS-CoV-2-specific CD8+ T cells", units: "1e6/mL"}
+  - {id: CTL, meaning: "Cytotoxic T lymphocytes", units: "1e6/mL"}
+  - {id: CD8Tm, meaning: "Memory SARS-CoV-2-specific CD8+ T cells", units: "1e6/mL"}
+  - {id: BGC, meaning: "Germinal centre B cells", units: "1e6/mL"}
+  - {id: PB, meaning: "Plasma B cells", units: "1e6/mL"}
+  - {id: Bm, meaning: "Memory B cells", units: "1e6/mL"}
+  - {id: IL2, meaning: "Interleukin 2", units: "pg/mL"}
+  - {id: IL4, meaning: "Interleukin 4", units: "pg/mL"}
+  - {id: IL6, meaning: "Interleukin 6", units: "pg/mL"}
+  - {id: IL10, meaning: "IL-10 and TGF-beta, one variable in the paper", units: "pg/mL"}
+  - {id: TNF, meaning: "TNF-alpha", units: "pg/mL"}
+  - {id: IFNg, meaning: "Interferon gamma", units: "pg/mL"}
+  - {id: Ab, meaning: "Antibody", units: "ug/mL"}
+
+equations:
+  - state: nCoV
+    rhs: "N1*d_If*If - (eps_c_i + eps_c_a)*nCoV - d_v*nCoV/(K_m + nCoV)"
+    source: "S1 Text section 2.4, Eq. (1). The red terms (antiviral factor alpha, monoclonal antibody k5_clear*[Ab]ex) are treatment terms and are left out."
+  - state: If
+    rhs: "k_infect*nCoV*H - (eps_k_i + eps_k_a)*If - d_If*If"
+    source: "S1 Text section 2.4, Eq. (2). The red interferon factor K_IFN-I/([IFN-I] + K_IFN-I) is a treatment term and is left out."
+  - state: H
+    rhs: "r_H - k_infect*nCoV*H - d_H*H"
+    source: "S1 Text section 2.4, Eq. (3). Red interferon factor left out, as in Eq. (2)."
+  - state: D
+    rhs: "(eps_k_i + eps_k_a)*If + d_If*If - d_D*D"
+    source: "S1 Text section 2.4, Eq. (4)."
+  - state: A
+    rhs: "m*BGC*Tfh/(K1_Tfh + Tfh)*(1 - A)"
+    source: "S1 Text section 2.4, Eq. (5)."
+  - state: APCl
+    rhs: "(k_nCoV_APC*nCoV + k_If_APC*If/(K1_If + If))*APCu - d_Treg_APC*Trega*APCl - d_APCl*APCl"
+    source: "S1 Text section 2.4, Eq. (6)."
+  - state: APCu
+    rhs: "r_APC + k_rcr_APC*f_inf_APC*APCl/(K1_APC + f_inf_APC*APCl)*APC0 - (k_nCoV_APC*nCoV + k_If_APC*If/(K1_If + If))*APCu - d_APCu*APCu"
+    source: "S1 Text section 2.4, Eq. (7)."
+  - state: NK
+    rhs: "(k_If_NK*If/(K2_If + If) + k_APC_NK*f_inf_APC*APCl/(K2_APC + f_inf_APC*APCl))*NK0 - d_Treg_NK*Trega*NK - d_NK*NK"
+    source: "S1 Text section 2.4, Eq. (8)."
+  - state: Neut
+    rhs: "k_If_Neut*If/(K3_If + If)*Neut0 + k_D_Neut*D/(K2_D + D)*Neut0 + k_Th17_Neut*Th17/(K1_Th17 + Th17)*Neut0 - d_Neut*Neut"
+    source: "S1 Text section 2.4, Eq. (9)."
+  - state: CD4Tn
+    rhs: "-k_naive_CD4*A_CD4*CD4Tn"
+    source: "S1 Text section 2.4, Eq. (10)."
+  - state: CD4Ta
+    rhs: "A_CD4*(1 + h_IL2_CD4*IL2/(K2_IL2 + IL2))*(2^g1/(t_CD4*g1)*k_naive_CD4*CD4Tn + 2^g2/(t_CD4*g2)*k_mem_CD4*CD4Tm) - (k_Th1 + k_Th2 + k_Th17 + k_Tfh + k_iTreg)*CD4Ta - k_CD4_mem*K_mem^2/(K_mem^2 + APCl^2)*CD4Ta - d_Treg_CD4*Trega*CD4Ta"
+    source: "S1 Text section 2.4, Eq. (11). The red term -d_GC_lymph*CD4Ta is a treatment term and is left out."
+  - state: Th1
+    rhs: "k_Th1*CD4Ta - d_Treg_CD4*Trega*Th1 - d_Th*Th1"
+    source: "S1 Text section 2.4, Eq. (12). Red d_GC_lymph term left out."
+  - state: Th2
+    rhs: "k_Th2*CD4Ta - d_Treg_CD4*Trega*Th2 - d_Th*Th2"
+    source: "S1 Text section 2.4, Eq. (13). The term -d_GC_lymph*[GC] is printed in black here; it is the glucocorticoid treatment term printed in red in Eqs. (11), (12), (15), (20), (21), (23), (24), no value is given for d_GC_lymph in S2 or S5 Table, and it is left out."
+  - state: Th17
+    rhs: "k_Th17*CD4Ta - d_Treg_CD4*Trega*Th17 - d_Th*Th17"
+    source: "S1 Text section 2.4, Eq. (14). The term -d_GC_lymph*Th17 is printed in black here; left out for the reason given at Eq. (13)."
+  - state: Tfh
+    rhs: "k_Tfh*CD4Ta - d_Treg_CD4*Trega*Tfh - d_Th*Tfh"
+    source: "S1 Text section 2.4, Eq. (15). Red d_GC_lymph term left out."
+  - state: Trega
+    rhs: "k_iTreg*CD4Ta + k_APC_nTreg*A_CD4*IL2/(K4_IL2 + IL2)*Tregr - d_Trega*Trega"
+    source: "S1 Text section 2.4, Eq. (16)."
+  - state: Tregr
+    rhs: "r_Tregr - k_APC_nTreg*A_CD4*IL2/(K4_IL2 + IL2)*Tregr - d_Tregr*Tregr"
+    source: "S1 Text section 2.4, Eq. (17)."
+  - state: CD4Tm
+    rhs: "k_CD4_mem*K_mem^2/(K_mem^2 + APCl^2)*CD4Ta - k_mem_CD4*A_CD4*CD4Tm - d_CD4Tm*CD4Tm"
+    source: "S1 Text section 2.4, Eq. (18)."
+  - state: CD8Tn
+    rhs: "-k_naive_CD8*A_CD8*CD8Tn"
+    source: "S1 Text section 2.4, Eq. (19)."
+  - state: CD8Ta
+    rhs: "A_CD8*(1 + h_IL2_CD8*IL2/(K5_IL2 + IL2))*(2^g3/(t_CD8*g3)*k_naive_CD8*CD8Tn + 2^g4/(t_CD8*g4)*k_mem_CD8*CD8Tm) - k_CTL*CD8Ta - k_CD8_mem*K_mem^2/(K_mem^2 + APCl^2)*CD8Ta - d_Treg_CD8*Trega*CD8Ta"
+    source: "S1 Text section 2.4, Eq. (20). Red d_GC_lymph term left out."
+  - state: CTL
+    rhs: "k_CTL*CD8Ta - k4_kill/N_ex*CTL*If - d_Treg_CD8*Trega*CTL - d_CTL*CTL"
+    source: "S1 Text section 2.4, Eq. (21). Red d_GC_lymph term left out."
+  - state: CD8Tm
+    rhs: "k_CD8_mem*K_mem^2/(K_mem^2 + APCl^2)*CD8Ta - k_mem_CD8*A_CD8*CD8Tm - d_CD8Tm*CD8Tm"
+    source: "S1 Text section 2.4, Eq. (22)."
+  - state: BGC
+    rhs: "A_B*(k_naive_GC*B0 + k_mem_GC*Bm + r_GC*Tfh/(K1_Tfh + Tfh)*BGC)*(1 - BGC/K_GC) - k_PB*A_B*BGC - k_Bm*BGC - d_GC*BGC"
+    source: "S1 Text section 2.4, Eq. (23). Red d_GC_lymph term left out."
+  - state: PB
+    rhs: "k_PB*A_B*BGC - d_PB*PB"
+    source: "S1 Text section 2.4, Eq. (24). Red d_GC_lymph term left out."
+  - state: Bm
+    rhs: "k_Bm*BGC - k_mem_GC*A_B*Bm - d_Bm*Bm"
+    source: "S1 Text section 2.4, Eq. (25)."
+  - state: IL2
+    rhs: "p0_IL2 + p1_IL2*CD4Ta + p2_IL2*CD8Ta + p3_IL2*Th1 + p4_IL2*CTL - c_IL2*IL2"
+    source: "S1 Text section 2.4, Eq. (26). The printed equation has no basal term. p0_IL2 is added because S2 Table lists it (index 78, 'IL-2 basic production rate') and S3 Table starts IL-2 at 3 pg/mL = p0_IL2/c_IL2, which is a steady state only with that term."
+  - state: IL4
+    rhs: "p0_IL4 + p1_IL4*Th2 - c_IL4*IL4"
+    source: "S1 Text section 2.4, Eq. (27)."
+  - state: IL6
+    rhs: "p0_IL6 + p1_IL6*If + p2_IL6*f_inf_APC*APCl + p3_IL6*Neut - c_IL6*IL6"
+    source: "S1 Text section 2.4, Eq. (28). The red factor beta_GC is a treatment term and is left out."
+  - state: IL10
+    rhs: "p0_IL10 + p1_IL10*Trega + p2_IL10*Tregr - c_IL10*IL10"
+    source: "S1 Text section 2.4, Eq. (29)."
+  - state: TNF
+    rhs: "p0_TNF + p1_TNF*If + p2_TNF*f_inf_APC*APCl + p3_TNF*f_eff_NK*NK - c_TNF*TNF"
+    source: "S1 Text section 2.4, Eq. (30). The red factor beta_GC is a treatment term and is left out."
+  - state: IFNg
+    rhs: "p0_IFNg + p1_IFNg*f_eff_NK*NK + p2_IFNg*Th1 + p3_IFNg*CTL - c_IFNg*IFNg"
+    source: "S1 Text section 2.4, Eq. (31)."
+  - state: Ab
+    rhs: "(1 + h_IL4_Ab*IL4/(K3_IL4 + IL4))*(p1_Ab*PB + p2_Ab*Bm) - c_Ab*Ab"
+    source: "S1 Text section 2.4, Eq. (32)."
+
+# Terms the equations share (S1 Text section 2.4, lines 210-217 and 246-252), and the two
+# immune efficacies plotted in Fig 3B (section 2.2: eps_i = (eps_k_i + d_If)*eps_c_i, eps_a = eps - eps_i,
+# with eps = eps_k*eps_c). eps_i and eps_a enter no equation.
+auxiliaries:
+  - {id: f_inf_APC, rhs: "1 + h_IFNg_APC*IFNg/(K1_IFNg + IFNg) + h_TNF_APC*TNF/(K1_TNF + TNF) + h_D_APC*D/(K1_D + D)", source: "S1 Text, line 215"}
+  - {id: f_AntV_APC, rhs: "1 + h_IFNg_APC*IFNg/(K1_IFNg + IFNg)", source: "S1 Text, line 216"}
+  - {id: f_eff_NK, rhs: "1 + h_IL2_NK*IL2/(K1_IL2 + IL2)", source: "S1 Text, line 217"}
+  - {id: eps_c_i, rhs: "f_AntV_APC*k1_clear*APCl + f_AntV_APC*k2_clear*APCu + k3_clear*Neut", source: "S1 Text, line 210 and section 2.2"}
+  - {id: eps_c_a, rhs: "k4_clear*A*Ab", source: "S1 Text, line 210 and section 2.2"}
+  - {id: eps_k_i, rhs: "f_AntV_APC*k1_kill*APCl + f_AntV_APC*k2_kill*APCu + f_eff_NK*k3_kill*NK", source: "S1 Text, line 211 and section 2.2"}
+  - {id: eps_k_a, rhs: "k4_kill*CTL + k5_kill*CD8Tm", source: "S1 Text, line 211 and section 2.2"}
+  - {id: A_CD4, rhs: "f_AntV_APC*APCl^2/(K_ACD4^2 + APCl^2)", source: "S1 Text, line 246"}
+  - {id: A_CD8, rhs: "f_AntV_APC*APCl^2/(K_ACD8^2 + APCl^2)", source: "S1 Text, line 246"}
+  - {id: A_B, rhs: "f_AntV_APC*APCl^2/(K_AB^2 + APCl^2)", source: "S1 Text, line 246"}
+  - {id: k_Th1, rhs: "k_CD4_Th1*(1 + h_IFNg_Th1*IFNg/(K2_IFNg + IFNg))*K1_IL4/(K1_IL4 + IL4)*K1_IL10/(K1_IL10 + IL10)", source: "S1 Text, line 247"}
+  - {id: k_Th2, rhs: "k_CD4_Th2*(1 + h_IL4_Th2*IL4/(K2_IL4 + IL4))*K3_IFNg/(K3_IFNg + IFNg)*K1_IL10/(K1_IL10 + IL10)", source: "S1 Text, line 248"}
+  - {id: k_Th17, rhs: "k_CD4_Th17*(1 + h_IL6_Th17*IL6/(K1_IL6 + IL6)*IL10/(K2_IL10 + IL10) + h_Neut_Th17*Neut/(K1_Neut + Neut))*K1_IL10/(K1_IL10 + IL10)", source: "S1 Text, line 249"}
+  - {id: k_Tfh, rhs: "k_CD4_Tfh*K1_IL10/(K1_IL10 + IL10)*(1 + h_B_Tfh*BGC/(K1_GC + BGC))", source: "S1 Text, line 250"}
+  - {id: k_iTreg, rhs: "k_CD4_iTreg*(1 + h_IL10_iTreg*IL10/(K3_IL10 + IL10))*IL2/(K3_IL2 + IL2)*K2_IL6/(K2_IL6 + IL6)", source: "S1 Text, line 251"}
+  - {id: k_CTL, rhs: "k_CD8_CTL*(1 + h_Th1_CTL*Th1/(K1_Th1 + Th1) + h_IL2_CTL*IL2/(K6_IL2 + IL2) + h_IL6_CTL*IL6/(K3_IL6 + IL6))*K4_IL10/(K4_IL10 + IL10)", source: "S1 Text, line 252"}
+  - {id: eps_i, rhs: "(eps_k_i + d_If)*eps_c_i", source: "S1 Text, section 2.2"}
+  - {id: eps_a, rhs: "(eps_k_i + eps_k_a + d_If)*(eps_c_i + eps_c_a) - eps_i", source: "S1 Text, section 2.2"}
+
+parameters:
+  - {id: k_nCoV_APC, value: 0.1005, units: "1/day", meaning: "APC activation rate by SARS-CoV-2 antigen", source: "S5 Table, index 1, Mode 3 column (printed 1.005E-01); sampled in [0.02, 0.5] (S2 Table)."}
+  - {id: k_If_APC, value: 0.1091, units: "1/day", meaning: "APC activation rate by infected cells", source: "S5 Table, index 2, Mode 3 column (printed 1.091E-01); sampled in [0.02, 0.5] (S2 Table)."}
+  - {id: k_rcr_APC, value: 0.09355, units: "1/day", meaning: "APCs secreting chemokines that recruit APCs to the site", source: "S5 Table, index 3, Mode 3 column (printed 9.355E-02); sampled in [0.012, 0.3] (S2 Table)."}
+  - {id: k_If_NK, value: 0.003879, units: "1/day", meaning: "NK activation by infected cells", source: "S5 Table, index 4, Mode 3 column (printed 3.879E-03); sampled in [0.001, 0.025] (S2 Table)."}
+  - {id: k_APC_NK, value: 0.004241, units: "1/day", meaning: "NK activation by macrophage-derived cytokines", source: "S5 Table, index 5, Mode 3 column (printed 4.241E-03); sampled in [0.001, 0.025] (S2 Table)."}
+  - {id: k_If_Neut, value: 0.0947, units: "1/day", meaning: "Neutrophil recruitment by chemokines from infected cells", source: "S5 Table, index 6, Mode 3 column (printed 9.470E-02); sampled in [0.02, 0.5] (S2 Table)."}
+  - {id: k_D_Neut, value: 0.1035, units: "1/day", meaning: "Neutrophil recruitment by DAMPs from damaged cells", source: "S5 Table, index 7, Mode 3 column (printed 1.035E-01); sampled in [0.02, 0.5] (S2 Table)."}
+  - {id: k_Th17_Neut, value: 0.05047, units: "1/day", meaning: "Neutrophil recruitment and activation by Th17 (CXCL8, GM-CSF)", source: "S5 Table, index 8, Mode 3 column (printed 5.047E-02); sampled in [0.01, 0.25] (S2 Table)."}
+  - {id: k_naive_CD4, value: 0.03102, units: "1/day", meaning: "Naive CD4+ T cell activation by APC", source: "S5 Table, index 9, Mode 3 column (printed 3.102E-02); sampled in [0.015, 0.06] (S2 Table)."}
+  - {id: k_mem_CD4, value: 0.05875, units: "1/day", meaning: "Memory CD4+ T cell activation by APC", source: "S5 Table, index 10, Mode 3 column (printed 5.875E-02); sampled in [0.03, 0.12] (S2 Table)."}
+  - {id: k_CD4_mem, value: 0.02, units: "1/day", meaning: "Activated CD4+ T cell differentiating into CD4+ memory T cell", source: "S5 Table, index 11, Mode 3 column (printed 2.000E-02); fixed for all samples (S2 Table)."}
+  - {id: k_CD4_Th1, value: 0.3983, units: "1/day", meaning: "Activated CD4+ T cell differentiating into Th1", source: "S5 Table, index 12, Mode 3 column (printed 3.983E-01); sampled in [0.2, 0.8] (S2 Table)."}
+  - {id: k_CD4_Th2, value: 0.1085, units: "1/day", meaning: "Activated CD4+ T cell differentiating into Th2", source: "S5 Table, index 13, Mode 3 column (printed 1.085E-01); sampled in [0.05, 0.2] (S2 Table)."}
+  - {id: k_CD4_Th17, value: 0.1002, units: "1/day", meaning: "Activated CD4+ T cell differentiating into Th17", source: "S5 Table, index 14, Mode 3 column (printed 1.002E-01); sampled in [0.05, 0.2] (S2 Table)."}
+  - {id: k_CD4_Tfh, value: 0.2123, units: "1/day", meaning: "Activated CD4+ T cell differentiating into Tfh", source: "S5 Table, index 15, Mode 3 column (printed 2.123E-01); sampled in [0.1, 0.4] (S2 Table)."}
+  - {id: k_CD4_iTreg, value: 0.1002, units: "1/day", meaning: "Activated CD4+ T cell differentiating into Treg", source: "S5 Table, index 16, Mode 3 column (printed 1.002E-01); sampled in [0.05, 0.2] (S2 Table)."}
+  - {id: k_APC_nTreg, value: 0.2998, units: "1/day", meaning: "Resting Treg cell activation by APC", source: "S5 Table, index 17, Mode 3 column (printed 2.998E-01); sampled in [0.06, 1.5] (S2 Table)."}
+  - {id: k_naive_CD8, value: 0.03719, units: "1/day", meaning: "Naive CD8+ T cell activation by APC", source: "S5 Table, index 18, Mode 3 column (printed 3.719E-02); sampled in [0.02, 0.08] (S2 Table)."}
+  - {id: k_mem_CD8, value: 0.06128, units: "1/day", meaning: "Memory CD8+ T cell activation by APC", source: "S5 Table, index 19, Mode 3 column (printed 6.128E-02); sampled in [0.03, 0.12] (S2 Table)."}
+  - {id: k_CD8_CTL, value: 0.4147, units: "1/day", meaning: "Activated CD8+ T cell differentiating into CTL", source: "S5 Table, index 20, Mode 3 column (printed 4.147E-01); sampled in [0.2, 0.8] (S2 Table)."}
+  - {id: k_CD8_mem, value: 0.04, units: "1/day", meaning: "Activated CD8+ T cell differentiating into CD8+ memory T cell", source: "S5 Table, index 21, Mode 3 column (printed 4.000E-02); fixed for all samples (S2 Table)."}
+  - {id: k_naive_GC, value: 0.3071, units: "1/day", meaning: "Naive B cell activation and entry into the germinal centre", source: "S5 Table, index 22, Mode 3 column (printed 3.071E-01); sampled in [0.15, 0.6] (S2 Table)."}
+  - {id: k_mem_GC, value: 0.5042, units: "1/day", meaning: "Memory B cell activation and entry into the germinal centre", source: "S5 Table, index 23, Mode 3 column (printed 5.042E-01); sampled in [0.25, 1] (S2 Table)."}
+  - {id: k_PB, value: 0.05042, units: "1/day", meaning: "Germinal centre B cell differentiation into plasma cell", source: "S5 Table, index 24, Mode 3 column (printed 5.042E-02); sampled in [0.025, 0.1] (S2 Table)."}
+  - {id: k_Bm, value: 0.02, units: "1/day", meaning: "Germinal centre B cell differentiation into memory B cell", source: "S5 Table, index 25, Mode 3 column (printed 2.000E-02); fixed for all samples (S2 Table)."}
+  - {id: k_infect, value: 0.00012, units: "mL/(1e6*day)", meaning: "SARS-CoV-2 infection rate of target lung epithelial cells", source: "S5 Table, index 26, Mode 3 column (printed 1.200E-04); fixed for all samples (S2 Table)."}
+  - {id: d_v, value: 0.008, units: "(1e6/mL)/day", meaning: "Mucosal immunity excluding virion particles", source: "S5 Table, index 27, Mode 3 column (printed 8.000E-03); fixed for all samples (S2 Table)."}
+  - {id: k1_clear, value: 0.2396, units: "mL/(1e6*day)", meaning: "Antigen-loaded APC clearance of virions by phagocytosis", source: "S5 Table, index 28, Mode 3 column (printed 2.396E-01); sampled in [0.08, 2] (S2 Table)."}
+  - {id: k2_clear, value: 0.3546, units: "mL/(1e6*day)", meaning: "Unloaded APC clearance of virions by phagocytosis", source: "S5 Table, index 29, Mode 3 column (printed 3.546E-01); sampled in [0.08, 2] (S2 Table)."}
+  - {id: k3_clear, value: 0.3044, units: "mL/(1e6*day)", meaning: "Neutrophil clearance of virions by NETs", source: "S5 Table, index 30, Mode 3 column (printed 3.044E-01); sampled in [0.1, 2.5] (S2 Table)."}
+  - {id: k4_clear, value: 0.006225, units: "mL/(ug*day)", meaning: "Antibody clearance of virions", source: "S5 Table, index 31, Mode 3 column (printed 6.225E-03); sampled in [0.003, 0.012] (S2 Table)."}
+  - {id: k1_kill, value: 0.2523, units: "mL/(1e6*day)", meaning: "Antigen-loaded APC killing rate of infected cells", source: "S5 Table, index 32, Mode 3 column (printed 2.523E-01); sampled in [0.08, 2] (S2 Table)."}
+  - {id: k2_kill, value: 0.2226, units: "mL/(1e6*day)", meaning: "Unloaded APC killing rate of infected cells", source: "S5 Table, index 33, Mode 3 column (printed 2.226E-01); sampled in [0.08, 2] (S2 Table)."}
+  - {id: k3_kill, value: 1.82, units: "mL/(1e6*day)", meaning: "NK killing rate of infected cells", source: "S5 Table, index 34, Mode 3 column (printed 1.820E+00); sampled in [0.4, 10] (S2 Table)."}
+  - {id: k4_kill, value: 1.483, units: "mL/(1e6*day)", meaning: "CTL killing rate of infected cells", source: "S5 Table, index 35, Mode 3 column (printed 1.483E+00); sampled in [0.75, 3] (S2 Table)."}
+  - {id: k5_kill, value: 1.009, units: "mL/(1e6*day)", meaning: "Memory CD8+ T cell killing rate of infected cells", source: "S5 Table, index 36, Mode 3 column (printed 1.009E+00); sampled in [0.5, 2] (S2 Table)."}
+  - {id: h_D_APC, value: 4.327, units: "dimensionless", meaning: "DAMP signal activating the inflammatory and phagocytic function of APC", source: "S5 Table, index 37, Mode 3 column (printed 4.327E+00); sampled in [2, 8] (S2 Table)."}
+  - {id: h_TNF_APC, value: 2.124, units: "dimensionless", meaning: "Activation of APC by TNF-alpha", source: "S5 Table, index 38, Mode 3 column (printed 2.124E+00); sampled in [1, 4] (S2 Table)."}
+  - {id: h_IFNg_APC, value: 1.954, units: "dimensionless", meaning: "Activation of APC, with increased antigen presentation, by IFN-gamma", source: "S5 Table, index 39, Mode 3 column (printed 1.954E+00); sampled in [1, 4] (S2 Table)."}
+  - {id: h_IL2_NK, value: 0.4859, units: "dimensionless", meaning: "Activation of NK efficacy by IL-2", source: "S5 Table, index 40, Mode 3 column (printed 4.859E-01); sampled in [0.25, 1] (S2 Table)."}
+  - {id: h_IL2_CD4, value: 0.5174, units: "dimensionless", meaning: "Activated CD4+ T cell proliferation promoted by IL-2", source: "S5 Table, index 41, Mode 3 column (printed 5.174E-01); sampled in [0.25, 1] (S2 Table)."}
+  - {id: h_IFNg_Th1, value: 2.006, units: "dimensionless", meaning: "Th1 differentiation helped by IFN-gamma", source: "S5 Table, index 42, Mode 3 column (printed 2.006E+00); sampled in [1, 4] (S2 Table)."}
+  - {id: h_IL4_Th2, value: 1.941, units: "dimensionless", meaning: "Th2 differentiation helped by IL-4", source: "S5 Table, index 43, Mode 3 column (printed 1.941E+00); sampled in [1, 4] (S2 Table)."}
+  - {id: h_IL6_Th17, value: 0.9844, units: "dimensionless", meaning: "Th17 differentiation helped by IL-6 and TGF-beta", source: "S5 Table, index 44, Mode 3 column (printed 9.844E-01); sampled in [0.5, 2] (S2 Table)."}
+  - {id: h_Neut_Th17, value: 0.5164, units: "dimensionless", meaning: "Th17 differentiation helped by neutrophil-secreted IL-1beta", source: "S5 Table, index 45, Mode 3 column (printed 5.164E-01); sampled in [0.25, 1] (S2 Table)."}
+  - {id: h_B_Tfh, value: 1.991, units: "dimensionless", meaning: "B cell activation of Tfh cells", source: "S5 Table, index 46, Mode 3 column (printed 1.991E+00); sampled in [1, 4] (S2 Table)."}
+  - {id: h_IL10_iTreg, value: 1.94, units: "dimensionless", meaning: "Treg differentiation helped by IL-10", source: "S5 Table, index 47, Mode 3 column (printed 1.940E+00); sampled in [1, 4] (S2 Table)."}
+  - {id: h_IL2_CD8, value: 0.5037, units: "dimensionless", meaning: "Activated CD8+ T cell proliferation promoted by IL-2", source: "S5 Table, index 48, Mode 3 column (printed 5.037E-01); sampled in [0.25, 1] (S2 Table)."}
+  - {id: h_Th1_CTL, value: 2.881, units: "dimensionless", meaning: "CTL differentiation helped by Th1", source: "S5 Table, index 49, Mode 3 column (printed 2.881E+00); sampled in [1.5, 6] (S2 Table)."}
+  - {id: h_IL2_CTL, value: 1.012, units: "dimensionless", meaning: "CTL differentiation helped by IL-2", source: "S5 Table, index 50, Mode 3 column (printed 1.012E+00); sampled in [0.5, 2] (S2 Table)."}
+  - {id: h_IL6_CTL, value: 1.032, units: "dimensionless", meaning: "CTL differentiation helped by IL-6", source: "S5 Table, index 51, Mode 3 column (printed 1.032E+00); sampled in [0.5, 2] (S2 Table)."}
+  - {id: h_IL4_Ab, value: 0.1973, units: "dimensionless", meaning: "Increase of antibody secretion by IL-4", source: "S5 Table, index 52, Mode 3 column (printed 1.973E-01); sampled in [0.1, 0.4] (S2 Table)."}
+  - {id: r_H, value: 2.0, units: "(1e6/mL)/day", meaning: "Healthy epithelial cell regeneration rate", source: "S5 Table, index 53, Mode 3 column (printed 2.000E+00); fixed for all samples (S2 Table)."}
+  - {id: r_APC, value: 0.004, units: "(1e6/mL)/day", meaning: "APC renewal rate", source: "S5 Table, index 54, Mode 3 column (printed 4.000E-03); fixed for all samples (S2 Table)."}
+  - {id: r_Tregr, value: 0.001, units: "(1e6/mL)/day", meaning: "Resting Treg renewal rate", source: "S5 Table, index 55, Mode 3 column (printed 1.000E-03); fixed for all samples (S2 Table)."}
+  - {id: r_GC, value: 1.0, units: "1/day", meaning: "Germinal centre B cell proliferation rate", source: "S5 Table, index 56, Mode 3 column (printed 1.000E+00); fixed for all samples (S2 Table). S2 Table prints the unit 1e6/(mL*day); in Eq. (23) the rate multiplies a saturating term and BGC, so it acts per day."}
+  - {id: m, value: 0.1, units: "mL/(1e6*day)", meaning: "Increase in affinity during B cell affinity maturation", source: "S5 Table, index 57, Mode 3 column (printed 1.000E-01); fixed for all samples (S2 Table). S2 Table prints the unit 1e-6 mL/day; Eq. (5) multiplies it by BGC (1e6/mL)."}
+  - {id: d_Treg_APC, value: 0.4, units: "mL/(1e6*day)", meaning: "Treg inhibition of APC", source: "S5 Table, index 58, Mode 3 column (printed 4.000E-01); fixed for all samples (S2 Table)."}
+  - {id: d_Treg_NK, value: 0.4, units: "mL/(1e6*day)", meaning: "Treg inhibition of NK", source: "S5 Table, index 59, Mode 3 column (printed 4.000E-01); fixed for all samples (S2 Table)."}
+  - {id: d_Treg_CD4, value: 0.4, units: "mL/(1e6*day)", meaning: "Treg inhibition of activated CD4+ T cells", source: "S5 Table, index 60, Mode 3 column (printed 4.000E-01); fixed for all samples (S2 Table)."}
+  - {id: d_Treg_CD8, value: 0.4, units: "mL/(1e6*day)", meaning: "Treg inhibition of activated CD8+ T cells", source: "S5 Table, index 61, Mode 3 column (printed 4.000E-01); fixed for all samples (S2 Table)."}
+  - {id: d_If, value: 0.4, units: "1/day", meaning: "Infected cell death rate due to viral infection", source: "S5 Table, index 62, Mode 3 column (printed 4.000E-01); fixed for all samples (S2 Table)."}
+  - {id: d_H, value: 0.04, units: "1/day", meaning: "Healthy epithelial cell apoptosis rate", source: "S5 Table, index 63, Mode 3 column (printed 4.000E-02); fixed for all samples (S2 Table)."}
+  - {id: d_D, value: 0.05, units: "1/day", meaning: "Decay rate of DAMP from damaged cells", source: "S5 Table, index 64, Mode 3 column (printed 5.000E-02); fixed for all samples (S2 Table)."}
+  - {id: d_APCl, value: 0.4, units: "1/day", meaning: "Antigen-loaded APC deactivation and apoptosis rate", source: "S5 Table, index 65, Mode 3 column (printed 4.000E-01); fixed for all samples (S2 Table)."}
+  - {id: d_APCu, value: 0.2, units: "1/day", meaning: "Unloaded APC decay rate in lung", source: "S5 Table, index 66, Mode 3 column (printed 2.000E-01); fixed for all samples (S2 Table)."}
+  - {id: d_NK, value: 0.6, units: "1/day", meaning: "NK deactivation and apoptosis rate", source: "S5 Table, index 67, Mode 3 column (printed 6.000E-01); fixed for all samples (S2 Table)."}
+  - {id: d_Neut, value: 1.6, units: "1/day", meaning: "Neutrophil death rate", source: "S5 Table, index 68, Mode 3 column (printed 1.600E+00); fixed for all samples (S2 Table)."}
+  - {id: d_Th, value: 0.8, units: "1/day", meaning: "Helper T cell apoptosis rate", source: "S5 Table, index 69, Mode 3 column (printed 8.000E-01); fixed for all samples (S2 Table)."}
+  - {id: d_Trega, value: 0.4, units: "1/day", meaning: "Activated Treg apoptosis rate", source: "S5 Table, index 70, Mode 3 column (printed 4.000E-01); fixed for all samples (S2 Table)."}
+  - {id: d_Tregr, value: 0.05, units: "1/day", meaning: "Resting Treg decay rate in lung", source: "S5 Table, index 71, Mode 3 column (printed 5.000E-02); fixed for all samples (S2 Table)."}
+  - {id: d_CD4Tm, value: 0.002, units: "1/day", meaning: "CD4+ memory T cell net death rate", source: "S5 Table, index 72, Mode 3 column (printed 2.000E-03); fixed for all samples (S2 Table)."}
+  - {id: d_CTL, value: 0.8, units: "1/day", meaning: "CTL death rate", source: "S5 Table, index 73, Mode 3 column (printed 8.000E-01); fixed for all samples (S2 Table)."}
+  - {id: d_CD8Tm, value: 0.0015, units: "1/day", meaning: "CD8+ memory T cell net death rate", source: "S5 Table, index 74, Mode 3 column (printed 1.500E-03); fixed for all samples (S2 Table)."}
+  - {id: d_GC, value: 0.2, units: "1/day", meaning: "Germinal centre decay rate", source: "S5 Table, index 75, Mode 3 column (printed 2.000E-01); fixed for all samples (S2 Table)."}
+  - {id: d_PB, value: 0.4, units: "1/day", meaning: "Plasma B cell death rate", source: "S5 Table, index 76, Mode 3 column (printed 4.000E-01); fixed for all samples (S2 Table)."}
+  - {id: d_Bm, value: 3e-05, units: "1/day", meaning: "Memory B cell net death rate", source: "S5 Table, index 77, Mode 3 column (printed 3.000E-05); fixed for all samples (S2 Table). S2 Table prints 0.0003; S5 Table prints 3.000E-05 in all four columns, used here."}
+  - {id: p0_IL2, value: 30.0, units: "pg/(mL*day)", meaning: "IL-2 basic production rate", source: "S5 Table, index 78, Mode 3 column (printed 3.000E+01); fixed for all samples (S2 Table)."}
+  - {id: p1_IL2, value: 80.0, units: "pg/(1e6 cells*day)", meaning: "IL-2 production rate by activated CD4+ T cells", source: "S5 Table, index 79, Mode 3 column (printed 8.000E+01); fixed for all samples (S2 Table)."}
+  - {id: p2_IL2, value: 80.0, units: "pg/(1e6 cells*day)", meaning: "IL-2 production rate by activated CD8+ T cells", source: "S5 Table, index 80, Mode 3 column (printed 8.000E+01); fixed for all samples (S2 Table)."}
+  - {id: p3_IL2, value: 60.0, units: "pg/(1e6 cells*day)", meaning: "IL-2 production rate by Th1", source: "S5 Table, index 81, Mode 3 column (printed 6.000E+01); fixed for all samples (S2 Table)."}
+  - {id: p4_IL2, value: 40.0, units: "pg/(1e6 cells*day)", meaning: "IL-2 production rate by CTL", source: "S5 Table, index 82, Mode 3 column (printed 4.000E+01); fixed for all samples (S2 Table)."}
+  - {id: p0_IL4, value: 100.0, units: "pg/(mL*day)", meaning: "IL-4 basic production rate", source: "S5 Table, index 83, Mode 3 column (printed 1.000E+02); fixed for all samples (S2 Table)."}
+  - {id: p1_IL4, value: 2000.0, units: "pg/(1e6 cells*day)", meaning: "IL-4 production rate by Th2", source: "S5 Table, index 84, Mode 3 column (printed 2.000E+03); fixed for all samples (S2 Table)."}
+  - {id: p0_IL6, value: 200.0, units: "pg/(mL*day)", meaning: "IL-6 basic production rate", source: "S5 Table, index 85, Mode 3 column (printed 2.000E+02); fixed for all samples (S2 Table)."}
+  - {id: p1_IL6, value: 1000.0, units: "pg/(1e6 cells*day)", meaning: "IL-6 production rate by infected cells", source: "S5 Table, index 86, Mode 3 column (printed 1.000E+03); fixed for all samples (S2 Table)."}
+  - {id: p2_IL6, value: 1500.0, units: "pg/(1e6 cells*day)", meaning: "IL-6 production rate by APC", source: "S5 Table, index 87, Mode 3 column (printed 1.500E+03); fixed for all samples (S2 Table)."}
+  - {id: p3_IL6, value: 3000.0, units: "pg/(1e6 cells*day)", meaning: "IL-6 production rate by neutrophils", source: "S5 Table, index 88, Mode 3 column (printed 3.000E+03); fixed for all samples (S2 Table)."}
+  - {id: p0_IL10, value: 200.0, units: "pg/(mL*day)", meaning: "IL-10/TGF-beta basic production rate", source: "S5 Table, index 89, Mode 3 column (printed 2.000E+02); fixed for all samples (S2 Table)."}
+  - {id: p1_IL10, value: 4000.0, units: "pg/(1e6 cells*day)", meaning: "IL-10/TGF-beta production rate by activated Treg", source: "S5 Table, index 90, Mode 3 column (printed 4.000E+03); fixed for all samples (S2 Table)."}
+  - {id: p2_IL10, value: 1000.0, units: "pg/(1e6 cells*day)", meaning: "IL-10/TGF-beta production rate by resting Treg", source: "S5 Table, index 91, Mode 3 column (printed 1.000E+03); fixed for all samples (S2 Table)."}
+  - {id: p0_TNF, value: 200.0, units: "pg/(mL*day)", meaning: "TNF-alpha basic production rate", source: "S5 Table, index 92, Mode 3 column (printed 2.000E+02); fixed for all samples (S2 Table)."}
+  - {id: p1_TNF, value: 40.0, units: "pg/(1e6 cells*day)", meaning: "TNF-alpha production rate by infected cells", source: "S5 Table, index 93, Mode 3 column (printed 4.000E+01); fixed for all samples (S2 Table)."}
+  - {id: p2_TNF, value: 400.0, units: "pg/(1e6 cells*day)", meaning: "TNF-alpha production rate by APC", source: "S5 Table, index 94, Mode 3 column (printed 4.000E+02); fixed for all samples (S2 Table)."}
+  - {id: p3_TNF, value: 200.0, units: "pg/(1e6 cells*day)", meaning: "TNF-alpha production rate by NK", source: "S5 Table, index 95, Mode 3 column (printed 2.000E+02); fixed for all samples (S2 Table)."}
+  - {id: p0_IFNg, value: 100.0, units: "pg/(mL*day)", meaning: "IFN-gamma basic production rate", source: "S5 Table, index 96, Mode 3 column (printed 1.000E+02); fixed for all samples (S2 Table)."}
+  - {id: p1_IFNg, value: 200.0, units: "pg/(1e6 cells*day)", meaning: "IFN-gamma production rate by NK", source: "S5 Table, index 97, Mode 3 column (printed 2.000E+02); fixed for all samples (S2 Table)."}
+  - {id: p2_IFNg, value: 100.0, units: "pg/(1e6 cells*day)", meaning: "IFN-gamma production rate by Th1", source: "S5 Table, index 98, Mode 3 column (printed 1.000E+02); fixed for all samples (S2 Table)."}
+  - {id: p3_IFNg, value: 100.0, units: "pg/(1e6 cells*day)", meaning: "IFN-gamma production rate by CTL", source: "S5 Table, index 99, Mode 3 column (printed 1.000E+02); fixed for all samples (S2 Table)."}
+  - {id: p1_Ab, value: 250.0, units: "ug/(1e6 cells*day)", meaning: "Antibody production rate by plasma cells", source: "S5 Table, index 100, Mode 3 column (printed 2.500E+02); fixed for all samples (S2 Table)."}
+  - {id: p2_Ab, value: 150.0, units: "ug/(1e6 cells*day)", meaning: "Antibody production rate by memory B cells", source: "S5 Table, index 101, Mode 3 column (printed 1.500E+02); fixed for all samples (S2 Table)."}
+  - {id: c_IL2, value: 10.0, units: "1/day", meaning: "IL-2 decay rate", source: "S5 Table, index 102, Mode 3 column (printed 1.000E+01); fixed for all samples (S2 Table)."}
+  - {id: c_IL4, value: 10.0, units: "1/day", meaning: "IL-4 decay rate", source: "S5 Table, index 103, Mode 3 column (printed 1.000E+01); fixed for all samples (S2 Table)."}
+  - {id: c_IL6, value: 10.0, units: "1/day", meaning: "IL-6 decay rate", source: "S5 Table, index 104, Mode 3 column (printed 1.000E+01); fixed for all samples (S2 Table)."}
+  - {id: c_IL10, value: 10.0, units: "1/day", meaning: "IL-10/TGF-beta decay rate", source: "S5 Table, index 105, Mode 3 column (printed 1.000E+01); fixed for all samples (S2 Table)."}
+  - {id: c_TNF, value: 10.0, units: "1/day", meaning: "TNF-alpha decay rate", source: "S5 Table, index 106, Mode 3 column (printed 1.000E+01); fixed for all samples (S2 Table)."}
+  - {id: c_IFNg, value: 10.0, units: "1/day", meaning: "IFN-gamma decay rate", source: "S5 Table, index 107, Mode 3 column (printed 1.000E+01); fixed for all samples (S2 Table)."}
+  - {id: c_Ab, value: 0.04, units: "1/day", meaning: "Antibody decay rate", source: "S5 Table, index 108, Mode 3 column (printed 4.000E-02); fixed for all samples (S2 Table)."}
+  - {id: K1_IL2, value: 80.0, units: "pg/mL", meaning: "Hill constant for IL-2 binding to NK", source: "S5 Table, index 109, Mode 3 column (printed 8.000E+01); fixed for all samples (S2 Table)."}
+  - {id: K2_IL2, value: 80.0, units: "pg/mL", meaning: "Hill constant for IL-2 promoting proliferation of activated CD4+ T cells", source: "S5 Table, index 110, Mode 3 column (printed 8.000E+01); fixed for all samples (S2 Table)."}
+  - {id: K3_IL2, value: 40.0, units: "pg/mL", meaning: "Hill constant for IL-2 promotion of iTreg differentiation", source: "S5 Table, index 111, Mode 3 column (printed 4.000E+01); fixed for all samples (S2 Table)."}
+  - {id: K4_IL2, value: 40.0, units: "pg/mL", meaning: "Hill constant for IL-2 promotion of nTreg activation", source: "S5 Table, index 112, Mode 3 column (printed 4.000E+01); fixed for all samples (S2 Table)."}
+  - {id: K5_IL2, value: 80.0, units: "pg/mL", meaning: "Hill constant for IL-2 promoting proliferation of activated CD8+ T cells", source: "S5 Table, index 113, Mode 3 column (printed 8.000E+01); fixed for all samples (S2 Table)."}
+  - {id: K6_IL2, value: 80.0, units: "pg/mL", meaning: "Hill constant for IL-2 promotion of CTL differentiation", source: "S5 Table, index 114, Mode 3 column (printed 8.000E+01); fixed for all samples (S2 Table)."}
+  - {id: K1_IL4, value: 30.0, units: "pg/mL", meaning: "Hill constant for IL-4 inhibition of Th1 differentiation", source: "S5 Table, index 115, Mode 3 column (printed 3.000E+01); fixed for all samples (S2 Table)."}
+  - {id: K2_IL4, value: 30.0, units: "pg/mL", meaning: "Hill constant for IL-4 promotion of Th2 differentiation", source: "S5 Table, index 116, Mode 3 column (printed 3.000E+01); fixed for all samples (S2 Table)."}
+  - {id: K3_IL4, value: 30.0, units: "pg/mL", meaning: "Hill constant for IL-4 promoting antibody production", source: "S5 Table, index 117, Mode 3 column (printed 3.000E+01); fixed for all samples (S2 Table)."}
+  - {id: K1_IL6, value: 1500.0, units: "pg/mL", meaning: "Hill constant for IL-6 promotion of Th17 differentiation", source: "S5 Table, index 118, Mode 3 column (printed 1.500E+03); fixed for all samples (S2 Table)."}
+  - {id: K2_IL6, value: 1500.0, units: "pg/mL", meaning: "Hill constant for IL-6 inhibition of iTreg differentiation", source: "S5 Table, index 119, Mode 3 column (printed 1.500E+03); fixed for all samples (S2 Table)."}
+  - {id: K3_IL6, value: 1500.0, units: "pg/mL", meaning: "Hill constant for IL-6 in CTL activation", source: "S5 Table, index 120, Mode 3 column (printed 1.500E+03); fixed for all samples (S2 Table)."}
+  - {id: K1_IL10, value: 100.0, units: "pg/mL", meaning: "Hill constant for IL-10/TGF-beta inhibition of Th differentiation", source: "S5 Table, index 121, Mode 3 column (printed 1.000E+02); fixed for all samples (S2 Table)."}
+  - {id: K2_IL10, value: 80.0, units: "pg/mL", meaning: "Hill constant for TGF-beta promotion of Th17 differentiation", source: "S5 Table, index 122, Mode 3 column (printed 8.000E+01); fixed for all samples (S2 Table)."}
+  - {id: K3_IL10, value: 80.0, units: "pg/mL", meaning: "Hill constant for IL-10/TGF-beta promotion of iTreg differentiation", source: "S5 Table, index 123, Mode 3 column (printed 8.000E+01); fixed for all samples (S2 Table)."}
+  - {id: K4_IL10, value: 100.0, units: "pg/mL", meaning: "Hill constant for IL-10/TGF-beta inhibition of CTL differentiation", source: "S5 Table, index 124, Mode 3 column (printed 1.000E+02); fixed for all samples (S2 Table)."}
+  - {id: K1_TNF, value: 100.0, units: "pg/mL", meaning: "Hill constant for TNF-alpha binding to APC", source: "S5 Table, index 125, Mode 3 column (printed 1.000E+02); fixed for all samples (S2 Table)."}
+  - {id: K1_IFNg, value: 80.0, units: "pg/mL", meaning: "Hill constant for IFN-gamma binding to APC", source: "S5 Table, index 126, Mode 3 column (printed 8.000E+01); fixed for all samples (S2 Table)."}
+  - {id: K2_IFNg, value: 80.0, units: "pg/mL", meaning: "Hill constant for IFN-gamma promotion of Th1 differentiation", source: "S5 Table, index 127, Mode 3 column (printed 8.000E+01); fixed for all samples (S2 Table)."}
+  - {id: K3_IFNg, value: 80.0, units: "pg/mL", meaning: "Hill constant for IFN-gamma inhibition of Th2 differentiation", source: "S5 Table, index 128, Mode 3 column (printed 8.000E+01); fixed for all samples (S2 Table)."}
+  - {id: K_ACD4, value: 0.1842, units: "1e6/mL", meaning: "Hill constant for antigen presentation to naive CD4+ T cells", source: "S5 Table, index 129, Mode 3 column (printed 1.842E-01); sampled in [0.04, 1] (S2 Table)."}
+  - {id: K_ACD8, value: 0.2589, units: "1e6/mL", meaning: "Hill constant for antigen presentation to naive CD8+ T cells", source: "S5 Table, index 130, Mode 3 column (printed 2.589E-01); sampled in [0.04, 1] (S2 Table)."}
+  - {id: K_AB, value: 0.3406, units: "1e6/mL", meaning: "Hill constant for antigen presentation to naive B cells", source: "S5 Table, index 131, Mode 3 column (printed 3.406E-01); sampled in [0.1, 2.5] (S2 Table)."}
+  - {id: K_mem, value: 0.1763, units: "1e6/mL", meaning: "Hill constant for the formation of memory T cells at low antigen level", source: "S5 Table, index 132, Mode 3 column (printed 1.763E-01); sampled in [0.04, 1] (S2 Table)."}
+  - {id: K_m, value: 0.001, units: "1e6/mL", meaning: "Hill constant of mucosal immunity clearing the virus", source: "S5 Table, index 133, Mode 3 column (printed 1.000E-03); fixed for all samples (S2 Table)."}
+  - {id: K1_If, value: 0.1, units: "1e6/mL", meaning: "Hill constant for APC activation by infected cells", source: "S5 Table, index 134, Mode 3 column (printed 1.000E-01); fixed for all samples (S2 Table)."}
+  - {id: K2_If, value: 0.1, units: "1e6/mL", meaning: "Hill constant for NK activation by infected cells", source: "S5 Table, index 135, Mode 3 column (printed 1.000E-01); fixed for all samples (S2 Table)."}
+  - {id: K3_If, value: 0.1, units: "1e6/mL", meaning: "Hill constant for neutrophil recruitment by infected cells", source: "S5 Table, index 136, Mode 3 column (printed 1.000E-01); fixed for all samples (S2 Table)."}
+  - {id: K1_D, value: 20.0, units: "1e6/mL", meaning: "Hill constant for APC activation by DAMP", source: "S5 Table, index 137, Mode 3 column (printed 2.000E+01); fixed for all samples (S2 Table)."}
+  - {id: K2_D, value: 20.0, units: "1e6/mL", meaning: "Hill constant for neutrophil recruitment by DAMP", source: "S5 Table, index 138, Mode 3 column (printed 2.000E+01); fixed for all samples (S2 Table)."}
+  - {id: K1_APC, value: 0.2, units: "1e6/mL", meaning: "Hill constant for APC self-recruitment", source: "S5 Table, index 139, Mode 3 column (printed 2.000E-01); fixed for all samples (S2 Table)."}
+  - {id: K2_APC, value: 0.2, units: "1e6/mL", meaning: "Hill constant for NK activation by APC", source: "S5 Table, index 140, Mode 3 column (printed 2.000E-01); fixed for all samples (S2 Table)."}
+  - {id: K1_Neut, value: 0.6, units: "1e6/mL", meaning: "Hill constant for Th17 differentiation by neutrophil-secreted IL-1beta", source: "S5 Table, index 141, Mode 3 column (printed 6.000E-01); fixed for all samples (S2 Table)."}
+  - {id: K1_Th1, value: 0.1, units: "1e6/mL", meaning: "Hill constant for CTL differentiation by Th1", source: "S5 Table, index 142, Mode 3 column (printed 1.000E-01); fixed for all samples (S2 Table)."}
+  - {id: K1_Th17, value: 0.05, units: "1e6/mL", meaning: "Hill constant for neutrophil activation and recruitment by Th17", source: "S5 Table, index 143, Mode 3 column (printed 5.000E-02); fixed for all samples (S2 Table)."}
+  - {id: K1_Tfh, value: 0.02, units: "1e6/mL", meaning: "Hill constant for germinal centre formation mediated by Tfh", source: "S5 Table, index 144, Mode 3 column (printed 2.000E-02); fixed for all samples (S2 Table)."}
+  - {id: K1_GC, value: 0.5, units: "1e6/mL", meaning: "Hill constant for germinal centre B cells promoting Tfh differentiation", source: "S5 Table, index 145, Mode 3 column (printed 5.000E-01); fixed for all samples (S2 Table)."}
+  - {id: K_GC, value: 5.0, units: "1e6/mL", meaning: "Carrying capacity for germinal centre B cells", source: "S5 Table, index 146, Mode 3 column (printed 5.000E+00); fixed for all samples (S2 Table). S2 Table prints 3; S5 Table prints 5.000E+00 in all four columns, used here."}
+  - {id: APC0, value: 5.0, units: "1e6/mL", meaning: "APC reserve size", source: "S5 Table, index 147, Mode 3 column (printed 5.000E+00); fixed for all samples (S2 Table)."}
+  - {id: NK0, value: 5.0, units: "1e6/mL", meaning: "NK reserve size", source: "S5 Table, index 148, Mode 3 column (printed 5.000E+00); fixed for all samples (S2 Table)."}
+  - {id: Neut0, value: 10.0, units: "1e6/mL", meaning: "Neutrophil reserve size", source: "S5 Table, index 149, Mode 3 column (printed 1.000E+01); fixed for all samples (S2 Table)."}
+  - {id: B0, value: 0.01052, units: "1e6/mL", meaning: "B lymphocyte reserve size", source: "S5 Table, index 150, Mode 3 column (printed 1.052E-02); sampled in [0.002, 0.05] (S2 Table)."}
+  - {id: N1, value: 1500.0, units: "dimensionless", meaning: "SARS-CoV-2 burst size", source: "S5 Table, index 151, Mode 3 column (printed 1.500E+03); fixed for all samples (S2 Table). S2 Table lists the burst size under index 152."}
+  - {id: N_ex, value: 10.0, units: "dimensionless", meaning: "Exhaustion of CTL by killing infected cells", source: "S5 Table, index 152, Mode 3 column (printed 1.000E+01); fixed for all samples (S2 Table)."}
+  - {id: t_CD4, value: 0.4167, units: "day", meaning: "Activated CD4+ T cell division time", source: "S5 Table, index 153, Mode 3 column (printed 4.167E-01); fixed for all samples (S2 Table). S2 Table prints 0.417 and gives 10 hours as its basis."}
+  - {id: t_CD8, value: 0.25, units: "day", meaning: "Activated CD8+ T cell division time", source: "S5 Table, index 154, Mode 3 column (printed 2.500E-01); fixed for all samples (S2 Table)."}
+  - {id: g1, value: 11.0, units: "dimensionless", meaning: "Division generations of activated naive CD4+ T cells", source: "S5 Table, index 155, Mode 3 column (printed 1.100E+01); fixed for all samples (S2 Table)."}
+  - {id: g2, value: 6.0, units: "dimensionless", meaning: "Division generations of activated memory CD4+ T cells", source: "S5 Table, index 156, Mode 3 column (printed 6.000E+00); fixed for all samples (S2 Table)."}
+  - {id: g3, value: 12.0, units: "dimensionless", meaning: "Division generations of activated naive CD8+ T cells", source: "S5 Table, index 157, Mode 3 column (printed 1.200E+01); fixed for all samples (S2 Table)."}
+  - {id: g4, value: 8.0, units: "dimensionless", meaning: "Division generations of activated memory CD8+ T cells", source: "S5 Table, index 158, Mode 3 column (printed 8.000E+00); fixed for all samples (S2 Table)."}
+
+initial_conditions:
+  - {state: nCoV, value: 0.01, source: "S3 Table (0.01, i.e. 1e4/mL); S1 Text section 4.1."}
+  - {state: If, value: 0.0, source: "S3 Table (0); S1 Text section 4.1."}
+  - {state: H, value: 50.0, source: "S3 Table (50) = r_H/d_H = 2/0.04."}
+  - {state: D, value: 0.0, source: "S3 Table (0)."}
+  - {state: A, value: 0.0, source: "S3 Table (0)."}
+  - {state: APCl, value: 0.0, source: "S3 Table (0)."}
+  - {state: APCu, value: 0.02, source: "S1 Text section 4.1: variables other than virus, infected cells and naive T cells start at their steady state. r_APC/d_APCu = 0.004/0.2 = 0.02; S2 Table, reference column of r_APC: initial APCu 2e4 cells/mL. S3 Table prints 1, which is not a steady state of the printed parameters."}
+  - {state: NK, value: 0.0, source: "S3 Table (0)."}
+  - {state: Neut, value: 0.0, source: "S3 Table (0)."}
+  - {state: CD4Tn, value: 0.02077, source: "S5 Table, index 159, Mode 3 column (printed 2.077E-02); S3 Table: the initial value is the sampled pool size; sampled in [0.004, 0.1] (S2 Table)."}
+  - {state: CD4Ta, value: 0.0, source: "S3 Table (0)."}
+  - {state: Th1, value: 0.0, source: "S3 Table (0)."}
+  - {state: Th2, value: 0.0, source: "S3 Table (0)."}
+  - {state: Th17, value: 0.0, source: "S3 Table (0)."}
+  - {state: Tfh, value: 0.0, source: "S3 Table (0)."}
+  - {state: Trega, value: 0.0, source: "S3 Table (0)."}
+  - {state: Tregr, value: 0.02, source: "S1 Text section 4.1: variables other than virus, infected cells and naive T cells start at their steady state. r_Tregr/d_Tregr = 0.001/0.05 = 0.02; S2 Table, reference column of r_Tregr: initial Treg 2e4 cells/mL. S3 Table prints 1, which is not a steady state of the printed parameters."}
+  - {state: CD4Tm, value: 0.0, source: "S3 Table (0)."}
+  - {state: CD8Tn, value: 0.006958, source: "S5 Table, index 160, Mode 3 column (printed 6.958E-03); S3 Table: the initial value is the sampled pool size; sampled in [0.002, 0.05] (S2 Table)."}
+  - {state: CD8Ta, value: 0.0, source: "S3 Table (0)."}
+  - {state: CTL, value: 0.0, source: "S3 Table (0)."}
+  - {state: CD8Tm, value: 0.0, source: "S3 Table (0)."}
+  - {state: BGC, value: 0.0, source: "S3 Table (0)."}
+  - {state: PB, value: 0.0, source: "S3 Table (0)."}
+  - {state: Bm, value: 0.0, source: "S3 Table (0)."}
+  - {state: IL2, value: 3.0, source: "S3 Table (3) = p0_IL2/c_IL2 = 30/10."}
+  - {state: IL4, value: 10.0, source: "S1 Text section 4.1: variables other than virus, infected cells and naive T cells start at their steady state. p0_IL4/c_IL4 = 100/10 = 10. S3 Table prints 30, which is not a steady state of the printed parameters."}
+  - {state: IL6, value: 20.0, source: "S3 Table (20) = p0_IL6/c_IL6 = 200/10."}
+  - {state: IL10, value: 22.0, source: "S1 Text section 4.1: variables other than virus, infected cells and naive T cells start at their steady state. (p0_IL10 + p2_IL10*Tregr)/c_IL10 = (200 + 1000*0.02)/10 = 22. S3 Table prints 30, which is not a steady state of the printed parameters."}
+  - {state: TNF, value: 20.0, source: "S3 Table (20) = p0_TNF/c_TNF = 200/10."}
+  - {state: IFNg, value: 10.0, source: "S3 Table (10) = p0_IFNg/c_IFNg = 100/10."}
+  - {state: Ab, value: 0.0, source: "S3 Table (0)."}
+
+# The other three sets of S5 Table. Each lists the 52 sampled parameters and the two sampled
+# naive T cell pools; every other value is the same in all four columns.
+alternative_parameters:
+  - label: "Mode 1 geometric mean set (S5 Table)"
+    scenario: mode-1-primary
+    parameters:
+      - {id: k_nCoV_APC, value: 0.1323, source: "S5 Table, index 1, Mode 1 column (printed 1.323E-01)"}
+      - {id: k_If_APC, value: 0.08842, source: "S5 Table, index 2, Mode 1 column (printed 8.842E-02)"}
+      - {id: k_rcr_APC, value: 0.1346, source: "S5 Table, index 3, Mode 1 column (printed 1.346E-01)"}
+      - {id: k_If_NK, value: 0.004909, source: "S5 Table, index 4, Mode 1 column (printed 4.909E-03)"}
+      - {id: k_APC_NK, value: 0.005983, source: "S5 Table, index 5, Mode 1 column (printed 5.983E-03)"}
+      - {id: k_If_Neut, value: 0.1122, source: "S5 Table, index 6, Mode 1 column (printed 1.122E-01)"}
+      - {id: k_D_Neut, value: 0.08904, source: "S5 Table, index 7, Mode 1 column (printed 8.904E-02)"}
+      - {id: k_Th17_Neut, value: 0.05089, source: "S5 Table, index 8, Mode 1 column (printed 5.089E-02)"}
+      - {id: k_naive_CD4, value: 0.03051, source: "S5 Table, index 9, Mode 1 column (printed 3.051E-02)"}
+      - {id: k_mem_CD4, value: 0.06049, source: "S5 Table, index 10, Mode 1 column (printed 6.049E-02)"}
+      - {id: k_CD4_Th1, value: 0.4063, source: "S5 Table, index 12, Mode 1 column (printed 4.063E-01)"}
+      - {id: k_CD4_Th2, value: 0.1004, source: "S5 Table, index 13, Mode 1 column (printed 1.004E-01)"}
+      - {id: k_CD4_Th17, value: 0.09906, source: "S5 Table, index 14, Mode 1 column (printed 9.906E-02)"}
+      - {id: k_CD4_Tfh, value: 0.1995, source: "S5 Table, index 15, Mode 1 column (printed 1.995E-01)"}
+      - {id: k_CD4_iTreg, value: 0.101, source: "S5 Table, index 16, Mode 1 column (printed 1.010E-01)"}
+      - {id: k_APC_nTreg, value: 0.2975, source: "S5 Table, index 17, Mode 1 column (printed 2.975E-01)"}
+      - {id: k_naive_CD8, value: 0.04068, source: "S5 Table, index 18, Mode 1 column (printed 4.068E-02)"}
+      - {id: k_mem_CD8, value: 0.0603, source: "S5 Table, index 19, Mode 1 column (printed 6.030E-02)"}
+      - {id: k_CD8_CTL, value: 0.4149, source: "S5 Table, index 20, Mode 1 column (printed 4.149E-01)"}
+      - {id: k_naive_GC, value: 0.3117, source: "S5 Table, index 22, Mode 1 column (printed 3.117E-01)"}
+      - {id: k_mem_GC, value: 0.4887, source: "S5 Table, index 23, Mode 1 column (printed 4.887E-01)"}
+      - {id: k_PB, value: 0.04821, source: "S5 Table, index 24, Mode 1 column (printed 4.821E-02)"}
+      - {id: k1_clear, value: 0.6752, source: "S5 Table, index 28, Mode 1 column (printed 6.752E-01)"}
+      - {id: k2_clear, value: 0.4725, source: "S5 Table, index 29, Mode 1 column (printed 4.725E-01)"}
+      - {id: k3_clear, value: 0.8195, source: "S5 Table, index 30, Mode 1 column (printed 8.195E-01)"}
+      - {id: k4_clear, value: 0.00663, source: "S5 Table, index 31, Mode 1 column (printed 6.630E-03)"}
+      - {id: k1_kill, value: 0.5925, source: "S5 Table, index 32, Mode 1 column (printed 5.925E-01)"}
+      - {id: k2_kill, value: 0.2219, source: "S5 Table, index 33, Mode 1 column (printed 2.219E-01)"}
+      - {id: k3_kill, value: 2.395, source: "S5 Table, index 34, Mode 1 column (printed 2.395E+00)"}
+      - {id: k4_kill, value: 1.622, source: "S5 Table, index 35, Mode 1 column (printed 1.622E+00)"}
+      - {id: k5_kill, value: 1.028, source: "S5 Table, index 36, Mode 1 column (printed 1.028E+00)"}
+      - {id: h_D_APC, value: 3.887, source: "S5 Table, index 37, Mode 1 column (printed 3.887E+00)"}
+      - {id: h_TNF_APC, value: 1.751, source: "S5 Table, index 38, Mode 1 column (printed 1.751E+00)"}
+      - {id: h_IFNg_APC, value: 2.055, source: "S5 Table, index 39, Mode 1 column (printed 2.055E+00)"}
+      - {id: h_IL2_NK, value: 0.5035, source: "S5 Table, index 40, Mode 1 column (printed 5.035E-01)"}
+      - {id: h_IL2_CD4, value: 0.5004, source: "S5 Table, index 41, Mode 1 column (printed 5.004E-01)"}
+      - {id: h_IFNg_Th1, value: 1.927, source: "S5 Table, index 42, Mode 1 column (printed 1.927E+00)"}
+      - {id: h_IL4_Th2, value: 2.046, source: "S5 Table, index 43, Mode 1 column (printed 2.046E+00)"}
+      - {id: h_IL6_Th17, value: 1.042, source: "S5 Table, index 44, Mode 1 column (printed 1.042E+00)"}
+      - {id: h_Neut_Th17, value: 0.5116, source: "S5 Table, index 45, Mode 1 column (printed 5.116E-01)"}
+      - {id: h_B_Tfh, value: 2.083, source: "S5 Table, index 46, Mode 1 column (printed 2.083E+00)"}
+      - {id: h_IL10_iTreg, value: 2.043, source: "S5 Table, index 47, Mode 1 column (printed 2.043E+00)"}
+      - {id: h_IL2_CD8, value: 0.4895, source: "S5 Table, index 48, Mode 1 column (printed 4.895E-01)"}
+      - {id: h_Th1_CTL, value: 3.052, source: "S5 Table, index 49, Mode 1 column (printed 3.052E+00)"}
+      - {id: h_IL2_CTL, value: 1.02, source: "S5 Table, index 50, Mode 1 column (printed 1.020E+00)"}
+      - {id: h_IL6_CTL, value: 0.9838, source: "S5 Table, index 51, Mode 1 column (printed 9.838E-01)"}
+      - {id: h_IL4_Ab, value: 0.1977, source: "S5 Table, index 52, Mode 1 column (printed 1.977E-01)"}
+      - {id: K_ACD4, value: 0.1786, source: "S5 Table, index 129, Mode 1 column (printed 1.786E-01)"}
+      - {id: K_ACD8, value: 0.1931, source: "S5 Table, index 130, Mode 1 column (printed 1.931E-01)"}
+      - {id: K_AB, value: 0.371, source: "S5 Table, index 131, Mode 1 column (printed 3.710E-01)"}
+      - {id: K_mem, value: 0.1704, source: "S5 Table, index 132, Mode 1 column (printed 1.704E-01)"}
+      - {id: B0, value: 0.01199, source: "S5 Table, index 150, Mode 1 column (printed 1.199E-02)"}
+    initial_conditions:
+      - {state: CD4Tn, value: 0.01892, source: "S5 Table, index 159, Mode 1 column (printed 1.892E-02)"}
+      - {state: CD8Tn, value: 0.01058, source: "S5 Table, index 160, Mode 1 column (printed 1.058E-02)"}
+  - label: "Mode 2 geometric mean set (S5 Table)"
+    scenario: mode-2-primary
+    parameters:
+      - {id: k_nCoV_APC, value: 0.1095, source: "S5 Table, index 1, Mode 2 column (printed 1.095E-01)"}
+      - {id: k_If_APC, value: 0.1071, source: "S5 Table, index 2, Mode 2 column (printed 1.071E-01)"}
+      - {id: k_rcr_APC, value: 0.1159, source: "S5 Table, index 3, Mode 2 column (printed 1.159E-01)"}
+      - {id: k_If_NK, value: 0.005396, source: "S5 Table, index 4, Mode 2 column (printed 5.396E-03)"}
+      - {id: k_APC_NK, value: 0.004868, source: "S5 Table, index 5, Mode 2 column (printed 4.868E-03)"}
+      - {id: k_If_Neut, value: 0.09025, source: "S5 Table, index 6, Mode 2 column (printed 9.025E-02)"}
+      - {id: k_D_Neut, value: 0.09773, source: "S5 Table, index 7, Mode 2 column (printed 9.773E-02)"}
+      - {id: k_Th17_Neut, value: 0.04916, source: "S5 Table, index 8, Mode 2 column (printed 4.916E-02)"}
+      - {id: k_naive_CD4, value: 0.0296, source: "S5 Table, index 9, Mode 2 column (printed 2.960E-02)"}
+      - {id: k_mem_CD4, value: 0.05994, source: "S5 Table, index 10, Mode 2 column (printed 5.994E-02)"}
+      - {id: k_CD4_Th1, value: 0.3933, source: "S5 Table, index 12, Mode 2 column (printed 3.933E-01)"}
+      - {id: k_CD4_Th2, value: 0.1003, source: "S5 Table, index 13, Mode 2 column (printed 1.003E-01)"}
+      - {id: k_CD4_Th17, value: 0.09982, source: "S5 Table, index 14, Mode 2 column (printed 9.982E-02)"}
+      - {id: k_CD4_Tfh, value: 0.2037, source: "S5 Table, index 15, Mode 2 column (printed 2.037E-01)"}
+      - {id: k_CD4_iTreg, value: 0.09761, source: "S5 Table, index 16, Mode 2 column (printed 9.761E-02)"}
+      - {id: k_APC_nTreg, value: 0.2984, source: "S5 Table, index 17, Mode 2 column (printed 2.984E-01)"}
+      - {id: k_naive_CD8, value: 0.03799, source: "S5 Table, index 18, Mode 2 column (printed 3.799E-02)"}
+      - {id: k_mem_CD8, value: 0.05767, source: "S5 Table, index 19, Mode 2 column (printed 5.767E-02)"}
+      - {id: k_CD8_CTL, value: 0.4041, source: "S5 Table, index 20, Mode 2 column (printed 4.041E-01)"}
+      - {id: k_naive_GC, value: 0.2989, source: "S5 Table, index 22, Mode 2 column (printed 2.989E-01)"}
+      - {id: k_mem_GC, value: 0.5086, source: "S5 Table, index 23, Mode 2 column (printed 5.086E-01)"}
+      - {id: k_PB, value: 0.05008, source: "S5 Table, index 24, Mode 2 column (printed 5.008E-02)"}
+      - {id: k1_clear, value: 0.3753, source: "S5 Table, index 28, Mode 2 column (printed 3.753E-01)"}
+      - {id: k2_clear, value: 0.4545, source: "S5 Table, index 29, Mode 2 column (printed 4.545E-01)"}
+      - {id: k3_clear, value: 0.4833, source: "S5 Table, index 30, Mode 2 column (printed 4.833E-01)"}
+      - {id: k4_clear, value: 0.006, source: "S5 Table, index 31, Mode 2 column (printed 6.000E-03)"}
+      - {id: k1_kill, value: 0.4273, source: "S5 Table, index 32, Mode 2 column (printed 4.273E-01)"}
+      - {id: k2_kill, value: 0.221, source: "S5 Table, index 33, Mode 2 column (printed 2.210E-01)"}
+      - {id: k3_kill, value: 2.161, source: "S5 Table, index 34, Mode 2 column (printed 2.161E+00)"}
+      - {id: k4_kill, value: 1.538, source: "S5 Table, index 35, Mode 2 column (printed 1.538E+00)"}
+      - {id: k5_kill, value: 0.9822, source: "S5 Table, index 36, Mode 2 column (printed 9.822E-01)"}
+      - {id: h_D_APC, value: 4.009, source: "S5 Table, index 37, Mode 2 column (printed 4.009E+00)"}
+      - {id: h_TNF_APC, value: 2.071, source: "S5 Table, index 38, Mode 2 column (printed 2.071E+00)"}
+      - {id: h_IFNg_APC, value: 1.95, source: "S5 Table, index 39, Mode 2 column (printed 1.950E+00)"}
+      - {id: h_IL2_NK, value: 0.5068, source: "S5 Table, index 40, Mode 2 column (printed 5.068E-01)"}
+      - {id: h_IL2_CD4, value: 0.4845, source: "S5 Table, index 41, Mode 2 column (printed 4.845E-01)"}
+      - {id: h_IFNg_Th1, value: 1.934, source: "S5 Table, index 42, Mode 2 column (printed 1.934E+00)"}
+      - {id: h_IL4_Th2, value: 1.998, source: "S5 Table, index 43, Mode 2 column (printed 1.998E+00)"}
+      - {id: h_IL6_Th17, value: 1.002, source: "S5 Table, index 44, Mode 2 column (printed 1.002E+00)"}
+      - {id: h_Neut_Th17, value: 0.5073, source: "S5 Table, index 45, Mode 2 column (printed 5.073E-01)"}
+      - {id: h_B_Tfh, value: 1.955, source: "S5 Table, index 46, Mode 2 column (printed 1.955E+00)"}
+      - {id: h_IL10_iTreg, value: 1.963, source: "S5 Table, index 47, Mode 2 column (printed 1.963E+00)"}
+      - {id: h_IL2_CD8, value: 0.4882, source: "S5 Table, index 48, Mode 2 column (printed 4.882E-01)"}
+      - {id: h_Th1_CTL, value: 3.033, source: "S5 Table, index 49, Mode 2 column (printed 3.033E+00)"}
+      - {id: h_IL2_CTL, value: 0.994, source: "S5 Table, index 50, Mode 2 column (printed 9.940E-01)"}
+      - {id: h_IL6_CTL, value: 1.013, source: "S5 Table, index 51, Mode 2 column (printed 1.013E+00)"}
+      - {id: h_IL4_Ab, value: 0.1974, source: "S5 Table, index 52, Mode 2 column (printed 1.974E-01)"}
+      - {id: K_ACD4, value: 0.2149, source: "S5 Table, index 129, Mode 2 column (printed 2.149E-01)"}
+      - {id: K_ACD8, value: 0.2032, source: "S5 Table, index 130, Mode 2 column (printed 2.032E-01)"}
+      - {id: K_AB, value: 0.3811, source: "S5 Table, index 131, Mode 2 column (printed 3.811E-01)"}
+      - {id: K_mem, value: 0.1881, source: "S5 Table, index 132, Mode 2 column (printed 1.881E-01)"}
+      - {id: B0, value: 0.01089, source: "S5 Table, index 150, Mode 2 column (printed 1.089E-02)"}
+    initial_conditions:
+      - {state: CD4Tn, value: 0.0209, source: "S5 Table, index 159, Mode 2 column (printed 2.090E-02)"}
+      - {state: CD8Tn, value: 0.008273, source: "S5 Table, index 160, Mode 2 column (printed 8.273E-03)"}
+  - label: "Mode 4 geometric mean set (S5 Table)"
+    scenario: mode-4-primary
+    parameters:
+      - {id: k_nCoV_APC, value: 0.1019, source: "S5 Table, index 1, Mode 4 column (printed 1.019E-01)"}
+      - {id: k_If_APC, value: 0.1017, source: "S5 Table, index 2, Mode 4 column (printed 1.017E-01)"}
+      - {id: k_rcr_APC, value: 0.0253, source: "S5 Table, index 3, Mode 4 column (printed 2.530E-02)"}
+      - {id: k_If_NK, value: 0.003957, source: "S5 Table, index 4, Mode 4 column (printed 3.957E-03)"}
+      - {id: k_APC_NK, value: 0.004931, source: "S5 Table, index 5, Mode 4 column (printed 4.931E-03)"}
+      - {id: k_If_Neut, value: 0.08019, source: "S5 Table, index 6, Mode 4 column (printed 8.019E-02)"}
+      - {id: k_D_Neut, value: 0.1061, source: "S5 Table, index 7, Mode 4 column (printed 1.061E-01)"}
+      - {id: k_Th17_Neut, value: 0.04899, source: "S5 Table, index 8, Mode 4 column (printed 4.899E-02)"}
+      - {id: k_naive_CD4, value: 0.03023, source: "S5 Table, index 9, Mode 4 column (printed 3.023E-02)"}
+      - {id: k_mem_CD4, value: 0.06175, source: "S5 Table, index 10, Mode 4 column (printed 6.175E-02)"}
+      - {id: k_CD4_Th1, value: 0.4148, source: "S5 Table, index 12, Mode 4 column (printed 4.148E-01)"}
+      - {id: k_CD4_Th2, value: 0.09676, source: "S5 Table, index 13, Mode 4 column (printed 9.676E-02)"}
+      - {id: k_CD4_Th17, value: 0.09936, source: "S5 Table, index 14, Mode 4 column (printed 9.936E-02)"}
+      - {id: k_CD4_Tfh, value: 0.1892, source: "S5 Table, index 15, Mode 4 column (printed 1.892E-01)"}
+      - {id: k_CD4_iTreg, value: 0.09479, source: "S5 Table, index 16, Mode 4 column (printed 9.479E-02)"}
+      - {id: k_APC_nTreg, value: 0.3698, source: "S5 Table, index 17, Mode 4 column (printed 3.698E-01)"}
+      - {id: k_naive_CD8, value: 0.03658, source: "S5 Table, index 18, Mode 4 column (printed 3.658E-02)"}
+      - {id: k_mem_CD8, value: 0.06076, source: "S5 Table, index 19, Mode 4 column (printed 6.076E-02)"}
+      - {id: k_CD8_CTL, value: 0.4207, source: "S5 Table, index 20, Mode 4 column (printed 4.207E-01)"}
+      - {id: k_naive_GC, value: 0.3049, source: "S5 Table, index 22, Mode 4 column (printed 3.049E-01)"}
+      - {id: k_mem_GC, value: 0.4733, source: "S5 Table, index 23, Mode 4 column (printed 4.733E-01)"}
+      - {id: k_PB, value: 0.04612, source: "S5 Table, index 24, Mode 4 column (printed 4.612E-02)"}
+      - {id: k1_clear, value: 0.3564, source: "S5 Table, index 28, Mode 4 column (printed 3.564E-01)"}
+      - {id: k2_clear, value: 0.405, source: "S5 Table, index 29, Mode 4 column (printed 4.050E-01)"}
+      - {id: k3_clear, value: 0.3229, source: "S5 Table, index 30, Mode 4 column (printed 3.229E-01)"}
+      - {id: k4_clear, value: 0.006069, source: "S5 Table, index 31, Mode 4 column (printed 6.069E-03)"}
+      - {id: k1_kill, value: 0.3221, source: "S5 Table, index 32, Mode 4 column (printed 3.221E-01)"}
+      - {id: k2_kill, value: 0.2165, source: "S5 Table, index 33, Mode 4 column (printed 2.165E-01)"}
+      - {id: k3_kill, value: 1.514, source: "S5 Table, index 34, Mode 4 column (printed 1.514E+00)"}
+      - {id: k4_kill, value: 1.432, source: "S5 Table, index 35, Mode 4 column (printed 1.432E+00)"}
+      - {id: k5_kill, value: 1.021, source: "S5 Table, index 36, Mode 4 column (printed 1.021E+00)"}
+      - {id: h_D_APC, value: 3.815, source: "S5 Table, index 37, Mode 4 column (printed 3.815E+00)"}
+      - {id: h_TNF_APC, value: 2.026, source: "S5 Table, index 38, Mode 4 column (printed 2.026E+00)"}
+      - {id: h_IFNg_APC, value: 1.881, source: "S5 Table, index 39, Mode 4 column (printed 1.881E+00)"}
+      - {id: h_IL2_NK, value: 0.5078, source: "S5 Table, index 40, Mode 4 column (printed 5.078E-01)"}
+      - {id: h_IL2_CD4, value: 0.5418, source: "S5 Table, index 41, Mode 4 column (printed 5.418E-01)"}
+      - {id: h_IFNg_Th1, value: 1.895, source: "S5 Table, index 42, Mode 4 column (printed 1.895E+00)"}
+      - {id: h_IL4_Th2, value: 2.067, source: "S5 Table, index 43, Mode 4 column (printed 2.067E+00)"}
+      - {id: h_IL6_Th17, value: 1.023, source: "S5 Table, index 44, Mode 4 column (printed 1.023E+00)"}
+      - {id: h_Neut_Th17, value: 0.4791, source: "S5 Table, index 45, Mode 4 column (printed 4.791E-01)"}
+      - {id: h_B_Tfh, value: 1.91, source: "S5 Table, index 46, Mode 4 column (printed 1.910E+00)"}
+      - {id: h_IL10_iTreg, value: 1.973, source: "S5 Table, index 47, Mode 4 column (printed 1.973E+00)"}
+      - {id: h_IL2_CD8, value: 0.4985, source: "S5 Table, index 48, Mode 4 column (printed 4.985E-01)"}
+      - {id: h_Th1_CTL, value: 3.11, source: "S5 Table, index 49, Mode 4 column (printed 3.110E+00)"}
+      - {id: h_IL2_CTL, value: 1.022, source: "S5 Table, index 50, Mode 4 column (printed 1.022E+00)"}
+      - {id: h_IL6_CTL, value: 0.9238, source: "S5 Table, index 51, Mode 4 column (printed 9.238E-01)"}
+      - {id: h_IL4_Ab, value: 0.1921, source: "S5 Table, index 52, Mode 4 column (printed 1.921E-01)"}
+      - {id: K_ACD4, value: 0.2005, source: "S5 Table, index 129, Mode 4 column (printed 2.005E-01)"}
+      - {id: K_ACD8, value: 0.3996, source: "S5 Table, index 130, Mode 4 column (printed 3.996E-01)"}
+      - {id: K_AB, value: 0.6513, source: "S5 Table, index 131, Mode 4 column (printed 6.513E-01)"}
+      - {id: K_mem, value: 0.115, source: "S5 Table, index 132, Mode 4 column (printed 1.150E-01)"}
+      - {id: B0, value: 0.007832, source: "S5 Table, index 150, Mode 4 column (printed 7.832E-03)"}
+    initial_conditions:
+      - {state: CD4Tn, value: 0.01824, source: "S5 Table, index 159, Mode 4 column (printed 1.824E-02)"}
+      - {state: CD8Tn, value: 0.00665, source: "S5 Table, index 160, Mode 4 column (printed 6.650E-03)"}
+
+# The published results card.yaml asserts. Values and margins are in reference/figure_readings.csv and checks.json.
+targets:
+  - {id: mode-1-virus-near-peak, describes: "Mode 1: log10 viral load on day 9.45, on the highest whole dash of the drawn curve (2.3161 log10 units, margin 0.0885).", source: "S21 Fig A, row Mode 1, panel 1, grey dashed curve; measured in pixels at pixel column 278, stroke centre at row 79.10"}
+  - {id: mode-1-il6-rise-time, describes: "Mode 1: day on which IL-6 rises to 292 pg/mL, on the steepest rising dash (6.484 days, margin 0.25).", source: "S21 Fig A, row Mode 1, panel 2, grey dashed curve; measured in pixels at pixel row 141, stroke centre at column 385.60"}
+  - {id: mode-1-il6-after-peak, describes: "Mode 1: IL-6 on day 20.63, on the flattest dash after the peak (198.6 pg/mL, margin 31.5).", source: "S21 Fig A, row Mode 1, panel 2, grey dashed curve; measured in pixels at pixel column 442, stroke centre at row 143.97"}
+  - {id: mode-2-virus-near-peak, describes: "Mode 2: log10 viral load on day 11.14, on the highest whole dash of the drawn curve (3.4102 log10 units, margin 0.0883).", source: "S21 Fig A, row Mode 2, panel 1, grey dashed curve; measured in pixels at pixel column 284, stroke centre at row 220.10"}
+  - {id: mode-2-il6-rise-time, describes: "Mode 2: day on which IL-6 rises to 624 pg/mL, on the steepest rising dash (7.792 days, margin 0.251).", source: "S21 Fig A, row Mode 2, panel 2, grey dashed curve; measured in pixels at pixel row 284, stroke centre at column 390.16"}
+  - {id: mode-2-il6-after-peak, describes: "Mode 2: IL-6 on day 14.53, on the flattest dash after the peak (1541.3 pg/mL, margin 31.4).", source: "S21 Fig A, row Mode 2, panel 2, grey dashed curve; measured in pixels at pixel column 417, stroke centre at row 254.87"}
+  - {id: mode-3-virus-near-peak, describes: "Mode 3: log10 viral load on day 8.67, on the highest whole dash of the drawn curve (3.4532 log10 units, margin 0.0764).", source: "Fig 3B, panel 1, grey dashed curve; measured in pixels at pixel column 620, stroke centre at row 85.28"}
+  - {id: mode-3-il6-rise-time, describes: "Mode 3: day on which IL-6 rises to 561 pg/mL, on the steepest rising dash (7.618 days, margin 0.243).", source: "Fig 3B, panel 2, grey dashed curve; measured in pixels at pixel row 218, stroke centre at column 848.83"}
+  - {id: mode-3-il6-after-peak, describes: "Mode 3: IL-6 on day 17.88, on the flattest dash after the peak (1355.8 pg/mL, margin 26.4).", source: "Fig 3B, panel 2, grey dashed curve; measured in pixels at pixel column 930, stroke centre at row 160.00"}
+  - {id: mode-4-virus-near-peak, describes: "Mode 4: log10 viral load on day 12.26, on the highest whole dash of the drawn curve (4.4003 log10 units, margin 0.0883).", source: "S21 Fig A, row Mode 4, panel 1, grey dashed curve; measured in pixels at pixel column 286, stroke centre at row 531.66"}
+  - {id: mode-4-il6-rise-time, describes: "Mode 4: day on which IL-6 rises to 959 pg/mL, on the steepest rising dash (8.378 days, margin 0.251).", source: "S21 Fig A, row Mode 4, panel 2, grey dashed curve; measured in pixels at pixel row 596, stroke centre at column 390.04"}
+  - {id: mode-4-il6-after-peak, describes: "Mode 4: IL-6 on day 19.67, on the flattest dash after the peak (723.8 pg/mL, margin 31.5).", source: "S21 Fig A, row Mode 4, panel 2, grey dashed curve; measured in pixels at pixel column 435, stroke centre at row 603.47"}
+  - {id: mode-1-il6-peak-range, describes: "Mode 1: highest IL-6 below 1000 pg/mL.", source: "S4 Table; Results, definition of the modes"}
+  - {id: mode-2-il6-peak-range, describes: "Mode 2: highest IL-6 1000 to 2000 pg/mL.", source: "S4 Table; Results, definition of the modes"}
+  - {id: mode-3-il6-peak-range, describes: "Mode 3: highest IL-6 above 2000 pg/mL.", source: "S4 Table; Results, definition of the modes"}
+  - {id: mode-4-il6-peak-range, describes: "Mode 4: highest IL-6 above 2000 pg/mL.", source: "S4 Table; Results, definition of the modes"}
+  - {id: mode-1-virus-cleared, describes: "Mode 1: viral load below 1e-6 (1e6/mL) on day 50.", source: "S4 Table; Results"}
+  - {id: mode-2-virus-cleared, describes: "Mode 2: viral load below 1e-6 (1e6/mL) on day 50.", source: "S4 Table; Results"}
+  - {id: mode-3-virus-cleared, describes: "Mode 3: viral load below 1e-6 (1e6/mL) on day 50.", source: "S4 Table; Results"}
+  - {id: mode-4-virus-persists, describes: "Mode 4: viral load above 1 (1e6/mL) on day 50.", source: "Results, definition of the modes; S4 Table"}
+  - {id: uninfected-steady-state, describes: "Without virus the model stays at its starting values: H 50, IL-2 3, IL-6 20, TNF-alpha 20, IFN-gamma 10.", source: "S3 Table, initial values; S1 Text section 4.1"}
+  - {id: primary-infection-curves, describes: "Time courses of log10 viral load, IL-6, eps_i and eps_a over 25 days for the four mode sets (whole-curve checks in checks.json).", source: "Fig 3B (Mode 3) and S21 Fig A (Modes 1-4), grey dashed 'Primary Infection' curves"}
+
+notes: >
+  Symbols. eps_i and eps_a are assignment-rule outputs (the immune efficacies plotted in Fig 3B and
+  S21 Fig A); they enter no equation. The other auxiliaries are the shared terms of S1 Text section 2.4.
+  Units: cells and virus in 1e6/mL, cytokines in pg/mL, antibody in ug/mL, time in days.
+
+  Where the paper's print, its tables and its figures disagree, and what this reading does.
+  (1) Eq. (26) is printed without the basal IL-2 production p0_IL2. S2 Table lists it (index 78) and
+  S3 Table starts IL-2 at 3 = p0_IL2/c_IL2. The term is included.
+  (2) Eqs. (13) and (14) print a d_GC_lymph term in black; in every other equation it is red (a
+  treatment term) and no table gives it a value. It is left out with the other treatment terms
+  (antiviral factor alpha, k5_clear*[Ab]ex, the IFN-I factors, beta_GC).
+  (3) S3 Table prints starting values 1, 1, 30 and 30 for unloaded APC, resting Treg, IL-4 and
+  IL-10. They are not steady states of the printed parameters. S1 Text section 4.1 and the S3 Table
+  caption say the variables start at their steady state, and the reference column of S2 Table gives
+  2e4 cells/mL for APC and Treg. The steady states 0.02, 0.02, 10 and 22 are used. Measured on Fig 3B,
+  the model curves lie within 0.83 px of the drawn curves with the steady states and up to 20 px
+  away with the S3 Table values (checks.json).
+  (4) S2 Table prints d_Bm = 0.0003 and K_GC = 3; S5 Table prints 3.000E-05 and 5.000E+00 in all
+  four columns. S5 Table is used.
+  (5) S1 Text line 209 prints eps_c = d_v/(K_m + nCoV), which is the mucosal term eps_v; line 208
+  prints eps = eps_k*(eps_c + eps_v), while section 2.2 defines eps = eps_k*eps_c. The efficacies
+  here follow section 2.2: eps_i = (eps_k_i + d_If)*eps_c_i and eps_a = eps - eps_i, and with them
+  the model lies on the eps_i and eps_a curves of Fig 3B and S21 Fig A.
+  (6) S1 Text line 252 names k_Ta^CTL, which is k_CD8^CTL of the tables (k_CD8_CTL here). S5 Table
+  prints the unit of k2_clear as day^-1; S2 Table numbers both the burst size N1 and N_ex as 152
+  (N1 is index 151 in S5 Table).
+  (7) S5 Table gives four significant digits. The values are used as printed.
+
+  The authors' code (github.com/John-king-zhou/COVID, commit acbac80b40bf of 2023-08-03, the newest;
+  no licence stated) was read, not run, as a cross-check: its right-hand sides, translated term by
+  term, equal the equations here within 1.2e-13 (relative) at 400 random states, and S5 Table equals
+  its parameter files rounded to four digits. Three things differ from the paper there and are not
+  followed: the parameter files carry one extra, unused value (K_nCoV_1 = 1); the vaccination runs
+  pass a CD4+ memory level of 0.2 where Methods section 3 states 2e4/mL (0.02); the sampling script
+  integrates 80 days where the paper defines the modes on day 50.
+
+  Not covered by this entry: vaccination and reinfection (Fig 3B-H, S21-S23 Figs), the sampled
+  populations of Fig 2, variants (S7 Table), SARS and influenza A (S8 Table) and the treatment terms.
