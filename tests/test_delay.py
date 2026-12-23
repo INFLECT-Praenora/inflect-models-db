@@ -74,6 +74,25 @@ def test_two_delays_match_the_exact_solution():
     assert worst < LIMIT
 
 
+def test_the_past_is_the_initial_value_wherever_the_run_starts():
+    times, species = D.solve(ONE, 5, 15, 1001)
+    assert (times[0], times[-1]) == (5.0, 15.0)
+    assert max(abs(x - exact_one(t - 5)) for t, x in zip(times, species["x"])) < LIMIT
+
+
+def test_a_run_shorter_than_the_delay_is_one_piece():
+    assert D.breakpoints(0.0, 0.5, [1.0]) == [0.0, 0.5]
+    times, species = D.solve(ONE, 0, 0.5, 6)
+    assert max(abs(x - (1 - t)) for t, x in zip(times, species["x"])) < LIMIT
+
+
+def test_a_model_without_a_delay_runs_as_one_ordinary_piece():
+    plain = "model plain\n species x, y; x = 1; y = 0; k = 0.5;\n x' = -k*x; y' = k*x;\nend\n"
+    times, species = D.solve(plain, 0, 10, 101)
+    for t, x, y in zip(times, species["x"], species["y"]):
+        assert abs(x - math.exp(-0.5 * t)) < LIMIT and abs(y - 1 + math.exp(-0.5 * t)) < LIMIT
+
+
 def test_pieces_are_cut_at_the_delays_and_are_no_longer_than_the_smallest():
     cuts = D.breakpoints(0.0, 6.0, [1.0, 0.6])
     assert cuts[0] == 0.0 and cuts[-1] == 6.0
