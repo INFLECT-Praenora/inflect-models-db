@@ -1,0 +1,54 @@
+// Day, Rubin, Vodovotz, Chow, Reynolds, Clermont 2006, doi:10.1016/j.jtbi.2006.02.015
+// Translated from extraction.yaml, which cites the source of every value.
+model day_2006_repeated_endotoxin
+
+  species PE, Nstar, D, CA;
+
+  // --- ODEs ---
+  PE' = -mu_pe*PE + (lambda_1/delta_dose)*piecewise(1, (time >= t_1) && (time < t_1 + delta_dose), 0) + (lambda_2/delta_dose)*piecewise(1, (time >= t_2) && (time < t_2 + delta_dose), 0) + (lambda_3/delta_dose)*piecewise(1, (time >= t_3) && (time < t_3 + delta_dose), 0) + (lambda_4/delta_dose)*piecewise(1, (time >= t_4) && (time < t_4 + delta_dose), 0);
+  Nstar' = s_nr*((k_npe*PE + k_nd*D + k_nn*Nstar)/(1 + (CA/c_inf)^2))/(mu_nr + (k_npe*PE + k_nd*D + k_nn*Nstar)/(1 + (CA/c_inf)^2)) - mu_n*Nstar;
+  D' = k_dn*(Nstar/(1 + (CA/c_inf)^2))^6/(x_dn^6 + (Nstar/(1 + (CA/c_inf)^2))^6) - mu_d*D;
+  CA' = s_c + k_cn*(((Nstar + k_cnd*D)/(1 + (CA/c_inf)^2))/(1 + (Nstar + k_cnd*D)/(1 + (CA/c_inf)^2))) - mu_c*CA;
+
+  // --- Initial conditions ---
+  PE = 0.0;
+  Nstar = 0.0;
+  D = 0.0;
+  CA = 0.125;
+
+  // --- Parameters (published values) ---
+  mu_pe = 3.0;  // 1/h
+  k_npe = 9.0;  // 1/(mg/kg)/h
+  k_nn = 0.01;  // 1/N*-units/h
+  s_nr = 0.08;  // NR-units/h
+  mu_nr = 0.12;  // 1/h
+  mu_n = 0.05;  // 1/h
+  k_nd = 0.02;  // 1/D-units/h
+  k_dn = 0.35;  // D-units/h
+  x_dn = 0.06;  // N*-units
+  mu_d = 0.02;  // 1/h
+  c_inf = 0.28;  // CA-units
+  s_c = 0.0125;  // CA-units/h
+  k_cn = 0.04;  // CA-units/h
+  k_cnd = 48.0;  // N*-units/D-units
+  mu_c = 0.1;  // 1/h
+  lambda_1 = 6.0;  // mg/kg
+  t_1 = 0.0;  // h
+  lambda_2 = 0.0;  // mg/kg
+  t_2 = 24.0;  // h
+  lambda_3 = 0.0;  // mg/kg
+  t_3 = 48.0;  // h
+  lambda_4 = 0.0;  // mg/kg
+  t_4 = 72.0;  // h
+  delta_dose = 0.01;  // h
+
+  // Doses: these events change nothing; they make the integrator stop at each
+  // dose edge so that a 0.01 h pulse cannot be stepped over.
+  at (time >= t_1 + delta_dose), t0=false: PE = PE;
+  at (time >= t_2), t0=false: PE = PE;
+  at (time >= t_2 + delta_dose), t0=false: PE = PE;
+  at (time >= t_3), t0=false: PE = PE;
+  at (time >= t_3 + delta_dose), t0=false: PE = PE;
+  at (time >= t_4), t0=false: PE = PE;
+  at (time >= t_4 + delta_dose), t0=false: PE = PE;
+end

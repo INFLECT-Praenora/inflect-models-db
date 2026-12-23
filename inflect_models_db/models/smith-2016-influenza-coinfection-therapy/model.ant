@@ -1,0 +1,119 @@
+// Created by libAntimony v3.3.0
+model *Smith2016_Combination_therapy_to_prevent_bacterial_coinfection_during_influenza()
+
+  // Compartments and Species:
+  compartment compartment_;
+  species $T in compartment_, $V in compartment_, $I1 in compartment_, $P in compartment_;
+  species $I2 in compartment_;
+
+  // Assignment Rules:
+  a_hat := a*P^z;
+  f_P_MAstar := n^x*M_Astar/(P^x + n^x*M_Astar);
+  phi_hat := phi*V/(K_PV + V);
+
+  // Rate Rules:
+  T' = -beta*T*V;
+  V' = p*I2*(1 + a_hat) - c*V;
+  I1' = beta*T*V - k*I1 - mu*P*I1;
+  P' = r*P*(1 - P/(K_P*(1 + psi*V))) - gamma_MA*f_P_MAstar*M_Astar*P*(1 - phi_hat);
+  I2' = k*I1 - delta*I2 - mu*P*I2;
+
+  // Species initializations:
+  T = 10000000;
+  V = 2;
+  I1 = 0;
+  P = 0;
+  I2 = 0;
+
+  // Compartment initializations:
+  compartment_ = 1;
+
+  // Variable initializations:
+  beta = 2.8e-06;
+  k = 4;
+  mu = 5.2e-10;
+  delta = 0.89;
+  p = 25.1;
+  c = 28.4;
+  r = 27;
+  K_P = 230000000;
+  psi = 1.2e-08;
+  gamma_MA = 0.000135;
+  M_Astar = 1000000;
+  n = 5;
+  x = 2;
+  phi = 0.87;
+  K_PV = 1800;
+  a = 0.0012;
+  z = 0.5;
+  epsilon_v = 0;
+  epsilon_t = 0.68;
+  epsilon_g = 0;
+  epsilon_c = 0;
+  epsilon_a = 11.35;
+  epsilon_i = 3;
+
+  // Other declarations:
+  var a_hat, f_P_MAstar, phi_hat;
+  const compartment_, beta, k, mu, delta, p, c, r, K_P, psi, gamma_MA, M_Astar;
+  const n, x, phi, K_PV, a, z, epsilon_v, epsilon_t, epsilon_g, epsilon_c;
+  const epsilon_a, epsilon_i;
+
+  // Unit definitions:
+  unit volume = 1e-3 litre;
+  unit time_unit = 86400 second;
+  unit substance = 1e-3 mole;
+
+  // Display Names:
+  time_unit is "time";
+  compartment_ is "compartment";
+
+  model identity "http://identifiers.org/biomodels.db/MODEL1812040005"
+  model occursIn "http://identifiers.org/bto/BTO:0005810"
+  model hasTaxon "http://identifiers.org/taxonomy/9606"
+  model isDescribedBy "http://identifiers.org/pubmed/27679506"
+  model hasProperty "http://identifiers.org/ncit/C15262",
+                    "http://identifiers.org/ncit/C258",
+                    "http://identifiers.org/ncit/C281",
+                    "http://identifiers.org/omit/0027719",
+                    "http://identifiers.org/ncit/C53482",
+                    "http://identifiers.org/mamo/MAMO_0000046"
+  model created "2018-07-19T15:44:12Z"
+  model modified "2020-04-02T14:30:53Z"
+  model creator1.givenName "Ahmad"
+  model creator1.familyName "Zyoud"
+  model creator1.organization "EMBL-EBI"
+  model creator1.email "ahmad.azd@hotmail.com"
+  model creator2.givenName "Sarubini"
+  model creator2.familyName "Kananathan"
+  model creator2.organization "EMBL-EBI"
+  model creator2.email "sarubini.kananathan@hotmail.co.uk"
+
+  // Notes:
+  model notes ```
+Secondary bacterial infections (SBIs) exacerbate influenza-associated disease 
+and mortality. Antimicrobial agents can reduce the severity of SBIs, but many have 
+limited efficacy or cause adverse effects. Thus, new treatment strategies are needed. 
+Kinetic models describing the infection process can help determine optimal therapeutic 
+targets, the time scale on which a drug will be most effective, and how infection 
+dynamics will change under therapy. To understand how different therapies perturb 
+the dynamics of influenza infection and bacterial coinfection and to quantify the 
+benefit of increasing a drug’s efficacy or targeting a different infection process, 
+I analyzed data from mice treated with an antiviral, an antibiotic, or an immune 
+modulatory agent with kinetic models. The results suggest that antivirals targeting 
+the viral life cycle are most efficacious in the first 2 days of infection, potentially 
+because of an improved immune response, and that increasing the clearance of infected 
+cells is important for treatment later in the infection. For a coinfection, immunotherapy 
+could control low bacterial loads with as little as 20 % efficacy, but more effective 
+drugs would be necessary for high bacterial loads. Antibiotics targeting bacterial 
+replication and administered 10 h after infection would require 100 % efficacy, which 
+could be reduced to 40 % with prophylaxis. Combining immunotherapy with antibiotics 
+could substantially increase treatment success. Taken together, the results suggest 
+when and why some therapies fail, determine the efficacy needed for successful treatment, 
+identify potential immune effects, and show how the regulation of underlying mechanisms 
+can be used to design new therapeutic strategies.Model is encoded by Ruby and submitted 
+to BioModels by Ahmad Zyoud
+```
+end
+
+Smith2016_Combination_therapy_to_prevent_bacterial_coinfection_during_influenza is "Smith2016-Combination therapy to prevent bacterial coinfection during influenza."

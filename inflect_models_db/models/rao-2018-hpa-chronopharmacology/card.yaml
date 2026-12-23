@@ -1,0 +1,978 @@
+slug: rao-2018-hpa-chronopharmacology
+title: Rao 2018 HPA and glucocorticoid model (inflect-hpa-models reconstruction)
+source:
+  authors:
+  - Rohit T. Rao
+  - Megerle L. Scherholz
+  - Ioannis P. Androulakis
+  year: 2018
+  title: Modeling the influence of chronopharmacological administration of synthetic glucocorticoids on the hypothalamic-pituitary-adrenal
+    axis
+  journal: Chronobiology International
+  volume: 35(12)
+  pages: 1619-1636
+  doi: 10.1080/07420528.2018.1498098
+  pubmed: '30059634'
+model:
+  file: model.ant
+  format: antimony
+  species:
+  - CRH
+  - ACTH
+  - CORT
+  - GR_mRNA
+  - GR
+  - GR_bound
+  - GR_bound_N
+  - GIT
+  - TC1
+  - TC2
+  - TC3
+  - TC4
+  - TC5
+  - GC
+  - light1
+  - light2
+  - light3
+  - dark1
+  - dark2
+  - dark3
+  - light_effect
+  provenance: 'Reconstruction by a third party, not the authors; run as supplied. Source: khang4dang/inflect-hpa-models dc571b4bda14,
+    models/rao_2018_chronopharmacology.'
+  origin: THIRD_PARTY_RECONSTRUCTION
+  conversion: NONE
+  source: khang4dang/inflect-hpa-models dc571b4bda14, models/rao_2018_chronopharmacology
+  taken_from: collection/materials/10.1210_en.2017-00544_dc05db3952/models/github_khang4dang_inflect-hpa-models/dc571b4bda14/inflect-hpa-models.zip!models/rao_2018_chronopharmacology/model.xml
+  sha256: 4e8788c6fd1120d943677f7b5385db6d555873800176edb8c0130d820e5d7bd4
+  licence:
+    basis: model source github_khang4dang_inflect-hpa-models
+    stated: NOASSERTION
+    reuse: NO_LICENCE_STATED
+  variants:
+  - variants/hpa_rao2018_H3R_iv.xml
+  - variants/hpa_rao2018_H3R_fast.xml
+  - variants/hpa_rao2018_H3R_slow.xml
+  - variants/hpa_rao2018_H4A_iv.xml
+  - variants/hpa_rao2018_H4A_fast.xml
+  - variants/hpa_rao2018_H4A_slow.xml
+  - variants/hpa_rao2018_H4R_iv.xml
+  antimony:
+    basis: 'the source''s own file: khang4dang/inflect-hpa-models 61c685acd471, models/rao_2018_chronopharmacology/model.ant'
+    reference: reference/model.xml
+    reference_sha256: 95b1fedded34801289bcae500fb5791a08bb5ff14eec232ac1ba5976525e0e4f
+    note: The results of this card were obtained with the SBML file of commit dc571b4bda14, kept as reference/model.xml. The
+      Antimony file is from commit 61c685acd471, the newest on 2026-12-18; the check shows that it is the same model.
+    check:
+      states: 21
+      same_state_names: true
+      only_in_sbml: []
+      only_in_antimony: []
+      rates_of_change:
+        random_states: 50
+        largest_relative_difference: 4.499986524694163e-15
+      curves:
+        ran: true
+        largest_relative_difference: 6.339761124770709e-13
+        at: light_effect
+        window:
+        - 0
+        - 72
+        tolerances: absolute 1e-12, relative 1e-10
+      accepted: true
+    checked_with: libAntimony 3.3.0, Tellurium 2.2.13.1, libRoadRunner 2.11.0
+validation:
+  description: 'INFLECT validation: Partly reproduced. Partly reproduced: re-scored on 2026-12-12 under tight margins (half
+    the last printed digit; printed clock hours +-0.5 h). Parameters and Fig 2 pharmacokinetics 3 of 7 (was 7 of 7); default
+    reading H3R 12 of 34 (unchanged, 11 of the 12 qualitative); shipped alternative H4A 28 of 34 with 5 failed and 1 not scored
+    (was 29 of 34; 19 of the 28 qualitative)'
+  time:
+    start: 0
+    end: 72
+    n_points: 1001
+    units: hours
+    basis: hpa_rao2018.py:4, the shipped file; the entrained runs use the generated variants for 170 days
+  scenarios:
+  - name: Fig 2
+    description: 'One nominal dose (1x) by IV bolus, fast-acting oral (ka 0.42 /h, ke 0.33 /h) and slow-acting oral (five
+      transit compartments, kt 1 /h); paper states fast oral Cmax ~40% of dose, tmax 2.75 h, 100% bioavailability; slow oral
+      Cmax ~30%, tmax 8.4 h, 99% bioavailability. Simulated as: Shipped variants H3R_iv_daily, H3R_fast_daily, H3R_slow_daily
+      as supplied (dose 1 at t=0), GC over hours 0-24; script section 3. Result: Re-scored 2026-12-12 on a 0.0005 h grid:
+      2 of 6 within the tight margins. Fast oral tmax 2.6795 h (paper 2.75 h, margin 0.005 h: fail by 0.07 h), Cmax 41.30%
+      (paper ~40%, margin 0.5 points: fail), 24-h AUC 99.88% of IV (paper 100%: pass); slow oral tmax 8.3285 h (paper 8.4
+      h, margin 0.05 h: fail by 0.07 h), Cmax 31.05% (paper ~30%: fail), 24-h AUC 99.01% of IV (paper 99%: pass). All six
+      passed the first margins (0.1 h, 0.03, 0.01). Open point: Both tmax and both Cmax values miss the printed numbers by
+      more than half the last printed digit; the printed ka and ke give tmax 2.68 h analytically, not 2.75 h. The paper does
+      not say over which time window bioavailability was taken; 0-24 h was used. Checks: 2 pass, 4 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.1080_07420528.2018.1498098_bcbe59457d/PMC6292202.1/0000_xml.xml#figure=2
+    checks:
+    - figure: Fig 2 (text)
+      check: fast oral tmax (h)
+      kind: text
+      paper: 2.75 h
+      model: 2.6795 h
+      margin: +-0.005 h (half of the last printed digit)
+      difference: -0.0705 h
+      result: FAIL
+      reading: params_pk
+    - figure: Fig 2 (text)
+      check: fast oral Cmax / dose
+      kind: text
+      paper: ~40% of dose
+      model: 41.30%
+      margin: +-0.5 points ("about" adds no leeway)
+      difference: +1.30 points
+      result: FAIL
+      reading: params_pk
+    - figure: Fig 2 (text)
+      check: fast oral AUC(0-24 h) / IV AUC(0-24 h)
+      kind: text
+      paper: 100% bioavailability
+      model: 99.88%
+      margin: +-0.5 points
+      difference: -0.12 points
+      result: PASS
+      reading: params_pk
+    - figure: Fig 2 (text)
+      check: slow oral tmax (h)
+      kind: text
+      paper: 8.4 h
+      model: 8.3285 h
+      margin: +-0.05 h (half of the last printed digit)
+      difference: -0.0715 h
+      result: FAIL
+      reading: params_pk
+    - figure: Fig 2 (text)
+      check: slow oral Cmax / dose
+      kind: text
+      paper: ~30% of dose
+      model: 31.05%
+      margin: +-0.5 points ("about" adds no leeway)
+      difference: +1.05 points
+      result: FAIL
+      reading: params_pk
+    - figure: Fig 2 (text)
+      check: slow oral AUC(0-24 h) / IV AUC(0-24 h)
+      kind: text
+      paper: 99% bioavailability
+      model: 99.01%
+      margin: +-0.5 points
+      difference: +0.01 points
+      result: PASS
+      reading: params_pk
+  - name: Baseline rhythm (black line in Fig 3, 4, 7B)
+    description: 'No drug; 12 h light from 06:00 to 18:00; model calibrated to an early-morning cortisol peak; Fig 5 caption
+      places the peak at 07:00-08:00 and the nadir at 18:00-19:00. Simulated as: Generated models hpa_rao2018_H3R_iv.xml,
+      _H4A_iv.xml, _H4R_iv.xml (repository equations and values, daily light events for 170 days), day 99-100; script section
+      5. Result: Re-scored 2026-12-12 with the printed ranges used as printed. Default (H3R): period 24.000 h (pass), peak
+      1.050 h and nadir 10.610 h against 07:00-08:00 and 18:00-19:00 (both fail, about 6-8 h early). H4A: period 24.000 h,
+      peak 7.0011 h, nadir 18.394 h - all three pass; the peak is only 0.0011 h (4 s) inside the range, confirmed with tighter
+      integrator tolerances. H4R: peak 01:34. Open point: The default model''s rhythm is not in the paper''s phase; only the
+      alternative H4A is, and its peak sits on the lower edge of the printed range. The shipped files themselves run 72 h
+      from CRH=ACTH=CORT=1 and are not entrained. Checks: 2 pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.1080_07420528.2018.1498098_bcbe59457d/PMC6292202.1/0000_xml.xml#figure=5
+    suggested_check: Compare the peak-to-trough size with the figure once the image is held.
+    checks:
+    - figure: Fig 3
+      check: 'Fig 3: new stable rhythm under daily IV dosing (largest last-day amplitude change)'
+      kind: qualitative
+      paper: '"a new stable, regular circadian rhythm"'
+      model: '1.8e-09'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H3R
+    - figure: Fig 3
+      check: 'Fig 3: new stable rhythm under daily IV dosing (largest last-day amplitude change)'
+      kind: qualitative
+      paper: '"a new stable, regular circadian rhythm"'
+      model: '1.7e-04'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H4A
+  - name: Fig 3 and Supplementary Fig 1
+    description: 'Once-daily IV bolus at the nominal dose (1x) until a new stable rhythm is reached; then dosing stops and
+      cortisol returns to the basal rhythm. The dosing hour of Fig 3 and the number of doses are not stated in the text; 1x
+      has no stated numeric value. Simulated as: IV dose 1 a.u. daily on days 40-99 at each clock hour, and at 15:00 followed
+      by 70 drug-free days; script sections 6 and 10. Result: Both readings settle to a stable 24-h rhythm under daily dosing
+      (last-day amplitude change at most 1.8e-09 for H3R, 1.7e-04 for H4A over all 24 dosing hours) and return to baseline
+      after the last dose (within 0.00% in amplitude and 0.000 h in acrophase by 30 days after stopping; H4A still +3.5% and
+      -0.17 h at 10 days). Agrees with the qualitative statements (both checks qualitative; unchanged by the 2026-12-12 re-score).
+      Open point: Dosing hour and dose count assumed (15:00, 60 doses); curve shapes not compared because the figure is not
+      held. Near the phase-jump dosing hour the H4A rhythm is not settled after 60 doses (day-to-day amplitude change up to
+      1e-2 for slow oral at 8.5 h); it is after 360. Checks: 2 pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.1080_07420528.2018.1498098_bcbe59457d/PMC6292202.1/0000_xml.xml#figure=3
+    suggested_check: Read the dosing hour and the profile from the Fig 3 image.
+    checks:
+    - figure: Supp Fig 1 (text)
+      check: return to the basal rhythm 70 days after the last dose
+      kind: qualitative
+      paper: returns to basal activity (no number printed)
+      model: amplitude -0.000%, acrophase +0.000 h
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H3R
+    - figure: Supp Fig 1 (text)
+      check: return to the basal rhythm 70 days after the last dose
+      kind: qualitative
+      paper: returns to basal activity (no number printed)
+      model: amplitude -0.000%, acrophase +0.000 h
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H4A
+  - name: Fig 4A-B
+    description: 'Once-daily dose at 1x at each clock hour (1-h steps) by IV bolus, fast oral and slow oral; relative amplitude
+      and acrophase difference of the new stable rhythm. Text: greatest suppression at 15:00 (IV), 13:00 (fast oral), 09:00
+      (slow oral); greatest induction at night (01:00 for IV, from the Fig 7 text); minimal change at 09:00 (IV), 06:00 (fast),
+      midnight (slow); IV advances the acrophase near the nadir and rising phase, delays it near the peak and descending phase;
+      Type 0 phase response for IV and fast oral, Type 1 for slow oral. Simulated as: Generated models for H3R and H4A, routes
+      iv/fast/slow, dose 1 a.u. on days 40-99, last 24 h; script section 6. Result: Re-scored 2026-12-12 with printed clock
+      hours at +-0.5 h and 0.1 h dosing-hour scans. H4A: greatest suppression 15.1 h IV (-35.0%) and 13.1 h fast (-42.7%),
+      both pass and unchanged after 360 doses; slow oral 8.61 h after 60 doses but 8.35 h (-56.5%) once settled, against 09:00
+      - not scored (the two fall on opposite sides of the 8.5 h edge; the settled value alone would fail by 0.15 h); greatest
+      IV induction 1.3 h (+13.2%), pass; amplitude change crosses zero at 8.66 h (IV), 5.73 h (fast), 0.18 h (slow) against
+      09:00, 06:00, midnight, all pass; induction at night for every route (qualitative, pass); acrophase sign as stated at
+      19 of 20 hours (16:00 is an advance; fail); all three routes Type 0, so the slow oral Type 1 fails. H4A: 8 pass, 2 fail,
+      1 not scored of 11 (with Fig 5A). Default H3R: greatest suppression 13.2 h IV, 11.0 h fast, 6.2 h slow; greatest IV
+      induction 22.5 h (+2.0%); no zero crossing near the stated hours; acrophase sign right at 10 of 20 hours; 1 of 11 pass
+      (Fig 5A, qualitative). Open point: Default model: suppression 1.8-2.8 h early and almost no induction. H4A: slow oral
+      phase response is Type 0, not Type 1 (the settled 0.05 h scan also passes through +-12 h between 8.20 and 8.25 h); the
+      slow oral hour of greatest suppression depends on whether the rhythm has settled and is 0.15 h outside the margin when
+      it has. The paper''s percentages are not available to compare. Checks: 4 pass, 9 fail, 1 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.1080_07420528.2018.1498098_bcbe59457d/PMC6292202.1/0000_xml.xml#figure=4
+    suggested_check: Compare percentages and the slow oral phase curve with the Fig 4 image; decide whether the settled (360-dose)
+      slow oral value should be scored.
+    checks:
+    - figure: Fig 4A (text)
+      check: 'Fig 4A: IV dosing hour of greatest amplitude suppression'
+      kind: text
+      paper: 15:00 (whole clock hour of an hourly scan)
+      model: 13.2 h (-57.8%)
+      margin: +-0.5 h
+      difference: -1.80 h
+      result: FAIL
+      reading: H3R
+    - figure: Fig 4A (text)
+      check: 'Fig 4A: fast oral hour of greatest suppression'
+      kind: text
+      paper: 13:00 (whole clock hour of an hourly scan)
+      model: 11.0 h (-67.1%)
+      margin: +-0.5 h
+      difference: -2.00 h
+      result: FAIL
+      reading: H3R
+    - figure: Fig 4A (text)
+      check: 'Fig 4A: slow oral hour of greatest suppression'
+      kind: text
+      paper: 09:00 (whole clock hour of an hourly scan)
+      model: 6.2 h (-76.3%)
+      margin: +-0.5 h
+      difference: -2.80 h
+      result: FAIL
+      reading: H3R
+    - figure: Fig 4A (text)
+      check: 'Fig 4A/7: IV hour of greatest induction'
+      kind: text
+      paper: 01:00 (whole clock hour of an hourly scan)
+      model: 22.5 h (+2.0%)
+      margin: +-0.5 h
+      difference: -2.50 h
+      result: FAIL
+      reading: H3R
+    - figure: Fig 4A (text)
+      check: 'Fig 4A: greatest induction falls in the simulated night (18:00-06:00), all routes'
+      kind: qualitative
+      paper: night, and induction exists for every route
+      model: '{''iv'': ''22:00 (+1.8%)'', ''fast'': ''21:00 (-3.8%)'', ''slow'': ''16:00 (-10.1%)''}'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: FAIL
+      reading: H3R
+    - figure: Fig 4B (text)
+      check: 'Fig 4B: IV acrophase advanced for doses at 19:00-05:00 and delayed for 08:00-16:00 (boundary hours 06, 07, 17,
+        18 left out)'
+      kind: qualitative
+      paper: advance near nadir/rising phase, delay near peak/descending phase
+      model: '10 of 20 hours; wrong: [0, 1, 2, 3, 4, 5, 14, 15, 16, 23]'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: FAIL
+      reading: H3R
+    - figure: Fig 4B (text)
+      check: 'Fig 4B: phase-response type (winding of the shift over the 24 dosing hours: 0 = Type 1, +/-1 = Type 0)'
+      kind: qualitative
+      paper: IV Type 0, fast Type 0, slow Type 1
+      model: '{''iv'': 1, ''fast'': 1, ''slow'': 1}'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: FAIL
+      reading: H3R
+    - figure: Fig 4A (text)
+      check: 'Fig 4A: IV dosing hour of greatest amplitude suppression'
+      kind: text
+      paper: 15:00 (whole clock hour of an hourly scan)
+      model: 15.1 h (-35.0%) once settled (360 daily doses); 15.1 h (-35.0%) after 60 doses
+      margin: +-0.5 h
+      difference: +0.10 h
+      result: PASS
+      reading: H4A
+    - figure: Fig 4A (text)
+      check: 'Fig 4A: fast oral hour of greatest suppression'
+      kind: text
+      paper: 13:00 (whole clock hour of an hourly scan)
+      model: 13.1 h (-42.7%) once settled (360 daily doses); 13.1 h (-42.8%) after 60 doses
+      margin: +-0.5 h
+      difference: +0.10 h
+      result: PASS
+      reading: H4A
+    - figure: Fig 4A (text)
+      check: 'Fig 4A: slow oral hour of greatest suppression'
+      kind: text
+      paper: 09:00 (whole clock hour of an hourly scan)
+      model: 8.35 h (-56.5%) once settled (360 daily doses); 8.61 h (-51.6%) after the 60 doses of the first validation
+      margin: +-0.5 h
+      difference: -0.65 h
+      result: NOT_SCORED
+      reading: H4A
+    - figure: Fig 4A (text)
+      check: 'Fig 4A/7: IV hour of greatest induction'
+      kind: text
+      paper: 01:00 (whole clock hour of an hourly scan)
+      model: 1.3 h (+13.2%)
+      margin: +-0.5 h
+      difference: +0.30 h
+      result: PASS
+      reading: H4A
+    - figure: Fig 4A (text)
+      check: 'Fig 4A: greatest induction falls in the simulated night (18:00-06:00), all routes'
+      kind: qualitative
+      paper: night, and induction exists for every route
+      model: '{''iv'': ''1:00 (+13.2%)'', ''fast'': ''23:00 (+10.6%)'', ''slow'': ''19:00 (+7.9%)''}'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H4A
+    - figure: Fig 4B (text)
+      check: 'Fig 4B: IV acrophase advanced for doses at 19:00-05:00 and delayed for 08:00-16:00 (boundary hours 06, 07, 17,
+        18 left out)'
+      kind: qualitative
+      paper: advance near nadir/rising phase, delay near peak/descending phase
+      model: '19 of 20 hours; wrong: [16]'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: FAIL
+      reading: H4A
+    - figure: Fig 4B (text)
+      check: 'Fig 4B: phase-response type (winding of the shift over the 24 dosing hours: 0 = Type 1, +/-1 = Type 0)'
+      kind: qualitative
+      paper: IV Type 0, fast Type 0, slow Type 1
+      model: '{''iv'': 1, ''fast'': 1, ''slow'': 1}'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: FAIL
+      reading: H4A
+  - name: Fig 5A-B
+    description: 'Relative amplitude against acrophase difference for each dosing hour, IV bolus (A) and slow oral (B), 1x;
+      text: two acrophase values for a given amplitude change, further apart with greater suppression. Simulated as: Same
+      runs as Fig 4; script section 6 (Fig 5A line). Result: IV: suppressed rhythms occur with both advanced and delayed acrophase
+      (H4A 4 advanced and 7 delayed of 11 suppressing hours; H3R 7 and 13 of 20), consistent with the statement. No numbers
+      are stated. Qualitative; unchanged by the 2026-12-12 re-score. Open point: Only the IV panel was tested, and only the
+      qualitative statement. Checks: 4 pass, 2 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.1080_07420528.2018.1498098_bcbe59457d/PMC6292202.1/0000_xml.xml#figure=5
+    suggested_check: Compare the loop shape with the image for both panels.
+    checks:
+    - figure: Fig 5 caption
+      check: clock time of the cortisol peak
+      kind: text
+      paper: 07:00-08:00 ("near peak", printed range)
+      model: 1.0497 h
+      margin: 'range as printed: 07:00-08:00'
+      difference: -5.9503 h outside the range
+      result: FAIL
+      reading: H3R
+    - figure: Fig 5 caption
+      check: clock time of the cortisol nadir
+      kind: text
+      paper: 18:00-19:00 ("near nadir", printed range)
+      model: 10.6102 h
+      margin: 'range as printed: 18:00-19:00'
+      difference: -7.3898 h outside the range
+      result: FAIL
+      reading: H3R
+    - figure: Fig 5A (text)
+      check: 'Fig 5A: suppressed rhythms take both advanced and delayed acrophases (IV)'
+      kind: qualitative
+      paper: two acrophase values for a given amplitude change
+      model: 7 advanced, 13 delayed among 20 suppressing hours
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H3R
+    - figure: Fig 5 caption
+      check: clock time of the cortisol peak
+      kind: text
+      paper: 07:00-08:00 ("near peak", printed range)
+      model: 7.0011 h
+      margin: 'range as printed: 07:00-08:00'
+      difference: inside the range
+      result: PASS
+      reading: H4A
+    - figure: Fig 5 caption
+      check: clock time of the cortisol nadir
+      kind: text
+      paper: 18:00-19:00 ("near nadir", printed range)
+      model: 18.3936 h
+      margin: 'range as printed: 18:00-19:00'
+      difference: inside the range
+      result: PASS
+      reading: H4A
+    - figure: Fig 5A (text)
+      check: 'Fig 5A: suppressed rhythms take both advanced and delayed acrophases (IV)'
+      kind: qualitative
+      paper: two acrophase values for a given amplitude change
+      model: 4 advanced, 7 delayed among 11 suppressing hours
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H4A
+  - name: Fig 6 and Supplementary Fig 2
+    description: 'Relative amplitude after a single IV injection at 1x against the value after long-term once-daily dosing,
+      per dosing hour; text: the single-dose change is not indicative of the repeated-dose change. The paper does not define
+      the single-dose amplitude further. Simulated as: One IV dose on day 40 at each clock hour, CORT max-min over the following
+      24 h; script section 8. Oral routes (Supplementary Fig 2) not run for the single dose. Result: H4A: single-dose and
+      repeated-dose values differ in sign at 10 of 24 hours, by up to 58 points, correlation 0.16 - consistent with ''not
+      indicative''. Default H3R: sign differs at 4 hours, correlation 0.91. The paper gives no number to compare. No counted
+      check; not affected by the 2026-12-12 re-score. Open point: Single-dose amplitude definition assumed; oral single-dose
+      case not simulated.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.1080_07420528.2018.1498098_bcbe59457d/PMC6292202.1/0000_xml.xml#figure=6
+    suggested_check: Read the single-dose curve from the image; run the oral single doses.
+    checks: []
+  - name: Fig 7A-B and Supplementary Fig 3
+    description: 'Change in 24-h cortisol AUC against change in amplitude after long-term daily IV dosing at 1x. Text: dosing
+      22:00-05:00 raises both; 09:00-19:00 lowers both; 06:00-08:00 and 20:00-21:00 raise amplitude but lower AUC; 01:00 gives
+      higher maximum, lower minimum, higher AUC; 15:00 lower maximum, higher minimum, lower AUC; 09:00 lowers both maximum
+      and minimum with negligible amplitude change; 22:00 negligible AUC change; no slow oral case raises both. Simulated
+      as: Same runs as Fig 4, AUC over the last 24 h relative to the drug-free run; script section 7. Result: H4A: all 24
+      dosing hours fall in the stated quadrant; 01:00 max +0.222, min -0.070, AUC +2.0%; 15:00 max -0.611, min +0.164, AUC
+      -16.2%; 09:00 max -0.081, min -0.057, amplitude -1.1%; 22:00 AUC +0.19%; slow oral never raises both. Default H3R: 12
+      of 24 hours in the stated quadrant; AUC is lowered at every hour (-9% to -29%). All six checks are sign statements (qualitative)
+      and are unchanged by the 2026-12-12 re-score: H4A 6 of 6, H3R 2 of 6. Open point: None for H4A in sign; the default
+      model does not show increased cortisol exposure at any dosing hour. Percentages in the figure not available. Checks:
+      8 pass, 4 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.1080_07420528.2018.1498098_bcbe59457d/PMC6292202.1/0000_xml.xml#figure=7
+    suggested_check: Compare magnitudes with the image.
+    checks:
+    - figure: Fig 7A (text)
+      check: 'Fig 7A: sign of (amplitude, AUC) change per dosing hour'
+      kind: qualitative
+      paper: 22:00-05:00 (+,+); 09:00-19:00 (-,-); 06:00-08:00 and 20:00-21:00 (+,-)
+      model: 12 of 24 hours as stated
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: FAIL
+      reading: H3R
+    - figure: Fig 7B (text)
+      check: 'Fig 7B: 01:00 dose raises the daily maximum, lowers the minimum, raises AUC'
+      kind: qualitative
+      paper: max up, min down, AUC up
+      model: max -0.0599, min -0.0383, AUC -10.7%
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: FAIL
+      reading: H3R
+    - figure: Fig 7B (text)
+      check: 'Fig 7B: 15:00 dose lowers the maximum, raises the minimum, lowers AUC'
+      kind: qualitative
+      paper: max down, min up, AUC down
+      model: max -0.5228, min +0.0646, AUC -24.7%
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H3R
+    - figure: Fig 7B (text)
+      check: 'Fig 7B: 09:00 dose lowers both maximum and minimum'
+      kind: qualitative
+      paper: both reduced
+      model: max -0.4588, min +0.0117
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: FAIL
+      reading: H3R
+    - figure: Fig 7B (text)
+      check: 'Fig 7B: 22:00 dose raises the maximum and lowers the minimum'
+      kind: qualitative
+      paper: max up, min down
+      model: max -0.0117, min -0.0337
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: FAIL
+      reading: H3R
+    - figure: Supp Fig 3 (text)
+      check: 'Supp Fig 3: slow oral has no dosing hour with amplitude and AUC both raised'
+      kind: qualitative
+      paper: none in quadrant I
+      model: 0 hours
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H3R
+    - figure: Fig 7A (text)
+      check: 'Fig 7A: sign of (amplitude, AUC) change per dosing hour'
+      kind: qualitative
+      paper: 22:00-05:00 (+,+); 09:00-19:00 (-,-); 06:00-08:00 and 20:00-21:00 (+,-)
+      model: 24 of 24 hours as stated
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H4A
+    - figure: Fig 7B (text)
+      check: 'Fig 7B: 01:00 dose raises the daily maximum, lowers the minimum, raises AUC'
+      kind: qualitative
+      paper: max up, min down, AUC up
+      model: max +0.2222, min -0.0702, AUC +2.0%
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H4A
+    - figure: Fig 7B (text)
+      check: 'Fig 7B: 15:00 dose lowers the maximum, raises the minimum, lowers AUC'
+      kind: qualitative
+      paper: max down, min up, AUC down
+      model: max -0.6110, min +0.1641, AUC -16.2%
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H4A
+    - figure: Fig 7B (text)
+      check: 'Fig 7B: 09:00 dose lowers both maximum and minimum'
+      kind: qualitative
+      paper: both reduced
+      model: max -0.0810, min -0.0566
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H4A
+    - figure: Fig 7B (text)
+      check: 'Fig 7B: 22:00 dose raises the maximum and lowers the minimum'
+      kind: qualitative
+      paper: max up, min down
+      model: max +0.1497, min -0.0558
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H4A
+    - figure: Supp Fig 3 (text)
+      check: 'Supp Fig 3: slow oral has no dosing hour with amplitude and AUC both raised'
+      kind: qualitative
+      paper: none in quadrant I
+      model: 0 hours
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H4A
+  - name: Fig 8 and Supplementary Fig 4-10
+    description: 'Dose strength varied around the nominal 1x (low 10x) for daily dosing at each hour. Text: night induction
+      grows and day suppression shrinks up to 6x; beyond 6x induction falls and suppression grows; only suppression at 40x;
+      Type 1 phase response at low dose, Type 0 at intermediate and high; at 1x and below IV suppresses most, above 1x slow
+      oral most and fast oral intermediate; IV gives the greatest induction at all doses. The exact list of doses is not given.
+      Simulated as: Doses 0.25, 0.5, 1, 2, 4, 6, 8, 10, 20, 40 a.u., 24 dosing hours, three routes, both readings; script
+      section 9. AUC-amplitude maps of Supplementary Fig 8-10 not evaluated. Result: H4A, IV: greatest induction +13.2, +18.7,
+      +23.0, +23.3% at 1x, 2x, 4x, 6x then +18.9, -0.4, -38.6% at 10x, 20x, 40x; greatest suppression -34.9, -14.5, -6.2,
+      -4.8% then -7.3, -21.8, -51.6%; all 24 hours suppressed at 40x; Type 1 at 0.25x and 0.5x, Type 0 from 1x; slow oral
+      suppresses most above 1x; IV induces most at every dose - all as stated. Not as stated: at 1x slow oral (-45.1%) and
+      fast oral (-42.5%) suppress more than IV (-34.9%). Default H3R: no induction from 2x upward and 4 of 9 statements hold.
+      All nine checks are orderings (qualitative) and are unchanged by the 2026-12-12 re-score: H4A 8 of 9, H3R 5 of 9 (counting
+      the Supplementary Fig 1 return to baseline separately). Open point: Dose levels chosen here; route ordering at exactly
+      1x differs from the text (it holds at 0.25x and 0.5x for H4A). Checks: 13 pass, 5 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.1080_07420528.2018.1498098_bcbe59457d/PMC6292202.1/0000_xml.xml#figure=8
+    suggested_check: Read the dose levels and percentages from Fig 8 and Supplementary Fig 4-7; evaluate Supplementary Fig
+      8-10.
+    checks:
+    - figure: Fig 8 (text)
+      check: 'Fig 8: at 40x only suppression at every dosing hour (IV)'
+      kind: qualitative
+      paper: all 24
+      model: 24 of 24 hours suppressed
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H3R
+    - figure: Fig 8 (text)
+      check: 'Fig 8: IV night induction grows from 1x to 6x'
+      kind: qualitative
+      paper: increasing up to 6x
+      model: '[1.8, -0.9, -12.8, -28.3] % at 1x, 2x, 4x, 6x'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: FAIL
+      reading: H3R
+    - figure: Fig 8 (text)
+      check: 'Fig 8: IV induction falls beyond 6x'
+      kind: qualitative
+      paper: decreasing beyond 6x
+      model: '[-28.3, -57.5, -86.3, -95.0] % at 6x, 10x, 20x, 40x'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H3R
+    - figure: Fig 8 (text)
+      check: 'Fig 8: IV daytime suppression weakens from 1x to 6x'
+      kind: qualitative
+      paper: reduced suppression up to 6x
+      model: '[-57.8, -43.0, -41.1, -49.2] % at 1x, 2x, 4x, 6x'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: FAIL
+      reading: H3R
+    - figure: Fig 8 (text)
+      check: 'Fig 8: IV suppression strengthens beyond 6x'
+      kind: qualitative
+      paper: increasing suppression beyond 6x
+      model: '[-49.2, -68.6, -88.8, -95.7] % at 6x, 10x, 20x, 40x'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H3R
+    - figure: Supp Fig 4B (text)
+      check: 'Supp Fig 4B: IV phase response Type 1 below the nominal dose, Type 0 above it'
+      kind: qualitative
+      paper: low doses continuous (0); intermediate and high doses discontinuous (+/-1)
+      model: '{0.25: 0, 0.5: 1, 1: 1, 2: 1, 4: 1, 6: 1, 8: 1, 10: 1, 20: 1, 40: 1}'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: FAIL
+      reading: H3R
+    - figure: Supp Fig 5-7 (text)
+      check: 'routes: at 1x and below, IV gives the greatest suppression'
+      kind: qualitative
+      paper: IV < fast, slow at nominal and low doses
+      model: 0.25x [-58.1, -48.2, -39.7]; 0.5x [-90.5, -92.0, -81.9]; 1x [-57.8, -67.1, -76.2] (iv, fast, slow)
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: FAIL
+      reading: H3R
+    - figure: Supp Fig 5-7 (text)
+      check: 'routes: above 1x, slow oral suppresses most and fast oral is intermediate'
+      kind: qualitative
+      paper: slow < fast < IV
+      model: slow < fast < IV at all 7 doses from 2x to 40x
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H3R
+    - figure: Supp Fig 5-7 (text)
+      check: 'routes: IV gives the greatest induction at every dose'
+      kind: qualitative
+      paper: IV > fast, slow
+      model: 'IV largest at all 10 doses (e.g. 1x: +1.8, -3.8, -10.1)'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H3R
+    - figure: Fig 8 (text)
+      check: 'Fig 8: at 40x only suppression at every dosing hour (IV)'
+      kind: qualitative
+      paper: all 24
+      model: 24 of 24 hours suppressed
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H4A
+    - figure: Fig 8 (text)
+      check: 'Fig 8: IV night induction grows from 1x to 6x'
+      kind: qualitative
+      paper: increasing up to 6x
+      model: '[13.2, 18.7, 23.0, 23.3] % at 1x, 2x, 4x, 6x'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H4A
+    - figure: Fig 8 (text)
+      check: 'Fig 8: IV induction falls beyond 6x'
+      kind: qualitative
+      paper: decreasing beyond 6x
+      model: '[23.3, 18.9, -0.4, -38.6] % at 6x, 10x, 20x, 40x'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H4A
+    - figure: Fig 8 (text)
+      check: 'Fig 8: IV daytime suppression weakens from 1x to 6x'
+      kind: qualitative
+      paper: reduced suppression up to 6x
+      model: '[-34.9, -14.5, -6.2, -4.8] % at 1x, 2x, 4x, 6x'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H4A
+    - figure: Fig 8 (text)
+      check: 'Fig 8: IV suppression strengthens beyond 6x'
+      kind: qualitative
+      paper: increasing suppression beyond 6x
+      model: '[-4.8, -7.3, -21.8, -51.6] % at 6x, 10x, 20x, 40x'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H4A
+    - figure: Supp Fig 4B (text)
+      check: 'Supp Fig 4B: IV phase response Type 1 below the nominal dose, Type 0 above it'
+      kind: qualitative
+      paper: low doses continuous (0); intermediate and high doses discontinuous (+/-1)
+      model: '{0.25: 0, 0.5: 0, 1: 1, 2: 1, 4: 1, 6: 1, 8: 1, 10: 1, 20: 1, 40: 1}'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H4A
+    - figure: Supp Fig 5-7 (text)
+      check: 'routes: at 1x and below, IV gives the greatest suppression'
+      kind: qualitative
+      paper: IV < fast, slow at nominal and low doses
+      model: 0.25x [-15.9, -12.9, -10.9]; 0.5x [-35.2, -28.5, -23.8]; 1x [-34.9, -42.5, -45.1] (iv, fast, slow)
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: FAIL
+      reading: H4A
+    - figure: Supp Fig 5-7 (text)
+      check: 'routes: above 1x, slow oral suppresses most and fast oral is intermediate'
+      kind: qualitative
+      paper: slow < fast < IV
+      model: slow < fast < IV at all 7 doses from 2x to 40x
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H4A
+    - figure: Supp Fig 5-7 (text)
+      check: 'routes: IV gives the greatest induction at every dose'
+      kind: qualitative
+      paper: IV > fast, slow
+      model: 'IV largest at all 10 doses (e.g. 1x: +13.2, +10.6, +7.9)'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H4A
+  - name: Fig 9
+    description: 'CRH stimulation test: a single pulse added to CRH at 2-h intervals through the day, on the stable rhythm
+      without drug and under daily IV 1x dosing at 15:00 and at 01:00; response = cortisol AUC difference over 4 h. Text:
+      largest response near the cortisol nadir, smallest near the peak, less time-of-day dependence when the amplitude is
+      suppressed. The pulse size is not stated. Simulated as: Assumed instantaneous CRH +1 on day 99 in the generated IV models;
+      script section 11. Result: H4A: largest response at 22:00 without drug (nadir 18:24), 10:00 under 15:00 dosing (nadir
+      06:01), 20:00 under 01:00 dosing (nadir 16:07); smallest at 14:00, 22:00, 12:00 (peaks 07:00, 18:26, 04:55): maximum
+      and minimum fall about 4 h and 4-7 h after nadir and peak, outside the 2-h margin. Time-of-day dependence (max-min)/max
+      falls from 0.52 to 0.42 under 15:00 dosing, as stated. H3R gives the same pattern (0.68 to 0.56). Qualitative checks,
+      unchanged by the 2026-12-12 re-score: 1 of 3 in both readings. Open point: Pulse size and shape are assumptions, so
+      absolute responses cannot be compared; the response maximum lags the nadir by about 4 h in the model. Checks: 2 pass,
+      4 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.1080_07420528.2018.1498098_bcbe59457d/PMC6292202.1/0000_xml.xml#figure=9
+    suggested_check: Obtain the pulse definition (the supplement lists kimp, kstress.out and ks without equations) and compare
+      with the Fig 9 image.
+    checks:
+    - figure: Fig 9 (text)
+      check: largest response near the cortisol nadir (within the 2-h grid step), all three profiles
+      kind: qualitative
+      paper: '"maximal response occurring near the nadir"'
+      model: '{''no drug'': ''18:00 vs nadir 10.6'', ''IV 15:00'': ''10:00 vs nadir 1.5'', ''IV 01:00'': ''20:00 vs nadir
+        10.9''}'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: FAIL
+      reading: H3R
+    - figure: Fig 9 (text)
+      check: smallest response near the cortisol peak (within 2 h), all three profiles
+      kind: qualitative
+      paper: '"minimally responsive ... near the circadian maxima"'
+      model: '{''no drug'': ''8:00 vs peak 1.0'', ''IV 15:00'': ''22:00 vs peak 16.1'', ''IV 01:00'': ''8:00 vs peak 2.2''}'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: FAIL
+      reading: H3R
+    - figure: Fig 9 (text)
+      check: amplitude-suppressed rhythm (15:00 dosing) loses time-of-day dependence
+      kind: qualitative
+      paper: smaller than without drug
+      model: (max-min)/max 0.56 against 0.68 without drug
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H3R
+    - figure: Fig 9 (text)
+      check: largest response near the cortisol nadir (within the 2-h grid step), all three profiles
+      kind: qualitative
+      paper: '"maximal response occurring near the nadir"'
+      model: '{''no drug'': ''22:00 vs nadir 18.4'', ''IV 15:00'': ''10:00 vs nadir 6.0'', ''IV 01:00'': ''20:00 vs nadir
+        16.1''}'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: FAIL
+      reading: H4A
+    - figure: Fig 9 (text)
+      check: smallest response near the cortisol peak (within 2 h), all three profiles
+      kind: qualitative
+      paper: '"minimally responsive ... near the circadian maxima"'
+      model: '{''no drug'': ''14:00 vs peak 7.0'', ''IV 15:00'': ''22:00 vs peak 18.4'', ''IV 01:00'': ''12:00 vs peak 4.9''}'
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: FAIL
+      reading: H4A
+    - figure: Fig 9 (text)
+      check: amplitude-suppressed rhythm (15:00 dosing) loses time-of-day dependence
+      kind: qualitative
+      paper: smaller than without drug
+      model: (max-min)/max 0.42 against 0.52 without drug
+      margin: 'none (qualitative, rule 4: scored as before)'
+      difference: n/a
+      result: PASS
+      reading: H4A
+  - name: Text, tables and other figures
+    description: Checks of the record that belong to none of the figures above. 6 pass, 3 fail, 0 not scored.
+    initials: {}
+    expect: {}
+    checks:
+    - figure: Supplement table
+      check: 22 printed parameter values identical
+      kind: exact
+      paper: 22 values
+      model: 22 of 22 identical
+      margin: identical (rule 5, unchanged)
+      difference: '0'
+      result: PASS
+      reading: params_pk
+    - figure: Methods text
+      check: period of the entrained cortisol rhythm (h)
+      kind: text
+      paper: '"24-hour periodic" (12:12 light)'
+      model: 24.000 h
+      margin: +-0.5 h (printed as a whole number of hours)
+      difference: +0.000 h
+      result: PASS
+      reading: H3R
+    - figure: Results text
+      check: 'minimal disruption: IV amplitude change crosses zero next to 09:00'
+      kind: text
+      paper: '"around 9:00 AM" minimal change (whole clock hour)'
+      model: -32.7, -38.5, -44.4% at 08, 09, 10; no zero crossing
+      margin: +-0.5 h
+      difference: '> 8 h'
+      result: FAIL
+      reading: H3R
+    - figure: Results text
+      check: 'minimal disruption: fast oral crosses zero next to 06:00'
+      kind: text
+      paper: '"6:00 AM" minimal change (whole clock hour)'
+      model: -33.2, -39.2, -45.6% at 05, 06, 07; no zero crossing
+      margin: +-0.5 h
+      difference: no crossing
+      result: FAIL
+      reading: H3R
+    - figure: Results text
+      check: 'minimal disruption: slow oral crosses zero next to 00:00'
+      kind: text
+      paper: '"midnight" minimal change (whole clock hour)'
+      model: -30.8, -36.6, -42.9% at 23, 00, 01; no zero crossing
+      margin: +-0.5 h
+      difference: no crossing
+      result: FAIL
+      reading: H3R
+    - figure: Methods text
+      check: period of the entrained cortisol rhythm (h)
+      kind: text
+      paper: '"24-hour periodic" (12:12 light)'
+      model: 24.000 h
+      margin: +-0.5 h (printed as a whole number of hours)
+      difference: +0.000 h
+      result: PASS
+      reading: H4A
+    - figure: Results text
+      check: 'minimal disruption: IV amplitude change crosses zero next to 09:00'
+      kind: text
+      paper: '"around 9:00 AM" minimal change (whole clock hour)'
+      model: zero crossing between 8.6 and 8.7 h (about 8.66 h)
+      margin: +-0.5 h
+      difference: -0.34 h
+      result: PASS
+      reading: H4A
+    - figure: Results text
+      check: 'minimal disruption: fast oral crosses zero next to 06:00'
+      kind: text
+      paper: '"6:00 AM" minimal change (whole clock hour)'
+      model: zero crossing between 5.7 and 5.8 h (about 5.73 h)
+      margin: +-0.5 h
+      difference: -0.27 h
+      result: PASS
+      reading: H4A
+    - figure: Results text
+      check: 'minimal disruption: slow oral crosses zero next to 00:00'
+      kind: text
+      paper: '"midnight" minimal change (whole clock hour)'
+      model: zero crossing between 0.1 and 0.2 h (about 0.18 h)
+      margin: +-0.5 h
+      difference: +0.18 h
+      result: PASS
+      reading: H4A
+  status: partly_reproduced
+  status_label: Partly reproduced
+  result:
+    pass: 43
+    partial: 0
+    fail: 31
+    not_scored: 1
+  details: 'Re-scored under validation/RESCORE_RULES.md; no figure image is held, so every target is printed text. All 22
+    supplement parameter values are identical. Fig 2: fast oral tmax 2.680 h against 2.75 h (+-0.005 h) and Cmax 41.3% against
+    ~40% (+-0.5 points) fail, slow oral tmax 8.329 h against 8.4 h (+-0.05 h) and Cmax 31.1% against ~30% fail; bioavailability
+    99.9% and 99.0% against 100% and 99% pass. The printed ka 0.42 /h and ke 0.33 /h give tmax ln(ka/ke)/(ka-ke) = 2.68 h,
+    so the printed 2.75 h does not follow from the printed constants. Default model H3R (3 light stages, nuclear loss at rf*kre
+    as in Eq 13): period 24.000 h, but peak 01:03 and nadir 10:37 against the printed 07:00-08:00 and 18:00-19:00; greatest
+    suppression at 13.2 h IV, 11.0 h fast, 6.2 h slow (paper 15:00, 13:00, 09:00), greatest IV induction +2.0% at 22.5 h (paper
+    01:00); 12 of 34 pass, 11 of them qualitative. Alternative H4A (4 light stages, nuclear loss at kre, not Eq 13): peak
+    7.001 h (4 s inside the printed range), nadir 18.39 h; 0.1 h dosing scans give greatest suppression at 15.1 h IV and 13.1
+    h fast oral, greatest IV induction at 1.3 h, and zero amplitude change at 8.66 h IV, 5.73 h fast, 0.18 h slow (paper 09:00,
+    06:00, midnight), all within +-0.5 h; 28 of 34 pass (9 numeric, 19 qualitative). Not scored: slow oral greatest suppression
+    (paper 09:00) is at 8.61 h after 60 doses but 8.35 h once the rhythm has settled (360 doses), 0.15 h outside the margin.
+    Failed in both readings: slow oral Type 1 phase response, IV suppressing most at 1x, IV phase-shift sign at 16:00, and
+    the CRH-test maximum and minimum (about 4 h after nadir and peak, assumed pulse size). The nominal dose, light-pathway
+    constants, IC50 and CRH pulse are not printed in the paper. Rule 9 (2026-12-18) tested on the four failed pharmacokinetic
+    checks (within 5% of the printed values): all stay FAIL; with k_a 0.42 and k_e 0.33 inside their printed digits the fast
+    tmax reaches 2.72 h, the fast Cmax 40.8%, the slow Cmax 30.7%; the slow tmax moves by 0.043 h, less than its margin of
+    0.05 h. The other nine failed numeric checks depend on constants the paper does not print (light pathway, IC50, dose),
+    which the reconstruction supplied, so the rule does not apply to them. validation/rescore/rule9/rao2018.txt.'
+  engines: '41 runs were cross-checked Tellurium against COPASI (the default model.xml, all 26 shipped variants over 72 h,
+    and 14 generated 100-day runs): largest relative difference 3.1e-05, none over 0.1%; the roughly 1,680 dosing-hour, dose-strength,
+    single-dose, cessation and CRH-pulse runs used roadrunner alone and were not cross-checked.'
+  scoring: validation/RESCORE_RULES.md
+  checks_file: checks.json
+  not_simulated: []
+figures:
+- name: validation
+  kind: validation-page
+  file: figures/validation.png
+  caption: 'Rao 2018 HPA and glucocorticoid model (inflect-hpa-models reconstruction): model against the paper, and every
+    scored check. Partly reproduced. Drawn by validation/figures.py.'

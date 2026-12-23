@@ -1,0 +1,4033 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created by libAntimony version v3.3.0 with libSBML version 5.21.2. -->
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" level="3" version="2">
+  <model metaid="burt" id="burt">
+    <listOfParameters>
+      <parameter id="sN" constant="false"/>
+      <parameter id="N0" value="3130.54808586867" constant="false"/>
+      <parameter id="N1" value="0" constant="false"/>
+      <parameter id="N2" value="0" constant="false"/>
+      <parameter id="N3" value="0" constant="false"/>
+      <parameter id="N4" value="0" constant="false"/>
+      <parameter id="N5" value="0" constant="false"/>
+      <parameter id="N6" value="0" constant="false"/>
+      <parameter id="N7" value="0" constant="false"/>
+      <parameter id="N8" value="0" constant="false"/>
+      <parameter id="N9" value="0" constant="false"/>
+      <parameter id="N10" value="0" constant="false"/>
+      <parameter id="N11" value="0" constant="false"/>
+      <parameter id="N12" value="0" constant="false"/>
+      <parameter id="N13" value="0" constant="false"/>
+      <parameter id="N14" value="0" constant="false"/>
+      <parameter id="sP" constant="false"/>
+      <parameter id="P0" value="0" constant="false"/>
+      <parameter id="P1" value="0" constant="false"/>
+      <parameter id="P2" value="0" constant="false"/>
+      <parameter id="P3" value="0" constant="false"/>
+      <parameter id="P4" value="0" constant="false"/>
+      <parameter id="P5" value="0" constant="false"/>
+      <parameter id="P6" value="0" constant="false"/>
+      <parameter id="nTh1" constant="false"/>
+      <parameter id="E0" value="0" constant="false"/>
+      <parameter id="E1" value="0" constant="false"/>
+      <parameter id="E2" value="0" constant="false"/>
+      <parameter id="E3" value="0" constant="false"/>
+      <parameter id="E4" value="0" constant="false"/>
+      <parameter id="E5" value="0" constant="false"/>
+      <parameter id="E6" value="0" constant="false"/>
+      <parameter id="E7" value="0" constant="false"/>
+      <parameter id="E8" value="0" constant="false"/>
+      <parameter id="E9" value="0" constant="false"/>
+      <parameter id="E10" value="0" constant="false"/>
+      <parameter id="E11" value="0" constant="false"/>
+      <parameter id="E12" value="0" constant="false"/>
+      <parameter id="E13" value="0" constant="false"/>
+      <parameter id="E14" value="0" constant="false"/>
+      <parameter id="E15" value="0" constant="false"/>
+      <parameter id="E16" value="0" constant="false"/>
+      <parameter id="E17" value="0" constant="false"/>
+      <parameter id="E18" value="0" constant="false"/>
+      <parameter id="E19" value="0" constant="false"/>
+      <parameter id="E20" value="0" constant="false"/>
+      <parameter id="E21" value="0" constant="false"/>
+      <parameter id="E22" value="0" constant="false"/>
+      <parameter id="E23" value="0" constant="false"/>
+      <parameter id="E24" value="0" constant="false"/>
+      <parameter id="E25" value="0" constant="false"/>
+      <parameter id="E26" value="0" constant="false"/>
+      <parameter id="E27" value="0" constant="false"/>
+      <parameter id="Et" value="0" constant="false"/>
+      <parameter id="nTfh" constant="false"/>
+      <parameter id="F0" value="0" constant="false"/>
+      <parameter id="F1" value="0" constant="false"/>
+      <parameter id="F2" value="0" constant="false"/>
+      <parameter id="F3" value="0" constant="false"/>
+      <parameter id="F4" value="0" constant="false"/>
+      <parameter id="F5" value="0" constant="false"/>
+      <parameter id="F6" value="0" constant="false"/>
+      <parameter id="F7" value="0" constant="false"/>
+      <parameter id="F8" value="0" constant="false"/>
+      <parameter id="F9" value="0" constant="false"/>
+      <parameter id="F10" value="0" constant="false"/>
+      <parameter id="F11" value="0" constant="false"/>
+      <parameter id="F12" value="0" constant="false"/>
+      <parameter id="F13" value="0" constant="false"/>
+      <parameter id="F14" value="0" constant="false"/>
+      <parameter id="F15" value="0" constant="false"/>
+      <parameter id="F16" value="0" constant="false"/>
+      <parameter id="F17" value="0" constant="false"/>
+      <parameter id="F18" value="0" constant="false"/>
+      <parameter id="F19" value="0" constant="false"/>
+      <parameter id="F20" value="0" constant="false"/>
+      <parameter id="F21" value="0" constant="false"/>
+      <parameter id="F22" value="0" constant="false"/>
+      <parameter id="F23" value="0" constant="false"/>
+      <parameter id="F24" value="0" constant="false"/>
+      <parameter id="F25" value="0" constant="false"/>
+      <parameter id="F26" value="0" constant="false"/>
+      <parameter id="F27" value="0" constant="false"/>
+      <parameter id="Ft" value="0" constant="false"/>
+      <parameter id="nC" constant="false"/>
+      <parameter id="C0" value="0" constant="false"/>
+      <parameter id="C1" value="0" constant="false"/>
+      <parameter id="C2" value="0" constant="false"/>
+      <parameter id="C3" value="0" constant="false"/>
+      <parameter id="C4" value="0" constant="false"/>
+      <parameter id="C5" value="0" constant="false"/>
+      <parameter id="C6" value="0" constant="false"/>
+      <parameter id="C7" value="0" constant="false"/>
+      <parameter id="C8" value="0" constant="false"/>
+      <parameter id="C9" value="0" constant="false"/>
+      <parameter id="C10" value="0" constant="false"/>
+      <parameter id="C11" value="0" constant="false"/>
+      <parameter id="C12" value="0" constant="false"/>
+      <parameter id="C13" value="0" constant="false"/>
+      <parameter id="C14" value="0" constant="false"/>
+      <parameter id="C15" value="0" constant="false"/>
+      <parameter id="C16" value="0" constant="false"/>
+      <parameter id="C17" value="0" constant="false"/>
+      <parameter id="C18" value="0" constant="false"/>
+      <parameter id="C19" value="0" constant="false"/>
+      <parameter id="C20" value="0" constant="false"/>
+      <parameter id="C21" value="0" constant="false"/>
+      <parameter id="C22" value="0" constant="false"/>
+      <parameter id="C23" value="0" constant="false"/>
+      <parameter id="C24" value="0" constant="false"/>
+      <parameter id="C25" value="0" constant="false"/>
+      <parameter id="C26" value="0" constant="false"/>
+      <parameter id="C27" value="0" constant="false"/>
+      <parameter id="Ct" value="0" constant="false"/>
+      <parameter id="nD" constant="false"/>
+      <parameter id="D0" value="0" constant="false"/>
+      <parameter id="D1" value="0" constant="false"/>
+      <parameter id="D2" value="0" constant="false"/>
+      <parameter id="D3" value="0" constant="false"/>
+      <parameter id="D4" value="0" constant="false"/>
+      <parameter id="D5" value="0" constant="false"/>
+      <parameter id="D6" value="0" constant="false"/>
+      <parameter id="D7" value="0" constant="false"/>
+      <parameter id="D8" value="0" constant="false"/>
+      <parameter id="D9" value="0" constant="false"/>
+      <parameter id="D10" value="0" constant="false"/>
+      <parameter id="D11" value="0" constant="false"/>
+      <parameter id="D12" value="0" constant="false"/>
+      <parameter id="D13" value="0" constant="false"/>
+      <parameter id="D14" value="0" constant="false"/>
+      <parameter id="D15" value="0" constant="false"/>
+      <parameter id="D16" value="0" constant="false"/>
+      <parameter id="D17" value="0" constant="false"/>
+      <parameter id="D18" value="0" constant="false"/>
+      <parameter id="D19" value="0" constant="false"/>
+      <parameter id="D20" value="0" constant="false"/>
+      <parameter id="D21" value="0" constant="false"/>
+      <parameter id="D22" value="0" constant="false"/>
+      <parameter id="D23" value="0" constant="false"/>
+      <parameter id="D24" value="0" constant="false"/>
+      <parameter id="D25" value="0" constant="false"/>
+      <parameter id="D26" value="0" constant="false"/>
+      <parameter id="D27" value="0" constant="false"/>
+      <parameter id="Dt" value="0" constant="false"/>
+      <parameter id="H" constant="false"/>
+      <parameter id="ag" value="1" constant="false"/>
+      <parameter id="hill" value="3" constant="true"/>
+      <parameter id="q10" constant="false"/>
+      <parameter id="IL10" value="0" constant="false"/>
+      <parameter id="K_IL10_prob" value="2" constant="true"/>
+      <parameter id="qg" constant="false"/>
+      <parameter id="cy1" value="0" constant="false"/>
+      <parameter id="q21" constant="false"/>
+      <parameter id="cy2" value="0" constant="false"/>
+      <parameter id="cIL2" constant="false"/>
+      <parameter id="IL2" value="0" constant="false"/>
+      <parameter id="e2" constant="false"/>
+      <parameter id="K_IL2_cons" value="5" constant="true"/>
+      <parameter id="win" constant="false"/>
+      <parameter id="fb_decwindow" value="1" constant="true"/>
+      <parameter id="t_start" value="1000" constant="true"/>
+      <parameter id="t_end" value="1200" constant="true"/>
+      <parameter id="a1" constant="false"/>
+      <parameter id="p1" value="0.623936254488876" constant="true"/>
+      <parameter id="p1_ag" value="0.5" constant="true"/>
+      <parameter id="fb_cyto1" value="1" constant="true"/>
+      <parameter id="a2" constant="false"/>
+      <parameter id="p2" value="0.376063745511124" constant="true"/>
+      <parameter id="p2_IL10" value="10" constant="true"/>
+      <parameter id="fb_cyto2" value="1" constant="true"/>
+      <parameter id="b1" constant="false"/>
+      <parameter id="p3" value="0.9" constant="true"/>
+      <parameter id="b2" constant="false"/>
+      <parameter id="fI" constant="false"/>
+      <parameter id="fb_IL10" value="0.101444745564855" constant="true"/>
+      <parameter id="K_IL10_prec" value="0.5" constant="true"/>
+      <parameter id="bp" constant="false"/>
+      <parameter id="beta_eff" value="15.2" constant="true"/>
+      <parameter id="prop_ag" value="0.155237073720195" constant="true"/>
+      <parameter id="myc" value="1" constant="false"/>
+      <parameter id="fa" constant="false"/>
+      <parameter id="fbfc_ag_chr" value="500" constant="true"/>
+      <parameter id="K_fbfc_ag" value="3" constant="true"/>
+      <parameter id="rc" constant="false"/>
+      <parameter id="r_chr" value="0.0088401804907203" constant="true"/>
+      <parameter id="beta_naive" value="9.7" constant="true"/>
+      <parameter id="death_naive" value="0" constant="true"/>
+      <parameter id="div_prec" value="2" constant="true"/>
+      <parameter id="death_prec" value="0.24" constant="true"/>
+      <parameter id="div_eff" value="2" constant="true"/>
+      <parameter id="death_eff" value="0.24" constant="true"/>
+      <parameter id="r_mem" value="0.00520718888715517" constant="true"/>
+      <parameter id="deg_chr_th1" value="0.24" constant="true"/>
+      <parameter id="deg_chr_tfh" value="0.24" constant="true"/>
+      <parameter id="Em" value="0" constant="false"/>
+      <parameter id="death_mem" value="0.009" constant="true"/>
+      <parameter id="Fm" value="0" constant="false"/>
+      <parameter id="r_IL2_naive" value="864000" constant="true"/>
+      <parameter id="r_IL2_eff" value="12960000" constant="true"/>
+      <parameter id="up_IL2" value="86400" constant="true"/>
+      <parameter id="n_tregs" value="100000" constant="true"/>
+      <parameter id="up_IL2_eff" value="86400" constant="true"/>
+      <parameter id="deg_IL2" value="2.8e-05" constant="true"/>
+      <parameter id="r_IL10_t" value="1" constant="true"/>
+      <parameter id="r_IL10_chr" value="100" constant="true"/>
+      <parameter id="deg_IL10" value="5000000" constant="true"/>
+      <parameter id="r_cyto1" value="1" constant="true"/>
+      <parameter id="deg_cyto1" value="1" constant="true"/>
+      <parameter id="r_cyto2" value="1" constant="true"/>
+      <parameter id="deg_cyto2" value="1" constant="true"/>
+      <parameter id="deg_myc" value="0.26" constant="true"/>
+      <parameter id="vir_decay" value="0.26" constant="true"/>
+      <parameter id="Th1_all" constant="false"/>
+      <parameter id="Tfh_all" constant="false"/>
+      <parameter id="CD4_All" constant="false"/>
+    </listOfParameters>
+    <listOfRules>
+      <assignmentRule variable="sN">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <ci> N0 </ci>
+            <ci> N1 </ci>
+            <ci> N2 </ci>
+            <ci> N3 </ci>
+            <ci> N4 </ci>
+            <ci> N5 </ci>
+            <ci> N6 </ci>
+            <ci> N7 </ci>
+            <ci> N8 </ci>
+            <ci> N9 </ci>
+            <ci> N10 </ci>
+            <ci> N11 </ci>
+            <ci> N12 </ci>
+            <ci> N13 </ci>
+            <ci> N14 </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule variable="N0">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <apply>
+              <minus/>
+              <apply>
+                <plus/>
+                <ci> beta_naive </ci>
+                <ci> death_naive </ci>
+              </apply>
+            </apply>
+            <ci> N0 </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="N1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_naive </ci>
+              <ci> N0 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_naive </ci>
+                <ci> death_naive </ci>
+              </apply>
+              <ci> N1 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="N2">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_naive </ci>
+              <ci> N1 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_naive </ci>
+                <ci> death_naive </ci>
+              </apply>
+              <ci> N2 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="N3">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_naive </ci>
+              <ci> N2 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_naive </ci>
+                <ci> death_naive </ci>
+              </apply>
+              <ci> N3 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="N4">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_naive </ci>
+              <ci> N3 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_naive </ci>
+                <ci> death_naive </ci>
+              </apply>
+              <ci> N4 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="N5">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_naive </ci>
+              <ci> N4 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_naive </ci>
+                <ci> death_naive </ci>
+              </apply>
+              <ci> N5 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="N6">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_naive </ci>
+              <ci> N5 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_naive </ci>
+                <ci> death_naive </ci>
+              </apply>
+              <ci> N6 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="N7">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_naive </ci>
+              <ci> N6 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_naive </ci>
+                <ci> death_naive </ci>
+              </apply>
+              <ci> N7 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="N8">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_naive </ci>
+              <ci> N7 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_naive </ci>
+                <ci> death_naive </ci>
+              </apply>
+              <ci> N8 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="N9">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_naive </ci>
+              <ci> N8 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_naive </ci>
+                <ci> death_naive </ci>
+              </apply>
+              <ci> N9 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="N10">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_naive </ci>
+              <ci> N9 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_naive </ci>
+                <ci> death_naive </ci>
+              </apply>
+              <ci> N10 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="N11">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_naive </ci>
+              <ci> N10 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_naive </ci>
+                <ci> death_naive </ci>
+              </apply>
+              <ci> N11 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="N12">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_naive </ci>
+              <ci> N11 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_naive </ci>
+                <ci> death_naive </ci>
+              </apply>
+              <ci> N12 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="N13">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_naive </ci>
+              <ci> N12 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_naive </ci>
+                <ci> death_naive </ci>
+              </apply>
+              <ci> N13 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="N14">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_naive </ci>
+              <ci> N13 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_naive </ci>
+                <ci> death_naive </ci>
+              </apply>
+              <ci> N14 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <assignmentRule variable="sP">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <ci> P0 </ci>
+            <ci> P1 </ci>
+            <ci> P2 </ci>
+            <ci> P3 </ci>
+            <ci> P4 </ci>
+            <ci> P5 </ci>
+            <ci> P6 </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule variable="P0">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <plus/>
+              <apply>
+                <times/>
+                <ci> N14 </ci>
+                <ci> beta_naive </ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci> bp </ci>
+                <ci> p3 </ci>
+                <ci> div_prec </ci>
+                <ci> P6 </ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> bp </ci>
+                <ci> death_prec </ci>
+              </apply>
+              <ci> P0 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="P1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> bp </ci>
+              <ci> P0 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> bp </ci>
+                <ci> death_prec </ci>
+              </apply>
+              <ci> P1 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="P2">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> bp </ci>
+              <ci> P1 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> bp </ci>
+                <ci> death_prec </ci>
+              </apply>
+              <ci> P2 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="P3">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> bp </ci>
+              <ci> P2 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> bp </ci>
+                <ci> death_prec </ci>
+              </apply>
+              <ci> P3 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="P4">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> bp </ci>
+              <ci> P3 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> bp </ci>
+                <ci> death_prec </ci>
+              </apply>
+              <ci> P4 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="P5">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> bp </ci>
+              <ci> P4 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> bp </ci>
+                <ci> death_prec </ci>
+              </apply>
+              <ci> P5 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="P6">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> bp </ci>
+              <ci> P5 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> bp </ci>
+                <ci> death_prec </ci>
+              </apply>
+              <ci> P6 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <assignmentRule variable="nTh1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <ci> E0 </ci>
+            <ci> E1 </ci>
+            <ci> E2 </ci>
+            <ci> E3 </ci>
+            <ci> E4 </ci>
+            <ci> E5 </ci>
+            <ci> E6 </ci>
+            <ci> E7 </ci>
+            <ci> E8 </ci>
+            <ci> E9 </ci>
+            <ci> E10 </ci>
+            <ci> E11 </ci>
+            <ci> E12 </ci>
+            <ci> E13 </ci>
+            <ci> E14 </ci>
+            <ci> E15 </ci>
+            <ci> E16 </ci>
+            <ci> E17 </ci>
+            <ci> E18 </ci>
+            <ci> E19 </ci>
+            <ci> E20 </ci>
+            <ci> E21 </ci>
+            <ci> E22 </ci>
+            <ci> E23 </ci>
+            <ci> E24 </ci>
+            <ci> E25 </ci>
+            <ci> E26 </ci>
+            <ci> E27 </ci>
+            <ci> Et </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule variable="E0">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> P6 </ci>
+              <ci> bp </ci>
+              <ci> div_eff </ci>
+              <ci> b1 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E0 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E0 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E1 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E2">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E1 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E2 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E3">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E2 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E3 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E4">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E3 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E4 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E5">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E4 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E5 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E6">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E5 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E6 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E7">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E6 </ci>
+              <cn type="integer"> 2 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E7 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E8">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E7 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E8 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E9">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E8 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E9 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E10">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E9 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E10 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E11">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E10 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E11 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E12">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E11 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E12 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E13">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E12 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E13 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E14">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E13 </ci>
+              <cn type="integer"> 2 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E14 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E15">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E14 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E15 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E16">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E15 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E16 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E17">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E16 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E17 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E18">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E17 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E18 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E19">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E18 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E19 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E20">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E19 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E20 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E21">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E20 </ci>
+              <cn type="integer"> 2 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E21 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E22">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E21 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E22 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E23">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E22 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E23 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E24">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E23 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E24 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E25">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E24 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E25 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E26">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E25 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E26 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="E27">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E26 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> E27 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="Et">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> E27 </ci>
+              <ci> div_eff </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> rc </ci>
+                <ci> r_mem </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> Et </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <assignmentRule variable="nTfh">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <ci> F0 </ci>
+            <ci> F1 </ci>
+            <ci> F2 </ci>
+            <ci> F3 </ci>
+            <ci> F4 </ci>
+            <ci> F5 </ci>
+            <ci> F6 </ci>
+            <ci> F7 </ci>
+            <ci> F8 </ci>
+            <ci> F9 </ci>
+            <ci> F10 </ci>
+            <ci> F11 </ci>
+            <ci> F12 </ci>
+            <ci> F13 </ci>
+            <ci> F14 </ci>
+            <ci> F15 </ci>
+            <ci> F16 </ci>
+            <ci> F17 </ci>
+            <ci> F18 </ci>
+            <ci> F19 </ci>
+            <ci> F20 </ci>
+            <ci> F21 </ci>
+            <ci> F22 </ci>
+            <ci> F23 </ci>
+            <ci> F24 </ci>
+            <ci> F25 </ci>
+            <ci> F26 </ci>
+            <ci> F27 </ci>
+            <ci> Ft </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule variable="F0">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> P6 </ci>
+              <ci> bp </ci>
+              <ci> div_eff </ci>
+              <ci> b2 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F0 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F0 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F1 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F2">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F1 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F2 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F3">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F2 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F3 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F4">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F3 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F4 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F5">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F4 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F5 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F6">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F5 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F6 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F7">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F6 </ci>
+              <cn type="integer"> 2 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F7 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F8">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F7 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F8 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F9">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F8 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F9 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F10">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F9 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F10 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F11">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F10 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F11 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F12">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F11 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F12 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F13">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F12 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F13 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F14">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F13 </ci>
+              <cn type="integer"> 2 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F14 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F15">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F14 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F15 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F16">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F15 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F16 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F17">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F16 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F17 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F18">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F17 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F18 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F19">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F18 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F19 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F20">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F19 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F20 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F21">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F20 </ci>
+              <cn type="integer"> 2 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F21 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F22">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F21 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F22 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F23">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F22 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F23 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F24">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F23 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F24 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F25">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F24 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F25 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F26">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F25 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F26 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="F27">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F26 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> F27 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="Ft">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> F27 </ci>
+              <ci> div_eff </ci>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> rc </ci>
+                <ci> r_mem </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> Ft </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <assignmentRule variable="nC">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <ci> C0 </ci>
+            <ci> C1 </ci>
+            <ci> C2 </ci>
+            <ci> C3 </ci>
+            <ci> C4 </ci>
+            <ci> C5 </ci>
+            <ci> C6 </ci>
+            <ci> C7 </ci>
+            <ci> C8 </ci>
+            <ci> C9 </ci>
+            <ci> C10 </ci>
+            <ci> C11 </ci>
+            <ci> C12 </ci>
+            <ci> C13 </ci>
+            <ci> C14 </ci>
+            <ci> C15 </ci>
+            <ci> C16 </ci>
+            <ci> C17 </ci>
+            <ci> C18 </ci>
+            <ci> C19 </ci>
+            <ci> C20 </ci>
+            <ci> C21 </ci>
+            <ci> C22 </ci>
+            <ci> C23 </ci>
+            <ci> C24 </ci>
+            <ci> C25 </ci>
+            <ci> C26 </ci>
+            <ci> C27 </ci>
+            <ci> Ct </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule variable="C0">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <cn type="integer"> 0 </cn>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C0 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C0 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C1 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C2">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C1 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C2 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C3">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C2 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C3 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C4">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C3 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C4 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C5">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C4 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C5 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C6">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C5 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C6 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C7">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C6 </ci>
+              <cn type="integer"> 2 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C7 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C8">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C7 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C8 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C9">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C8 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C9 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C10">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C9 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C10 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C11">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C10 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C11 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C12">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C11 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C12 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C13">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C12 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C13 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C14">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C13 </ci>
+              <cn type="integer"> 2 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C14 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C15">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C14 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C15 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C16">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C15 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C16 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C17">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C16 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C17 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C18">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C17 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C18 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C19">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C18 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C19 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C20">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C19 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C20 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C21">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C20 </ci>
+              <cn type="integer"> 2 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C21 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C22">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C21 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C22 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C23">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C22 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C23 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C24">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C23 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C24 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C25">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C24 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C25 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C26">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C25 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C26 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C27">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> C26 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> C27 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="Ct">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <plus/>
+              <apply>
+                <times/>
+                <ci> rc </ci>
+                <ci> Et </ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci> beta_eff </ci>
+                <ci> C27 </ci>
+                <ci> div_eff </ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> deg_chr_th1 </ci>
+              <ci> Ct </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <assignmentRule variable="nD">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <ci> D0 </ci>
+            <ci> D1 </ci>
+            <ci> D2 </ci>
+            <ci> D3 </ci>
+            <ci> D4 </ci>
+            <ci> D5 </ci>
+            <ci> D6 </ci>
+            <ci> D7 </ci>
+            <ci> D8 </ci>
+            <ci> D9 </ci>
+            <ci> D10 </ci>
+            <ci> D11 </ci>
+            <ci> D12 </ci>
+            <ci> D13 </ci>
+            <ci> D14 </ci>
+            <ci> D15 </ci>
+            <ci> D16 </ci>
+            <ci> D17 </ci>
+            <ci> D18 </ci>
+            <ci> D19 </ci>
+            <ci> D20 </ci>
+            <ci> D21 </ci>
+            <ci> D22 </ci>
+            <ci> D23 </ci>
+            <ci> D24 </ci>
+            <ci> D25 </ci>
+            <ci> D26 </ci>
+            <ci> D27 </ci>
+            <ci> Dt </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule variable="D0">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <cn type="integer"> 0 </cn>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D0 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D0 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D1 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D2">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D1 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D2 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D3">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D2 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D3 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D4">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D3 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D4 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D5">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D4 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D5 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D6">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D5 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D6 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D7">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D6 </ci>
+              <cn type="integer"> 2 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D7 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D8">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D7 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D8 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D9">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D8 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D9 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D10">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D9 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D10 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D11">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D10 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D11 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D12">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D11 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D12 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D13">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D12 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D13 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D14">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D13 </ci>
+              <cn type="integer"> 2 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D14 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D15">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D14 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D15 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D16">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D15 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D16 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D17">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D16 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D17 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D18">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D17 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D18 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D19">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D18 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D19 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D20">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D19 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D20 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D21">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D20 </ci>
+              <cn type="integer"> 2 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D21 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D22">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D21 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D22 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D23">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D22 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D23 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D24">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D23 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D24 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D25">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D24 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D25 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D26">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D25 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D26 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="D27">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> beta_eff </ci>
+              <ci> D26 </ci>
+              <cn type="integer"> 1 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <apply>
+                <plus/>
+                <ci> beta_eff </ci>
+                <ci> death_eff </ci>
+              </apply>
+              <ci> D27 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="Dt">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <plus/>
+              <apply>
+                <times/>
+                <ci> rc </ci>
+                <ci> Ft </ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci> beta_eff </ci>
+                <ci> D27 </ci>
+                <ci> div_eff </ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> deg_chr_tfh </ci>
+              <ci> Dt </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <assignmentRule variable="H">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <power/>
+              <ci> ag </ci>
+              <ci> hill </ci>
+            </apply>
+            <apply>
+              <plus/>
+              <apply>
+                <power/>
+                <ci> ag </ci>
+                <ci> hill </ci>
+              </apply>
+              <apply>
+                <power/>
+                <cn> 0.1 </cn>
+                <ci> hill </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule variable="ag">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <apply>
+              <minus/>
+              <ci> vir_decay </ci>
+            </apply>
+            <ci> ag </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <assignmentRule variable="q10">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <power/>
+              <ci> IL10 </ci>
+              <ci> hill </ci>
+            </apply>
+            <apply>
+              <plus/>
+              <apply>
+                <power/>
+                <ci> IL10 </ci>
+                <ci> hill </ci>
+              </apply>
+              <apply>
+                <power/>
+                <ci> K_IL10_prob </ci>
+                <ci> hill </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule variable="IL10">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <plus/>
+              <apply>
+                <times/>
+                <ci> r_IL10_t </ci>
+                <ci> Et </ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci> r_IL10_chr </ci>
+                <ci> nC </ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> deg_IL10 </ci>
+              <ci> IL10 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <assignmentRule variable="qg">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <power/>
+              <ci> cy1 </ci>
+              <ci> hill </ci>
+            </apply>
+            <apply>
+              <plus/>
+              <apply>
+                <power/>
+                <ci> cy1 </ci>
+                <ci> hill </ci>
+              </apply>
+              <apply>
+                <power/>
+                <ci> K_IL10_prob </ci>
+                <ci> hill </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule variable="cy1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> r_cyto1 </ci>
+              <ci> nTh1 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> deg_cyto1 </ci>
+              <ci> cy1 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <assignmentRule variable="q21">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <power/>
+              <ci> cy2 </ci>
+              <ci> hill </ci>
+            </apply>
+            <apply>
+              <plus/>
+              <apply>
+                <power/>
+                <ci> cy2 </ci>
+                <ci> hill </ci>
+              </apply>
+              <apply>
+                <power/>
+                <ci> K_IL10_prob </ci>
+                <ci> hill </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule variable="cy2">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> r_cyto2 </ci>
+              <ci> nTfh </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> deg_cyto2 </ci>
+              <ci> cy2 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <assignmentRule variable="cIL2">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <ci> IL2 </ci>
+              <cn> 1000000000000 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <cn type="e-notation"> 2 <sep/> -5 </cn>
+              <cn type="e-notation"> 6.02214076 <sep/> 23 </cn>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule variable="IL2">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <minus/>
+              <apply>
+                <plus/>
+                <apply>
+                  <times/>
+                  <ci> r_IL2_naive </ci>
+                  <apply>
+                    <plus/>
+                    <ci> sN </ci>
+                    <ci> sP </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> r_IL2_eff </ci>
+                  <apply>
+                    <plus/>
+                    <ci> nTh1 </ci>
+                    <ci> nTfh </ci>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <apply>
+                    <times/>
+                    <ci> up_IL2 </ci>
+                    <ci> n_tregs </ci>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <ci> up_IL2_eff </ci>
+                    <apply>
+                      <plus/>
+                      <ci> nTh1 </ci>
+                      <ci> nTfh </ci>
+                    </apply>
+                  </apply>
+                </apply>
+                <ci> e2 </ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> deg_IL2 </ci>
+              <ci> IL2 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <assignmentRule variable="e2">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <power/>
+              <ci> cIL2 </ci>
+              <ci> hill </ci>
+            </apply>
+            <apply>
+              <plus/>
+              <apply>
+                <power/>
+                <ci> cIL2 </ci>
+                <ci> hill </ci>
+              </apply>
+              <apply>
+                <power/>
+                <ci> K_IL2_cons </ci>
+                <ci> hill </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="win">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <cn> 0.5 </cn>
+            <apply>
+              <plus/>
+              <ci> fb_decwindow </ci>
+              <cn type="integer"> 1 </cn>
+              <apply>
+                <times/>
+                <apply>
+                  <minus/>
+                  <ci> fb_decwindow </ci>
+                  <cn type="integer"> 1 </cn>
+                </apply>
+                <apply>
+                  <tanh/>
+                  <apply>
+                    <times/>
+                    <apply>
+                      <minus/>
+                      <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/time"> time </csymbol>
+                      <ci> t_start </ci>
+                    </apply>
+                    <cn type="integer"> 100 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <tanh/>
+                  <apply>
+                    <times/>
+                    <apply>
+                      <minus/>
+                      <ci> t_end </ci>
+                      <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/time"> time </csymbol>
+                    </apply>
+                    <cn type="integer"> 100 </cn>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="a1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <apply>
+              <plus/>
+              <ci> p1 </ci>
+              <apply>
+                <times/>
+                <ci> p1_ag </ci>
+                <ci> H </ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci> fb_cyto1 </ci>
+                <ci> qg </ci>
+              </apply>
+            </apply>
+            <ci> win </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="a2">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <ci> p2 </ci>
+            <apply>
+              <times/>
+              <ci> p2_IL10 </ci>
+              <ci> q10 </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> fb_cyto2 </ci>
+              <ci> q21 </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="b1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <apply>
+                <minus/>
+                <cn type="integer"> 1 </cn>
+                <ci> p3 </ci>
+              </apply>
+              <ci> a1 </ci>
+            </apply>
+            <apply>
+              <plus/>
+              <ci> a1 </ci>
+              <ci> a2 </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="b2">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <apply>
+                <minus/>
+                <cn type="integer"> 1 </cn>
+                <ci> p3 </ci>
+              </apply>
+              <ci> a2 </ci>
+            </apply>
+            <apply>
+              <plus/>
+              <ci> a1 </ci>
+              <ci> a2 </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="fI">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <times/>
+                <ci> fb_IL10 </ci>
+                <apply>
+                  <power/>
+                  <ci> IL10 </ci>
+                  <ci> hill </ci>
+                </apply>
+              </apply>
+              <apply>
+                <power/>
+                <ci> K_IL10_prec </ci>
+                <ci> hill </ci>
+              </apply>
+            </apply>
+            <apply>
+              <plus/>
+              <apply>
+                <power/>
+                <ci> IL10 </ci>
+                <ci> hill </ci>
+              </apply>
+              <apply>
+                <power/>
+                <ci> K_IL10_prec </ci>
+                <ci> hill </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="bp">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> beta_eff </ci>
+            <apply>
+              <plus/>
+              <apply>
+                <times/>
+                <ci> prop_ag </ci>
+                <ci> H </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <apply>
+                      <minus/>
+                      <cn type="integer"> 1 </cn>
+                      <ci> prop_ag </ci>
+                    </apply>
+                    <apply>
+                      <power/>
+                      <ci> myc </ci>
+                      <ci> hill </ci>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <power/>
+                      <ci> myc </ci>
+                      <ci> hill </ci>
+                    </apply>
+                    <apply>
+                      <power/>
+                      <cn> 0.1 </cn>
+                      <ci> hill </ci>
+                    </apply>
+                  </apply>
+                </apply>
+                <ci> e2 </ci>
+                <ci> fI </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule variable="myc">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <apply>
+              <minus/>
+              <ci> deg_myc </ci>
+            </apply>
+            <ci> myc </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <assignmentRule variable="fa">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <times/>
+                <ci> fbfc_ag_chr </ci>
+                <apply>
+                  <power/>
+                  <ci> ag </ci>
+                  <ci> hill </ci>
+                </apply>
+              </apply>
+              <apply>
+                <power/>
+                <ci> K_fbfc_ag </ci>
+                <ci> hill </ci>
+              </apply>
+            </apply>
+            <apply>
+              <plus/>
+              <apply>
+                <power/>
+                <ci> ag </ci>
+                <ci> hill </ci>
+              </apply>
+              <apply>
+                <power/>
+                <ci> K_fbfc_ag </ci>
+                <ci> hill </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="rc">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> r_chr </ci>
+            <ci> fa </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule variable="Em">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> r_mem </ci>
+              <ci> Et </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> death_mem </ci>
+              <ci> Em </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="Fm">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <times/>
+              <ci> r_mem </ci>
+              <ci> Ft </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> death_mem </ci>
+              <ci> Fm </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <assignmentRule variable="Th1_all">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <ci> nTh1 </ci>
+            <ci> nC </ci>
+            <ci> Em </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="Tfh_all">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <ci> nTfh </ci>
+            <ci> nD </ci>
+            <ci> Fm </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="CD4_All">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <ci> sN </ci>
+            <ci> sP </ci>
+            <ci> Th1_all </ci>
+            <ci> Tfh_all </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+    </listOfRules>
+  </model>
+</sbml>

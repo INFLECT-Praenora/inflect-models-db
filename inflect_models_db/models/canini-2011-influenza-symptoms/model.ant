@@ -1,0 +1,37 @@
+// Canini, Carrat 2011, doi:10.1128/JVI.01318-10
+// Translated from extraction.yaml, which cites the source of every value.
+model canini_2011_influenza_symptoms
+
+  species T, I1, I2, F, NK, V, S;
+
+  // --- ODEs ---
+  T' = -beta_V*T*V;
+  I1' = beta_V*T*V - k*I1;
+  I2' = k*I1 - delta_I*I2 - tau*I2*NK;
+  F' = I2 - alpha_F*F;
+  NK' = F - xi*NK;
+  V' = p*I2/(1 + psi*F) - c*V;
+  S' = gamma_S*F - h*S;
+
+  // --- Initial conditions ---
+  T = 400000000.0;
+  I1 = 0.0;
+  I2 = 0.0;
+  F = 0.0;
+  NK = 0.0;
+  V = 0.5;
+  S = 0.0;
+
+  // --- Parameters (published values) ---
+  beta_V = 3e-05;  // 1/((TCID50/ml)*day)
+  k = 2.8;  // 1/day
+  delta_I = 1.5555555555555556;  // 1/day
+  tau = 3.8e-06;  // 1/([NK]*day) (no unit printed)
+  alpha_F = 1.82;  // 1/day
+  xi = 0.061;  // 1/day (no unit printed)
+  p = 0.043;  // (TCID50/ml)/(cell*day)
+  c = 7.1;  // 1/day
+  psi = 2.4e-07;  // 1/[F]
+  gamma_S = 2.2e-06;  // symptom score points/([F]*day)
+  h = 6.1;  // 1/day
+end

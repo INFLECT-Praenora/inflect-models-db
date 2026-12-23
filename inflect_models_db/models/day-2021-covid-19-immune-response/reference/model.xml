@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created by libAntimony version v3.3.0 with libSBML version 5.21.2. -->
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" level="3" version="2">
+  <model metaid="day" id="day">
+    <listOfParameters>
+      <parameter id="R" constant="false"/>
+      <parameter id="kid" value="0.35" constant="true"/>
+      <parameter id="D" value="0" constant="false"/>
+      <parameter id="kii" value="0.1" constant="true"/>
+      <parameter id="I" value="0" constant="false"/>
+      <parameter id="J_on" value="0" constant="true"/>
+      <parameter id="J" value="1" constant="false"/>
+      <parameter id="xiainv" value="0.1" constant="true"/>
+      <parameter id="A" value="0" constant="false"/>
+      <parameter id="A0" constant="false"/>
+      <parameter id="sa0" value="1" constant="true"/>
+      <parameter id="mua0" value="1" constant="true"/>
+      <parameter id="kai" value="3" constant="true"/>
+      <parameter id="V" value="8" constant="false"/>
+      <parameter id="kvg" value="0.5" constant="true"/>
+      <parameter id="kvs" value="0.0025" constant="true"/>
+      <parameter id="xvainv" value="0" constant="true"/>
+      <parameter id="kva" value="0.2" constant="true"/>
+      <parameter id="kdv" value="0.2" constant="true"/>
+      <parameter id="xdv" value="1" constant="true"/>
+      <parameter id="kdi" value="0.3" constant="true"/>
+      <parameter id="xdi" value="1" constant="true"/>
+      <parameter id="mud" value="0.1" constant="true"/>
+      <parameter id="sir" value="0.4" constant="true"/>
+      <parameter id="muir" value="0.1" constant="true"/>
+      <parameter id="mui" value="1" constant="true"/>
+      <parameter id="xai" value="1" constant="true"/>
+      <parameter id="kag" value="0.001" constant="true"/>
+      <parameter id="xag" value="1" constant="true"/>
+      <parameter id="mua" value="0.05" constant="true"/>
+      <parameter id="Ae" value="0" constant="true"/>
+      <parameter id="kadj" value="3" constant="true"/>
+    </listOfParameters>
+    <listOfRules>
+      <assignmentRule variable="R">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <times/>
+                <ci> kid </ci>
+                <ci> D </ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci> kii </ci>
+                <ci> I </ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci> J_on </ci>
+                <ci> J </ci>
+              </apply>
+            </apply>
+            <apply>
+              <plus/>
+              <cn type="integer"> 1 </cn>
+              <apply>
+                <power/>
+                <apply>
+                  <times/>
+                  <ci> xiainv </ci>
+                  <ci> A </ci>
+                </apply>
+                <cn type="integer"> 2 </cn>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule variable="D">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <plus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <ci> kdv </ci>
+                  <apply>
+                    <power/>
+                    <ci> V </ci>
+                    <cn type="integer"> 6 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <apply>
+                    <power/>
+                    <ci> xdv </ci>
+                    <cn type="integer"> 6 </cn>
+                  </apply>
+                  <apply>
+                    <power/>
+                    <ci> V </ci>
+                    <cn type="integer"> 6 </cn>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <ci> kdi </ci>
+                  <apply>
+                    <power/>
+                    <ci> I </ci>
+                    <cn type="integer"> 6 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <apply>
+                    <power/>
+                    <ci> xdi </ci>
+                    <cn type="integer"> 6 </cn>
+                  </apply>
+                  <apply>
+                    <power/>
+                    <ci> I </ci>
+                    <cn type="integer"> 6 </cn>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> mud </ci>
+              <ci> D </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="I">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> sir </ci>
+                <ci> R </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> muir </ci>
+                <ci> R </ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> mui </ci>
+              <ci> I </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="J">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <apply>
+              <minus/>
+              <ci> kadj </ci>
+            </apply>
+            <ci> J </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="A">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <minus/>
+              <apply>
+                <plus/>
+                <apply>
+                  <times/>
+                  <ci> kai </ci>
+                  <ci> A0 </ci>
+                  <ci> I </ci>
+                  <apply>
+                    <divide/>
+                    <apply>
+                      <power/>
+                      <ci> xai </ci>
+                      <cn type="integer"> 2 </cn>
+                    </apply>
+                    <apply>
+                      <plus/>
+                      <apply>
+                        <power/>
+                        <ci> xai </ci>
+                        <cn type="integer"> 2 </cn>
+                      </apply>
+                      <apply>
+                        <power/>
+                        <ci> I </ci>
+                        <cn type="integer"> 2 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> kag </ci>
+                  <ci> V </ci>
+                  <apply>
+                    <divide/>
+                    <apply>
+                      <power/>
+                      <ci> A </ci>
+                      <cn type="integer"> 2 </cn>
+                    </apply>
+                    <apply>
+                      <plus/>
+                      <apply>
+                        <power/>
+                        <ci> xag </ci>
+                        <cn type="integer"> 2 </cn>
+                      </apply>
+                      <apply>
+                        <power/>
+                        <ci> A </ci>
+                        <cn type="integer"> 2 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <ci> mua </ci>
+                <ci> A </ci>
+              </apply>
+            </apply>
+            <ci> Ae </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <assignmentRule variable="A0">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <ci> sa0 </ci>
+            <apply>
+              <plus/>
+              <ci> mua0 </ci>
+              <apply>
+                <times/>
+                <ci> kai </ci>
+                <ci> I </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <rateRule variable="V">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> kvg </ci>
+                <ci> V </ci>
+                <apply>
+                  <minus/>
+                  <cn type="integer"> 1 </cn>
+                  <apply>
+                    <times/>
+                    <ci> kvs </ci>
+                    <ci> V </ci>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <power/>
+                  <apply>
+                    <times/>
+                    <ci> xvainv </ci>
+                    <ci> A </ci>
+                  </apply>
+                  <cn type="integer"> 2 </cn>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> kva </ci>
+              <ci> V </ci>
+              <ci> A </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+    </listOfRules>
+  </model>
+</sbml>

@@ -1,0 +1,3809 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created by libAntimony version v3.3.0 with libSBML version 5.21.2. -->
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" level="3" version="2">
+  <model metaid="li2023_adjacent_author_precursor" id="li2023_adjacent_author_precursor" substanceUnits="dimensionless" timeUnits="hour" extentUnits="dimensionless">
+    <listOfUnitDefinitions>
+      <unitDefinition id="hour">
+        <listOfUnits>
+          <unit kind="second" exponent="1" scale="3" multiplier="3.6"/>
+        </listOfUnits>
+      </unitDefinition>
+    </listOfUnitDefinitions>
+    <listOfCompartments>
+      <compartment id="system" spatialDimensions="3" size="1" units="dimensionless" constant="true"/>
+    </listOfCompartments>
+    <listOfSpecies>
+      <species id="core_0_PerCry_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_0_PERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_0_PERCRYN" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_0_Bmal1_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_0_BMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_0_BMAL1N" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_0_CLOCKBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_0_VIP" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_1_PerCry_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_1_PERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_1_PERCRYN" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_1_Bmal1_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_1_BMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_1_BMAL1N" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_1_CLOCKBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="core_1_VIP" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_0_PerCry_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_0_PERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_0_PERCRYN" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_0_Bmal1_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_0_BMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_0_BMAL1N" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_0_CLOCKBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_0_AVP" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_1_PerCry_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_1_PERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_1_PERCRYN" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_1_Bmal1_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_1_BMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_1_BMAL1N" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_1_CLOCKBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_1_AVP" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_2_PerCry_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_2_PERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_2_PERCRYN" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_2_Bmal1_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_2_BMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_2_BMAL1N" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_2_CLOCKBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_2_AVP" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_3_PerCry_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_3_PERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_3_PERCRYN" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_3_Bmal1_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_3_BMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_3_BMAL1N" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_3_CLOCKBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_3_AVP" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_4_PerCry_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_4_PERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_4_PERCRYN" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_4_Bmal1_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_4_BMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_4_BMAL1N" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_4_CLOCKBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_4_AVP" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_5_PerCry_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_5_PERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_5_PERCRYN" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_5_Bmal1_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_5_BMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_5_BMAL1N" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_5_CLOCKBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="shell_5_AVP" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="hpa_CRH" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="hpa_ACTH" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="hpa_CORT" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="hpa_GR_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="hpa_GR" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="hpa_FGR" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="hpa_FGRN" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="periphery_F" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="periphery_GR" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="periphery_FGR" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="periphery_FGRN" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="peripheral_0_PerCry_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="peripheral_0_PERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="peripheral_0_PERCRYN" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="peripheral_0_Bmal1_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="peripheral_0_BMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="peripheral_0_BMAL1N" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="peripheral_0_CLOCKBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="peripheral_1_PerCry_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="peripheral_1_PERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="peripheral_1_PERCRYN" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="peripheral_1_Bmal1_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="peripheral_1_BMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="peripheral_1_BMAL1N" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="peripheral_1_CLOCKBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="peripheral_2_PerCry_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="peripheral_2_PERCRY" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="peripheral_2_PERCRYN" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="peripheral_2_Bmal1_mRNA" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="peripheral_2_BMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="peripheral_2_BMAL1N" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="peripheral_2_CLOCKBMAL1" compartment="system" initialConcentration="1" substanceUnits="dimensionless" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+    </listOfSpecies>
+    <listOfParameters>
+      <parameter id="hour_scale" value="1" units="hour" constant="true"/>
+      <parameter id="light_intensity" value="1" units="dimensionless" constant="true"/>
+      <parameter id="light" value="1" units="dimensionless" constant="false"/>
+      <parameter id="period" value="24" units="hour" constant="true"/>
+      <parameter id="photoperiod" value="12" units="hour" constant="true"/>
+      <parameter id="next_switch" value="12" units="hour" constant="false"/>
+      <parameter id="is_day" value="1" units="dimensionless" constant="false"/>
+      <parameter id="core_0_intra" units="dimensionless" constant="false"/>
+      <parameter id="core_1_intra" units="dimensionless" constant="false"/>
+      <parameter id="shell_0_intra" units="dimensionless" constant="false"/>
+      <parameter id="shell_0_core_signal" value="0" units="dimensionless" constant="false"/>
+      <parameter id="shell_1_intra" units="dimensionless" constant="false"/>
+      <parameter id="shell_1_core_signal" value="0" units="dimensionless" constant="false"/>
+      <parameter id="shell_2_intra" units="dimensionless" constant="false"/>
+      <parameter id="shell_2_core_signal" value="0" units="dimensionless" constant="false"/>
+      <parameter id="shell_3_intra" units="dimensionless" constant="false"/>
+      <parameter id="shell_3_core_signal" value="0" units="dimensionless" constant="false"/>
+      <parameter id="shell_4_intra" units="dimensionless" constant="false"/>
+      <parameter id="shell_4_core_signal" value="0" units="dimensionless" constant="false"/>
+      <parameter id="shell_5_intra" units="dimensionless" constant="false"/>
+      <parameter id="shell_5_core_signal" value="0" units="dimensionless" constant="false"/>
+      <parameter id="mean_shell_AVP" units="dimensionless" constant="false"/>
+    </listOfParameters>
+    <listOfRules>
+      <rateRule variable="core_0_PerCry_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <cn> 9.0380412371134 </cn>
+                    <apply>
+                      <plus/>
+                      <ci> core_0_CLOCKBMAL1 </ci>
+                      <apply>
+                        <times/>
+                        <cn type="integer"> 5 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> core_0_intra </ci>
+                            <cn type="integer"> 2 </cn>
+                          </apply>
+                          <cn type="integer"> 8 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <times/>
+                      <cn> 1.00422680412371 </cn>
+                      <apply>
+                        <plus/>
+                        <cn type="integer"> 1 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> core_0_PERCRYN </ci>
+                            <cn> 0.562367010309278 </cn>
+                          </apply>
+                          <cn type="integer"> 8 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> core_0_CLOCKBMAL1 </ci>
+                    <apply>
+                      <times/>
+                      <cn type="integer"> 5 </cn>
+                      <apply>
+                        <power/>
+                        <ci> core_0_intra </ci>
+                        <cn type="integer"> 8 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn> 0.120507216494845 </cn>
+                  <ci> core_0_PerCry_mRNA </ci>
+                </apply>
+              </apply>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn> 0.25 </cn>
+                  <ci> light </ci>
+                </apply>
+                <apply>
+                  <plus/>
+                  <ci> light </ci>
+                  <cn type="integer"> 50 </cn>
+                </apply>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_0_PERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.301268041237113 </cn>
+                  <apply>
+                    <power/>
+                    <ci> core_0_PerCry_mRNA </ci>
+                    <cn type="integer"> 2 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.0502113402061856 </cn>
+                    <cn> 0.241014432989691 </cn>
+                  </apply>
+                  <ci> core_0_PERCRY </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.0200845360824742 </cn>
+                <ci> core_0_PERCRYN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_0_PERCRYN">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.241014432989691 </cn>
+                <ci> core_0_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn> 0.0200845360824742 </cn>
+                  <cn> 0.120507216494845 </cn>
+                </apply>
+                <ci> core_0_PERCRYN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_0_Bmal1_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn> 3.61521649484536 </cn>
+                  <apply>
+                    <power/>
+                    <ci> core_0_PERCRYN </ci>
+                    <cn type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn> 2.16912989690722 </cn>
+                  <apply>
+                    <power/>
+                    <ci> core_0_PERCRYN </ci>
+                    <cn type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.753170103092784 </cn>
+                <ci> core_0_Bmal1_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_0_BMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.241014432989691 </cn>
+                  <ci> core_0_Bmal1_mRNA </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.0602536082474227 </cn>
+                    <cn> 0.45190206185567 </cn>
+                  </apply>
+                  <ci> core_0_BMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.0602536082474227 </cn>
+                <ci> core_0_BMAL1N </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_0_BMAL1N">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.45190206185567 </cn>
+                  <ci> core_0_BMAL1 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.0602536082474227 </cn>
+                    <cn> 0.120507216494845 </cn>
+                    <cn> 0.090380412371134 </cn>
+                  </apply>
+                  <ci> core_0_BMAL1N </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.00301268041237113 </cn>
+                <ci> core_0_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_0_CLOCKBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.090380412371134 </cn>
+                <ci> core_0_BMAL1N </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn> 0.00301268041237113 </cn>
+                  <cn> 0.0090380412371134 </cn>
+                </apply>
+                <ci> core_0_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_0_VIP">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 1.5 </cn>
+                <ci> core_0_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 1.5 </cn>
+                <ci> core_0_VIP </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_1_PerCry_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <cn> 9.3219587628866 </cn>
+                    <apply>
+                      <plus/>
+                      <ci> core_1_CLOCKBMAL1 </ci>
+                      <apply>
+                        <times/>
+                        <cn type="integer"> 5 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> core_1_intra </ci>
+                            <cn type="integer"> 2 </cn>
+                          </apply>
+                          <cn type="integer"> 8 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <times/>
+                      <cn> 1.03577319587629 </cn>
+                      <apply>
+                        <plus/>
+                        <cn type="integer"> 1 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> core_1_PERCRYN </ci>
+                            <cn> 0.580032989690722 </cn>
+                          </apply>
+                          <cn type="integer"> 8 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> core_1_CLOCKBMAL1 </ci>
+                    <apply>
+                      <times/>
+                      <cn type="integer"> 5 </cn>
+                      <apply>
+                        <power/>
+                        <ci> core_1_intra </ci>
+                        <cn type="integer"> 8 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn> 0.124292783505155 </cn>
+                  <ci> core_1_PerCry_mRNA </ci>
+                </apply>
+              </apply>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn> 0.25 </cn>
+                  <ci> light </ci>
+                </apply>
+                <apply>
+                  <plus/>
+                  <ci> light </ci>
+                  <cn type="integer"> 50 </cn>
+                </apply>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_1_PERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.310731958762887 </cn>
+                  <apply>
+                    <power/>
+                    <ci> core_1_PerCry_mRNA </ci>
+                    <cn type="integer"> 2 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.0517886597938144 </cn>
+                    <cn> 0.248585567010309 </cn>
+                  </apply>
+                  <ci> core_1_PERCRY </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.0207154639175258 </cn>
+                <ci> core_1_PERCRYN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_1_PERCRYN">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.248585567010309 </cn>
+                <ci> core_1_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn> 0.0207154639175258 </cn>
+                  <cn> 0.124292783505155 </cn>
+                </apply>
+                <ci> core_1_PERCRYN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_1_Bmal1_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn> 3.72878350515464 </cn>
+                  <apply>
+                    <power/>
+                    <ci> core_1_PERCRYN </ci>
+                    <cn type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn> 2.23727010309278 </cn>
+                  <apply>
+                    <power/>
+                    <ci> core_1_PERCRYN </ci>
+                    <cn type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.776829896907217 </cn>
+                <ci> core_1_Bmal1_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_1_BMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.248585567010309 </cn>
+                  <ci> core_1_Bmal1_mRNA </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.0621463917525773 </cn>
+                    <cn> 0.46609793814433 </cn>
+                  </apply>
+                  <ci> core_1_BMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.0621463917525773 </cn>
+                <ci> core_1_BMAL1N </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_1_BMAL1N">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.46609793814433 </cn>
+                  <ci> core_1_BMAL1 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.0621463917525773 </cn>
+                    <cn> 0.124292783505155 </cn>
+                    <cn> 0.093219587628866 </cn>
+                  </apply>
+                  <ci> core_1_BMAL1N </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.00310731958762887 </cn>
+                <ci> core_1_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_1_CLOCKBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.093219587628866 </cn>
+                <ci> core_1_BMAL1N </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn> 0.00310731958762887 </cn>
+                  <cn> 0.0093219587628866 </cn>
+                </apply>
+                <ci> core_1_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="core_1_VIP">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 1.5 </cn>
+                <ci> core_1_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 1.5 </cn>
+                <ci> core_1_VIP </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_0_PerCry_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <cn> 10.0238363171355 </cn>
+                    <apply>
+                      <plus/>
+                      <ci> shell_0_CLOCKBMAL1 </ci>
+                      <apply>
+                        <times/>
+                        <cn type="integer"> 10 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_0_intra </ci>
+                            <cn type="integer"> 2 </cn>
+                          </apply>
+                          <cn type="integer"> 6 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <times/>
+                      <cn> 1.11375959079284 </cn>
+                      <apply>
+                        <plus/>
+                        <cn type="integer"> 1 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_0_PERCRYN </ci>
+                            <cn> 0.62370537084399 </cn>
+                          </apply>
+                          <cn type="integer"> 9 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> shell_0_CLOCKBMAL1 </ci>
+                    <apply>
+                      <times/>
+                      <cn type="integer"> 10 </cn>
+                      <apply>
+                        <power/>
+                        <ci> shell_0_intra </ci>
+                        <cn type="integer"> 6 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn> 0.133651150895141 </cn>
+                  <ci> shell_0_PerCry_mRNA </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.00666666666666667 </cn>
+                <ci> shell_0_core_signal </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_0_PERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.334127877237852 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_0_PerCry_mRNA </ci>
+                    <cn type="integer"> 2 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.0556879795396419 </cn>
+                    <cn> 0.267302301790281 </cn>
+                  </apply>
+                  <ci> shell_0_PERCRY </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.0222751918158568 </cn>
+                <ci> shell_0_PERCRYN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_0_PERCRYN">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.267302301790281 </cn>
+                <ci> shell_0_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn> 0.0222751918158568 </cn>
+                  <cn> 0.133651150895141 </cn>
+                </apply>
+                <ci> shell_0_PERCRYN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_0_Bmal1_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn> 4.00953452685422 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_0_PERCRYN </ci>
+                    <cn type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn> 2.40572071611253 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_0_PERCRYN </ci>
+                    <cn type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.835319693094629 </cn>
+                <ci> shell_0_Bmal1_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_0_BMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.267302301790281 </cn>
+                  <ci> shell_0_Bmal1_mRNA </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.0668255754475703 </cn>
+                    <cn> 0.501191815856777 </cn>
+                  </apply>
+                  <ci> shell_0_BMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.0668255754475703 </cn>
+                <ci> shell_0_BMAL1N </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_0_BMAL1N">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.501191815856777 </cn>
+                  <ci> shell_0_BMAL1 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.0668255754475703 </cn>
+                    <cn> 0.133651150895141 </cn>
+                    <cn> 0.100238363171355 </cn>
+                  </apply>
+                  <ci> shell_0_BMAL1N </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.00334127877237852 </cn>
+                <ci> shell_0_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_0_CLOCKBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.100238363171355 </cn>
+                <ci> shell_0_BMAL1N </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn> 0.00334127877237852 </cn>
+                  <cn> 0.0100238363171355 </cn>
+                </apply>
+                <ci> shell_0_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_0_AVP">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn type="integer"> 1 </cn>
+                <ci> shell_0_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <cn type="integer"> 1 </cn>
+                <ci> shell_0_AVP </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_1_PerCry_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <cn> 10.3387212276215 </cn>
+                    <apply>
+                      <plus/>
+                      <ci> shell_1_CLOCKBMAL1 </ci>
+                      <apply>
+                        <times/>
+                        <cn type="integer"> 10 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_1_intra </ci>
+                            <cn type="integer"> 2 </cn>
+                          </apply>
+                          <cn type="integer"> 6 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <times/>
+                      <cn> 1.14874680306905 </cn>
+                      <apply>
+                        <plus/>
+                        <cn type="integer"> 1 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_1_PERCRYN </ci>
+                            <cn> 0.64329820971867 </cn>
+                          </apply>
+                          <cn type="integer"> 9 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> shell_1_CLOCKBMAL1 </ci>
+                    <apply>
+                      <times/>
+                      <cn type="integer"> 10 </cn>
+                      <apply>
+                        <power/>
+                        <ci> shell_1_intra </ci>
+                        <cn type="integer"> 6 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn> 0.137849616368286 </cn>
+                  <ci> shell_1_PerCry_mRNA </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.00666666666666667 </cn>
+                <ci> shell_1_core_signal </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_1_PERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.344624040920716 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_1_PerCry_mRNA </ci>
+                    <cn type="integer"> 2 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.0574373401534527 </cn>
+                    <cn> 0.275699232736573 </cn>
+                  </apply>
+                  <ci> shell_1_PERCRY </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.0229749360613811 </cn>
+                <ci> shell_1_PERCRYN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_1_PERCRYN">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.275699232736573 </cn>
+                <ci> shell_1_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn> 0.0229749360613811 </cn>
+                  <cn> 0.137849616368286 </cn>
+                </apply>
+                <ci> shell_1_PERCRYN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_1_Bmal1_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn> 4.13548849104859 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_1_PERCRYN </ci>
+                    <cn type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn> 2.48129309462916 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_1_PERCRYN </ci>
+                    <cn type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.86156010230179 </cn>
+                <ci> shell_1_Bmal1_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_1_BMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.275699232736573 </cn>
+                  <ci> shell_1_Bmal1_mRNA </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.0689248081841432 </cn>
+                    <cn> 0.516936061381074 </cn>
+                  </apply>
+                  <ci> shell_1_BMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.0689248081841432 </cn>
+                <ci> shell_1_BMAL1N </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_1_BMAL1N">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.516936061381074 </cn>
+                  <ci> shell_1_BMAL1 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.0689248081841432 </cn>
+                    <cn> 0.137849616368286 </cn>
+                    <cn> 0.103387212276215 </cn>
+                  </apply>
+                  <ci> shell_1_BMAL1N </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.00344624040920716 </cn>
+                <ci> shell_1_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_1_CLOCKBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.103387212276215 </cn>
+                <ci> shell_1_BMAL1N </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn> 0.00344624040920716 </cn>
+                  <cn> 0.0103387212276215 </cn>
+                </apply>
+                <ci> shell_1_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_1_AVP">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn type="integer"> 1 </cn>
+                <ci> shell_1_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <cn type="integer"> 1 </cn>
+                <ci> shell_1_AVP </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_2_PerCry_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <cn> 10.1812787723785 </cn>
+                    <apply>
+                      <plus/>
+                      <ci> shell_2_CLOCKBMAL1 </ci>
+                      <apply>
+                        <times/>
+                        <cn type="integer"> 10 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_2_intra </ci>
+                            <cn type="integer"> 2 </cn>
+                          </apply>
+                          <cn type="integer"> 6 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <times/>
+                      <cn> 1.16624040920716 </cn>
+                      <apply>
+                        <plus/>
+                        <cn type="integer"> 1 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_2_PERCRYN </ci>
+                            <cn> 0.63350179028133 </cn>
+                          </apply>
+                          <cn type="integer"> 9 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> shell_2_CLOCKBMAL1 </ci>
+                    <apply>
+                      <times/>
+                      <cn type="integer"> 10 </cn>
+                      <apply>
+                        <power/>
+                        <ci> shell_2_intra </ci>
+                        <cn type="integer"> 6 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn> 0.139948849104859 </cn>
+                  <ci> shell_2_PerCry_mRNA </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.00666666666666667 </cn>
+                <ci> shell_2_core_signal </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_2_PERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.339375959079284 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_2_PerCry_mRNA </ci>
+                    <cn type="integer"> 2 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.058312020460358 </cn>
+                    <cn> 0.279897698209719 </cn>
+                  </apply>
+                  <ci> shell_2_PERCRY </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.0233248081841432 </cn>
+                <ci> shell_2_PERCRYN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_2_PERCRYN">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.279897698209719 </cn>
+                <ci> shell_2_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn> 0.0233248081841432 </cn>
+                  <cn> 0.135750383631714 </cn>
+                </apply>
+                <ci> shell_2_PERCRYN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_2_Bmal1_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn> 4.07251150895141 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_2_PERCRYN </ci>
+                    <cn type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn> 2.51907928388747 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_2_PERCRYN </ci>
+                    <cn type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.848439897698209 </cn>
+                <ci> shell_2_Bmal1_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_2_BMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.279897698209719 </cn>
+                  <ci> shell_2_Bmal1_mRNA </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.0678751918158568 </cn>
+                    <cn> 0.509063938618926 </cn>
+                  </apply>
+                  <ci> shell_2_BMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.0678751918158568 </cn>
+                <ci> shell_2_BMAL1N </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_2_BMAL1N">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.509063938618926 </cn>
+                  <ci> shell_2_BMAL1 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.0678751918158568 </cn>
+                    <cn> 0.139948849104859 </cn>
+                    <cn> 0.104961636828644 </cn>
+                  </apply>
+                  <ci> shell_2_BMAL1N </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.00339375959079284 </cn>
+                <ci> shell_2_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_2_CLOCKBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.104961636828644 </cn>
+                <ci> shell_2_BMAL1N </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn> 0.00339375959079284 </cn>
+                  <cn> 0.0104961636828644 </cn>
+                </apply>
+                <ci> shell_2_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_2_AVP">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn type="integer"> 1 </cn>
+                <ci> shell_2_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <cn type="integer"> 1 </cn>
+                <ci> shell_2_AVP </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_3_PerCry_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <cn> 10.4961636828644 </cn>
+                    <apply>
+                      <plus/>
+                      <ci> shell_3_CLOCKBMAL1 </ci>
+                      <apply>
+                        <times/>
+                        <cn type="integer"> 10 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_3_intra </ci>
+                            <cn type="integer"> 2 </cn>
+                          </apply>
+                          <cn type="integer"> 6 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <times/>
+                      <cn> 1.13125319693095 </cn>
+                      <apply>
+                        <plus/>
+                        <cn type="integer"> 1 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_3_PERCRYN </ci>
+                            <cn> 0.65309462915601 </cn>
+                          </apply>
+                          <cn type="integer"> 9 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> shell_3_CLOCKBMAL1 </ci>
+                    <apply>
+                      <times/>
+                      <cn type="integer"> 10 </cn>
+                      <apply>
+                        <power/>
+                        <ci> shell_3_intra </ci>
+                        <cn type="integer"> 6 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn> 0.135750383631714 </cn>
+                  <ci> shell_3_PerCry_mRNA </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.00666666666666667 </cn>
+                <ci> shell_3_core_signal </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_3_PERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.349872122762148 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_3_PerCry_mRNA </ci>
+                    <cn type="integer"> 2 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.0565626598465473 </cn>
+                    <cn> 0.271500767263427 </cn>
+                  </apply>
+                  <ci> shell_3_PERCRY </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.0226250639386189 </cn>
+                <ci> shell_3_PERCRYN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_3_PERCRYN">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.271500767263427 </cn>
+                <ci> shell_3_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn> 0.0226250639386189 </cn>
+                  <cn> 0.139948849104859 </cn>
+                </apply>
+                <ci> shell_3_PERCRYN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_3_Bmal1_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn> 4.19846547314578 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_3_PERCRYN </ci>
+                    <cn type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn> 2.44350690537084 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_3_PERCRYN </ci>
+                    <cn type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.874680306905371 </cn>
+                <ci> shell_3_Bmal1_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_3_BMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.271500767263427 </cn>
+                  <ci> shell_3_Bmal1_mRNA </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.0699744245524297 </cn>
+                    <cn> 0.524808184143222 </cn>
+                  </apply>
+                  <ci> shell_3_BMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.0699744245524297 </cn>
+                <ci> shell_3_BMAL1N </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_3_BMAL1N">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.524808184143222 </cn>
+                  <ci> shell_3_BMAL1 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.0699744245524297 </cn>
+                    <cn> 0.135750383631714 </cn>
+                    <cn> 0.101812787723785 </cn>
+                  </apply>
+                  <ci> shell_3_BMAL1N </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.00349872122762148 </cn>
+                <ci> shell_3_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_3_CLOCKBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.101812787723785 </cn>
+                <ci> shell_3_BMAL1N </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn> 0.00349872122762148 </cn>
+                  <cn> 0.0101812787723785 </cn>
+                </apply>
+                <ci> shell_3_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_3_AVP">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn type="integer"> 1 </cn>
+                <ci> shell_3_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <cn type="integer"> 1 </cn>
+                <ci> shell_3_AVP </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_4_PerCry_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <cn> 10.102557544757 </cn>
+                    <apply>
+                      <plus/>
+                      <ci> shell_4_CLOCKBMAL1 </ci>
+                      <apply>
+                        <times/>
+                        <cn type="integer"> 10 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_4_intra </ci>
+                            <cn type="integer"> 2 </cn>
+                          </apply>
+                          <cn type="integer"> 6 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <times/>
+                      <cn> 1.15749360613811 </cn>
+                      <apply>
+                        <plus/>
+                        <cn type="integer"> 1 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_4_PERCRYN </ci>
+                            <cn> 0.65799283887468 </cn>
+                          </apply>
+                          <cn type="integer"> 9 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> shell_4_CLOCKBMAL1 </ci>
+                    <apply>
+                      <times/>
+                      <cn type="integer"> 10 </cn>
+                      <apply>
+                        <power/>
+                        <ci> shell_4_intra </ci>
+                        <cn type="integer"> 6 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn> 0.140998465473146 </cn>
+                  <ci> shell_4_PerCry_mRNA </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.00666666666666667 </cn>
+                <ci> shell_4_core_signal </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_4_PERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.347248081841432 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_4_PerCry_mRNA </ci>
+                    <cn type="integer"> 2 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.0561253196930946 </cn>
+                    <cn> 0.2736 </cn>
+                  </apply>
+                  <ci> shell_4_PERCRY </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.0234997442455243 </cn>
+                <ci> shell_4_PERCRYN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_4_PERCRYN">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.2736 </cn>
+                <ci> shell_4_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn> 0.0234997442455243 </cn>
+                  <cn> 0.1368 </cn>
+                </apply>
+                <ci> shell_4_PERCRYN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_4_Bmal1_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn> 4.16697698209719 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_4_PERCRYN </ci>
+                    <cn type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn> 2.50018618925831 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_4_PERCRYN </ci>
+                    <cn type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.881240409207161 </cn>
+                <ci> shell_4_Bmal1_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_4_BMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.281996930946292 </cn>
+                  <ci> shell_4_Bmal1_mRNA </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.0673503836317135 </cn>
+                    <cn> 0.513 </cn>
+                  </apply>
+                  <ci> shell_4_BMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.0704992327365729 </cn>
+                <ci> shell_4_BMAL1N </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_4_BMAL1N">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.513 </cn>
+                  <ci> shell_4_BMAL1 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.0704992327365729 </cn>
+                    <cn> 0.1368 </cn>
+                    <cn> 0.10417442455243 </cn>
+                  </apply>
+                  <ci> shell_4_BMAL1N </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.00336751918158568 </cn>
+                <ci> shell_4_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_4_CLOCKBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.10417442455243 </cn>
+                <ci> shell_4_BMAL1N </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn> 0.00336751918158568 </cn>
+                  <cn> 0.010102557544757 </cn>
+                </apply>
+                <ci> shell_4_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_4_AVP">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn type="integer"> 1 </cn>
+                <ci> shell_4_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <cn type="integer"> 1 </cn>
+                <ci> shell_4_AVP </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_5_PerCry_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <cn> 10.417442455243 </cn>
+                    <apply>
+                      <plus/>
+                      <ci> shell_5_CLOCKBMAL1 </ci>
+                      <apply>
+                        <times/>
+                        <cn type="integer"> 10 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_5_intra </ci>
+                            <cn type="integer"> 2 </cn>
+                          </apply>
+                          <cn type="integer"> 6 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <times/>
+                      <cn> 1.12250639386189 </cn>
+                      <apply>
+                        <plus/>
+                        <cn type="integer"> 1 </cn>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <divide/>
+                            <ci> shell_5_PERCRYN </ci>
+                            <cn> 0.6384 </cn>
+                          </apply>
+                          <cn type="integer"> 9 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> shell_5_CLOCKBMAL1 </ci>
+                    <apply>
+                      <times/>
+                      <cn type="integer"> 10 </cn>
+                      <apply>
+                        <power/>
+                        <ci> shell_5_intra </ci>
+                        <cn type="integer"> 6 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn> 0.1368 </cn>
+                  <ci> shell_5_PerCry_mRNA </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.00666666666666667 </cn>
+                <ci> shell_5_core_signal </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_5_PERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.336751918158568 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_5_PerCry_mRNA </ci>
+                    <cn type="integer"> 2 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.0578746803069054 </cn>
+                    <cn> 0.281996930946292 </cn>
+                  </apply>
+                  <ci> shell_5_PERCRY </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.0228 </cn>
+                <ci> shell_5_PERCRYN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_5_PERCRYN">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.281996930946292 </cn>
+                <ci> shell_5_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn> 0.0228 </cn>
+                  <cn> 0.140998465473146 </cn>
+                </apply>
+                <ci> shell_5_PERCRYN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_5_Bmal1_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn> 4.04102301790281 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_5_PERCRYN </ci>
+                    <cn type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn> 2.42461381074169 </cn>
+                  <apply>
+                    <power/>
+                    <ci> shell_5_PERCRYN </ci>
+                    <cn type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.855 </cn>
+                <ci> shell_5_Bmal1_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_5_BMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.2736 </cn>
+                  <ci> shell_5_Bmal1_mRNA </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.0694496163682864 </cn>
+                    <cn> 0.528744245524297 </cn>
+                  </apply>
+                  <ci> shell_5_BMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.0684 </cn>
+                <ci> shell_5_BMAL1N </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_5_BMAL1N">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.528744245524297 </cn>
+                  <ci> shell_5_BMAL1 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.0684 </cn>
+                    <cn> 0.140998465473146 </cn>
+                    <cn> 0.10102557544757 </cn>
+                  </apply>
+                  <ci> shell_5_BMAL1N </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.00347248081841432 </cn>
+                <ci> shell_5_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_5_CLOCKBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.10102557544757 </cn>
+                <ci> shell_5_BMAL1N </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn> 0.00347248081841432 </cn>
+                  <cn> 0.010417442455243 </cn>
+                </apply>
+                <ci> shell_5_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="shell_5_AVP">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn type="integer"> 1 </cn>
+                <ci> shell_5_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <cn type="integer"> 1 </cn>
+                <ci> shell_5_AVP </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="hpa_CRH">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn> 0.381925841634067 </cn>
+                  <cn> 6.53671910362268 </cn>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn> 6.53671910362268 </cn>
+                  <ci> hpa_FGRN </ci>
+                </apply>
+              </apply>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn> 0.349160115657042 </cn>
+                  <ci> hpa_CRH </ci>
+                  <apply>
+                    <plus/>
+                    <cn type="integer"> 1 </cn>
+                    <apply>
+                      <times/>
+                      <cn type="integer"> 8 </cn>
+                      <ci> mean_shell_AVP </ci>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn> 4.3875119800207 </cn>
+                  <ci> hpa_CRH </ci>
+                </apply>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="hpa_ACTH">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn> 0.456119328338128 </cn>
+                  <cn> 1.62794580266537 </cn>
+                  <ci> hpa_CRH </ci>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn> 1.62794580266537 </cn>
+                  <ci> hpa_FGRN </ci>
+                </apply>
+              </apply>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn> 1.00149445116453 </cn>
+                  <ci> hpa_ACTH </ci>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn> 0.848751479345601 </cn>
+                  <ci> hpa_ACTH </ci>
+                </apply>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="hpa_CORT">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.72812286397091 </cn>
+                <ci> hpa_ACTH </ci>
+              </apply>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn> 0.724499581144526 </cn>
+                  <ci> hpa_CORT </ci>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn> 0.180743285128964 </cn>
+                  <ci> hpa_CORT </ci>
+                </apply>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="hpa_GR_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 2.9 </cn>
+                <apply>
+                  <minus/>
+                  <cn type="integer"> 1 </cn>
+                  <apply>
+                    <divide/>
+                    <ci> hpa_FGRN </ci>
+                    <apply>
+                      <plus/>
+                      <cn> 26.2 </cn>
+                      <ci> hpa_FGRN </ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.112403101 </cn>
+                <ci> hpa_GR_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="hpa_GR">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <plus/>
+                  <apply>
+                    <times/>
+                    <cn> 1.19876124 </cn>
+                    <ci> hpa_GR_mRNA </ci>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <cn> 0.49 </cn>
+                    <cn> 0.57 </cn>
+                    <ci> hpa_FGRN </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn> 0.03 </cn>
+                  <ci> hpa_CORT </ci>
+                  <ci> hpa_GR </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.0572 </cn>
+                <ci> hpa_GR </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="hpa_FGR">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.03 </cn>
+                <ci> hpa_CORT </ci>
+                <ci> hpa_GR </ci>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.63 </cn>
+                <ci> hpa_FGR </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="hpa_FGRN">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.63 </cn>
+                <ci> hpa_FGR </ci>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.57 </cn>
+                <ci> hpa_FGRN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="periphery_F">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <divide/>
+              <apply>
+                <minus/>
+                <ci> hpa_CORT </ci>
+                <ci> periphery_F </ci>
+              </apply>
+              <cn> 0.25 </cn>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="periphery_GR">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <divide/>
+                    <apply>
+                      <times/>
+                      <cn> 1.18 </cn>
+                      <apply>
+                        <plus/>
+                        <cn type="integer"> 1 </cn>
+                        <apply>
+                          <divide/>
+                          <apply>
+                            <times/>
+                            <cn type="integer"> 15 </cn>
+                            <ci> periphery_F </ci>
+                          </apply>
+                          <apply>
+                            <plus/>
+                            <cn type="integer"> 30 </cn>
+                            <ci> periphery_F </ci>
+                          </apply>
+                        </apply>
+                      </apply>
+                      <apply>
+                        <minus/>
+                        <cn> 1.81 </cn>
+                        <ci> periphery_GR </ci>
+                      </apply>
+                    </apply>
+                    <apply>
+                      <minus/>
+                      <apply>
+                        <plus/>
+                        <cn> 0.74 </cn>
+                        <cn> 1.81 </cn>
+                      </apply>
+                      <ci> periphery_GR </ci>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <divide/>
+                    <apply>
+                      <times/>
+                      <cn> 1.52 </cn>
+                      <ci> periphery_GR </ci>
+                    </apply>
+                    <apply>
+                      <plus/>
+                      <cn> 1.05 </cn>
+                      <ci> periphery_GR </ci>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <cn> 0.00329 </cn>
+                  <ci> periphery_F </ci>
+                  <ci> periphery_GR </ci>
+                </apply>
+              </apply>
+              <ci> periphery_FGRN </ci>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="periphery_FGR">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <ci> periphery_F </ci>
+                <ci> periphery_GR </ci>
+              </apply>
+              <ci> periphery_FGR </ci>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="periphery_FGRN">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <ci> periphery_FGR </ci>
+              <ci> periphery_FGRN </ci>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="peripheral_0_PerCry_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn> 8.79283887468031 </cn>
+                  <apply>
+                    <plus/>
+                    <ci> peripheral_0_CLOCKBMAL1 </ci>
+                    <cn> 0.01 </cn>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <cn type="integer"> 1 </cn>
+                    <apply>
+                      <times/>
+                      <cn> 1.8 </cn>
+                      <ci> periphery_FGRN </ci>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <apply>
+                    <times/>
+                    <cn> 0.976982097186701 </cn>
+                    <apply>
+                      <plus/>
+                      <cn type="integer"> 1 </cn>
+                      <apply>
+                        <power/>
+                        <apply>
+                          <divide/>
+                          <ci> peripheral_0_PERCRYN </ci>
+                          <cn> 0.56 </cn>
+                        </apply>
+                        <cn type="integer"> 9 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <ci> peripheral_0_CLOCKBMAL1 </ci>
+                  <cn> 0.01 </cn>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.117237851662404 </cn>
+                <ci> peripheral_0_PerCry_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="peripheral_0_PERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.29309462915601 </cn>
+                  <apply>
+                    <power/>
+                    <ci> peripheral_0_PerCry_mRNA </ci>
+                    <cn type="integer"> 2 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.048849104859335 </cn>
+                    <cn> 0.234475703324808 </cn>
+                  </apply>
+                  <ci> peripheral_0_PERCRY </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.019539641943734 </cn>
+                <ci> peripheral_0_PERCRYN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="peripheral_0_PERCRYN">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.234475703324808 </cn>
+                <ci> peripheral_0_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn> 0.019539641943734 </cn>
+                  <cn> 0.117237851662404 </cn>
+                </apply>
+                <ci> peripheral_0_PERCRYN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="peripheral_0_Bmal1_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn> 3.51713554987212 </cn>
+                  <apply>
+                    <power/>
+                    <ci> peripheral_0_PERCRYN </ci>
+                    <cn type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn> 2.11028132992327 </cn>
+                  <apply>
+                    <power/>
+                    <ci> peripheral_0_PERCRYN </ci>
+                    <cn type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.732736572890026 </cn>
+                <ci> peripheral_0_Bmal1_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="peripheral_0_BMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.234475703324808 </cn>
+                  <ci> peripheral_0_Bmal1_mRNA </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.058618925831202 </cn>
+                    <cn> 0.439641943734015 </cn>
+                  </apply>
+                  <ci> peripheral_0_BMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.058618925831202 </cn>
+                <ci> peripheral_0_BMAL1N </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="peripheral_0_BMAL1N">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.439641943734015 </cn>
+                  <ci> peripheral_0_BMAL1 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.058618925831202 </cn>
+                    <cn> 0.117237851662404 </cn>
+                    <cn> 0.0879283887468031 </cn>
+                  </apply>
+                  <ci> peripheral_0_BMAL1N </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.0029309462915601 </cn>
+                <ci> peripheral_0_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="peripheral_0_CLOCKBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.0879283887468031 </cn>
+                <ci> peripheral_0_BMAL1N </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn> 0.0029309462915601 </cn>
+                  <cn> 0.00879283887468031 </cn>
+                </apply>
+                <ci> peripheral_0_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="peripheral_1_PerCry_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn> 9.0690537084399 </cn>
+                  <apply>
+                    <plus/>
+                    <ci> peripheral_1_CLOCKBMAL1 </ci>
+                    <cn> 0.01 </cn>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <cn type="integer"> 1 </cn>
+                    <apply>
+                      <times/>
+                      <cn> 1.8 </cn>
+                      <ci> periphery_FGRN </ci>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <apply>
+                    <times/>
+                    <cn> 1.0076726342711 </cn>
+                    <apply>
+                      <plus/>
+                      <cn type="integer"> 1 </cn>
+                      <apply>
+                        <power/>
+                        <apply>
+                          <divide/>
+                          <ci> peripheral_1_PERCRYN </ci>
+                          <cn> 0.56 </cn>
+                        </apply>
+                        <cn type="integer"> 9 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <ci> peripheral_1_CLOCKBMAL1 </ci>
+                  <cn> 0.01 </cn>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.120920716112532 </cn>
+                <ci> peripheral_1_PerCry_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="peripheral_1_PERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.30230179028133 </cn>
+                  <apply>
+                    <power/>
+                    <ci> peripheral_1_PerCry_mRNA </ci>
+                    <cn type="integer"> 2 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.050383631713555 </cn>
+                    <cn> 0.241841432225064 </cn>
+                  </apply>
+                  <ci> peripheral_1_PERCRY </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.020153452685422 </cn>
+                <ci> peripheral_1_PERCRYN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="peripheral_1_PERCRYN">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.241841432225064 </cn>
+                <ci> peripheral_1_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn> 0.020153452685422 </cn>
+                  <cn> 0.120920716112532 </cn>
+                </apply>
+                <ci> peripheral_1_PERCRYN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="peripheral_1_Bmal1_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn> 3.62762148337596 </cn>
+                  <apply>
+                    <power/>
+                    <ci> peripheral_1_PERCRYN </ci>
+                    <cn type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn> 2.17657289002558 </cn>
+                  <apply>
+                    <power/>
+                    <ci> peripheral_1_PERCRYN </ci>
+                    <cn type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.755754475703325 </cn>
+                <ci> peripheral_1_Bmal1_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="peripheral_1_BMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.241841432225064 </cn>
+                  <ci> peripheral_1_Bmal1_mRNA </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.060460358056266 </cn>
+                    <cn> 0.453452685421995 </cn>
+                  </apply>
+                  <ci> peripheral_1_BMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.060460358056266 </cn>
+                <ci> peripheral_1_BMAL1N </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="peripheral_1_BMAL1N">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.453452685421995 </cn>
+                  <ci> peripheral_1_BMAL1 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.060460358056266 </cn>
+                    <cn> 0.120920716112532 </cn>
+                    <cn> 0.090690537084399 </cn>
+                  </apply>
+                  <ci> peripheral_1_BMAL1N </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.0030230179028133 </cn>
+                <ci> peripheral_1_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="peripheral_1_CLOCKBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.090690537084399 </cn>
+                <ci> peripheral_1_BMAL1N </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn> 0.0030230179028133 </cn>
+                  <cn> 0.0090690537084399 </cn>
+                </apply>
+                <ci> peripheral_1_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="peripheral_2_PerCry_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn> 8.9309462915601 </cn>
+                  <apply>
+                    <plus/>
+                    <ci> peripheral_2_CLOCKBMAL1 </ci>
+                    <cn> 0.01 </cn>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <cn type="integer"> 1 </cn>
+                    <apply>
+                      <times/>
+                      <cn> 1.8 </cn>
+                      <ci> periphery_FGRN </ci>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <apply>
+                    <times/>
+                    <cn> 1.0230179028133 </cn>
+                    <apply>
+                      <plus/>
+                      <cn type="integer"> 1 </cn>
+                      <apply>
+                        <power/>
+                        <apply>
+                          <divide/>
+                          <ci> peripheral_2_PERCRYN </ci>
+                          <cn> 0.56 </cn>
+                        </apply>
+                        <cn type="integer"> 9 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <ci> peripheral_2_CLOCKBMAL1 </ci>
+                  <cn> 0.01 </cn>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.122762148337596 </cn>
+                <ci> peripheral_2_PerCry_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="peripheral_2_PERCRY">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.29769820971867 </cn>
+                  <apply>
+                    <power/>
+                    <ci> peripheral_2_PerCry_mRNA </ci>
+                    <cn type="integer"> 2 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.051150895140665 </cn>
+                    <cn> 0.245524296675192 </cn>
+                  </apply>
+                  <ci> peripheral_2_PERCRY </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.020460358056266 </cn>
+                <ci> peripheral_2_PERCRYN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="peripheral_2_PERCRYN">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.245524296675192 </cn>
+                <ci> peripheral_2_PERCRY </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn> 0.020460358056266 </cn>
+                  <cn> 0.119079283887468 </cn>
+                </apply>
+                <ci> peripheral_2_PERCRYN </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="peripheral_2_Bmal1_mRNA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <cn> 3.57237851662404 </cn>
+                  <apply>
+                    <power/>
+                    <ci> peripheral_2_PERCRYN </ci>
+                    <cn type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn> 2.20971867007673 </cn>
+                  <apply>
+                    <power/>
+                    <ci> peripheral_2_PERCRYN </ci>
+                    <cn type="integer"> 3 </cn>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.744245524296675 </cn>
+                <ci> peripheral_2_Bmal1_mRNA </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="peripheral_2_BMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.245524296675192 </cn>
+                  <ci> peripheral_2_Bmal1_mRNA </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.059539641943734 </cn>
+                    <cn> 0.446547314578005 </cn>
+                  </apply>
+                  <ci> peripheral_2_BMAL1 </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.059539641943734 </cn>
+                <ci> peripheral_2_BMAL1N </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="peripheral_2_BMAL1N">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <cn> 0.446547314578005 </cn>
+                  <ci> peripheral_2_BMAL1 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <cn> 0.059539641943734 </cn>
+                    <cn> 0.122762148337596 </cn>
+                    <cn> 0.0920716112531969 </cn>
+                  </apply>
+                  <ci> peripheral_2_BMAL1N </ci>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <cn> 0.0029769820971867 </cn>
+                <ci> peripheral_2_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="peripheral_2_CLOCKBMAL1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <minus/>
+              <apply>
+                <times/>
+                <cn> 0.0920716112531969 </cn>
+                <ci> peripheral_2_BMAL1N </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn> 0.0029769820971867 </cn>
+                  <cn> 0.00920716112531969 </cn>
+                </apply>
+                <ci> peripheral_2_CLOCKBMAL1 </ci>
+              </apply>
+            </apply>
+            <ci> hour_scale </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <assignmentRule variable="core_0_intra">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <cn type="integer"> 1 </cn>
+            <ci> core_0_VIP </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="core_1_intra">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <cn type="integer"> 1 </cn>
+            <ci> core_1_VIP </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_0_intra">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <cn> 0.333333333333333 </cn>
+              <ci> shell_0_AVP </ci>
+            </apply>
+            <apply>
+              <times/>
+              <cn> 0.333333333333333 </cn>
+              <ci> shell_3_AVP </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_0_core_signal">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <cn type="integer"> 0 </cn>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_1_intra">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <cn> 0.333333333333333 </cn>
+              <ci> shell_1_AVP </ci>
+            </apply>
+            <apply>
+              <times/>
+              <cn> 0.333333333333333 </cn>
+              <ci> shell_2_AVP </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_1_core_signal">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <cn type="integer"> 0 </cn>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_2_intra">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <cn> 0.333333333333333 </cn>
+              <ci> shell_1_AVP </ci>
+            </apply>
+            <apply>
+              <times/>
+              <cn> 0.333333333333333 </cn>
+              <ci> shell_2_AVP </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_2_core_signal">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <cn type="integer"> 0 </cn>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_3_intra">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <cn> 0.333333333333333 </cn>
+              <ci> shell_0_AVP </ci>
+            </apply>
+            <apply>
+              <times/>
+              <cn> 0.333333333333333 </cn>
+              <ci> shell_3_AVP </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_3_core_signal">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <cn type="integer"> 0 </cn>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_4_intra">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <cn> 0.333333333333333 </cn>
+              <ci> shell_4_AVP </ci>
+            </apply>
+            <apply>
+              <times/>
+              <cn> 0.333333333333333 </cn>
+              <ci> shell_5_AVP </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_4_core_signal">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <cn type="integer"> 0 </cn>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_5_intra">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <cn> 0.333333333333333 </cn>
+              <ci> shell_4_AVP </ci>
+            </apply>
+            <apply>
+              <times/>
+              <cn> 0.333333333333333 </cn>
+              <ci> shell_5_AVP </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="shell_5_core_signal">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <cn type="integer"> 0 </cn>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="mean_shell_AVP">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <ci> shell_0_AVP </ci>
+              <ci> shell_1_AVP </ci>
+              <ci> shell_2_AVP </ci>
+              <ci> shell_3_AVP </ci>
+              <ci> shell_4_AVP </ci>
+              <ci> shell_5_AVP </ci>
+            </apply>
+            <cn type="integer"> 6 </cn>
+          </apply>
+        </math>
+      </assignmentRule>
+    </listOfRules>
+    <listOfEvents>
+      <event id="light_switch" useValuesFromTriggerTime="true">
+        <trigger initialValue="false" persistent="true">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <geq/>
+              <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/time"> time </csymbol>
+              <ci> next_switch </ci>
+            </apply>
+          </math>
+        </trigger>
+        <listOfEventAssignments>
+          <eventAssignment variable="light">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <piecewise>
+                <piece>
+                  <cn type="integer"> 0 </cn>
+                  <apply>
+                    <gt/>
+                    <ci> is_day </ci>
+                    <cn type="integer"> 0 </cn>
+                  </apply>
+                </piece>
+                <otherwise>
+                  <ci> light_intensity </ci>
+                </otherwise>
+              </piecewise>
+            </math>
+          </eventAssignment>
+          <eventAssignment variable="next_switch">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <apply>
+                <plus/>
+                <ci> next_switch </ci>
+                <piecewise>
+                  <piece>
+                    <apply>
+                      <minus/>
+                      <ci> period </ci>
+                      <ci> photoperiod </ci>
+                    </apply>
+                    <apply>
+                      <gt/>
+                      <ci> is_day </ci>
+                      <cn type="integer"> 0 </cn>
+                    </apply>
+                  </piece>
+                  <otherwise>
+                    <ci> photoperiod </ci>
+                  </otherwise>
+                </piecewise>
+              </apply>
+            </math>
+          </eventAssignment>
+          <eventAssignment variable="is_day">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <apply>
+                <minus/>
+                <cn type="integer"> 1 </cn>
+                <ci> is_day </ci>
+              </apply>
+            </math>
+          </eventAssignment>
+        </listOfEventAssignments>
+      </event>
+    </listOfEvents>
+  </model>
+</sbml>

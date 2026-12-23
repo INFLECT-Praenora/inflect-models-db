@@ -1,0 +1,485 @@
+slug: cooper-2015-wound-healing-inflammation
+title: BIOMD0000000855 (Cooper 2015)
+source:
+  authors:
+  - Racheal L. Cooper
+  - Rebecca A. Segal
+  - Robert F. Diegelmann
+  - Angela M. Reynolds
+  year: 2015
+  title: Modeling the effects of systemic mediators on the inflammatory phase of wound healing
+  journal: Journal of Theoretical Biology
+  volume: '367'
+  pages: 86-99
+  doi: 10.1016/j.jtbi.2014.11.008
+  pubmed: '25446708'
+  biomodels: BIOMD0000000855
+model:
+  file: model.ant
+  format: antimony
+  species:
+  - P
+  - Pt
+  - M
+  - N
+  provenance: 'Model file from a public repository; run as supplied. Source: BioModels BIOMD0000000855.'
+  origin: PUBLIC_REPOSITORY
+  conversion: NONE
+  source: BioModels BIOMD0000000855
+  taken_from: validation/sbml/BIOMD0000000855.xml
+  sha256: 5f72fa120d6da9cf7e4234d7cf14a93ba2f02db1ab75e084924737a96bbbce94
+  licence:
+    basis: model source biomodels_BIOMD0000000855
+    stated: CC0-1.0
+    reuse: OPEN_LICENCE
+  antimony:
+    basis: translated here from reference/model.xml with libAntimony 3.3.0
+    reference: reference/model.xml
+    reference_sha256: b8034a9e079bff0bfd3678b903609d36e674fc7e8b2e2f5033fde0e910794527
+    check:
+      states: 4
+      same_state_names: true
+      only_in_sbml: []
+      only_in_antimony: []
+      rates_of_change:
+        random_states: 50
+        largest_relative_difference: 0.0
+      curves:
+        ran: true
+        largest_relative_difference: 0.0
+        at: P
+        window:
+        - 0
+        - 20
+        tolerances: absolute 1e-12, relative 1e-10
+      accepted: true
+    checked_with: libAntimony 3.3.0, Tellurium 2.2.13.1, libRoadRunner 2.11.0
+validation:
+  description: 'INFLECT validation: Not reproduced. Not reproduced as supplied: no scored printed or plotted number matches
+    (0 of 29), although the equations and all 36 values equal the printed ones. With one term read as the text describes it,
+    much closer (6 of 29). First compared 2026-12-16: 8 pass / 30 fail / 3 not scored (all 8 passes qualitative or exact).'
+  time:
+    start: 0
+    end: 20
+    n_points: 1001
+    units: days
+    basis: cooper2015.py
+  scenarios:
+  - name: Fig 3 and Table 4 (representative set)
+    description: 'Table 3 representative values, Pt 2, P 0.1, N 0.1, M 0, E and C terms off; 10 d. Simulated as: validation/cooper2015.py:
+      BioModels file, 20 d, output every 0.001 d, Tellurium with COPASI. Result: File as supplied: both peak times and all
+      scored curve values fail. Term as in the text: neutrophils at 4 d and macrophages at 9 d pass; peak times miss by 0.020
+      and 0.025 d, peak heights by 2% and 1.3%. Open point: The debris term of the printed equation; the remainder is within
+      the rounding of Table 3. The blue mean of the 1369 accepted sets was not simulated (sets not published). Checks: 0 pass,
+      7 fail, 1 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1016_j.jtbi.2014.11.008_41fd758e90.pdf#page=8
+    suggested_check: Ask the authors for the unrounded representative set and which debris term their code has.
+    checks:
+    - figure: Table 4
+      check: 'file as supplied: representative set, macrophages peak time (d)'
+      kind: text
+      paper: 4.37
+      model: 4.137
+      margin: 0.005
+      difference: -0.233
+      result: FAIL
+    - figure: Table 4
+      check: 'file as supplied: representative set, neutrophils peak time (d)'
+      kind: text
+      paper: 0.88
+      model: 0.759
+      margin: 0.005
+      difference: -0.121
+      result: FAIL
+    - figure: Fig 3
+      check: 'file as supplied: representative set, neutrophils peak height'
+      kind: image
+      paper: 0.154577
+      model: 0.148338
+      margin: 0.00155608
+      difference: -0.00623941
+      result: FAIL
+    - figure: Fig 3
+      check: 'file as supplied: representative set, neutrophils at 2 d'
+      kind: image
+      paper: 0.11209
+      model: 0.0904655
+      margin: 0.00155608
+      difference: -0.0216246
+      result: NOT_SCORED
+    - figure: Fig 3
+      check: 'file as supplied: representative set, neutrophils at 4 d'
+      kind: image
+      paper: 0.0163315
+      model: 0.0112018
+      margin: 0.00155608
+      difference: -0.00512967
+      result: FAIL
+    - figure: Fig 3
+      check: 'file as supplied: representative set, macrophages peak height'
+      kind: image
+      paper: 0.285692
+      model: 0.272609
+      margin: 0.00273075
+      difference: -0.0130826
+      result: FAIL
+    - figure: Fig 3
+      check: 'file as supplied: representative set, macrophages at 2 d'
+      kind: image
+      paper: 0.215595
+      model: 0.211138
+      margin: 0.00273075
+      difference: -0.00445733
+      result: FAIL
+    - figure: Fig 3
+      check: 'file as supplied: representative set, macrophages at 9 d'
+      kind: image
+      paper: 0.108706
+      model: 0.0959612
+      margin: 0.00273075
+      difference: -0.0127447
+      result: FAIL
+  - name: Fig 5 (no macrophages, no neutrophils)
+    description: 'No macrophages: s_mr = 0. No neutrophils: s_nr = 0 and N(0) = 0 (text; the Table 4 caption prints s_mr =
+      0 for both). Simulated as: validation/cooper2015.py: BioModels file, 20 d, output every 0.001 d, Tellurium with COPASI.
+      Result: Directions hold (neutrophils resolve later, macrophages peak earlier and lower). All six measured values fail
+      for both readings of the debris term: N peak 0.164 or 0.173 against 0.138; M peak 0.268 at 3.90 d against 0.232 at 2.26
+      d. Open point: Not explained by rounding, by E = 1 or C = 140, or by N(0) = 0.1 (leads_cooper2015.txt). The paper''s
+      neutrophil curve without macrophages is lower than with them, which the printed equations do not give: macrophages only
+      remove neutrophils. Checks: 2 pass, 6 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1016_j.jtbi.2014.11.008_41fd758e90.pdf#page=9
+    suggested_check: Ask the authors how the two experiments were set up.
+    checks:
+    - figure: Fig 5
+      check: 'file as supplied: no macrophages (s_mr = 0), neutrophils peak height'
+      kind: image
+      paper: 0.138172
+      model: 0.164356
+      margin: 0.000466932
+      difference: 0.0261838
+      result: FAIL
+    - figure: Fig 5
+      check: 'file as supplied: no macrophages (s_mr = 0), neutrophils at 4 d'
+      kind: image
+      paper: 0.066394
+      model: 0.0823703
+      margin: 0.000466932
+      difference: 0.0159763
+      result: FAIL
+    - figure: Fig 5
+      check: 'file as supplied: no macrophages (s_mr = 0), neutrophils at 8 d'
+      kind: image
+      paper: 0.0294333
+      model: 0.0405997
+      margin: 0.000466932
+      difference: 0.0111664
+      result: FAIL
+    - figure: Fig 5
+      check: 'file as supplied: no neutrophils (s_nr = 0, N(0) = 0), macrophages peak height'
+      kind: image
+      paper: 0.232139
+      model: 0.268172
+      margin: 0.000900297
+      difference: 0.0360337
+      result: FAIL
+    - figure: Fig 5
+      check: 'file as supplied: no neutrophils (s_nr = 0, N(0) = 0), macrophages at 5 d'
+      kind: image
+      paper: 0.117162
+      model: 0.247183
+      margin: 0.000900297
+      difference: 0.130021
+      result: FAIL
+    - figure: Fig 5
+      check: 'file as supplied: no neutrophils (s_nr = 0, N(0) = 0), macrophages at 10 d'
+      kind: image
+      paper: 0.0253588
+      model: 0.0454368
+      margin: 0.000900297
+      difference: 0.0200779
+      result: FAIL
+    - figure: Fig 5 / text
+      check: 'file as supplied: without macrophages neutrophils resolve later (8 d)'
+      kind: qualitative
+      paper: prolonged
+      model: 0.0406 against 0.00046
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 5
+      check: 'file as supplied: without neutrophils macrophages peak earlier (Fig 5, Table 4)'
+      kind: qualitative
+      paper: earlier, lower
+      model: 0.268 at 3.90 d against 0.273 at 4.14 d
+      margin: null
+      difference: null
+      result: PASS
+  - name: Fig 10 (solid curve)
+    description: 'Representative set, debris at 2 and 3 d. Simulated as: validation/cooper2015.py: BioModels file, 20 d, output
+      every 0.001 d, Tellurium with COPASI. Result: File as supplied 0.383 and 0.159, term as in the text 0.532 and 0.233,
+      paper 0.540 and 0.240 (margin 0.004): fail, the second by 2.1 and 1.6 px. Open point: The grey band and mean of the
+      690 cortisol sets were not simulated (sets not published). Checks: 0 pass, 2 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/article_pdfs/10.1016_j.jtbi.2014.11.008_41fd758e90.pdf#page=12
+    checks:
+    - figure: Fig 10
+      check: 'file as supplied: representative set, debris at 2 d'
+      kind: image
+      paper: 0.540237
+      model: 0.383339
+      margin: 0.00395395
+      difference: -0.156898
+      result: FAIL
+    - figure: Fig 10
+      check: 'file as supplied: representative set, debris at 3 d'
+      kind: image
+      paper: 0.239718
+      model: 0.159346
+      margin: 0.00395395
+      difference: -0.0803723
+      result: FAIL
+  - name: Fig 11
+    description: 'Representative set with the mean estrogen and cortisol values of Table 5; E 0 or 1, C 0 or 140. Simulated
+      as: validation/cooper2015.py: BioModels file, 20 d, output every 0.001 d, Tellurium with COPASI. Result: File as supplied:
+      all scored values fail, and with estrogen the combined case is not between the others. Term as in the text: 4 of 14
+      scored values pass (all four with high cortisol or late), and all four qualitative statements hold. Open point: Largest
+      remaining miss: the estrogen curve of macrophages (5%). Checks: 3 pass, 15 fail, 2 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/article_pdfs/10.1016_j.jtbi.2014.11.008_41fd758e90.pdf#page=13
+    checks:
+    - figure: Fig 11
+      check: 'file as supplied: no estrogen, neutrophils peak height'
+      kind: image
+      paper: 0.154523
+      model: 0.148338
+      margin: 0.000525316
+      difference: -0.00618579
+      result: FAIL
+    - figure: Fig 11
+      check: 'file as supplied: no estrogen, neutrophils at 3 d'
+      kind: image
+      paper: 0.05012
+      model: 0.0341075
+      margin: 0.000525316
+      difference: -0.0160124
+      result: FAIL
+    - figure: Fig 11
+      check: 'file as supplied: estrogen, neutrophils peak height'
+      kind: image
+      paper: 0.127688
+      model: 0.141438
+      margin: 0.000520494
+      difference: 0.0137498
+      result: NOT_SCORED
+    - figure: Fig 11
+      check: 'file as supplied: estrogen, neutrophils at 1.5 d'
+      kind: image
+      paper: 0.0589899
+      model: 0.0934341
+      margin: 0.000520494
+      difference: 0.0344442
+      result: NOT_SCORED
+    - figure: Fig 11
+      check: 'file as supplied: high cortisol, no estrogen, neutrophils peak height'
+      kind: image
+      paper: 0.139628
+      model: 0.134595
+      margin: 0.000539448
+      difference: -0.00503235
+      result: FAIL
+    - figure: Fig 11
+      check: 'file as supplied: high cortisol, no estrogen, neutrophils at 5 d'
+      kind: image
+      paper: 0.0496733
+      model: 0.0396762
+      margin: 0.000539448
+      difference: -0.00999712
+      result: FAIL
+    - figure: Fig 11
+      check: 'file as supplied: high cortisol, estrogen, neutrophils peak height'
+      kind: image
+      paper: 0.120525
+      model: 0.131242
+      margin: 0.000524426
+      difference: 0.0107174
+      result: FAIL
+    - figure: Fig 11
+      check: 'file as supplied: high cortisol, estrogen, neutrophils at 3 d'
+      kind: image
+      paper: 0.0305772
+      model: 0.0619428
+      margin: 0.000524426
+      difference: 0.0313657
+      result: FAIL
+    - figure: Fig 11
+      check: 'file as supplied: no estrogen, macrophages peak height'
+      kind: image
+      paper: 0.285678
+      model: 0.272609
+      margin: 0.00117334
+      difference: -0.0130689
+      result: FAIL
+    - figure: Fig 11
+      check: 'file as supplied: no estrogen, macrophages at 10 d'
+      kind: image
+      paper: 0.0771215
+      model: 0.0692315
+      margin: 0.00117334
+      difference: -0.00788998
+      result: FAIL
+    - figure: Fig 11
+      check: 'file as supplied: estrogen, macrophages peak height'
+      kind: image
+      paper: 0.196843
+      model: 0.214823
+      margin: 0.00115585
+      difference: 0.0179799
+      result: FAIL
+    - figure: Fig 11
+      check: 'file as supplied: estrogen, macrophages at 4 d'
+      kind: image
+      paper: 0.118914
+      model: 0.139804
+      margin: 0.00115585
+      difference: 0.02089
+      result: FAIL
+    - figure: Fig 11
+      check: 'file as supplied: high cortisol, no estrogen, macrophages peak height'
+      kind: image
+      paper: 0.0933955
+      model: 0.0822067
+      margin: 0.00118144
+      difference: -0.0111888
+      result: FAIL
+    - figure: Fig 11
+      check: 'file as supplied: high cortisol, no estrogen, macrophages at 10 d'
+      kind: image
+      paper: 0.0264346
+      model: 0.0217111
+      margin: 0.00118144
+      difference: -0.00472351
+      result: FAIL
+    - figure: Fig 11
+      check: 'file as supplied: high cortisol, estrogen, macrophages peak height'
+      kind: image
+      paper: 0.0508074
+      model: 0.0768069
+      margin: 0.00117742
+      difference: 0.0259995
+      result: FAIL
+    - figure: Fig 11
+      check: 'file as supplied: high cortisol, estrogen, macrophages at 5 d'
+      kind: image
+      paper: 0.0207495
+      model: 0.0447097
+      margin: 0.00117742
+      difference: 0.0239602
+      result: FAIL
+    - figure: Fig 11 / text
+      check: 'file as supplied: removing estrogen raises and delays the neutrophil peak'
+      kind: qualitative
+      paper: higher, later
+      model: 0.1414 at 0.64 d -> 0.1483 at 0.76 d
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 11 / text
+      check: 'file as supplied: high cortisol lowers both peaks, with and without estrogen'
+      kind: qualitative
+      paper: lower
+      model: N 0.148->0.135, 0.141->0.131; M 0.273->0.082, 0.215->0.077
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 11 / text
+      check: 'file as supplied: combined case: neutrophil peak between estrogen and no estrogen'
+      kind: qualitative
+      paper: smaller increase
+      model: 0.1414 < 0.1346 < 0.1483
+      margin: null
+      difference: null
+      result: FAIL
+    - figure: Fig 11 / text
+      check: 'file as supplied: combined case has the longest neutrophil tail (10 d)'
+      kind: qualitative
+      paper: greatly extended tail
+      model: E 0.0000, rep 0.0002, C 0.0136, CE 0.0070
+      margin: null
+      difference: null
+      result: PASS
+  - name: Text, tables and other figures
+    description: Checks of the record that belong to none of the figures above. 3 pass, 0 fail, 0 not scored.
+    initials: {}
+    expect: {}
+    checks:
+    - figure: Tables 2, 3, 5
+      check: Tables 2, 3, 5 and the initial state in the file
+      kind: exact
+      paper: 36 values
+      model: 36 equal
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Eqs 1.11-1.14
+      check: Equations 1.11 to 1.14 in the file
+      kind: exact
+      paper: as printed
+      model: as printed
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Section 2.8
+      check: stability conditions (1) to (3) of the healthy state
+      kind: qualitative
+      paper: all hold
+      model: 14.4<36; 0.06<1.59; 2.97<3.213
+      margin: null
+      difference: null
+      result: PASS
+  status: not_reproduced
+  status_label: Not reproduced
+  result:
+    pass: 8
+    partial: 0
+    fail: 30
+    not_scored: 3
+  details: 'First comparison with the article (PDF imported 2026-12-15), scored under validation/RESCORE_RULES.md. The file
+    holds Eqs 1.11 to 1.14 as printed and all 36 values of Tables 2, 3 and 5 and the initial state. Its curves are not the
+    paper''s: representative-set peaks at 4.14 d (macrophages) and 0.76 d (neutrophils) against 4.37 and 0.88 d (Table 4,
+    margin 0.005 d); neutrophil peak 0.148 against 0.155 measured on Fig 3, debris at 2 d 0.383 against 0.540 on Fig 10. Likely
+    cause: Eqs 1.9 and 1.12 print debris clearance by neutrophils as k_ptn Pt N (1 + k_en N), while the text above Eq 1.9
+    and the other three phagocytosis terms have 1 + k_en E (estrogen). With E in that one term (12 pass / 23 fail / 3 not
+    scored, kept apart) the peaks are 4.35 and 0.855 d, the neutrophil peak 0.1525 and debris at 2 d 0.532. What is left for
+    the representative set is within the rounding of Table 3: values inside the printed digits exist that meet every measured
+    point of Figs 3 and 10 and both peak times (a fit, not evidence of what the authors used). Rounding does not explain the
+    estrogen curves of Fig 11 (macrophage peak 0.187 against 0.197) or Fig 5: without macrophages the model''s neutrophil
+    peak is 0.173 against 0.138, without neutrophils its macrophage peak is 0.268 at 3.90 d against 0.232 at 2.26 d. The paper
+    is not consistent with itself in two places: Fig 11 labels as "No Estrogen" the curve that Figs 3, 5, 7 and 10 call estrogen
+    on; the text has macrophages peaking higher and later without neutrophils, Fig 5 and Table 4 lower and earlier. Tables:
+    validation/rescore/cooper2015.txt and cooper2015_text_term.txt; leads: validation/leads_cooper2015.txt. Rule 9 (2026-12-18)
+    was not tested: the rule is tested only where the model curve is within 5% of the paper''s, and that is not so for any
+    curve of the file as supplied. Of its 29 failed numeric values 6 are within 5% themselves, but each lies on a curve with
+    a value further off (macrophages of the representative set: peak height 4.6% and 2 d 2.1%, but peak time 5.3% and 9 d
+    11.7%). All 29 stay FAIL. validation/rescore/rule9/cooper2015.txt.'
+  engines: Agree within 0.1% (12 runs, largest difference 9.2e-06); the printed equations integrated separately in SciPy give
+    the same curves to 7e-06.
+  scoring: validation/RESCORE_RULES.md
+  checks_file: checks.json
+  not_simulated:
+  - figure: Figs 2, 4, 6, 7, 8, 9 and the population rows of Table 4
+    change: 'Latin hypercube populations: 1369 accepted of 100,000; 1170 estrogen sets; 690 cortisol sets.'
+figures:
+- name: validation
+  kind: validation-page
+  file: figures/validation.png
+  caption: 'BIOMD0000000855 (Cooper 2015): model against the paper, and every scored check. Not reproduced. Drawn by validation/figures.py.'

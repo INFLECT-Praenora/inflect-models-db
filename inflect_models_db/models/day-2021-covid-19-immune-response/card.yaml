@@ -1,0 +1,628 @@
+slug: day-2021-covid-19-immune-response
+title: Day 2021 COVID-19 model
+source:
+  authors:
+  - Judy D. Day
+  - Soojin Park
+  - Benjamin L. Ranard
+  - Harinder Singh
+  - Carson C. Chow
+  - Yoram Vodovotz
+  year: 2021
+  title: Divergent COVID-19 Disease Trajectories Predicted by a DAMP-Centered Immune Network Model
+  journal: Frontiers in Immunology
+  volume: '12'
+  doi: 10.3389/fimmu.2021.754127
+  pubmed: '34777366'
+model:
+  file: model.ant
+  format: antimony
+  species:
+  - D
+  - I
+  - J
+  - A
+  - V
+  provenance: 'Model file from the paper''s supplement; translated to SBML from the source language. Source: Journal supplement
+    .ode (XPP).'
+  origin: PAPER_SUPPLEMENT
+  conversion: TRANSLATED
+  source: Journal supplement .ode (XPP)
+  taken_from: built by validation/day2021.py
+  sha256: ee1f9072616dad3be0f8c490622fd547abc3c3fba0719329674e4013dad16a46
+  licence:
+    basis: supplement file of the article
+    stated: https://creativecommons.org/licenses/by/4.0/
+  antimony:
+    basis: translated here from reference/model.xml with libAntimony 3.3.0
+    reference: reference/model.xml
+    reference_sha256: 2eb70b1c29f0f2de57ba9f523a8f37278788fecb16536d53cc56b6c8aa2992ef
+    check:
+      states: 5
+      same_state_names: true
+      only_in_sbml: []
+      only_in_antimony: []
+      rates_of_change:
+        random_states: 50
+        largest_relative_difference: 0.0
+      curves:
+        ran: true
+        largest_relative_difference: 0.0
+        at: D
+        window:
+        - 0
+        - 160
+        tolerances: absolute 1e-12, relative 1e-10
+      accepted: true
+    checked_with: libAntimony 3.3.0, Tellurium 2.2.13.1, libRoadRunner 2.11.0
+validation:
+  description: 'INFLECT validation: Not reproduced as supplied; reproduced with the paper''s start value. Not reproduced as
+    supplied (file V0 = 8: 0 of 7 pass); reproduced with the paper''s stated start value (24 pass, 0 fail, 1 not scored of
+    25; 4 alternative-parameter checks fail)'
+  time:
+    start: 0
+    end: 160
+    n_points: 1001
+    units: days
+    basis: day2021.py:31
+  scenarios:
+  - name: Table S2 (peak-time table; the only item the validation compared quantitatively)
+    description: 'Days to peak C_V for 7 scenarios x 8 initial doses C_V(0) = 1, 10, 100, 1000, 1e4, 1e5, 8e5, 1e6 infected
+      cells. C_V is in units of 1e6 cells (Suppl. Methods: ''scaled to have units of 10^6 cells, such that a value of 10^-6
+      corresponds to one infected cell''), so 8e5 cells = 0.8 and 1 cell = 1e-6. Row 1 cell: 35.55, 35.55, 35.5, 35.5, 46.25,
+      43.55, 35.85 d; row 8e5: 8.50, 8.50, 8.45, 8.45, 19.05, 16.30, 8.75 d (Mild, Moderate, Severe, Sustained, Uncontrolled,
+      Long-lasting, Recrudescence); row 1e6: 8.25, 8.20, 8.20, 8.20, 18.65, 15.75, 8.50. Main text also says a start of 1e6
+      gives a peak ''at 8 days''. Simulated as: validation/day2021.py:24-25 scenario parameter sets; :30 V0 in (0.8, 1e-6,
+      8); :31 duration 160 d, step 0.05. D=I=A=0, J=1 (day2021.py:16). Only the 1-cell and 8e5-cell rows were run; V0=8 (the
+      .ode file value, = 8e6 cells) is not a row of the table. Result: Re-scored 2026-12-13 (validation/rescore/day2021.txt).
+      As supplied (V0=8): 0 of 7 match the 8x10^5-cell row (6.95/6.95/6.90/6.90/14.70/10.30/7.10 d; margin 0.005 d). With
+      V0=0.8: 7 of 7 equal (8.50/8.50/8.45/8.45/19.05/16.30/8.75 d); with V0=1e-6: 7 of 7 equal (35.55/35.55/35.50/35.50/46.25/43.55/35.85
+      d). Margin half the last printed digit (0.005 d; 0.05 d for the two entries printed 35.5). Both sides are the time of
+      the largest sample on the 0.05-d grid set in the .ode file; the continuous model maximum lies up to 0.025 d from the
+      grid value. Open point: V0 = 0.8 is STATED by the paper, not inferred: every caption of Figs 3-9, S1, S2, S5, S6 says
+      ''Initialized with a C_V = 8x10^5 virus-infected cells'' and the Methods give the 1e6 scaling. The ''init V=8'' in the
+      supplied .ode file is what disagrees with the paper. Six of the eight Table S2 rows (10, 100, 1000, 1e4, 1e5, 1e6) were
+      not run. The Long-lasting column only matches with kai=1.0 (as in the .ode comment and Fig 7A); the Supplementary text
+      says kai=0.1 for that scenario, which gives 19.10/46.30 d in the log, not 16.30/43.55. Checks: 14 pass, 10 fail, 0 not
+      scored.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.3389_fimmu.2021.754127_83ffa03d12/PMC8582279.1/0004_media.pdf#page=12
+    suggested_check: 'Run the 7 scenarios with V0 = 1e-5, 1e-4, 1e-3, 1e-2, 0.1 and 1.0 for 160 d and compare peak time of
+      V with the remaining 42 table entries (e.g. Mild at V0=1.0: 8.25 d; Uncontrolled at 1e-2: 27.85 d).'
+    checks:
+    - figure: Table S2 (Suppl.)
+      check: 'Mild, file start value 8 against the 8x10^5-cell row: day of peak C_V'
+      kind: text
+      paper: 8.5
+      model: 6.95
+      margin: 0.005
+      difference: 1.55
+      result: FAIL
+      reading: as_supplied (file V0=8)
+    - figure: Table S2 (Suppl.)
+      check: 'Moderate, file start value 8 against the 8x10^5-cell row: day of peak C_V'
+      kind: text
+      paper: 8.5
+      model: 6.95
+      margin: 0.005
+      difference: 1.55
+      result: FAIL
+      reading: as_supplied (file V0=8)
+    - figure: Table S2 (Suppl.)
+      check: 'Severe, file start value 8 against the 8x10^5-cell row: day of peak C_V'
+      kind: text
+      paper: 8.45
+      model: 6.9
+      margin: 0.005
+      difference: 1.55
+      result: FAIL
+      reading: as_supplied (file V0=8)
+    - figure: Table S2 (Suppl.)
+      check: 'Sustained, file start value 8 against the 8x10^5-cell row: day of peak C_V'
+      kind: text
+      paper: 8.45
+      model: 6.9
+      margin: 0.005
+      difference: 1.55
+      result: FAIL
+      reading: as_supplied (file V0=8)
+    - figure: Table S2 (Suppl.)
+      check: 'Uncontrolled, file start value 8 against the 8x10^5-cell row: day of peak C_V'
+      kind: text
+      paper: 19.05
+      model: 14.7
+      margin: 0.005
+      difference: 4.35
+      result: FAIL
+      reading: as_supplied (file V0=8)
+    - figure: Table S2 (Suppl.)
+      check: 'Long-lasting kai1, file start value 8 against the 8x10^5-cell row: day of peak C_V'
+      kind: text
+      paper: 16.3
+      model: 10.3
+      margin: 0.005
+      difference: 6.0
+      result: FAIL
+      reading: as_supplied (file V0=8)
+    - figure: Table S2 (Suppl.)
+      check: 'Recrud. xdi.5, file start value 8 against the 8x10^5-cell row: day of peak C_V'
+      kind: text
+      paper: 8.75
+      model: 7.1
+      margin: 0.005
+      difference: 1.65
+      result: FAIL
+      reading: as_supplied (file V0=8)
+    - figure: Table S2 (Suppl.)
+      check: 'Mild, start 8x10^5 cells: day of peak C_V'
+      kind: text
+      paper: 8.5
+      model: 8.5
+      margin: 0.005
+      difference: 0.0
+      result: PASS
+      reading: corrected_V0 (0.8)
+    - figure: Table S2 (Suppl.)
+      check: 'Moderate, start 8x10^5 cells: day of peak C_V'
+      kind: text
+      paper: 8.5
+      model: 8.5
+      margin: 0.005
+      difference: 0.0
+      result: PASS
+      reading: corrected_V0 (0.8)
+    - figure: Table S2 (Suppl.)
+      check: 'Severe, start 8x10^5 cells: day of peak C_V'
+      kind: text
+      paper: 8.45
+      model: 8.45
+      margin: 0.005
+      difference: 0.0
+      result: PASS
+      reading: corrected_V0 (0.8)
+    - figure: Table S2 (Suppl.)
+      check: 'Sustained, start 8x10^5 cells: day of peak C_V'
+      kind: text
+      paper: 8.45
+      model: 8.45
+      margin: 0.005
+      difference: 0.0
+      result: PASS
+      reading: corrected_V0 (0.8)
+    - figure: Table S2 (Suppl.)
+      check: 'Uncontrolled, start 8x10^5 cells: day of peak C_V'
+      kind: text
+      paper: 19.05
+      model: 19.05
+      margin: 0.005
+      difference: 0.0
+      result: PASS
+      reading: corrected_V0 (0.8)
+    - figure: Table S2 (Suppl.)
+      check: 'Long-lasting kai1, start 8x10^5 cells: day of peak C_V'
+      kind: text
+      paper: 16.3
+      model: 16.3
+      margin: 0.005
+      difference: 0.0
+      result: PASS
+      reading: corrected_V0 (0.8)
+    - figure: Table S2 (Suppl.)
+      check: 'Recrud. xdi.5, start 8x10^5 cells: day of peak C_V'
+      kind: text
+      paper: 8.75
+      model: 8.75
+      margin: 0.005
+      difference: 0.0
+      result: PASS
+      reading: corrected_V0 (0.8)
+    - figure: Table S2 (Suppl.)
+      check: 'Mild, start one cell: day of peak C_V'
+      kind: text
+      paper: 35.55
+      model: 35.55
+      margin: 0.005
+      difference: 0.0
+      result: PASS
+      reading: corrected_V0 (one cell)
+    - figure: Table S2 (Suppl.)
+      check: 'Moderate, start one cell: day of peak C_V'
+      kind: text
+      paper: 35.55
+      model: 35.55
+      margin: 0.005
+      difference: 0.0
+      result: PASS
+      reading: corrected_V0 (one cell)
+    - figure: Table S2 (Suppl.)
+      check: 'Severe, start one cell: day of peak C_V'
+      kind: text
+      paper: 35.5
+      model: 35.5
+      margin: 0.05
+      difference: 0.0
+      result: PASS
+      reading: corrected_V0 (one cell)
+    - figure: Table S2 (Suppl.)
+      check: 'Sustained, start one cell: day of peak C_V'
+      kind: text
+      paper: 35.5
+      model: 35.5
+      margin: 0.05
+      difference: 0.0
+      result: PASS
+      reading: corrected_V0 (one cell)
+    - figure: Table S2 (Suppl.)
+      check: 'Uncontrolled, start one cell: day of peak C_V'
+      kind: text
+      paper: 46.25
+      model: 46.25
+      margin: 0.005
+      difference: 0.0
+      result: PASS
+      reading: corrected_V0 (one cell)
+    - figure: Table S2 (Suppl.)
+      check: 'Long-lasting kai1, start one cell: day of peak C_V'
+      kind: text
+      paper: 43.55
+      model: 43.55
+      margin: 0.005
+      difference: 0.0
+      result: PASS
+      reading: corrected_V0 (one cell)
+    - figure: Table S2 (Suppl.)
+      check: 'Recrud. xdi.5, start one cell: day of peak C_V'
+      kind: text
+      paper: 35.85
+      model: 35.85
+      margin: 0.005
+      difference: 0.0
+      result: PASS
+      reading: corrected_V0 (one cell)
+    - figure: Table S2 (Suppl.)
+      check: 'Long-lasting with kai=0.1, start 8x10^5 cells: day of peak C_V'
+      kind: text
+      paper: 16.3
+      model: 19.1
+      margin: 0.005
+      difference: 2.8
+      result: FAIL
+      reading: corrected_V0 (0.8), alternative kai=0.1 of the Suppl. text
+    - figure: Table S2 (Suppl.)
+      check: 'Long-lasting with kai=0.1, start one cell: day of peak C_V'
+      kind: text
+      paper: 43.55
+      model: 46.3
+      margin: 0.005
+      difference: 2.75
+      result: FAIL
+      reading: corrected_V0 (one cell), alternative kai=0.1 of the Suppl. text
+    - figure: Table S2 (Suppl.)
+      check: 'Recrudescence with xdi=1, start 8x10^5 cells: day of peak C_V'
+      kind: text
+      paper: 8.75
+      model: 8.8
+      margin: 0.005
+      difference: 0.05
+      result: FAIL
+      reading: corrected_V0 (0.8), alternative xdi=1 of the .ode comment
+  - name: Fig 2 (A-D, four archetype columns)
+    description: '''Uncalibrated'' simulations started from one infected cell (C_V=1, i.e. 1e-6 in model units), A(0)=0, naive
+      individual. The caption does not say which scenario parameter set each archetype column uses (not stated). Image: x
+      axis 0-150 d; Recovery V peak ~9 near day ~35; Uncontrolled V peak ~320 with plateau ~90; Recrudescence V peak ~58 (this
+      height matches the Long-lasting set kai=1, xiainv=1); Damage-sustained D peak ~3.8 settling ~2.7. Simulated as: validation/day2021.py:30
+      V0=1e-6 for every scenario, 160 d; only the peak time of V is printed for this start value (day2021.py:34). Result:
+      Simulated but not compared with this figure: the 1-cell peak times (35.55, 46.25, 43.55, 35.5 d) were compared with
+      Table S2 only; D, I, A and the magnified insets (V<0.16, D and I < 0.02 during days 0-24) were not checked. Open point:
+      Which parameter set underlies each column is not stated in the caption; my reading of the image suggests Mild, Uncontrolled
+      (kai=0.1), Long-lasting (kai=1, xiainv=1) and Sustained (kdi=1, xdi=0.4), but that is an inference.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.3389_fimmu.2021.754127_83ffa03d12/PMC8582279.1/0000_xml.xml#figure=2
+    suggested_check: 'Mild set, V0=1e-6, 150 d: confirm V < 0.16 and D, I < 0.02 for t <= 24 d (inset), V peak ~9 at ~35.5
+      d, D peak ~1.6, I peak ~0.33, A peak ~7.'
+    checks: []
+  - name: Fig 3 A-D (Recovery, Mild)
+    description: 'Baseline set (Table S1): kdi=0.3, xdi=1.0, xiainv=0.1, kai=3.0, kii=0.1, kid=0.35; C_V(0)=8x10^5 cells (=0.8).
+      Image: 0-150 d, V peak ~9.4 (x1e6 cells), D ''peak reached at day 17'', I ''peak reached at day 17.15'' (peak ~0.33),
+      A peak ~6.5; everything back to ~0 by ~100-150 d. Simulated as: validation/day2021.py:24 ''Mild'' = unchanged .ode parameters
+      (kdi=0.3, xdi=1, xiainv=0.1, kai=3, kii=0.1, kid=0.35), :30 V0=0.8, 160 d. Result: Re-scored 2026-12-13 (validation/rescore/day2021.txt).
+      V peak time 8.50 d (Table S2 8.50, margin 0.005: pass). Peak height measured in the PDF image: 9.423; model 9.420; difference
+      0.003 (0.1 px), margin 0.092 (2.4 px, half the 4.8-px stroke): pass. Day-160 values in the log (V 0.023, D 0.82, I 0.29)
+      are the Tellurium failure after day 127, not a model result. D and I peak days were not compared. Open point: Set-up
+      matches the paper. The annotated peak days of D (17) and I (17.15) and the return to baseline were not checked. Checks:
+      1 pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.3389_fimmu.2021.754127_83ffa03d12/PMC8582279.1/0000_xml.xml#figure=3
+    suggested_check: 'Mild, V0=0.8, 150 d with COPASI or the ln(V) integration: time of max D = 17 d, time of max I = 17.15
+      d, and V, D, I ~ 0 at day 150.'
+    checks:
+    - figure: Fig 3, virus panel
+      check: 'Mild: peak C_V (x10^6 cells)'
+      kind: image_measured
+      paper: 9.423
+      model: 9.4201
+      margin: 0.09213
+      difference: 0.0029
+      result: PASS
+      reading: corrected_V0 (0.8)
+  - name: Fig 4 A-E (Recovery, Severe)
+    description: 'kdi=0.8, xdi=0.4 (panel A and Suppl. text; Mild values otherwise); C_V(0)=8x10^5 cells. Image: D ''peak
+      reached at day 17.75'' (~3.3), I ''peak reached at day 18.2'' (~0.36); D back near 0 and I ~0.09 at day 150; A ~9 plateau.
+      Simulated as: validation/day2021.py:24 ''Severe'' dict(kdi=.8, xdi=.4), :30 V0=0.8, 160 d. Result: Reproduced for V
+      peak time: 8.45 d (Table S2 8.45); peak 9.36; day-160 D 0.029, I 0.044. D and I peak days not compared. Open point:
+      Set-up matches. Annotated D and I peak days not checked.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.3389_fimmu.2021.754127_83ffa03d12/PMC8582279.1/0000_xml.xml#figure=4
+    suggested_check: 'Severe, V0=0.8, 150 d: time of max D = 17.75 d, time of max I = 18.2 d.'
+    checks: []
+  - name: Fig 5 A-E (Damage-sustained Inflammation)
+    description: 'kdi=1.0, xdi=0.4 (panel A; Mild otherwise); C_V(0)=8x10^5 cells. Text: virus ''below 1 virus-infected cell
+      at approximately day 35''. Image: D ''peak reached at day 18.25'' then plateau ~2.6; I ''peak reached at day 18.5'',
+      plateau ~0.34; A ~9. Simulated as: validation/day2021.py:24 ''Sustained'' dict(kdi=1., xdi=.4), :30 V0=0.8, 160 d. Result:
+      Re-scored 2026-12-13 (validation/rescore/day2021.txt). Peak time 8.45 d (Table S2 8.45: pass). V below one cell at 35.20
+      d against printed ''approximately day 35'' (margin 0.5 d): pass. Measured over days 140-148 in the PDF image: D 2.574
+      against model 2.599 (1.0 px, margin 2.0 px = 0.048): pass; I 0.334 against 0.3355 (0.6 px, margin 2.3 px = 0.0054):
+      pass. The first scoring had set day-160 model values against by-eye plateaus. Open point: Set-up matches. D and I peak
+      days (18.25, 18.5) not checked. Checks: 3 pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.3389_fimmu.2021.754127_83ffa03d12/PMC8582279.1/0000_xml.xml#figure=5
+    suggested_check: 'Sustained, V0=0.8: time of max D = 18.25 d, time of max I = 18.5 d.'
+    checks:
+    - figure: text (Fig 5 paragraph)
+      check: 'Sustained: day C_V falls below one cell'
+      kind: text
+      paper: 35.0
+      model: 35.198
+      margin: 0.5
+      difference: 0.198
+      result: PASS
+      reading: corrected_V0 (0.8)
+    - figure: Fig 5, damage panel
+      check: 'Sustained: late D (days 140-148)'
+      kind: image_measured
+      paper: 2.574
+      model: 2.5988
+      margin: 0.04775
+      difference: 0.0248
+      result: PASS
+      reading: corrected_V0 (0.8)
+    - figure: Fig 5, inflammation panel
+      check: 'Sustained: late I (days 140-148)'
+      kind: image_measured
+      paper: 0.334
+      model: 0.33552
+      margin: 0.00543
+      difference: 0.00152
+      result: PASS
+      reading: corrected_V0 (0.8)
+  - name: Fig 6 A-E (Recrudescence / 'Recurrence')
+    description: 'xiainv=0.5 and xdi=0.5 (panel A and Suppl. text; Mild otherwise); C_V(0)=8x10^5 cells. Image: first V peak
+      ~10, second V peak ~6 at ~118 d; D ''peak reached at day 18.1'' and a second rise after ~110 d; I ''peak reached at
+      day 6.75''. Simulated as: validation/day2021.py:25 ''Recrud. xdi.5'' dict(xiainv=.5, xdi=.5) and a variant ''Recrud.
+      xdi1'' dict(xiainv=.5) that follows the .ode comment; :30 V0=0.8, 160 d. Result: Reproduced for first peak time: 8.75
+      d with xdi=0.5 (Table S2 8.75); the xdi=1 variant gives 8.80. Peak 9.73, day-160 V 4.7e-06. The second (recrudescent)
+      peak was not extracted or compared. Engines differ by 0.11% and 0.20% for these cases (results.json). Open point: The
+      .ode comment lists only xiainv=0.5 for ''Recurrence''; the figure panel and the Supplementary text also set xdi=0.5;
+      the script ran both and the paper''s value matches. The defining behaviour of this figure (second viral peak ~6x1e6
+      cells near day ~118) was not checked.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.3389_fimmu.2021.754127_83ffa03d12/PMC8582279.1/0000_xml.xml#figure=6
+    suggested_check: 'xiainv=0.5, xdi=0.5, V0=0.8, 150 d: report time and height of the second V maximum (figure: ~118 d,
+      ~6), time of max D in the first wave (18.1 d) and of I (6.75 d).'
+    checks: []
+  - name: Fig 7 A-E (Recrudescence, Long-lasting Disease / 'Longhauler')
+    description: 'Panel A of the figure: kai=1.0, xiainv=1.0 (same as the .ode comment). The Supplementary text instead says
+      kai was decreased ''to kai=0.1'' and xiainv raised to 1.0. C_V(0)=8x10^5 cells. Image: V peak ~58 near day ~16, small
+      second rise ~day 110; D ''peak reached at day 53.05''; I ''peak reached at day 6.9''. Simulated as: validation/day2021.py:25
+      ''Long-lasting kai1'' dict(xiainv=1., kai=1.) and ''Long-lasting kai.1'' dict(xiainv=1., kai=.1); :30 V0=0.8, 160 d.
+      Result: Re-scored 2026-12-13 (validation/rescore/day2021.txt). With kai=1.0: peak time 16.30 d (Table S2 16.30: pass);
+      peak height measured 58.04 (apex touches the tight top frame; lower stroke edge minus half the stroke; only two calibration
+      points, 0 and 50) against model 58.26: 0.9 px, margin 2.2 px = 0.51: pass. With kai=0.1: 19.10 d and peak 317: fail
+      against table and figure. Open point: The paper contradicts itself: Fig 7A and the .ode give kai=1.0, the Supplementary
+      text gives kai=0.1. The simulation shows kai=1.0 is the value behind the figure and table. D and I peak days and the
+      second wave were not checked. Checks: 1 pass, 1 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.3389_fimmu.2021.754127_83ffa03d12/PMC8582279.1/0000_xml.xml#figure=7
+    suggested_check: 'kai=1.0, xiainv=1.0, V0=0.8, 150 d: time of max D = 53.05 d, time of max I = 6.9 d, and a second V rise
+      near day ~110.'
+    checks:
+    - figure: Fig 7, virus panel
+      check: 'Long-lasting (kai=1.0): peak C_V'
+      kind: image_measured
+      paper: 58.0397
+      model: 58.259
+      margin: 0.51192
+      difference: 0.2193
+      result: PASS
+      reading: corrected_V0 (0.8)
+    - figure: Fig 7, virus panel
+      check: 'Long-lasting with kai=0.1 of the Suppl. text: peak C_V'
+      kind: image_measured
+      paper: 58.0397
+      model: 316.74
+      margin: 0.51192
+      difference: 258.7003
+      result: FAIL
+      reading: corrected_V0 (0.8), alternative kai=0.1 of the Suppl. text
+  - name: Fig 8 B-E, black dot-dashed curves (Uncontrolled Infection, no treatment)
+    description: 'kai=0.1 (panel A; Mild otherwise); C_V(0)=8x10^5 cells. Image: V peak ~320 then plateau ~90; D ~2; I ~0.35;
+      A ~2. Simulated as: validation/day2021.py:24 ''Uncontrolled'' dict(kai=.1), :30 V0=0.8, 160 d. Result: Re-scored 2026-12-13
+      (validation/rescore/day2021.txt). Peak time 19.05 d (Table S2 19.05: pass). Black dot-dashed curve measured in the PDF
+      image (margin one stroke, 5.4 px): peak 318.3 against model 316.4 (0.8 px, margin 13.0): pass; C_V over days 140-148
+      84.9 against 85.7: pass; I over days 140-148 0.353 against 0.3506 (1.0 px, margin 5.7 px = 0.014): pass. Late D (~2
+      by eye, model 2.006) not scored: the curve is hidden under the treatment curve and the top frame. Checks: 3 pass, 0
+      fail, 1 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.3389_fimmu.2021.754127_83ffa03d12/PMC8582279.1/0000_xml.xml#figure=8
+    checks:
+    - figure: Fig 8, virus panel, black dot-dashed
+      check: 'Uncontrolled: peak C_V'
+      kind: image_measured
+      paper: 318.317
+      model: 316.37
+      margin: 12.97926
+      difference: 1.947
+      result: PASS
+      reading: corrected_V0 (0.8)
+    - figure: Fig 8, virus panel, black dot-dashed
+      check: 'Uncontrolled: late C_V (days 140-148)'
+      kind: image_measured
+      paper: 84.9437
+      model: 85.71
+      margin: 12.97926
+      difference: 0.7663
+      result: PASS
+      reading: corrected_V0 (0.8)
+    - figure: Fig 8, damage panel, black dot-dashed
+      check: 'Uncontrolled: late D'
+      kind: image_by_eye
+      paper: 2.0
+      model: 2.0056
+      margin: null
+      difference: null
+      result: NOT_SCORED
+      reading: corrected_V0 (0.8)
+    - figure: Fig 8, inflammation panel, black dot-dashed
+      check: 'Uncontrolled: late I (days 140-148)'
+      kind: image_measured
+      paper: 0.353
+      model: 0.35059
+      margin: 0.01394
+      difference: 0.00241
+      result: PASS
+      reading: corrected_V0 (0.8)
+  - name: Fig 9 B-E, black dot-dashed curves (Damage-sustained Inflammation, no treatment)
+    description: 'Same as Fig 5: kdi=1.0, xdi=0.4; C_V(0)=8x10^5 cells. Text: C_V = 1.7x10^4 cells at day 24 vs 9.3x10^6 cells
+      at peak. Simulated as: validation/day2021.py:24 ''Sustained'' dict(kdi=1., xdi=.4), V0=0.8; V at day 24 interpolated
+      at :36. Result: Re-scored 2026-12-13 (validation/rescore/day2021.txt). V(24 d) = 1.6625e4 cells against printed 1.7x10^4
+      (margin 500): pass. Peak 9.341e6 cells against printed 9.3x10^6 (margin 0.05e6): pass, close call (0.009e6 inside the
+      margin). Checks: 2 pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.3389_fimmu.2021.754127_83ffa03d12/PMC8582279.1/0000_xml.xml#figure=9
+    checks:
+    - figure: text (Fig 9 paragraph)
+      check: 'Sustained: C_V at day 24 (cells)'
+      kind: text
+      paper: 17000.0
+      model: 16625.2
+      margin: 500.0
+      difference: 374.8
+      result: PASS
+      reading: corrected_V0 (0.8)
+    - figure: text (Fig 9 paragraph)
+      check: 'Sustained: peak C_V (cells)'
+      kind: text
+      paper: 9300000.0
+      model: 9341208.0
+      margin: 50000.0
+      difference: 41208.0
+      result: PASS
+      reading: corrected_V0 (0.8)
+  - name: Fig S1 (composite of the seven scenarios)
+    description: 'All seven scenario parameter sets. The caption contradicts itself on the start value: ''Initialized with
+      a C_V = 8x10^5 virus-infected cells'' and ''initiated with the equivalent of one virus-infected cell at time zero (C_V
+      = 10^-6)''. Image not read (it is inside the supplement PDF). Simulated as: validation/day2021.py:24-25, all scenarios
+      at V0 = 0.8 and 1e-6, 160 d. Result: Simulated but not compared with this figure Open point: Start value ambiguous in
+      the caption (0.8 or 1e-6); the script ran both, so either reading is covered, but no curve was compared. This figure
+      is absent from the automatic scenario sheet.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.3389_fimmu.2021.754127_83ffa03d12/PMC8582279.1/0003_media.pdf#page=1
+    suggested_check: 'Read the x position of the V peaks in the supplement image: ~8.5 d means V0=0.8, ~35.5 d means V0=1e-6.'
+    checks: []
+  - name: Fig S2 A-E (Recovery, Moderate)
+    description: 'kdi=0.5, xdi=0.4 (Suppl. text; Mild otherwise); C_V(0)=8x10^5 cells. Simulated as: validation/day2021.py:24
+      ''Moderate'' dict(kdi=.5, xdi=.4), V0=0.8, 160 d. Result: Reproduced for V peak time: 8.50 d (Table S2 8.50); peak 9.38;
+      day-160 D 2.1e-05, I 6e-05 (recovery). Open point: Absent from the automatic scenario sheet. D, I, A curves not compared.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.3389_fimmu.2021.754127_83ffa03d12/PMC8582279.1/0003_media.pdf#page=2
+    checks: []
+  - name: Fig S3 A-D (early D and I, Mild and Severe)
+    description: 'Mild and Severe sets, V0=8x10^5 cells; magnified early time courses: D rises earlier and faster than I,
+      ''essentially undetectable by Day 1''. Simulated as: Same Mild and Severe runs (day2021.py:24, V0=0.8), output step
+      0.05 d; early D and I not printed. Result: Simulated but not compared with this figure Open point: Absent from the automatic
+      scenario sheet. Early-time ordering of D and I not checked.'
+    initials: {}
+    expect: {}
+    status: PARTLY
+    paper_source: materials/10.3389_fimmu.2021.754127_83ffa03d12/PMC8582279.1/0003_media.pdf#page=3
+    suggested_check: 'Mild and Severe, V0=0.8, first 1-2 d at fine output step: confirm D > I at the first time points and
+      D ~ I by day 1.'
+    checks: []
+  status: reproduced
+  status_label: Not reproduced as supplied; reproduced with the paper's start value
+  result:
+    pass: 24
+    partial: 0
+    fail: 11
+    not_scored: 1
+  details: 'Re-scored 2026-12-13 under RESCORE_RULES.md; rows in validation/rescore/day2021.txt. As supplied (file V0 = 8):
+    0 of 7 Table S2 peak times match (6.90-14.70 d against 8.45-19.05 d, margin 0.005 d). With the start value the paper states
+    (0.8 = 8x10^5 cells, or 1e-6 = one cell): 24 pass, 0 fail, 1 not scored. All 14 Table S2 peak times equal the printed
+    values; both sides are the time of the largest sample on the file''s own 0.05-d output grid (the continuous maximum lies
+    up to 0.025 d away). Printed text numbers: C_V below one cell at 35.20 d (printed ~35, margin 0.5); C_V(24 d) 1.66e4 cells
+    (printed 1.7e4, margin 500); peak 9.341e6 (printed 9.3e6, margin 0.05e6; close call, 0.009e6 inside). Curves measured
+    in pixels in the image tiles of the publisher PDF, margin half the stroke (one stroke for dot-dashed), tick residuals
+    at most 0.9 px: Fig 3 peak 9.420 against 9.423 (margin 0.092); Fig 5 late D 2.599 against 2.574 (0.048) and late I 0.3355
+    against 0.334 (0.0054); Fig 7 peak 58.26 against 58.04 (0.51); Fig 8 peak 316.4 against 318.3 (13.0), late C_V 85.7 against
+    84.9 (13.0), late I 0.3506 against 0.353 (0.014). Not scored: Fig 8 late D (curve hidden under the treatment curve and
+    the box frame). Alternative parameter readings fail as before: kai = 0.1 of the Supplementary text (peak at 19.10 d, height
+    317, against 16.30 d and 58) and xdi = 1 of the .ode comment (8.80 against 8.75 d). In Mild, Tellurium is wrong from day
+    127 because its absolute tolerance is fixed; COPASI and a ln(V) reference agree.'
+  engines: Mild fails after day 127; Recrudescence slightly over 0.1% (0.11% and 0.20%); others agree
+  scoring: validation/RESCORE_RULES.md
+  checks_file: checks.json
+  not_simulated:
+  - figure: Fig 8 B-E, blue solid curves (Uncontrolled Infection + long anti-inflammatory therapy)
+    change: 'kai=0.1 plus therapy window continuous from day 5 through day 160 during which kii=0 and kid=0 (otherwise kii=0.1,
+      kid=0.35); C_V(0)=8x10^5 cells. Reported behaviour: I suppressed to mild-like levels, A stays near 0, and C_V reaches
+      high sustained levels above the untreated curve (image: ~350-400 vs ~90).'
+  - figure: Fig 9 B-E, blue solid curves (Damage-sustained Inflammation + 21-day anti-inflammatory therapy)
+    change: 'kdi=1.0, xdi=0.4; kii=0 and kid=0 from day 24 for 21 days (to day 45), restored afterwards; C_V(0)=8x10^5 cells.
+      Reported: I drops to ~0 during the window, resurges after it (image: to ~0.22 near day ~50), and resolution is achieved
+      by 150 days; AUC_D = 100.3 for this protocol.'
+  - figure: Fig 10 A-C (AUC of D and I, non-vaccinated vs vaccinated, 7 scenarios)
+    change: 'Non-vaccinated: AUC over 160 d after infection with 8x10^5 cells. Vaccinated (''short-term''): adjuvant dose
+      J(t)=exp(-3t) at day 0 and again at day 28, xvainv=1.0, infection with 8x10^5 cells 14 d after the second dose (day
+      42), AUC over 160+42 d. Values read from the image: AUC_D NoVac/Vac = Mild 33.9/7.9 (ratio 0.23), Moderate 84.7/9.9
+      (0.12), Severe 232.2/11.8 (0.05), Sustained 454.6/13.2 (0.03), Uncontrolled 299.7/299.6 (1), Longhauler 216.9/65.4 (0.3),
+      Recurrence 69.2/25.5 (0.37); AUC_I NoVac/Vac = 12.4/6.9, 21.2/8.2, 43.2/9.4, 54/10.3, 54.7/55.6, 24.8/14.8, 13.4/8.9.'
+  - figure: 'Fig S4 A-G (components of A: antigen-presenting part and virus-specific part)'
+    change: All seven scenarios as in Figs 3, S2, 4-8; plots the two auxiliary variables of the .ode file (DC and TA), which
+      split A.
+  - figure: Fig S5 A-D (alternative anti-I therapy windows, Sustained Inflammation)
+    change: 'kdi=1.0, xdi=0.4, V0=8x10^5 cells; no treatment plus four protocols listed in the figure legend (I did not read
+      the legend; text: 14- or 21-day windows at several start times). Text gives: 21 d from day 24 -> AUC_D = 100.3 (success);
+      21 d from day 36 -> longer recovery, AUC_D = 140. Two protocols succeed, two converge to the untreated outcome.'
+  - figure: 'Fig S6 A-N (vaccination: adjuvant short-term A-G; existing immunity H-N)'
+    change: 'A-G: two adjuvant doses 28 d apart (J reset to 1, J(t)=exp(-3t)), xvainv=1.0, infection with 8x10^5 cells 14
+      d after dose 2. H-N: Ae=0.05, xvainv=1.0, A(0) at its pre-infection level (text garbled; from A'' = -mua*A + Ae this
+      would be Ae/mua = 1.0, my derivation), infection with 8x10^5 cells at time 0. Reported: A-G all outcomes unchanged except
+      Sustained and Recurrence, which become Recovery; H-N all scenarios recover.'
+figures:
+- name: validation
+  kind: validation-page
+  file: figures/validation.png
+  caption: 'Day 2021 COVID-19 model: model against the paper, and every scored check. Not reproduced as supplied; reproduced
+    with the paper''s start value. Drawn by validation/figures.py.'

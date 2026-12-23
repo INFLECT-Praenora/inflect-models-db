@@ -1,0 +1,273 @@
+slug: minucci-2024-macrophage-tnf-il10-signalling
+title: Minucci 2023, ODE half
+source:
+  authors:
+  - Sarah B. Minucci
+  - Rebecca L. Heise
+  - Angela M. Reynolds
+  year: 2024
+  title: Agent-based vs. equation-based multi-scale modeling for macrophage polarization
+  journal: PLOS ONE
+  volume: 19(1)
+  pages: e0270779
+  doi: 10.1371/journal.pone.0270779
+  pubmed: '38271449'
+model:
+  file: model.ant
+  format: antimony
+  species:
+  - il10_il10r
+  - lps
+  - il10ext
+  - il10r
+  - il10cyto
+  - tnfaext
+  - tnfacyto
+  - tnfar
+  - tnfa_tnfar
+  - a20cyto
+  - a20mrna
+  - nfkbnuclear
+  - ikba_nfkbcyto
+  - nfkbcyto
+  - ikbacyto
+  - ikba_nfkbnuclear
+  - ikka
+  - ikbanuclear
+  - ikbamrna
+  - ikbaphospho
+  - ikka_ikba_nfkbcyto
+  - ikkn
+  - ikki
+  - jak1
+  - tyk2
+  - il10_rjt
+  - il10mrna
+  - stat3n
+  - lps_tlr4
+  - socs1cyto
+  - socs1mrna
+  - socs3cyto
+  - socs3mrna
+  - stat3a
+  - stat3i
+  - stat3ni
+  - tlr4
+  - tnfamrna
+  - il10act
+  provenance: 'Model file from the paper''s supplement; translated to SBML from the source language. Source: Supplied MATLAB
+    code.'
+  origin: PAPER_SUPPLEMENT
+  conversion: TRANSLATED
+  source: Supplied MATLAB code
+  taken_from: built by validation/minucci2023.py
+  sha256: 2a90dd5f085f600caf9513cdb3fc817a22aba783b3671aa749ad79430c6c5199
+  licence:
+    basis: supplement file of the article
+    stated: http://creativecommons.org/licenses/by/4.0/
+  antimony:
+    basis: translated here from reference/model.xml with libAntimony 3.3.0
+    reference: reference/model.xml
+    reference_sha256: d82053b407eac52bfc9ccaf337d7203d6d40ccf392489f2d033162dbdc0e208d
+    check:
+      states: 39
+      same_state_names: true
+      only_in_sbml: []
+      only_in_antimony: []
+      rates_of_change:
+        random_states: 50
+        largest_relative_difference: 0.0
+      curves:
+        ran: true
+        largest_relative_difference: 2.670132188384736e-11
+        at: nfkbnuclear
+        window:
+        - 0
+        - 168
+        tolerances: absolute 1e-12, relative 1e-10
+      accepted: true
+    checked_with: libAntimony 3.3.0, Tellurium 2.2.13.1, libRoadRunner 2.11.0
+validation:
+  description: 'INFLECT validation: Partly reproduced. Partly reproduced: 5 pass (1 of them qualitative), 4 fail of 9 checks'
+  time:
+    start: 0
+    end: 168
+    n_points: 1001
+    units: hours
+    basis: minucci2023.py:19
+  scenarios:
+  - name: Fig 4 a-d (calibrating experiment, ODE curves)
+    description: 'Single macrophage, no cell death, all variables at baseline (M0), extracellular TNFa set to 10 pg/mL; 168
+      h. Outputs: TNFa mRNA (M1), IL-10 mRNA (M2), extracellular TNFa (PIM) and IL-10 (AIM), each scaled by its own maximum;
+      dashed = extracellular + receptor-bound. Image: ODE M1 peak ~13 h, ~0.22 at 168 h; M2 peak ~25 h, ~0.3 at 168 h; free
+      TNFa falls to ~0.4 almost at once and ~0.05 by 40 h; IL-10 peak ~35 h, ~0.33 at 168 h. Simulated as: validation/minucci2023.py:10
+      ic from the authors'' ic_cal_exp with TNFaext (state 3) = 5.88e-4, as in the supplied run file (''% TNFaext: experiment:
+      5.88e-4''); :11 the 54 parameters of params_cal_exp x3600; :19 0-168 h. Result: Re-scored 2026-12-13 (validation/rescore/minucci2023.txt),
+      measured in the PDF image: M1 peak 13.21 h against 13.08 h (margin 0.35 h): pass. M2 peak 25.13 h against 24.44 h (margin
+      0.34 h): fail. Extracellular IL-10 peak 35.54 h against 35.07 h (margin 0.39 h): fail, close call. Extracellular TNFa
+      highest at 0 h, falling from 5.88e-4 to 6.8e-6: qualitative pass. Open point: The paper states the stimulus as 10 pg/mL;
+      the code value is 5.88e-4 in unstated units (10 pg/mL / 17 kDa = 5.88e-4 nM by my arithmetic; the unit and molecular
+      weight are not stated in the text I read). The receptor-bound sums (tnfaext + tnfa_tnfar, il10ext + il10_il10r; dashed
+      curves) were not output. End-of-run ratios were not compared. Checks: 2 pass, 2 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.1371_journal.pone.0270779_99e6dccdb2/PMC10810539.1/0000_xml.xml#figure=4
+    suggested_check: 'Same run: report tnfamrna(168 h)/max (~0.22), il10mrna(168 h)/max (~0.3), il10ext(168 h)/max (~0.33)
+      and (tnfaext + tnfa_tnfar)/max over time against panel c dashed curve.'
+    checks:
+    - figure: Fig 4a, ODE curve
+      check: M1 (TNFa mRNA) peak time, h
+      kind: image_measured
+      paper: 13.081
+      model: 13.211
+      margin: 0.3497
+      difference: 0.13
+      result: PASS
+    - figure: Fig 4b, ODE curve
+      check: M2 (IL-10 mRNA) peak time, h
+      kind: image_measured
+      paper: 24.435
+      model: 25.129
+      margin: 0.344
+      difference: 0.694
+      result: FAIL
+    - figure: Fig 4c, ODE solid curve
+      check: Extracellular TNFa is highest at time 0 and falls
+      kind: qualitative
+      paper: maximum at 0 h, then decline
+      model: maximum at 0.0 h; 0.000588 -> 6.8e-06
+      margin: null
+      difference: null
+      result: PASS
+    - figure: Fig 4d, ODE curve
+      check: Extracellular IL-10 peak time, h
+      kind: image_measured
+      paper: 35.075
+      model: 35.543
+      margin: 0.3872
+      difference: 0.468
+      result: FAIL
+  - name: Fig 5 (M1 and M2 relative to M1 maximum, ODE curves)
+    description: 'Same calibrating experiment; both ODE mRNA curves divided by the maximum of TNFa mRNA. Text: peak M2 is
+      ''about one-quarter to half'' the peak M1. Image: ODE M1 peak ~13 h; ODE M2 peak ~0.25 at ~25 h. Simulated as: validation/minucci2023.py:10,
+      :19, :26 (ratio of il10mrna max to tnfamrna max). Result: Re-scored 2026-12-13 (validation/rescore/minucci2023.txt),
+      measured in the PDF image: M1 peak 13.21 h against 13.02 h (margin 0.36 h): pass. M2 peak 25.13 h against 24.41 h (margin
+      0.36 h): fail. M2/M1 peak ratio 0.2553 against 0.2538 measured (margin 0.0027): pass, and inside the printed range one-quarter
+      to half: pass. Against the text''s ''hour 32'' the M1 peak (13.2 h) fails. Open point: Set-up matches the supplied code.
+      The model''s M2 peak is 0.7 h later than the ODE curve drawn in Figs 4b and 5; cause not established. The ''hour 32''
+      comes from the Scenario 4 text (''This maximum occurs around hour 32''), which conflicts with the 13 h peak in Figs
+      4-5; the paper is ambiguous about what peaks at hour 32. Checks: 2 pass, 1 fail, 0 not scored.'
+    initials: {}
+    expect: {}
+    status: SIMULATED
+    paper_source: materials/10.1371_journal.pone.0270779_99e6dccdb2/PMC10810539.1/0000_xml.xml#figure=5
+    checks:
+    - figure: Fig 5, M1 (ODE) curve
+      check: M1 peak time, h (figure)
+      kind: image_measured
+      paper: 13.017
+      model: 13.214
+      margin: 0.3622
+      difference: 0.197
+      result: PASS
+    - figure: Fig 5, M2 (ODE) curve
+      check: M2 peak time, h (figure)
+      kind: image_measured
+      paper: 24.412
+      model: 25.129
+      margin: 0.3619
+      difference: 0.717
+      result: FAIL
+    - figure: Fig 5, M2 (ODE) curve
+      check: Peak M2 relative to peak M1 (figure)
+      kind: image_measured
+      paper: 0.2538
+      model: 0.2553
+      margin: 0.00273
+      difference: 0.0015
+      result: PASS
+  - name: Text, tables and other figures
+    description: Checks of the record that belong to none of the figures above. 1 pass, 1 fail, 0 not scored.
+    initials: {}
+    expect: {}
+    checks:
+    - figure: text (Results, calibrating experiment)
+      check: Peak M2 relative to peak M1 (text)
+      kind: text
+      paper: 0.25 to 0.5
+      model: 0.2553
+      margin: null
+      difference: 0.0
+      result: PASS
+    - figure: text (Scenario 4)
+      check: M1 peak time, h (text)
+      kind: text
+      paper: 32.0
+      model: 13.214
+      margin: 0.5
+      difference: 18.786
+      result: FAIL
+  status: partly_reproduced
+  status_label: Partly reproduced
+  result:
+    pass: 5
+    partial: 0
+    fail: 4
+    not_scored: 0
+  details: 'Re-scored 2026-12-13 under RESCORE_RULES.md; rows in validation/rescore/minucci2023.txt. ODE curves measured in
+    pixels in the 2000-px figure images of the article PDF; margin half the stroke along x (0.34-0.39 h); x-tick residuals
+    at most 0.9 px. The top of each flat peak is the minimum of a quartic through the stroke centres within 10 px of the highest
+    point, and the same statistic is taken on the model curve. M1 peak time passes against both figures: model 13.21 h, Fig
+    4a 13.08 h, Fig 5 13.02 h. M2 peak time fails against both: model 25.13 h, Fig 4b 24.44 h, Fig 5 24.41 h (0.7 h late,
+    margin 0.34-0.36 h). Extracellular IL-10 peak fails against Fig 4d: model 35.54 h, figure 35.07 h, margin 0.39 h (close
+    call: 0.4 px over, and a narrower fitting window would give a pass). M2/M1 peak ratio passes against Fig 5 (0.2553 against
+    0.2538, margin 0.0027) and lies in the printed range ''one-quarter to half'' (0.005 above its lower end). The text''s
+    ''hour 32'' for the M1 maximum fails (13.2 h, margin 0.5 h); text and figures disagree. Qualitative pass: extracellular
+    TNFa is highest at 0 h and falls. The agent-based half was not run.'
+  engines: Agree within 0.1%
+  scoring: validation/RESCORE_RULES.md
+  checks_file: checks.json
+  not_simulated:
+  - figure: 'Fig 6 a-d and Fig 7 (Scenario 1: single macrophage, anti-inflammatory stimulus)'
+    change: 'Same single-macrophage structure and baseline; instead of TNFa ''the same amount as in the calibrating experiment
+      but as an anti-inflammatory stimulus'' (10 pg/mL IL-10); extracellular TNFa left at baseline (implied). The model-unit
+      value of the IL-10 stimulus is not stated and the supplement holds only the calibrating-experiment code. Image: 168
+      h; ODE M2 peak at ~10 h (text: ''Hour 10''), back to ~0 by ~100 h; ODE M1 (scaled by its own tiny maximum) is ~0 until
+      ~32 h, then jumps to ~0.42 and decays slowly; in Fig 7 M1 is ~0 relative to M2.'
+  - figure: 'Fig 8 a-d (Scenario 2: ten macrophages, pro-inflammatory stimulus)'
+    change: Ten-compartment ODE sharing extracellular TNFa and IL-10; each macrophage reset to naive values at the end of
+      a random lifespan of 16 +/- 2 h; naive start; pro-inflammatory stimulus 10 pg/mL TNFa ('unless otherwise stated'; the
+      '30' in the text is the ABM amount); average of 30 runs.
+  - figure: 'Fig 9 a-b (Scenario 3: ten macrophages, anti-inflammatory stimulus)'
+    change: 'Same as Scenario 2 but an ''equivalent anti-inflammatory stimulus'' (IL-10) instead of TNFa; image: 0-5 days;
+      ODE M2 peak ~0.6 d then stepwise decline to ~0.2 at day 5; free IL-10 drops to ~0 immediately, IL-10 + receptor-bound
+      declines to ~0.15 at day 5. (The caption says ''M1 macrophages'' but the text says naive macrophages as in Scenario
+      2.)'
+  - figure: 'Fig 10 a-d (Scenario 4: M1 macrophages + anti-inflammatory stimulus)'
+    change: All ten macrophages start from the calibrating-experiment state at its maximum M1 activation ('around hour 32');
+      extracellular TNFa set to 0 ('ODE' curve) or extracellular and receptor-bound TNFa both set to 0 ('ODE (+ receptor-bound)'
+      curve - here these are two different simulations); IL-10 added as in Scenario 3; 48 h shown.
+  - figure: 'Fig 11 a-d (Scenario 5: half M1, half M2)'
+    change: 'Five macrophages with the M1 initial state of Scenario 4, five with an M2 state taken from Scenario 1 at hour
+      10; no external stimulus: extracellular TNFa and IL-10 set to 0 (''ODE''), or extracellular and receptor-bound both
+      set to 0 (''ODE (+ receptor-bound)''); 48 h shown.'
+  - figure: 'Fig 12 b, d, f, h (Scenario 6: wash experiment, ODE column)'
+    change: 'Start as Scenario 2 (10 naive macrophages, TNFa stimulus). Four cases: (1) no intervention; (2) no wash, IL-10
+      added at hour 12 (amount as Scenario 3); (3) wash at hour 12 (extracellular TNFa and IL-10 set to 0; with receptor-bound
+      considered, receptor-bound TNFa also 0) plus IL-10 added; (4) wash, no IL-10. 96 h shown.'
+  - figure: Fig 13 (one-at-a-time sensitivity, ODE parameters)
+    change: 'Calibrating experiment; each parameter +/-10%; percent change of M1 (TNFa mRNA), M2 (IL-10 mRNA), PIM, AIM at
+      50, 100, 250, 500, 750, 1000 h (so runs of 1000 h, not 168 h); 17 of ''56'' parameters change an output by >= 20%. The
+      ODE table image (kdegtnfa, ctf, ikbatrans, kf3, kf4, kfi, kilc, kilm, kr3, ksec, muilc, mutnc, mutnm, p, sm, ti3, tnfatrans;
+      columns 100-1000 h) is stored as 0030_media.jpg, e.g. mutnm -10%: M1 -13% at 100 h and -66% at 1000 h; kdegtnfa -10%:
+      PIM -48% at 1000 h.'
+  - figure: Fig 15 (sensitivity to initial conditions, ODE part)
+    change: Calibrating experiment; each initial condition +/-10%; same outputs and time points as Fig 13; 12 variables with
+      the greatest variation shown; output changes < 25%; TNFaext, IkBa-NFkB(cyto) and IKKn sensitive for all outputs. Image
+      not read.
+figures:
+- name: validation
+  kind: validation-page
+  file: figures/validation.png
+  caption: 'Minucci 2023, ODE half: model against the paper, and every scored check. Partly reproduced. Drawn by validation/figures.py.'

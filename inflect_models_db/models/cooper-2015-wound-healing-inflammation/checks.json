@@ -1,0 +1,1422 @@
+[
+ {
+  "check": "Tables 2, 3, 5 and the initial state in the file",
+  "figure": "Tables 2, 3, 5",
+  "kind": "exact",
+  "paper_value": "36 values",
+  "model_value": "36 equal",
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": null,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Different: none."
+ },
+ {
+  "check": "Equations 1.11 to 1.14 in the file",
+  "figure": "Eqs 1.11-1.14",
+  "kind": "exact",
+  "paper_value": "as printed",
+  "model_value": "as printed",
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": null,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "The printed equations, typed independently and integrated in SciPy, give the file's curves to 7e-6 (leads_cooper2015.txt). The file keeps the printed k_en N of Eq (1.12), which the text contradicts."
+ },
+ {
+  "check": "file as supplied: representative set, macrophages peak time (d)",
+  "figure": "Table 4",
+  "kind": "text",
+  "paper_value": 4.37,
+  "model_value": 4.137,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.005,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": -0.233,
+  "difference_px": null,
+  "new_result": "FAIL",
+  "note": "Rule 1: printed 4.37, margin 0.005 d. Output step 0.001 d. Rule 9 not tested: the model curve is not within 5% of the paper's (11.7% at: file as supplied: representative set, macrophages at 9 d). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 1: printed 4.37, margin 0.005 d. Output step 0.001 d."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.11724099865692787,
+    "worst_by": "file as supplied: representative set, macrophages at 9 d",
+    "members": [
+     [
+      "this check",
+      0.05331807780320379
+     ],
+     [
+      "file as supplied: representative set, macrophages peak height",
+      0.045794071937611175
+     ],
+     [
+      "file as supplied: representative set, macrophages at 2 d",
+      0.020673021173960512
+     ],
+     [
+      "file as supplied: representative set, macrophages at 9 d",
+      0.11724099865692787
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: representative set, neutrophils peak time (d)",
+  "figure": "Table 4",
+  "kind": "text",
+  "paper_value": 0.88,
+  "model_value": 0.759,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.005,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": -0.121,
+  "difference_px": null,
+  "new_result": "FAIL",
+  "note": "Rule 1: printed 0.88, margin 0.005 d. Output step 0.001 d. Rule 9 not tested: the model curve is not within 5% of the paper's (31.4% at: file as supplied: representative set, neutrophils at 4 d). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 1: printed 0.88, margin 0.005 d. Output step 0.001 d."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.3140985212625907,
+    "worst_by": "file as supplied: representative set, neutrophils at 4 d",
+    "members": [
+     [
+      "this check",
+      0.13749999999999998
+     ],
+     [
+      "file as supplied: representative set, neutrophils peak height",
+      0.04036176145222119
+     ],
+     [
+      "file as supplied: representative set, neutrophils at 4 d",
+      0.3140985212625907
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: representative set, neutrophils peak height",
+  "figure": "Fig 3",
+  "kind": "image",
+  "paper_value": 0.154577,
+  "model_value": 0.148338,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.00155608,
+  "new_margin_px": 3.90425,
+  "stroke_px": 3.90425,
+  "difference": -0.00623941,
+  "difference_px": -15.6549,
+  "new_result": "FAIL",
+  "note": "Rule 2: one line thickness (dashed); fit residual 0.36 px. Rule 9 not tested: the model curve is not within 5% of the paper's (31.4% at: file as supplied: representative set, neutrophils at 4 d). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: one line thickness (dashed); fit residual 0.36 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.3140985212625907,
+    "worst_by": "file as supplied: representative set, neutrophils at 4 d",
+    "members": [
+     [
+      "this check",
+      0.04036176145222119
+     ],
+     [
+      "file as supplied: representative set, neutrophils peak time (d)",
+      0.13749999999999998
+     ],
+     [
+      "file as supplied: representative set, neutrophils at 4 d",
+      0.3140985212625907
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: representative set, neutrophils at 2 d",
+  "figure": "Fig 3",
+  "kind": "image",
+  "paper_value": 0.11209,
+  "model_value": 0.0904655,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.00155608,
+  "new_margin_px": 3.90425,
+  "stroke_px": 3.90425,
+  "difference": -0.0216246,
+  "difference_px": -54.2568,
+  "new_result": "NOT_SCORED",
+  "note": "Rule 2: one line thickness (dashed); fit residual 2.03 px. Not scored: the curve is too steep or broken here to be read within 1 px."
+ },
+ {
+  "check": "file as supplied: representative set, neutrophils at 4 d",
+  "figure": "Fig 3",
+  "kind": "image",
+  "paper_value": 0.0163315,
+  "model_value": 0.0112018,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.00155608,
+  "new_margin_px": 3.90425,
+  "stroke_px": 3.90425,
+  "difference": -0.00512967,
+  "difference_px": -12.8705,
+  "new_result": "FAIL",
+  "note": "Rule 2: one line thickness (dashed); fit residual 0.22 px. Rule 9 not tested: the model curve is not within 5% of the paper's (31.4% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: one line thickness (dashed); fit residual 0.22 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.3140985212625907,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.3140985212625907
+     ],
+     [
+      "file as supplied: representative set, neutrophils peak time (d)",
+      0.13749999999999998
+     ],
+     [
+      "file as supplied: representative set, neutrophils peak height",
+      0.04036176145222119
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: representative set, macrophages peak height",
+  "figure": "Fig 3",
+  "kind": "image",
+  "paper_value": 0.285692,
+  "model_value": 0.272609,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.00273075,
+  "new_margin_px": 3.88169,
+  "stroke_px": 3.88169,
+  "difference": -0.0130826,
+  "difference_px": -18.5966,
+  "new_result": "FAIL",
+  "note": "Rule 2: one line thickness (dashed); fit residual 0.07 px. Rule 9 not tested: the model curve is not within 5% of the paper's (11.7% at: file as supplied: representative set, macrophages at 9 d). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: one line thickness (dashed); fit residual 0.07 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.11724099865692787,
+    "worst_by": "file as supplied: representative set, macrophages at 9 d",
+    "members": [
+     [
+      "this check",
+      0.045794071937611175
+     ],
+     [
+      "file as supplied: representative set, macrophages peak time (d)",
+      0.05331807780320379
+     ],
+     [
+      "file as supplied: representative set, macrophages at 2 d",
+      0.020673021173960512
+     ],
+     [
+      "file as supplied: representative set, macrophages at 9 d",
+      0.11724099865692787
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: representative set, macrophages at 2 d",
+  "figure": "Fig 3",
+  "kind": "image",
+  "paper_value": 0.215595,
+  "model_value": 0.211138,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.00273075,
+  "new_margin_px": 3.88169,
+  "stroke_px": 3.88169,
+  "difference": -0.00445733,
+  "difference_px": -6.33597,
+  "new_result": "FAIL",
+  "note": "Rule 2: one line thickness (dashed); fit residual 0.40 px. Rule 9 not tested: the model curve is not within 5% of the paper's (11.7% at: file as supplied: representative set, macrophages at 9 d). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: one line thickness (dashed); fit residual 0.40 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.11724099865692787,
+    "worst_by": "file as supplied: representative set, macrophages at 9 d",
+    "members": [
+     [
+      "this check",
+      0.020673021173960512
+     ],
+     [
+      "file as supplied: representative set, macrophages peak time (d)",
+      0.05331807780320379
+     ],
+     [
+      "file as supplied: representative set, macrophages peak height",
+      0.045794071937611175
+     ],
+     [
+      "file as supplied: representative set, macrophages at 9 d",
+      0.11724099865692787
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: representative set, macrophages at 9 d",
+  "figure": "Fig 3",
+  "kind": "image",
+  "paper_value": 0.108706,
+  "model_value": 0.0959612,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.00273075,
+  "new_margin_px": 3.88169,
+  "stroke_px": 3.88169,
+  "difference": -0.0127447,
+  "difference_px": -18.1163,
+  "new_result": "FAIL",
+  "note": "Rule 2: one line thickness (dashed); fit residual 0.37 px. Rule 9 not tested: the model curve is not within 5% of the paper's (11.7% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: one line thickness (dashed); fit residual 0.37 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.11724099865692787,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.11724099865692787
+     ],
+     [
+      "file as supplied: representative set, macrophages peak time (d)",
+      0.05331807780320379
+     ],
+     [
+      "file as supplied: representative set, macrophages peak height",
+      0.045794071937611175
+     ],
+     [
+      "file as supplied: representative set, macrophages at 2 d",
+      0.020673021173960512
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: no macrophages (s_mr = 0), neutrophils peak height",
+  "figure": "Fig 5",
+  "kind": "image",
+  "paper_value": 0.138172,
+  "model_value": 0.164356,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.000466932,
+  "new_margin_px": 1.69017,
+  "stroke_px": 3.38034,
+  "difference": 0.0261838,
+  "difference_px": 94.7785,
+  "new_result": "FAIL",
+  "note": "Rule 2: half the line thickness; fit residual 0.13 px. Rule 9 not tested: the model curve is not within 5% of the paper's (37.9% at: file as supplied: no macrophages (s_mr = 0), neutrophils at 8 d). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: half the line thickness; fit residual 0.13 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.37937981809718935,
+    "worst_by": "file as supplied: no macrophages (s_mr = 0), neutrophils at 8 d",
+    "members": [
+     [
+      "this check",
+      0.18950293836667353
+     ],
+     [
+      "file as supplied: no macrophages (s_mr = 0), neutrophils at 4 d",
+      0.2406286712654758
+     ],
+     [
+      "file as supplied: no macrophages (s_mr = 0), neutrophils at 8 d",
+      0.37937981809718935
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: no macrophages (s_mr = 0), neutrophils at 4 d",
+  "figure": "Fig 5",
+  "kind": "image",
+  "paper_value": 0.066394,
+  "model_value": 0.0823703,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.000466932,
+  "new_margin_px": 1.69017,
+  "stroke_px": 3.38034,
+  "difference": 0.0159763,
+  "difference_px": 57.8301,
+  "new_result": "FAIL",
+  "note": "Rule 2: half the line thickness; fit residual 0.05 px. Rule 9 not tested: the model curve is not within 5% of the paper's (37.9% at: file as supplied: no macrophages (s_mr = 0), neutrophils at 8 d). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: half the line thickness; fit residual 0.05 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.37937981809718935,
+    "worst_by": "file as supplied: no macrophages (s_mr = 0), neutrophils at 8 d",
+    "members": [
+     [
+      "this check",
+      0.2406286712654758
+     ],
+     [
+      "file as supplied: no macrophages (s_mr = 0), neutrophils peak height",
+      0.18950293836667353
+     ],
+     [
+      "file as supplied: no macrophages (s_mr = 0), neutrophils at 8 d",
+      0.37937981809718935
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: no macrophages (s_mr = 0), neutrophils at 8 d",
+  "figure": "Fig 5",
+  "kind": "image",
+  "paper_value": 0.0294333,
+  "model_value": 0.0405997,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.000466932,
+  "new_margin_px": 1.69017,
+  "stroke_px": 3.38034,
+  "difference": 0.0111664,
+  "difference_px": 40.4193,
+  "new_result": "FAIL",
+  "note": "Rule 2: half the line thickness; fit residual 0.13 px. Rule 9 not tested: the model curve is not within 5% of the paper's (37.9% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: half the line thickness; fit residual 0.13 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.37937981809718935,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.37937981809718935
+     ],
+     [
+      "file as supplied: no macrophages (s_mr = 0), neutrophils peak height",
+      0.18950293836667353
+     ],
+     [
+      "file as supplied: no macrophages (s_mr = 0), neutrophils at 4 d",
+      0.2406286712654758
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: no neutrophils (s_nr = 0, N(0) = 0), macrophages peak height",
+  "figure": "Fig 5",
+  "kind": "image",
+  "paper_value": 0.232139,
+  "model_value": 0.268172,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.000900297,
+  "new_margin_px": 1.67626,
+  "stroke_px": 3.35253,
+  "difference": 0.0360337,
+  "difference_px": 67.0911,
+  "new_result": "FAIL",
+  "note": "Rule 2: half the line thickness; fit residual 0.24 px. Rule 9 not tested: the model curve is not within 5% of the paper's (111% at: file as supplied: no neutrophils (s_nr = 0, N(0) = 0), macrophages at 5 d). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: half the line thickness; fit residual 0.24 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 1.109754015807173,
+    "worst_by": "file as supplied: no neutrophils (s_nr = 0, N(0) = 0), macrophages at 5 d",
+    "members": [
+     [
+      "this check",
+      0.15522165599059187
+     ],
+     [
+      "file as supplied: no neutrophils (s_nr = 0, N(0) = 0), macrophages at 5 d",
+      1.109754015807173
+     ],
+     [
+      "file as supplied: no neutrophils (s_nr = 0, N(0) = 0), macrophages at 10 d",
+      0.7917567077306497
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: no neutrophils (s_nr = 0, N(0) = 0), macrophages at 5 d",
+  "figure": "Fig 5",
+  "kind": "image",
+  "paper_value": 0.117162,
+  "model_value": 0.247183,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.000900297,
+  "new_margin_px": 1.67626,
+  "stroke_px": 3.35253,
+  "difference": 0.130021,
+  "difference_px": 242.085,
+  "new_result": "FAIL",
+  "note": "Rule 2: half the line thickness; fit residual 0.20 px. Rule 9 not tested: the model curve is not within 5% of the paper's (111% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: half the line thickness; fit residual 0.20 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 1.109754015807173,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      1.109754015807173
+     ],
+     [
+      "file as supplied: no neutrophils (s_nr = 0, N(0) = 0), macrophages peak height",
+      0.15522165599059187
+     ],
+     [
+      "file as supplied: no neutrophils (s_nr = 0, N(0) = 0), macrophages at 10 d",
+      0.7917567077306497
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: no neutrophils (s_nr = 0, N(0) = 0), macrophages at 10 d",
+  "figure": "Fig 5",
+  "kind": "image",
+  "paper_value": 0.0253588,
+  "model_value": 0.0454368,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.000900297,
+  "new_margin_px": 1.67626,
+  "stroke_px": 3.35253,
+  "difference": 0.0200779,
+  "difference_px": 37.3831,
+  "new_result": "FAIL",
+  "note": "Rule 2: half the line thickness; fit residual 0.14 px. Rule 9 not tested: the model curve is not within 5% of the paper's (111% at: file as supplied: no neutrophils (s_nr = 0, N(0) = 0), macrophages at 5 d). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: half the line thickness; fit residual 0.14 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 1.109754015807173,
+    "worst_by": "file as supplied: no neutrophils (s_nr = 0, N(0) = 0), macrophages at 5 d",
+    "members": [
+     [
+      "this check",
+      0.7917567077306497
+     ],
+     [
+      "file as supplied: no neutrophils (s_nr = 0, N(0) = 0), macrophages peak height",
+      0.15522165599059187
+     ],
+     [
+      "file as supplied: no neutrophils (s_nr = 0, N(0) = 0), macrophages at 5 d",
+      1.109754015807173
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: representative set, debris at 2 d",
+  "figure": "Fig 10",
+  "kind": "image",
+  "paper_value": 0.540237,
+  "model_value": 0.383339,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.00395395,
+  "new_margin_px": 1.0,
+  "stroke_px": 1.69803,
+  "difference": -0.156898,
+  "difference_px": -39.6813,
+  "new_result": "FAIL",
+  "note": "Rule 2: half the line thickness; fit residual 0.72 px. Rule 9 not tested: the model curve is not within 5% of the paper's (33.5% at: file as supplied: representative set, debris at 3 d). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: half the line thickness; fit residual 0.72 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.3352772841422004,
+    "worst_by": "file as supplied: representative set, debris at 3 d",
+    "members": [
+     [
+      "this check",
+      0.2904243878149775
+     ],
+     [
+      "file as supplied: representative set, debris at 3 d",
+      0.3352772841422004
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: representative set, debris at 3 d",
+  "figure": "Fig 10",
+  "kind": "image",
+  "paper_value": 0.239718,
+  "model_value": 0.159346,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.00395395,
+  "new_margin_px": 1.0,
+  "stroke_px": 1.69803,
+  "difference": -0.0803723,
+  "difference_px": -20.3271,
+  "new_result": "FAIL",
+  "note": "Rule 2: half the line thickness; fit residual 0.31 px. Rule 9 not tested: the model curve is not within 5% of the paper's (33.5% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: half the line thickness; fit residual 0.31 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.3352772841422004,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.3352772841422004
+     ],
+     [
+      "file as supplied: representative set, debris at 2 d",
+      0.2904243878149775
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: no estrogen, neutrophils peak height",
+  "figure": "Fig 11",
+  "kind": "image",
+  "paper_value": 0.154523,
+  "model_value": 0.148338,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.000525316,
+  "new_margin_px": 1.92917,
+  "stroke_px": 3.85834,
+  "difference": -0.00618579,
+  "difference_px": -22.7167,
+  "new_result": "FAIL",
+  "note": "Rule 2: half the line thickness; fit residual 0.31 px. Rule 9 not tested: the model curve is not within 5% of the paper's (31.9% at: file as supplied: no estrogen, neutrophils at 3 d). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: half the line thickness; fit residual 0.31 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.3194832402234637,
+    "worst_by": "file as supplied: no estrogen, neutrophils at 3 d",
+    "members": [
+     [
+      "this check",
+      0.040026403836322076
+     ],
+     [
+      "file as supplied: no estrogen, neutrophils at 3 d",
+      0.3194832402234637
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: no estrogen, neutrophils at 3 d",
+  "figure": "Fig 11",
+  "kind": "image",
+  "paper_value": 0.05012,
+  "model_value": 0.0341075,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.000525316,
+  "new_margin_px": 1.92917,
+  "stroke_px": 3.85834,
+  "difference": -0.0160124,
+  "difference_px": -58.8041,
+  "new_result": "FAIL",
+  "note": "Rule 2: half the line thickness; fit residual 0.67 px. Rule 9 not tested: the model curve is not within 5% of the paper's (31.9% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: half the line thickness; fit residual 0.67 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.3194832402234637,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.3194832402234637
+     ],
+     [
+      "file as supplied: no estrogen, neutrophils peak height",
+      0.040026403836322076
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: estrogen, neutrophils peak height",
+  "figure": "Fig 11",
+  "kind": "image",
+  "paper_value": 0.127688,
+  "model_value": 0.141438,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.000520494,
+  "new_margin_px": 1.91146,
+  "stroke_px": 3.82293,
+  "difference": 0.0137498,
+  "difference_px": 50.4948,
+  "new_result": "NOT_SCORED",
+  "note": "Rule 2: half the line thickness; fit residual 1.36 px. Not scored: the curve is too steep or broken here to be read within 1 px."
+ },
+ {
+  "check": "file as supplied: estrogen, neutrophils at 1.5 d",
+  "figure": "Fig 11",
+  "kind": "image",
+  "paper_value": 0.0589899,
+  "model_value": 0.0934341,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.000520494,
+  "new_margin_px": 1.91146,
+  "stroke_px": 3.82293,
+  "difference": 0.0344442,
+  "difference_px": 126.493,
+  "new_result": "NOT_SCORED",
+  "note": "Rule 2: half the line thickness; fit residual 1.65 px. Not scored: the curve is too steep or broken here to be read within 1 px."
+ },
+ {
+  "check": "file as supplied: high cortisol, no estrogen, neutrophils peak height",
+  "figure": "Fig 11",
+  "kind": "image",
+  "paper_value": 0.139628,
+  "model_value": 0.134595,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.000539448,
+  "new_margin_px": 1.98107,
+  "stroke_px": 3.96214,
+  "difference": -0.00503235,
+  "difference_px": -18.4808,
+  "new_result": "FAIL",
+  "note": "Rule 2: half the line thickness; fit residual 0.14 px. Rule 9 not tested: the model curve is not within 5% of the paper's (20.1% at: file as supplied: high cortisol, no estrogen, neutrophils at 5 d). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: half the line thickness; fit residual 0.14 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.2012570133250659,
+    "worst_by": "file as supplied: high cortisol, no estrogen, neutrophils at 5 d",
+    "members": [
+     [
+      "this check",
+      0.03604577878362513
+     ],
+     [
+      "file as supplied: high cortisol, no estrogen, neutrophils at 5 d",
+      0.2012570133250659
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: high cortisol, no estrogen, neutrophils at 5 d",
+  "figure": "Fig 11",
+  "kind": "image",
+  "paper_value": 0.0496733,
+  "model_value": 0.0396762,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.000539448,
+  "new_margin_px": 1.98107,
+  "stroke_px": 3.96214,
+  "difference": -0.00999712,
+  "difference_px": -36.7135,
+  "new_result": "FAIL",
+  "note": "Rule 2: half the line thickness; fit residual 0.08 px. Rule 9 not tested: the model curve is not within 5% of the paper's (20.1% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: half the line thickness; fit residual 0.08 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.2012570133250659,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.2012570133250659
+     ],
+     [
+      "file as supplied: high cortisol, no estrogen, neutrophils peak height",
+      0.03604577878362513
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: high cortisol, estrogen, neutrophils peak height",
+  "figure": "Fig 11",
+  "kind": "image",
+  "paper_value": 0.120525,
+  "model_value": 0.131242,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.000524426,
+  "new_margin_px": 1.9259,
+  "stroke_px": 3.85181,
+  "difference": 0.0107174,
+  "difference_px": 39.3585,
+  "new_result": "FAIL",
+  "note": "Rule 2: half the line thickness; fit residual 0.29 px. Rule 9 not tested: the model curve is not within 5% of the paper's (103% at: file as supplied: high cortisol, estrogen, neutrophils at 3 d). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: half the line thickness; fit residual 0.29 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 1.0257839174286725,
+    "worst_by": "file as supplied: high cortisol, estrogen, neutrophils at 3 d",
+    "members": [
+     [
+      "this check",
+      0.08891931134619378
+     ],
+     [
+      "file as supplied: high cortisol, estrogen, neutrophils at 3 d",
+      1.0257839174286725
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: high cortisol, estrogen, neutrophils at 3 d",
+  "figure": "Fig 11",
+  "kind": "image",
+  "paper_value": 0.0305772,
+  "model_value": 0.0619428,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.000524426,
+  "new_margin_px": 1.9259,
+  "stroke_px": 3.85181,
+  "difference": 0.0313657,
+  "difference_px": 115.187,
+  "new_result": "FAIL",
+  "note": "Rule 2: half the line thickness; fit residual 0.11 px. Rule 9 not tested: the model curve is not within 5% of the paper's (103% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: half the line thickness; fit residual 0.11 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 1.0257839174286725,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      1.0257839174286725
+     ],
+     [
+      "file as supplied: high cortisol, estrogen, neutrophils peak height",
+      0.08891931134619378
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: no estrogen, macrophages peak height",
+  "figure": "Fig 11",
+  "kind": "image",
+  "paper_value": 0.285678,
+  "model_value": 0.272609,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.00117334,
+  "new_margin_px": 1.96879,
+  "stroke_px": 3.93758,
+  "difference": -0.0130689,
+  "difference_px": -21.9287,
+  "new_result": "FAIL",
+  "note": "Rule 2: half the line thickness; fit residual 0.08 px. Rule 9 not tested: the model curve is not within 5% of the paper's (10.2% at: file as supplied: no estrogen, macrophages at 10 d). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: half the line thickness; fit residual 0.08 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.1023061014114092,
+    "worst_by": "file as supplied: no estrogen, macrophages at 10 d",
+    "members": [
+     [
+      "this check",
+      0.045747309908358354
+     ],
+     [
+      "file as supplied: no estrogen, macrophages at 10 d",
+      0.1023061014114092
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: no estrogen, macrophages at 10 d",
+  "figure": "Fig 11",
+  "kind": "image",
+  "paper_value": 0.0771215,
+  "model_value": 0.0692315,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.00117334,
+  "new_margin_px": 1.96879,
+  "stroke_px": 3.93758,
+  "difference": -0.00788998,
+  "difference_px": -13.2389,
+  "new_result": "FAIL",
+  "note": "Rule 2: half the line thickness; fit residual 0.05 px. Rule 9 not tested: the model curve is not within 5% of the paper's (10.2% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: half the line thickness; fit residual 0.05 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.1023061014114092,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.1023061014114092
+     ],
+     [
+      "file as supplied: no estrogen, macrophages peak height",
+      0.045747309908358354
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: estrogen, macrophages peak height",
+  "figure": "Fig 11",
+  "kind": "image",
+  "paper_value": 0.196843,
+  "model_value": 0.214823,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.00115585,
+  "new_margin_px": 1.93945,
+  "stroke_px": 3.8789,
+  "difference": 0.0179799,
+  "difference_px": 30.1692,
+  "new_result": "FAIL",
+  "note": "Rule 2: half the line thickness; fit residual 0.20 px. Rule 9 not tested: the model curve is not within 5% of the paper's (17.6% at: file as supplied: estrogen, macrophages at 4 d). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: half the line thickness; fit residual 0.20 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.17567317557226234,
+    "worst_by": "file as supplied: estrogen, macrophages at 4 d",
+    "members": [
+     [
+      "this check",
+      0.0913418307991648
+     ],
+     [
+      "file as supplied: estrogen, macrophages at 4 d",
+      0.17567317557226234
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: estrogen, macrophages at 4 d",
+  "figure": "Fig 11",
+  "kind": "image",
+  "paper_value": 0.118914,
+  "model_value": 0.139804,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.00115585,
+  "new_margin_px": 1.93945,
+  "stroke_px": 3.8789,
+  "difference": 0.02089,
+  "difference_px": 35.052,
+  "new_result": "FAIL",
+  "note": "Rule 2: half the line thickness; fit residual 0.32 px. Rule 9 not tested: the model curve is not within 5% of the paper's (17.6% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: half the line thickness; fit residual 0.32 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.17567317557226234,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.17567317557226234
+     ],
+     [
+      "file as supplied: estrogen, macrophages peak height",
+      0.0913418307991648
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: high cortisol, no estrogen, macrophages peak height",
+  "figure": "Fig 11",
+  "kind": "image",
+  "paper_value": 0.0933955,
+  "model_value": 0.0822067,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.00118144,
+  "new_margin_px": 1.98238,
+  "stroke_px": 3.96476,
+  "difference": -0.0111888,
+  "difference_px": -18.774,
+  "new_result": "FAIL",
+  "note": "Rule 2: half the line thickness; fit residual 0.07 px. Rule 9 not tested: the model curve is not within 5% of the paper's (17.9% at: file as supplied: high cortisol, no estrogen, macrophages at 10 d). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: half the line thickness; fit residual 0.07 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.1786862672406618,
+    "worst_by": "file as supplied: high cortisol, no estrogen, macrophages at 10 d",
+    "members": [
+     [
+      "this check",
+      0.11980020450664124
+     ],
+     [
+      "file as supplied: high cortisol, no estrogen, macrophages at 10 d",
+      0.1786862672406618
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: high cortisol, no estrogen, macrophages at 10 d",
+  "figure": "Fig 11",
+  "kind": "image",
+  "paper_value": 0.0264346,
+  "model_value": 0.0217111,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.00118144,
+  "new_margin_px": 1.98238,
+  "stroke_px": 3.96476,
+  "difference": -0.00472351,
+  "difference_px": -7.92574,
+  "new_result": "FAIL",
+  "note": "Rule 2: half the line thickness; fit residual 0.08 px. Rule 9 not tested: the model curve is not within 5% of the paper's (17.9% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: half the line thickness; fit residual 0.08 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 0.1786862672406618,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      0.1786862672406618
+     ],
+     [
+      "file as supplied: high cortisol, no estrogen, macrophages peak height",
+      0.11980020450664124
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: high cortisol, estrogen, macrophages peak height",
+  "figure": "Fig 11",
+  "kind": "image",
+  "paper_value": 0.0508074,
+  "model_value": 0.0768069,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.00117742,
+  "new_margin_px": 1.97563,
+  "stroke_px": 3.95127,
+  "difference": 0.0259995,
+  "difference_px": 43.6255,
+  "new_result": "FAIL",
+  "note": "Rule 2: half the line thickness; fit residual 0.14 px. Rule 9 not tested: the model curve is not within 5% of the paper's (115% at: file as supplied: high cortisol, estrogen, macrophages at 5 d). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: half the line thickness; fit residual 0.14 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 1.154736258705029,
+    "worst_by": "file as supplied: high cortisol, estrogen, macrophages at 5 d",
+    "members": [
+     [
+      "this check",
+      0.5117266382456097
+     ],
+     [
+      "file as supplied: high cortisol, estrogen, macrophages at 5 d",
+      1.154736258705029
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: high cortisol, estrogen, macrophages at 5 d",
+  "figure": "Fig 11",
+  "kind": "image",
+  "paper_value": 0.0207495,
+  "model_value": 0.0447097,
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": 0.00117742,
+  "new_margin_px": 1.97563,
+  "stroke_px": 3.95127,
+  "difference": 0.0239602,
+  "difference_px": 40.2036,
+  "new_result": "FAIL",
+  "note": "Rule 2: half the line thickness; fit residual 0.07 px. Rule 9 not tested: the model curve is not within 5% of the paper's (115% at: this check). The result stays FAIL.",
+  "before_rule9": {
+   "new_result": "FAIL",
+   "note": "Rule 2: half the line thickness; fit residual 0.07 px."
+  },
+  "rule9": {
+   "applies": true,
+   "tested": false,
+   "gate": {
+    "passes": false,
+    "limit": 0.05,
+    "worst": 1.154736258705029,
+    "worst_by": "this check",
+    "members": [
+     [
+      "this check",
+      1.154736258705029
+     ],
+     [
+      "file as supplied: high cortisol, estrogen, macrophages peak height",
+      0.5117266382456097
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "check": "file as supplied: removing estrogen raises and delays the neutrophil peak",
+  "figure": "Fig 11 / text",
+  "kind": "qualitative",
+  "paper_value": "higher, later",
+  "model_value": "0.1414 at 0.64 d -> 0.1483 at 0.76 d",
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": null,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 4."
+ },
+ {
+  "check": "file as supplied: high cortisol lowers both peaks, with and without estrogen",
+  "figure": "Fig 11 / text",
+  "kind": "qualitative",
+  "paper_value": "lower",
+  "model_value": "N 0.148->0.135, 0.141->0.131; M 0.273->0.082, 0.215->0.077",
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": null,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 4."
+ },
+ {
+  "check": "file as supplied: combined case: neutrophil peak between estrogen and no estrogen",
+  "figure": "Fig 11 / text",
+  "kind": "qualitative",
+  "paper_value": "smaller increase",
+  "model_value": "0.1414 < 0.1346 < 0.1483",
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": null,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "FAIL",
+  "note": "Rule 4."
+ },
+ {
+  "check": "file as supplied: combined case has the longest neutrophil tail (10 d)",
+  "figure": "Fig 11 / text",
+  "kind": "qualitative",
+  "paper_value": "greatly extended tail",
+  "model_value": "E 0.0000, rep 0.0002, C 0.0136, CE 0.0070",
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": null,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 4."
+ },
+ {
+  "check": "file as supplied: without macrophages neutrophils resolve later (8 d)",
+  "figure": "Fig 5 / text",
+  "kind": "qualitative",
+  "paper_value": "prolonged",
+  "model_value": "0.0406 against 0.00046",
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": null,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 4."
+ },
+ {
+  "check": "file as supplied: without neutrophils macrophages peak earlier (Fig 5, Table 4)",
+  "figure": "Fig 5",
+  "kind": "qualitative",
+  "paper_value": "earlier, lower",
+  "model_value": "0.268 at 3.90 d against 0.273 at 4.14 d",
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": null,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 4."
+ },
+ {
+  "check": "stability conditions (1) to (3) of the healthy state",
+  "figure": "Section 2.8",
+  "kind": "qualitative",
+  "paper_value": "all hold",
+  "model_value": "14.4<36; 0.06<1.59; 2.97<3.213",
+  "old_margin": "none",
+  "old_result": "NONE",
+  "new_margin": null,
+  "new_margin_px": null,
+  "stroke_px": null,
+  "difference": null,
+  "difference_px": null,
+  "new_result": "PASS",
+  "note": "Rule 4, from the printed values."
+ }
+]

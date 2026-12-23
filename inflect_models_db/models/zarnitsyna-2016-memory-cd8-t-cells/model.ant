@@ -1,0 +1,47 @@
+// Zarnitsyna, Handel, McMaster, Hayward, Kohlmeier, Antia 2016, doi:10.3389/fimmu.2016.00165
+// Translated from extraction.yaml, which cites the source of every value.
+model zarnitsyna_2016_memory_cd8_t_cells
+
+  species T, I, V, M, A, TP, TE, TM, TR;
+
+  // --- ODEs ---
+  T' = -beta_V*T*V - k_M*M*T;
+  I' = beta_V*T*V - k_R*TR*I - delta_I*I;
+  V' = p*I - c*V;
+  M' = sigma_M*I/(phi_M + I)*(1 - M) - d_M*M;
+  A' = gamma_A*V - d_A*A;
+  TP' = -rho*TP*(A/(phi_A + A));
+  TE' = rho*(TP + TE)*(A/(phi_A + A)) - (alpha_E + r)*TE*(1 - A/(phi_A + A)) - mu_E*TE*M;
+  TM' = r*TE*(1 - A/(phi_A + A));
+  TR' = mu_E*TE*M - d_R*TR;
+
+  // --- Initial conditions ---
+  T = 400000000.0;
+  I = 0.0;
+  V = 1.0;
+  M = 1e-06;
+  A = 0.0;
+  TP = 1.0;
+  TE = 0.0;
+  TM = 0.0;
+  TR = 0.0;
+
+  // --- Parameters (published values) ---
+  beta_V = 3e-05;  // 1/((TCID50/ml)*day)
+  p = 0.04;  // (TCID50/ml)/(cell*day)
+  c = 3.0;  // 1/day
+  delta_I = 1.0;  // 1/day
+  k_R = 0.007;  // 1/(cell*day)
+  k_M = 4.0;  // 1/day
+  sigma_M = 1.0;  // 1/day
+  phi_M = 1.0;  // cells
+  d_M = 0.2;  // 1/day
+  gamma_A = 0.3;  // 1/day
+  d_A = 1.7;  // 1/day
+  rho = 2.15;  // 1/day
+  phi_A = 50.0;  // TCID50/ml
+  mu_E = 1.2;  // 1/day
+  r = 0.07;  // 1/day
+  alpha_E = 0.4;  // 1/day
+  d_R = 0.1;  // 1/day
+end
