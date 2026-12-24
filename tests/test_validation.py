@@ -5,6 +5,8 @@ must settle within tolerance of the published steady state, and each declared
 threshold must flip the outcome across the published bracket.
 """
 
+import pytest
+
 from inflect_models_db.validate import (
     check_convergence,
     check_oracle,
@@ -32,6 +34,8 @@ def test_threshold_reproduces_published_bifurcation(card, core):
 
 def test_scenarios_reach_steady_state(card, core):
     """Endpoint targets are only meaningful if the run actually converged."""
+    if not card.steady_state_required:
+        pytest.skip(card.steady_state["reason"])
     for name in card.scenario_names:
         result = check_convergence(card, name, core=core)
         assert result.ok, f"{card.slug}: {result}"

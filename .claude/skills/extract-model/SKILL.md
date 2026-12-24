@@ -130,7 +130,9 @@ be meaningful.
   model that oscillates by design, use
   `steady_state: {mode: periodic, period: 24, rel_change_below: 1.0e-3}`: the
   last two cycles must agree, so run long enough for the rhythm to settle and
-  choose `n_points` so that the period is a whole number of output steps.
+  choose `n_points` so that the period is a whole number of output steps. Only
+  a paper that publishes nothing but a transient may waive the guard
+  (`required: false` with a `reason`, and `timed` targets only).
 - `oracle: {kind: sbml, file: reference/<id>.xml, nrmse_below: 1.0e-3}` — if the
   model is deposited in BioModels (CC0) or ships a reference SBML, commit it to
   `reference/` and declare it. Validation simulates that encoding independently

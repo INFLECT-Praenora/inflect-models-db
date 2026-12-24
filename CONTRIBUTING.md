@@ -62,7 +62,8 @@ The gate passes only when all of a model's checks hold. Validation (see
 
 - every scenario settles within tolerance of the published steady states;
 - every timed target (a peak, its time, a value on a given day) is within tolerance;
-- the run actually reached steady state (convergence guard);
+- the run actually reached steady state (convergence guard), unless the paper
+  publishes only a transient and the card says so;
 - any declared threshold or bifurcation reproduces;
 - if an oracle is declared (e.g. a curated BioModels SBML), the full trajectory
   agrees with it by NRMSE.
