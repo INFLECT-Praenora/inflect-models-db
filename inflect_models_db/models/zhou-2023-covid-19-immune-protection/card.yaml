@@ -1,0 +1,941 @@
+slug: zhou-2023-covid-19-immune-protection
+title: SARS-CoV-2 infection and cooperative immune response model
+source:
+  authors: Zhou, Li, Zhao, Shi, Wu, Li, Zhang, Gui, Zhang, Ouyang, Mei, Hu, Li
+  year: 2023
+  title: Dynamical modelling of viral infection and cooperative immune protection in COVID-19 patients
+  journal: PLOS Computational Biology
+  doi: 10.1371/journal.pcbi.1011383
+  volume: '19'
+  pubmed: '37656752'
+model:
+  file: model.ant
+  format: antimony
+  species:
+  - nCoV
+  - If
+  - H
+  - D
+  - A
+  - APCl
+  - APCu
+  - NK
+  - Neut
+  - CD4Tn
+  - CD4Ta
+  - Th1
+  - Th2
+  - Th17
+  - Tfh
+  - Trega
+  - Tregr
+  - CD4Tm
+  - CD8Tn
+  - CD8Ta
+  - CTL
+  - CD8Tm
+  - BGC
+  - PB
+  - Bm
+  - IL2
+  - IL4
+  - IL6
+  - IL10
+  - TNF
+  - IFNg
+  - Ab
+  state_meaning:
+    nCoV: SARS-CoV-2 viral load (1e6/mL)
+    If: Infected lung epithelial cells (1e6/mL)
+    H: Healthy lung epithelial cells (1e6/mL)
+    D: Dead infected cells (damage signal, DAMP) (1e6/mL)
+    A: Antibody affinity for the antigen (0 to 1) (dimensionless)
+    APCl: Antigen-loaded antigen-presenting cells (1e6/mL)
+    APCu: Unloaded antigen-presenting cells (1e6/mL)
+    NK: Natural killer cells (1e6/mL)
+    Neut: Neutrophils (1e6/mL)
+    CD4Tn: Naive SARS-CoV-2-specific CD4+ T cells (1e6/mL)
+    CD4Ta: Activated SARS-CoV-2-specific CD4+ T cells (1e6/mL)
+    Th1: T helper 1 cells (1e6/mL)
+    Th2: T helper 2 cells (1e6/mL)
+    Th17: T helper 17 cells (1e6/mL)
+    Tfh: Follicular T helper cells (1e6/mL)
+    Trega: Activated regulatory T cells (1e6/mL)
+    Tregr: Resting regulatory T cells (1e6/mL)
+    CD4Tm: Memory SARS-CoV-2-specific CD4+ T cells (1e6/mL)
+    CD8Tn: Naive SARS-CoV-2-specific CD8+ T cells (1e6/mL)
+    CD8Ta: Activated SARS-CoV-2-specific CD8+ T cells (1e6/mL)
+    CTL: Cytotoxic T lymphocytes (1e6/mL)
+    CD8Tm: Memory SARS-CoV-2-specific CD8+ T cells (1e6/mL)
+    BGC: Germinal centre B cells (1e6/mL)
+    PB: Plasma B cells (1e6/mL)
+    Bm: Memory B cells (1e6/mL)
+    IL2: Interleukin 2 (pg/mL)
+    IL4: Interleukin 4 (pg/mL)
+    IL6: Interleukin 6 (pg/mL)
+    IL10: IL-10 and TGF-beta, one variable in the paper (pg/mL)
+    TNF: TNF-alpha (pg/mL)
+    IFNg: Interferon gamma (pg/mL)
+    Ab: Antibody (ug/mL)
+  provenance: 'Written from the paper by way of extraction.yaml: the 32 equations of S1 Text section 2.4 without the treatment
+    terms, and the Mode 3 parameter set of S5 Table. No deposited model file was used. The authors'' Python code (github.com/John-king-zhou/COVID,
+    commit acbac80b40bf, no licence stated) was read as a cross-check and is not part of this folder.'
+  origin: CONSTRUCTED
+  conversion: FROM_EQUATIONS
+  source: Written from S1 Text Eqs 1-32 and S2, S3 and S5 Tables of the article (CC BY 4.0)
+  taken_from: inflect-models-db, zhou-2023-covid-19-immune-protection/model.ant
+  sha256: 270835c98ab85b3c00f5385974f262451b6aefe091e650f618202aa51ba32216
+  licence:
+    basis: written in this project from the equations and values of the article and its supplement, which are published under
+      CC BY 4.0
+    stated: this project's LICENSE
+validation:
+  description: 'INFLECT validation: Partly reproduced. The primary infection of all four mode parameter sets lies on the drawn
+    curves of Fig 3B and S21 Fig A; four starting values printed in S3 Table (unloaded APC, resting Treg, IL-4, IL-10) are
+    not steady states and are not what the figures were made with. 54 checks: 49 pass (31 measured on the figures, 17 printed
+    numbers or ranges, 1 qualitative), 0 partial, 4 fail, 1 not scored'
+  time:
+    start: 0
+    end: 50
+    n_points: 5001
+    units: days
+    basis: 'the paper defines the modes on day 50 and reports nothing later; Fig 3B and S21 Fig A show days 0 to 25. The state
+      is still changing on day 50: memory cells decay over years'
+  scenarios:
+  - name: mode-3-primary
+    description: 'Primary infection with the Mode 3 geometric mean parameter set of S5 Table (the set in model.ant): 1e4 virions/mL
+      at day 0, no immune memory, 50 days. Model: viral load peaks at 1.05e+04e6/mL on day 11.18, IL-6 at 2445 pg/mL on day
+      10.56; viral load on day 50 2.2e-08e6/mL. Measured on Fig 3B and S21 Fig A, row Mode 3: the model lies on the drawn
+      grey dashed curves within 0.83 px (margin 1.93 px on Fig 3B, 1.0 px on S21 Fig A). Checks: 14 pass, 0 fail, 0 not scored.'
+    initials: {}
+    expect:
+      nCoV:
+        target: 0.0
+        tol: 1.0e-06
+    timed:
+    - id: mode-3-il6-peak-range
+      species: IL6
+      measure: max
+      target: 26000.0
+      tol: 24000.0
+    - id: mode-3-virus-near-peak
+      species: nCoV
+      measure: value_at
+      target: 3.4532
+      tol: 0.0764
+      at: 8.672
+      log10: true
+    - id: mode-3-il6-rise-time
+      species: IL6
+      measure: time_rises_to
+      target: 7.618
+      tol: 0.243
+      level: 560.6
+    - id: mode-3-il6-after-peak
+      species: IL6
+      measure: value_at
+      target: 1355.8
+      tol: 26.4
+      at: 17.878
+    status: SIMULATED
+    paper_source: materials/10.1371_journal.pcbi.1011383_6f5ef40ee6/PMC10501599.1/0000_xml.xml#figure=3
+    basis: S5 Table parameter set; targets measured on the figure images (reference/README.md) and printed in S4 Table
+    checks:
+    - figure: Fig 3B, panel 1
+      check: 'Mode 3: log10 viral load of the primary infection, days 0 to 25, whole drawn curve'
+      kind: image_measured
+      paper: centre line of 11 dashes
+      model: model curve
+      margin: 1.93 px
+      difference: 0.25 px
+      result: PASS
+    - figure: Fig 3B, panel 2
+      check: 'Mode 3: IL-6 of the primary infection, days 0 to 25, whole drawn curve'
+      kind: image_measured
+      paper: centre line of 15 dashes
+      model: model curve
+      margin: 1.93 px
+      difference: 0.83 px
+      result: PASS
+    - figure: Fig 3B, panel 3
+      check: 'Mode 3: innate immune efficacy eps_i of the primary infection, days 0 to 25, whole drawn curve'
+      kind: image_measured
+      paper: centre line of 10 dashes
+      model: model curve
+      margin: 1.93 px
+      difference: 0.48 px
+      result: PASS
+    - figure: Fig 3B, panel 4
+      check: 'Mode 3: adaptive immune efficacy eps_a of the primary infection, days 0 to 25, whole drawn curve'
+      kind: image_measured
+      paper: centre line of 7 dashes
+      model: model curve
+      margin: 1.93 px
+      difference: 0.26 px
+      result: PASS
+    - figure: S21 Fig A, row Mode 3, panel 1
+      check: 'Mode 3: log10 viral load of the primary infection, days 0 to 25, whole drawn curve'
+      kind: image_measured
+      paper: centre line of 12 dashes
+      model: model curve
+      margin: 1.0 px
+      difference: 0.3 px
+      result: PASS
+    - figure: S21 Fig A, row Mode 3, panel 2
+      check: 'Mode 3: IL-6 of the primary infection, days 0 to 25, whole drawn curve'
+      kind: image_measured
+      paper: centre line of 11 dashes
+      model: model curve
+      margin: 1.0 px
+      difference: 0.35 px
+      result: PASS
+    - figure: S21 Fig A, row Mode 3, panel 3
+      check: 'Mode 3: innate immune efficacy eps_i of the primary infection, days 0 to 25, whole drawn curve'
+      kind: image_measured
+      paper: centre line of 5 dashes
+      model: model curve
+      margin: 1.0 px
+      difference: 0.3 px
+      result: PASS
+    - figure: S21 Fig A, row Mode 3, panel 4
+      check: 'Mode 3: adaptive immune efficacy eps_a of the primary infection, days 0 to 25, whole drawn curve'
+      kind: image_measured
+      paper: centre line of 3 dashes
+      model: model curve
+      margin: 1.0 px
+      difference: 0.12 px
+      result: PASS
+    - figure: Fig 3B, panel 1
+      check: 'Mode 3: log10 viral load on day 8.67, on the highest whole dash of the drawn curve'
+      kind: image_measured
+      paper: 3.4532
+      model: 3.4574
+      margin: 0.0764
+      difference: 0.0042
+      result: PASS
+    - figure: Fig 3B, panel 2
+      check: 'Mode 3: day on which IL-6 rises to 561 pg/mL, on the steepest rising dash'
+      kind: image_measured
+      paper: 7.618
+      model: 7.6056
+      margin: 0.243
+      difference: -0.0124
+      result: PASS
+    - figure: Fig 3B, panel 2
+      check: 'Mode 3: IL-6 on day 17.88, on the flattest dash after the peak'
+      kind: image_measured
+      paper: 1355.8
+      model: 1360.6851
+      margin: 26.4
+      difference: 4.8851
+      result: PASS
+    - figure: S4 Table; Results, definition of the modes
+      check: 'Mode 3: highest IL-6 above 2000 pg/mL'
+      kind: printed
+      paper: above 2000 pg/mL
+      model: 2444.6
+      margin: printed range, used as printed
+      difference: null
+      result: PASS
+    - figure: S4 Table
+      check: 'Mode 3: highest viral load above 1e6/mL'
+      kind: printed
+      paper: above 1 (1e6/mL)
+      model: 10504.9
+      margin: printed bound, used as printed
+      difference: null
+      result: PASS
+    - figure: 'S4 Table; Results: ''virus having been cleared by the 50th day'''
+      check: 'Mode 3: virus cleared by day 50 (below 1e-6, i.e. 1/mL)'
+      kind: printed
+      paper: below 1e-6 (1e6/mL)
+      model: 2.22e-08
+      margin: printed bound, used as printed
+      difference: null
+      result: PASS
+  - name: mode-1-primary
+    description: 'Primary infection with the Mode 1 geometric mean parameter set of S5 Table (52 parameters and the two naive
+      T cell pools differ from the Mode 3 set): 1e4 virions/mL at day 0, no immune memory, 50 days. Model: viral load peaks
+      at 264.5e6/mL on day 8.32, IL-6 at 947 pg/mL on day 11.23; viral load on day 50 2.9e-10e6/mL. Measured on S21 Fig A,
+      row Mode 1: the model lies on the drawn grey dashed curves within 0.23 px (margin 1.0 px). Checks: 9 pass, 0 fail, 0
+      not scored.'
+    initials:
+      k_nCoV_APC: 0.1323
+      k_If_APC: 0.08842
+      k_rcr_APC: 0.1346
+      k_If_NK: 0.004909
+      k_APC_NK: 0.005983
+      k_If_Neut: 0.1122
+      k_D_Neut: 0.08904
+      k_Th17_Neut: 0.05089
+      k_naive_CD4: 0.03051
+      k_mem_CD4: 0.06049
+      k_CD4_Th1: 0.4063
+      k_CD4_Th2: 0.1004
+      k_CD4_Th17: 0.09906
+      k_CD4_Tfh: 0.1995
+      k_CD4_iTreg: 0.101
+      k_APC_nTreg: 0.2975
+      k_naive_CD8: 0.04068
+      k_mem_CD8: 0.0603
+      k_CD8_CTL: 0.4149
+      k_naive_GC: 0.3117
+      k_mem_GC: 0.4887
+      k_PB: 0.04821
+      k1_clear: 0.6752
+      k2_clear: 0.4725
+      k3_clear: 0.8195
+      k4_clear: 0.00663
+      k1_kill: 0.5925
+      k2_kill: 0.2219
+      k3_kill: 2.395
+      k4_kill: 1.622
+      k5_kill: 1.028
+      h_D_APC: 3.887
+      h_TNF_APC: 1.751
+      h_IFNg_APC: 2.055
+      h_IL2_NK: 0.5035
+      h_IL2_CD4: 0.5004
+      h_IFNg_Th1: 1.927
+      h_IL4_Th2: 2.046
+      h_IL6_Th17: 1.042
+      h_Neut_Th17: 0.5116
+      h_B_Tfh: 2.083
+      h_IL10_iTreg: 2.043
+      h_IL2_CD8: 0.4895
+      h_Th1_CTL: 3.052
+      h_IL2_CTL: 1.02
+      h_IL6_CTL: 0.9838
+      h_IL4_Ab: 0.1977
+      K_ACD4: 0.1786
+      K_ACD8: 0.1931
+      K_AB: 0.371
+      K_mem: 0.1704
+      B0: 0.01199
+      CD4Tn: 0.01892
+      CD8Tn: 0.01058
+    expect:
+      nCoV:
+        target: 0.0
+        tol: 1.0e-06
+    timed:
+    - id: mode-1-il6-peak-range
+      species: IL6
+      measure: max
+      target: 500.0
+      tol: 500.0
+    - id: mode-1-virus-near-peak
+      species: nCoV
+      measure: value_at
+      target: 2.3161
+      tol: 0.0885
+      at: 9.45
+      log10: true
+    - id: mode-1-il6-rise-time
+      species: IL6
+      measure: time_rises_to
+      target: 6.484
+      tol: 0.25
+      level: 292.2
+    - id: mode-1-il6-after-peak
+      species: IL6
+      measure: value_at
+      target: 198.6
+      tol: 31.5
+      at: 20.635
+    status: SIMULATED
+    paper_source: materials/10.1371_journal.pcbi.1011383_6f5ef40ee6/PMC10501599.1/0067_media.pdf
+    basis: S5 Table parameter set; targets measured on the figure images (reference/README.md) and printed in S4 Table
+    checks:
+    - figure: S21 Fig A, row Mode 1, panel 1
+      check: 'Mode 1: log10 viral load of the primary infection, days 0 to 25, whole drawn curve'
+      kind: image_measured
+      paper: centre line of 11 dashes
+      model: model curve
+      margin: 1.0 px
+      difference: 0.23 px
+      result: PASS
+    - figure: S21 Fig A, row Mode 1, panel 2
+      check: 'Mode 1: IL-6 of the primary infection, days 0 to 25, whole drawn curve'
+      kind: image_measured
+      paper: centre line of 7 dashes
+      model: model curve
+      margin: 1.0 px
+      difference: 0.09 px
+      result: PASS
+    - figure: S21 Fig A, row Mode 1, panel 3
+      check: 'Mode 1: innate immune efficacy eps_i of the primary infection, days 0 to 25, whole drawn curve'
+      kind: image_measured
+      paper: centre line of 13 dashes
+      model: model curve
+      margin: 1.0 px
+      difference: 0.16 px
+      result: PASS
+    - figure: S21 Fig A, row Mode 1, panel 4
+      check: 'Mode 1: adaptive immune efficacy eps_a of the primary infection, days 0 to 25, whole drawn curve'
+      kind: image_measured
+      paper: centre line of 6 dashes
+      model: model curve
+      margin: 1.0 px
+      difference: 0.14 px
+      result: PASS
+    - figure: S21 Fig A, row Mode 1, panel 1
+      check: 'Mode 1: log10 viral load on day 9.45, on the highest whole dash of the drawn curve'
+      kind: image_measured
+      paper: 2.3161
+      model: 2.3105
+      margin: 0.0885
+      difference: -0.0056
+      result: PASS
+    - figure: S21 Fig A, row Mode 1, panel 2
+      check: 'Mode 1: day on which IL-6 rises to 292 pg/mL, on the steepest rising dash'
+      kind: image_measured
+      paper: 6.484
+      model: 6.4832
+      margin: 0.25
+      difference: -0.0008
+      result: PASS
+    - figure: S21 Fig A, row Mode 1, panel 2
+      check: 'Mode 1: IL-6 on day 20.63, on the flattest dash after the peak'
+      kind: image_measured
+      paper: 198.6
+      model: 202.1944
+      margin: 31.5
+      difference: 3.5944
+      result: PASS
+    - figure: S4 Table; Results, definition of the modes
+      check: 'Mode 1: highest IL-6 below 1000 pg/mL'
+      kind: printed
+      paper: below 1000 pg/mL
+      model: 947.1
+      margin: printed range, used as printed
+      difference: null
+      result: PASS
+    - figure: 'S4 Table; Results: ''virus having been cleared by the 50th day'''
+      check: 'Mode 1: virus cleared by day 50 (below 1e-6, i.e. 1/mL)'
+      kind: printed
+      paper: below 1e-6 (1e6/mL)
+      model: 2.89e-10
+      margin: printed bound, used as printed
+      difference: null
+      result: PASS
+  - name: mode-2-primary
+    description: 'Primary infection with the Mode 2 geometric mean parameter set of S5 Table (52 parameters and the two naive
+      T cell pools differ from the Mode 3 set): 1e4 virions/mL at day 0, no immune memory, 50 days. Model: viral load peaks
+      at 2607e6/mL on day 10.94, IL-6 at 1677 pg/mL on day 11.67; viral load on day 50 5.5e-10e6/mL. Measured on S21 Fig A,
+      row Mode 2: the model lies on the drawn grey dashed curves within 0.35 px (margin 1.0 px). Checks: 10 pass, 0 fail,
+      0 not scored.'
+    initials:
+      k_nCoV_APC: 0.1095
+      k_If_APC: 0.1071
+      k_rcr_APC: 0.1159
+      k_If_NK: 0.005396
+      k_APC_NK: 0.004868
+      k_If_Neut: 0.09025
+      k_D_Neut: 0.09773
+      k_Th17_Neut: 0.04916
+      k_naive_CD4: 0.0296
+      k_mem_CD4: 0.05994
+      k_CD4_Th1: 0.3933
+      k_CD4_Th2: 0.1003
+      k_CD4_Th17: 0.09982
+      k_CD4_Tfh: 0.2037
+      k_CD4_iTreg: 0.09761
+      k_APC_nTreg: 0.2984
+      k_naive_CD8: 0.03799
+      k_mem_CD8: 0.05767
+      k_CD8_CTL: 0.4041
+      k_naive_GC: 0.2989
+      k_mem_GC: 0.5086
+      k_PB: 0.05008
+      k1_clear: 0.3753
+      k2_clear: 0.4545
+      k3_clear: 0.4833
+      k4_clear: 0.006
+      k1_kill: 0.4273
+      k2_kill: 0.221
+      k3_kill: 2.161
+      k4_kill: 1.538
+      k5_kill: 0.9822
+      h_D_APC: 4.009
+      h_TNF_APC: 2.071
+      h_IFNg_APC: 1.95
+      h_IL2_NK: 0.5068
+      h_IL2_CD4: 0.4845
+      h_IFNg_Th1: 1.934
+      h_IL4_Th2: 1.998
+      h_IL6_Th17: 1.002
+      h_Neut_Th17: 0.5073
+      h_B_Tfh: 1.955
+      h_IL10_iTreg: 1.963
+      h_IL2_CD8: 0.4882
+      h_Th1_CTL: 3.033
+      h_IL2_CTL: 0.994
+      h_IL6_CTL: 1.013
+      h_IL4_Ab: 0.1974
+      K_ACD4: 0.2149
+      K_ACD8: 0.2032
+      K_AB: 0.3811
+      K_mem: 0.1881
+      B0: 0.01089
+      CD4Tn: 0.0209
+      CD8Tn: 0.008273
+    expect:
+      nCoV:
+        target: 0.0
+        tol: 1.0e-06
+    timed:
+    - id: mode-2-il6-peak-range
+      species: IL6
+      measure: max
+      target: 1500.0
+      tol: 500.0
+    - id: mode-2-virus-near-peak
+      species: nCoV
+      measure: value_at
+      target: 3.4102
+      tol: 0.0883
+      at: 11.144
+      log10: true
+    - id: mode-2-il6-rise-time
+      species: IL6
+      measure: time_rises_to
+      target: 7.792
+      tol: 0.251
+      level: 624.0
+    - id: mode-2-il6-after-peak
+      species: IL6
+      measure: value_at
+      target: 1541.3
+      tol: 31.4
+      at: 14.534
+    status: SIMULATED
+    paper_source: materials/10.1371_journal.pcbi.1011383_6f5ef40ee6/PMC10501599.1/0067_media.pdf
+    basis: S5 Table parameter set; targets measured on the figure images (reference/README.md) and printed in S4 Table
+    checks:
+    - figure: S21 Fig A, row Mode 2, panel 1
+      check: 'Mode 2: log10 viral load of the primary infection, days 0 to 25, whole drawn curve'
+      kind: image_measured
+      paper: centre line of 12 dashes
+      model: model curve
+      margin: 1.0 px
+      difference: 0.18 px
+      result: PASS
+    - figure: S21 Fig A, row Mode 2, panel 2
+      check: 'Mode 2: IL-6 of the primary infection, days 0 to 25, whole drawn curve'
+      kind: image_measured
+      paper: centre line of 10 dashes
+      model: model curve
+      margin: 1.0 px
+      difference: 0.09 px
+      result: PASS
+    - figure: S21 Fig A, row Mode 2, panel 3
+      check: 'Mode 2: innate immune efficacy eps_i of the primary infection, days 0 to 25, whole drawn curve'
+      kind: image_measured
+      paper: centre line of 6 dashes
+      model: model curve
+      margin: 1.0 px
+      difference: 0.23 px
+      result: PASS
+    - figure: S21 Fig A, row Mode 2, panel 4
+      check: 'Mode 2: adaptive immune efficacy eps_a of the primary infection, days 0 to 25, whole drawn curve'
+      kind: image_measured
+      paper: centre line of 4 dashes
+      model: model curve
+      margin: 1.0 px
+      difference: 0.35 px
+      result: PASS
+    - figure: S21 Fig A, row Mode 2, panel 1
+      check: 'Mode 2: log10 viral load on day 11.14, on the highest whole dash of the drawn curve'
+      kind: image_measured
+      paper: 3.4102
+      model: 3.4141
+      margin: 0.0883
+      difference: 0.0039
+      result: PASS
+    - figure: S21 Fig A, row Mode 2, panel 2
+      check: 'Mode 2: day on which IL-6 rises to 624 pg/mL, on the steepest rising dash'
+      kind: image_measured
+      paper: 7.792
+      model: 7.8048
+      margin: 0.251
+      difference: 0.0128
+      result: PASS
+    - figure: S21 Fig A, row Mode 2, panel 2
+      check: 'Mode 2: IL-6 on day 14.53, on the flattest dash after the peak'
+      kind: image_measured
+      paper: 1541.3
+      model: 1540.1688
+      margin: 31.4
+      difference: -1.1312
+      result: PASS
+    - figure: S4 Table; Results, definition of the modes
+      check: 'Mode 2: highest IL-6 1000 to 2000 pg/mL'
+      kind: printed
+      paper: 1000 to 2000 pg/mL
+      model: 1677.1
+      margin: printed range, used as printed
+      difference: null
+      result: PASS
+    - figure: S4 Table
+      check: 'Mode 2: highest viral load above 1e6/mL'
+      kind: printed
+      paper: above 1 (1e6/mL)
+      model: 2606.7
+      margin: printed bound, used as printed
+      difference: null
+      result: PASS
+    - figure: 'S4 Table; Results: ''virus having been cleared by the 50th day'''
+      check: 'Mode 2: virus cleared by day 50 (below 1e-6, i.e. 1/mL)'
+      kind: printed
+      paper: below 1e-6 (1e6/mL)
+      model: 5.53e-10
+      margin: printed bound, used as printed
+      difference: null
+      result: PASS
+  - name: mode-4-primary
+    description: 'Primary infection with the Mode 4 geometric mean parameter set of S5 Table (52 parameters and the two naive
+      T cell pools differ from the Mode 3 set): 1e4 virions/mL at day 0, no immune memory, 50 days. Model: viral load peaks
+      at 2.473e+04e6/mL on day 11.49, IL-6 at 2931 pg/mL on day 10.19; viral load on day 50 2.8e+03e6/mL. Measured on S21
+      Fig A, row Mode 4: the model lies on the drawn grey dashed curves within 0.38 px (margin 1.0 px). Checks: 9 pass, 0
+      fail, 1 not scored.'
+    initials:
+      k_nCoV_APC: 0.1019
+      k_If_APC: 0.1017
+      k_rcr_APC: 0.0253
+      k_If_NK: 0.003957
+      k_APC_NK: 0.004931
+      k_If_Neut: 0.08019
+      k_D_Neut: 0.1061
+      k_Th17_Neut: 0.04899
+      k_naive_CD4: 0.03023
+      k_mem_CD4: 0.06175
+      k_CD4_Th1: 0.4148
+      k_CD4_Th2: 0.09676
+      k_CD4_Th17: 0.09936
+      k_CD4_Tfh: 0.1892
+      k_CD4_iTreg: 0.09479
+      k_APC_nTreg: 0.3698
+      k_naive_CD8: 0.03658
+      k_mem_CD8: 0.06076
+      k_CD8_CTL: 0.4207
+      k_naive_GC: 0.3049
+      k_mem_GC: 0.4733
+      k_PB: 0.04612
+      k1_clear: 0.3564
+      k2_clear: 0.405
+      k3_clear: 0.3229
+      k4_clear: 0.006069
+      k1_kill: 0.3221
+      k2_kill: 0.2165
+      k3_kill: 1.514
+      k4_kill: 1.432
+      k5_kill: 1.021
+      h_D_APC: 3.815
+      h_TNF_APC: 2.026
+      h_IFNg_APC: 1.881
+      h_IL2_NK: 0.5078
+      h_IL2_CD4: 0.5418
+      h_IFNg_Th1: 1.895
+      h_IL4_Th2: 2.067
+      h_IL6_Th17: 1.023
+      h_Neut_Th17: 0.4791
+      h_B_Tfh: 1.91
+      h_IL10_iTreg: 1.973
+      h_IL2_CD8: 0.4985
+      h_Th1_CTL: 3.11
+      h_IL2_CTL: 1.022
+      h_IL6_CTL: 0.9238
+      h_IL4_Ab: 0.1921
+      K_ACD4: 0.2005
+      K_ACD8: 0.3996
+      K_AB: 0.6513
+      K_mem: 0.115
+      B0: 0.007832
+      CD4Tn: 0.01824
+      CD8Tn: 0.00665
+    expect: {}
+    timed:
+    - id: mode-4-il6-peak-range
+      species: IL6
+      measure: max
+      target: 26000.0
+      tol: 24000.0
+    - id: mode-4-virus-near-peak
+      species: nCoV
+      measure: value_at
+      target: 4.4003
+      tol: 0.0883
+      at: 12.256
+      log10: true
+    - id: mode-4-il6-rise-time
+      species: IL6
+      measure: time_rises_to
+      target: 8.378
+      tol: 0.251
+      level: 959.1
+    - id: mode-4-il6-after-peak
+      species: IL6
+      measure: value_at
+      target: 723.8
+      tol: 31.5
+      at: 19.666
+    status: SIMULATED
+    paper_source: materials/10.1371_journal.pcbi.1011383_6f5ef40ee6/PMC10501599.1/0067_media.pdf
+    basis: S5 Table parameter set; targets measured on the figure images (reference/README.md) and printed in S4 Table
+    checks:
+    - figure: S21 Fig A, row Mode 4, panel 1
+      check: 'Mode 4: log10 viral load of the primary infection, days 0 to 25, whole drawn curve'
+      kind: image_measured
+      paper: centre line of 10 dashes
+      model: model curve
+      margin: 1.0 px
+      difference: 0.31 px
+      result: PASS
+    - figure: S21 Fig A, row Mode 4, panel 2
+      check: 'Mode 4: IL-6 of the primary infection, days 0 to 25, whole drawn curve'
+      kind: image_measured
+      paper: centre line of 14 dashes
+      model: model curve
+      margin: 1.0 px
+      difference: 0.2 px
+      result: PASS
+    - figure: S21 Fig A, row Mode 4, panel 3
+      check: 'Mode 4: innate immune efficacy eps_i of the primary infection, days 0 to 25, whole drawn curve'
+      kind: image_measured
+      paper: centre line of 3 dashes
+      model: model curve
+      margin: 1.0 px
+      difference: 0.38 px
+      result: PASS
+    - figure: S21 Fig A, row Mode 4, panel 4
+      check: 'Mode 4: adaptive immune efficacy eps_a of the primary infection, days 0 to 25, whole drawn curve'
+      kind: image_measured
+      paper: null
+      model: null
+      margin: 1.0 px
+      difference: null
+      result: NOT_SCORED
+    - figure: S21 Fig A, row Mode 4, panel 1
+      check: 'Mode 4: log10 viral load on day 12.26, on the highest whole dash of the drawn curve'
+      kind: image_measured
+      paper: 4.4003
+      model: 4.3697
+      margin: 0.0883
+      difference: -0.0306
+      result: PASS
+    - figure: S21 Fig A, row Mode 4, panel 2
+      check: 'Mode 4: day on which IL-6 rises to 959 pg/mL, on the steepest rising dash'
+      kind: image_measured
+      paper: 8.378
+      model: 8.389
+      margin: 0.251
+      difference: 0.011
+      result: PASS
+    - figure: S21 Fig A, row Mode 4, panel 2
+      check: 'Mode 4: IL-6 on day 19.67, on the flattest dash after the peak'
+      kind: image_measured
+      paper: 723.8
+      model: 729.2222
+      margin: 31.5
+      difference: 5.4222
+      result: PASS
+    - figure: S4 Table; Results, definition of the modes
+      check: 'Mode 4: highest IL-6 above 2000 pg/mL'
+      kind: printed
+      paper: above 2000 pg/mL
+      model: 2930.6
+      margin: printed range, used as printed
+      difference: null
+      result: PASS
+    - figure: S4 Table
+      check: 'Mode 4: highest viral load above 1e6/mL'
+      kind: printed
+      paper: above 1 (1e6/mL)
+      model: 24728.2
+      margin: printed bound, used as printed
+      difference: null
+      result: PASS
+    - figure: 'Results: ''persistent infection with [nCoV] > 1e6/mL at 50 days post-infection''; S4 Table'
+      check: 'Mode 4: viral load still above 1e6/mL on day 50'
+      kind: printed
+      paper: above 1 (1e6/mL)
+      model: 2764.1
+      margin: printed bound, used as printed
+      difference: null
+      result: PASS
+  - name: uninfected
+    description: 'No virus: nCoV(0) = 0, everything else as in model.ant. The model holds its starting values for 50 days,
+      as S1 Text section 4.1 says of the starting state. Five of the nine non-zero starting values printed in S3 Table are
+      these steady states; the four that are not (unloaded APC 1, resting Treg 1, IL-4 30, IL-10 30) are recorded as failed
+      checks. Also here: gamma = 3.6 and the statement that recovery needs a total efficacy above gamma. Checks: 7 pass, 4
+      fail, 0 not scored.'
+    initials:
+      nCoV: 0.0
+    expect:
+      H:
+        target: 50.0
+        tol: 0.5
+      IL2:
+        target: 3.0
+        tol: 0.5
+      IL6:
+        target: 20.0
+        tol: 0.5
+      TNF:
+        target: 20.0
+        tol: 0.5
+      IFNg:
+        target: 10.0
+        tol: 0.5
+    timed: []
+    status: SIMULATED
+    paper_source: materials/10.1371_journal.pcbi.1011383_6f5ef40ee6/PMC10501599.1/0078_media.pdf
+    basis: S3 Table, initial values; S1 Text section 4.1
+    checks:
+    - figure: Results ('gamma = 3.6 day^-2'); S1 Text section 2.2
+      check: Virulence of the wild-type strain, gamma = N1*d_If*k_infect*[H](0)
+      kind: printed
+      paper: 3.6
+      model: 3.6
+      margin: 0.05
+      difference: 0.0
+      result: PASS
+    - figure: S3 Table ('initial value'); S1 Text section 4.1
+      check: 'Starting value of healthy epithelial cells: the steady state without infection'
+      kind: printed
+      paper: 50
+      model: 50.0
+      margin: 0.5
+      difference: 0.0
+      result: PASS
+    - figure: S3 Table ('initial value'); S1 Text section 4.1
+      check: 'Starting value of IL-2: the steady state without infection'
+      kind: printed
+      paper: 3
+      model: 3.0
+      margin: 0.5
+      difference: 0.0
+      result: PASS
+    - figure: S3 Table ('initial value'); S1 Text section 4.1
+      check: 'Starting value of IL-6: the steady state without infection'
+      kind: printed
+      paper: 20
+      model: 20.0
+      margin: 0.5
+      difference: 0.0
+      result: PASS
+    - figure: S3 Table ('initial value'); S1 Text section 4.1
+      check: 'Starting value of TNF-alpha: the steady state without infection'
+      kind: printed
+      paper: 20
+      model: 20.0
+      margin: 0.5
+      difference: 0.0
+      result: PASS
+    - figure: S3 Table ('initial value'); S1 Text section 4.1
+      check: 'Starting value of IFN-gamma: the steady state without infection'
+      kind: printed
+      paper: 10
+      model: 10.0
+      margin: 0.5
+      difference: 0.0
+      result: PASS
+    - figure: S3 Table ('initial value'); S1 Text section 4.1
+      check: 'Starting value of unloaded APC: the steady state without infection'
+      kind: printed
+      paper: 1
+      model: 0.02
+      margin: 0.5
+      difference: -0.98
+      result: FAIL
+    - figure: S3 Table ('initial value'); S1 Text section 4.1
+      check: 'Starting value of resting Treg: the steady state without infection'
+      kind: printed
+      paper: 1
+      model: 0.02
+      margin: 0.5
+      difference: -0.98
+      result: FAIL
+    - figure: S3 Table ('initial value'); S1 Text section 4.1
+      check: 'Starting value of IL-4: the steady state without infection'
+      kind: printed
+      paper: 30
+      model: 10.0
+      margin: 0.5
+      difference: -20.0
+      result: FAIL
+    - figure: S3 Table ('initial value'); S1 Text section 4.1
+      check: 'Starting value of IL-10/TGF-beta: the steady state without infection'
+      kind: printed
+      paper: 30
+      model: 22.0
+      margin: 0.5
+      difference: -8.0
+      result: FAIL
+    - figure: Results ('eps_max > gamma = 3.6 serves as a necessary condition for recovery'); Fig 2D
+      check: Recovery needs a total immune efficacy above gamma = 3.6 at some time
+      kind: qualitative
+      paper: eps_max > 3.6 in every case that recovers
+      model: Mode 1 11.23; Mode 2 10.78; Mode 3 8.95; Mode 4 0.39
+      margin: qualitative, no margin
+      difference: null
+      result: PASS
+  steady_state:
+    rel_change_below: 0.001
+  db_description: 'A primary SARS-CoV-2 infection: viral load, IL-6 and immune efficacy over 50 days for four typical patients,
+    from rapid clearance to persistent infection.'
+  status: partly_reproduced
+  status_label: Partly reproduced
+  result:
+    pass: 49
+    partial: 0
+    fail: 4
+    not_scored: 1
+  details: 'Scored 2026-12-22 under validation/RESCORE_RULES.md. The paper prints no numbers for single runs, so the model
+    was compared with the grey dashed ''Primary Infection'' curves of Fig 3B (Mode 3) and S21 Fig A (Modes 1 to 4), four panels
+    each: log10 viral load, IL-6, eps_i and eps_a over 25 days. Both are raster images (Fig 3: 1500 x 1480 px JPEG; S21 Fig:
+    1271 x 673 px PNG). Axes were calibrated on the tick marks and frame lines; each dash was located in pixels and its distance
+    from the model curve measured. Margin = half the stroke thickness: 1.93 px on Fig 3B (stroke 3.86 px), the floor of 1
+    px on S21 Fig A (stroke about 2 px). Pass: all 19 measurable curves, largest distance 0.83 px; 12 values read on single
+    pixel columns or rows (card timed targets); the definitions of the four modes (S4 Table); gamma = 3.6; five starting values
+    of S3 Table. Fail: the starting values S3 Table prints for unloaded APC (1), resting Treg (1), IL-4 (30) and IL-10 (30):
+    the printed parameters do not hold them steady, S1 Text section 4.1 says the start is the steady state, and with the printed
+    values the model misses the curves of Fig 3B by up to 20 px, against 0.83 px with the steady states 0.02, 0.02, 10 and
+    22. Not scored: eps_a of Mode 4, whose drawn curve cannot be told apart from the curves along the axis. The peak of the
+    Mode 3 viral load is cut off by the axis limit in Fig 3B; S21 Fig A shows it whole. Settling guard of inflect-models validate:
+    fails for the four infection scenarios (change over the last 5 days 5.4%, 5.3%, 6.5% and 16.7% of each state''s maximum
+    for Modes 1 to 4), because the paper''s results are a transient; it passes for the uninfected scenario. All 24 targets
+    of the card pass.'
+  engines: Tellurium (CVODE) and COPASI agree within 3.3e-5 (largest relative difference reported by inflect-sim-core) for
+    all 32 states and all four parameter sets over 50 days; the sim-core run is within 3.4e-5 of the scoring run made with
+    tolerances 1e-12 and 1e-10
+  scoring: validation/RESCORE_RULES.md
+  checks_file: checks.json
+  not_simulated:
+  - figure: Fig 2, S1-S20 Figs
+    change: Populations of sampled parameter sets (Latin hypercube samples within the ranges of S2 Table, classified by S4
+      Table). The samples are not published with the article; the four geometric mean sets of S5 Table are what this entry
+      runs.
+  - figure: Fig 3B-C, S21 Fig A (coloured bands), S22 Fig
+    change: 'Reinfection of a vaccinated individual (Methods section 3): affinity A = 1, CD4+ memory 2e4/mL, naive T cell
+      pools halved, antibody and CD8+ memory levels sampled, memory B cells zero or at the level that holds the antibody steady.
+      Only the unvaccinated ''Primary Infection'' curve of these panels is checked here. The authors'' code passes a CD4+
+      memory level of 0.2 (2e5/mL) in these runs, the paper states 2e4/mL.'
+  - figure: Fig 3D-H, S23 Fig
+    change: Vaccine efficacy predictions from immunogenicity data (S6 Table) and virulence of variants (S7 Table).
+  - figure: Fig 4, S24-S29 Figs
+    change: Treatments. The treatment terms printed in red in S1 Text (antiviral drug, monoclonal antibody, interferon, glucocorticoid)
+      are not part of model.ant.
+  - figure: S19 Fig
+    change: SARS and influenza A parameter sets (S8 Table).
+figures:
+- name: outcomes
+  kind: outcome-scenarios
+  file: figures/outcomes.png
+  caption: 'Card scenarios: every state variable over 50 days for the four mode sets and without virus.'
+- name: validation
+  kind: validation-page
+  file: figures/validation.png
+  caption: 'Zhou 2023 SARS-CoV-2 immune response model: model against the drawn curves of Fig 3B and S21 Fig A, and every
+    scored check. Partly reproduced.'

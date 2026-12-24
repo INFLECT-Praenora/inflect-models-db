@@ -1,0 +1,14 @@
+# The values read on single pixel columns or rows that card.yaml asserts as timed targets.
+target_id,mode,figure,quantity,read_at,paper_value,margin,unit,model_value
+mode-1-virus-near-peak,1,"S21 Fig A, row Mode 1, panel 1","Mode 1: log10 viral load on day 9.45, on the highest whole dash of the drawn curve","pixel column 278, stroke centre at row 79.10",2.3161,0.0885,log10 units,2.3105
+mode-1-il6-rise-time,1,"S21 Fig A, row Mode 1, panel 2","Mode 1: day on which IL-6 rises to 292 pg/mL, on the steepest rising dash","pixel row 141, stroke centre at column 385.60",6.484,0.25,days,6.4832
+mode-1-il6-after-peak,1,"S21 Fig A, row Mode 1, panel 2","Mode 1: IL-6 on day 20.63, on the flattest dash after the peak","pixel column 442, stroke centre at row 143.97",198.6,31.5,pg/mL,202.19
+mode-2-virus-near-peak,2,"S21 Fig A, row Mode 2, panel 1","Mode 2: log10 viral load on day 11.14, on the highest whole dash of the drawn curve","pixel column 284, stroke centre at row 220.10",3.4102,0.0883,log10 units,3.4141
+mode-2-il6-rise-time,2,"S21 Fig A, row Mode 2, panel 2","Mode 2: day on which IL-6 rises to 624 pg/mL, on the steepest rising dash","pixel row 284, stroke centre at column 390.16",7.792,0.251,days,7.8048
+mode-2-il6-after-peak,2,"S21 Fig A, row Mode 2, panel 2","Mode 2: IL-6 on day 14.53, on the flattest dash after the peak","pixel column 417, stroke centre at row 254.87",1541.3,31.4,pg/mL,1540.2
+mode-3-virus-near-peak,3,"Fig 3B, panel 1","Mode 3: log10 viral load on day 8.67, on the highest whole dash of the drawn curve","pixel column 620, stroke centre at row 85.28",3.4532,0.0764,log10 units,3.4574
+mode-3-il6-rise-time,3,"Fig 3B, panel 2","Mode 3: day on which IL-6 rises to 561 pg/mL, on the steepest rising dash","pixel row 218, stroke centre at column 848.83",7.618,0.243,days,7.6056
+mode-3-il6-after-peak,3,"Fig 3B, panel 2","Mode 3: IL-6 on day 17.88, on the flattest dash after the peak","pixel column 930, stroke centre at row 160.00",1355.8,26.4,pg/mL,1360.7
+mode-4-virus-near-peak,4,"S21 Fig A, row Mode 4, panel 1","Mode 4: log10 viral load on day 12.26, on the highest whole dash of the drawn curve","pixel column 286, stroke centre at row 531.66",4.4003,0.0883,log10 units,4.3697
+mode-4-il6-rise-time,4,"S21 Fig A, row Mode 4, panel 2","Mode 4: day on which IL-6 rises to 959 pg/mL, on the steepest rising dash","pixel row 596, stroke centre at column 390.04",8.378,0.251,days,8.389
+mode-4-il6-after-peak,4,"S21 Fig A, row Mode 4, panel 2","Mode 4: IL-6 on day 19.67, on the flattest dash after the peak","pixel column 435, stroke centre at row 603.47",723.8,31.5,pg/mL,729.22
