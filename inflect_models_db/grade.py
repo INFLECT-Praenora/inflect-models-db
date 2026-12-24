@@ -27,6 +27,15 @@ The grade is **deterministic** and CI-gating for any model that ships an
 The last three exist because names alone prove little: a mistyped value or a
 changed exponent leaves every name in place.
 
+A model with delayed terms (``delay(x, tau)``) is read by
+:mod:`inflect_models_db.delay`, because libroadrunner refuses it. The components
+above are computed for it in the same way, and two are added:
+
+* **delay terms** — the model delays the states the extraction declares, by the
+  delays it declares, and every delay is cited.
+* **history** — the extraction says what the states were before the run starts,
+  and cites it.
+
 An optional, **non-gating** LLM-reviewer pass (paper2code's ``eval.py`` idea)
 can add a 1–5 faithfulness score; it is wired through the ``INFLECT_LLM_REVIEW_CMD``
 environment variable and is skipped — never failed — when unconfigured.
@@ -43,6 +52,7 @@ import re
 import subprocess
 from statistics import mean
 
+from inflect_models_db.delay import has_delay
 from inflect_models_db.extraction import Extraction, extraction_for
 
 # ----------------------------------------------------------------------------
@@ -258,10 +268,8 @@ def _value_component(name: str, pairs: list[tuple[str, float | None, float | Non
     return GradeComponent(name, _frac(len(pairs) - len(bad), len(pairs)), not bad, True, detail)
 
 
-def _reference_model(ex: Extraction):
-    """Compile the extraction's own equations, independently of ``model.ant``."""
-    import tellurium as te
-
+def _reference_text(ex: Extraction) -> str:
+    """The extraction's own equations as Antimony, independently of ``model.ant``."""
     for item in [*ex.equations, *ex.auxiliaries]:
         if ";" in item.rhs:
             raise ValueError(f"rhs must be one expression: {item.rhs!r}")
@@ -270,11 +278,22 @@ def _reference_model(ex: Extraction):
     lines += [f"{e.state}' = {e.rhs};" for e in ex.equations]
     lines += [f"{s} = 1;" for s in ex.state_ids]
     lines += [f"{p} = 1;" for p in ex.param_ids]
-    ref = te.loadAntimonyModel("model extraction_reference\n" + "\n".join(lines) + "\nend")
+    return "model extraction_reference\n" + "\n".join(lines) + "\nend"
+
+
+def _undeclared(ex: Extraction, parameter_ids) -> None:
     known = {*ex.param_ids, *(a.id for a in ex.auxiliaries)}
-    unknown = sorted(set(ref.getGlobalParameterIds()) - known)
+    unknown = sorted(set(parameter_ids) - known)
     if unknown:
         raise ValueError(f"symbols not declared as a state, parameter or auxiliary: {unknown}")
+
+
+def _reference_model(ex: Extraction):
+    """Compile the extraction's own equations, independently of ``model.ant``."""
+    import tellurium as te
+
+    ref = te.loadAntimonyModel(_reference_text(ex))
+    _undeclared(ex, ref.getGlobalParameterIds())
     return ref
 
 
@@ -288,37 +307,52 @@ def _rates(rr, time: float, params: dict[str, float], states: dict[str, float]) 
     return {c.rstrip("'"): float(v) for c, v in zip(arr.colnames, arr[0])}
 
 
-def _equations(ex: Extraction, rr) -> GradeComponent:
+def _does_not_compile(exc: Exception) -> GradeComponent:
+    return GradeComponent("equations", 0.0, False, True,
+                          f"extraction equations do not compile: {str(exc).strip()[:300]}")
+
+
+def _compare_rates(ex: Extraction, ids: set[str], want, got, note: str = "") -> GradeComponent:
     """Compare every rate at random points.
+
+    ``want`` and ``got`` map ``(point number, time, params, states)`` to the
+    rates of the extraction and of the model.
 
     Parameters are varied too (zeros become nonzero), so a term switched off by
     a zero, or two parameters swapped that share a value, still shows. Each time
     point is zero or a parameter's value, which lands on the start of any dose
     pulse. ``P^z`` style cutoffs in ``model.ant`` below 1e-4 are not seen.
     """
-    try:
-        ref = _reference_model(ex)
-    except Exception as exc:  # noqa: BLE001 — unreadable equations are a grade failure
-        return GradeComponent("equations", 0.0, False, True,
-                              f"extraction equations do not compile: {str(exc).strip()[:300]}")
     rng = random.Random(0)
-    ids = set(rr.getGlobalParameterIds())
     worst = {e.state: 0.0 for e in ex.equations}
-    for _ in range(_POINTS):
+    for point in range(_POINTS):
         params = {p.id: (p.value or 1.0) * rng.uniform(0.5, 2.0) for p in ex.parameters if p.id in ids}
         states = {s: 10 ** rng.uniform(-4, 6) for s in ex.state_ids}
         time = rng.choice([0.0, *(abs(v) for v in params.values())])
         try:
-            want, got = _rates(ref, time, params, states), _rates(rr, time, params, states)
-        except RuntimeError as exc:  # e.g. a declared state the model lacks
+            a_all, b_all = want(point, time, params, states), got(point, time, params, states)
+        except (RuntimeError, KeyError) as exc:  # e.g. a declared state the model lacks
             return GradeComponent("equations", 0.0, False, True, f"cannot compare: {exc}")
         for s in worst:
-            a, b = want.get(s, math.nan), got.get(s, math.nan)
+            a, b = a_all.get(s, math.nan), b_all.get(s, math.nan)
             diff = 0.0 if a == b else abs(a - b) / max(abs(a), abs(b))
             worst[s] = max(worst[s], diff if math.isfinite(diff) else math.inf)
     bad = [f"d{s}/dt differs by up to {w:.1%}" for s, w in worst.items() if w > _RATE_TOL]
-    detail = "; ".join(bad) if bad else f"all {len(worst)} rates match at {_POINTS} random points"
+    detail = "; ".join(bad) if bad else f"all {len(worst)} rates match at {_POINTS} random points{note}"
     return GradeComponent("equations", _frac(len(worst) - len(bad), len(worst)), not bad, True, detail)
+
+
+def _equations(ex: Extraction, rr) -> GradeComponent:
+    """The model's rates against the extraction's, both compiled by libroadrunner."""
+    try:
+        ref = _reference_model(ex)
+    except Exception as exc:  # noqa: BLE001 — unreadable equations are a grade failure
+        return _does_not_compile(exc)
+    return _compare_rates(
+        ex, set(rr.getGlobalParameterIds()),
+        lambda point, time, params, states: _rates(ref, time, params, states),
+        lambda point, time, params, states: _rates(rr, time, params, states),
+    )
 
 
 def content_components(ex: Extraction, antimony: str) -> list[GradeComponent]:
@@ -335,6 +369,83 @@ def content_components(ex: Extraction, antimony: str) -> list[GradeComponent]:
             (i.state, i.value, rr.getValue(f"init([{i.state}])") if i.state in species else None)
             for i in ex.initial_conditions]),
         _equations(ex, rr),
+    ]
+
+
+# ----------------------------------------------------------------------------
+# Models with delayed terms (read without libroadrunner)
+# ----------------------------------------------------------------------------
+
+
+def _delayed_value(point: int, state: str, length: float) -> float:
+    """What a state was ``length`` ago, at one random point.
+
+    The number is fixed by the state and by the length of the delay. Two
+    equations therefore agree only if they delay the same state by the same
+    amount: a dropped delay, the wrong delay or the wrong state all show.
+    """
+    return 10 ** random.Random(f"{point}|{state}|{length:.12g}").uniform(-4, 6)
+
+
+def _delay_equations(ex: Extraction, model) -> GradeComponent:
+    from inflect_models_db.delay import read
+
+    try:
+        ref = read(_reference_text(ex))
+        _undeclared(ex, ref.parameters)
+    except Exception as exc:  # noqa: BLE001 — unreadable equations are a grade failure
+        return _does_not_compile(exc)
+
+    def rates_of(m):
+        return lambda point, time, params, states: m.rates(
+            states, params, lambda state, length: _delayed_value(point, state, length))
+
+    return _compare_rates(ex, set(model.parameters), rates_of(ref), rates_of(model),
+                          note=f", {len(model.delays)} delayed terms included")
+
+
+def _delay_terms(ex: Extraction, model) -> GradeComponent:
+    declared = {(s, d.id) for d in ex.delays for s in d.delayed_states}
+    found = set(model.delays)
+    problems = []
+    if declared - found:
+        problems.append(f"declared, not in the model: {sorted(declared - found)}")
+    if found - declared:
+        problems.append(f"in the model, not declared: {sorted(found - declared)}")
+    uncited = [d.id for d in ex.delays if not d.cited]
+    if uncited:
+        problems.append(f"uncited: {uncited}")
+    detail = "; ".join(problems) if problems else (
+        f"all {len(found)} delayed terms are declared and cited: "
+        + ", ".join(f"{s} by {d}" for s, d in sorted(found))
+    )
+    return GradeComponent("delay-terms", _frac(len(declared & found), len(declared | found)),
+                          not problems, True, detail)
+
+
+def _history(ex: Extraction) -> GradeComponent:
+    """The states before the run starts. The delay runner knows one kind: every
+    state at its initial value."""
+    kind, cited = ex.history.get("kind"), bool(str(ex.history.get("source", "")).strip())
+    ok = kind == "constant" and cited
+    detail = ("constant history (the initial values), cited" if ok else
+              f"a model with delays needs history: {{kind: constant, source: ...}}; found {ex.history!r}")
+    return GradeComponent("history", 1.0 if ok else 0.0, ok, True, detail)
+
+
+def delay_components(ex: Extraction, antimony: str) -> list[GradeComponent]:
+    """Every component for a model with delayed terms."""
+    from inflect_models_db.delay import read
+
+    model = read(antimony)
+    return grade_components(ex, model.states, list(model.parameters)) + [
+        _value_component("param-values", [
+            (p.id, p.value, model.parameters.get(p.id)) for p in ex.parameters]),
+        _value_component("initial-values", [
+            (i.state, i.value, model.initial.get(i.state)) for i in ex.initial_conditions]),
+        _delay_equations(ex, model),
+        _delay_terms(ex, model),
+        _history(ex),
     ]
 
 
@@ -395,8 +506,12 @@ def grade_model(card, *, llm: bool = False) -> FidelityReport | None:
     ex = extraction_for(card)
     if ex is None:
         return None
-    species_ids, param_ids = antimony_symbols(card.antimony())
-    components = grade_components(ex, species_ids, param_ids)
-    components += content_components(ex, card.antimony())
+    antimony = card.antimony()
+    if ex.delays or has_delay(antimony):
+        components = delay_components(ex, antimony)
+    else:
+        species_ids, param_ids = antimony_symbols(antimony)
+        components = grade_components(ex, species_ids, param_ids)
+        components += content_components(ex, antimony)
     review = run_llm_review(card, ex) if llm else None
     return FidelityReport(slug=card.slug, components=components, llm=review)

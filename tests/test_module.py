@@ -1,12 +1,17 @@
 """Running a model as a composed process-bigraph module agrees with the
 published results — the same model, exercised through the vivarium path."""
 
+import pytest
+
+from inflect_models_db.delay import has_delay
 from inflect_models_db.run import run_as_module
 
 
 def test_run_as_module_matches_published(card, core):
     """For every scenario, the time-coupled Composite run lands on the card's
     published steady-state targets (looser tol: coupling interval + emitter)."""
+    if has_delay(card.antimony()):
+        pytest.skip("a delay model does not run in libroadrunner, so it has no module form")
     t = card.time
     duration = float(t["end"]) - float(t["start"])
     for sc in card.scenarios:

@@ -73,6 +73,9 @@ def _cmd_composites(_args) -> int:
         print("no models found")
         return 0
     for card in cards:
+        if bigraph.has_delay(card.antimony()):
+            print(f"{card.slug:44s} no composite: a delay model does not run in libroadrunner")
+            continue
         obs = ", ".join(bigraph.card_observables(card))
         scen = ", ".join(card.scenario_names)
         print(f"{bigraph.generator_name(card.slug):44s} "

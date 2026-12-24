@@ -28,6 +28,12 @@ process-bigraph bridge the rest of the ecosystem composes with. A model
 validated here is immediately usable as a `process-bigraph` Process in a larger
 bigraph document — not a throwaway reproduction script.
 
+One kind of model is the exception. libroadrunner refuses a model with a delayed
+term (`delay(x, tau)`), so `run_model` runs it in `inflect_models_db.delay`, a
+method-of-steps integrator on scipy. Such a model is validated and graded like
+any other, but it has no process-bigraph form. See
+[`model-card-schema.md`](model-card-schema.md#models-with-delays).
+
 ## Adding a model
 
 Use the `extract-model` skill — it walks the full procedure. In short:

@@ -10,6 +10,10 @@ model that drops straight into a bigraph document.
 Initial-condition overrides (the dosing scenarios) are applied by rewriting the
 species-initialisation lines in the Antimony text, so the Step still resets to
 the intended state on each firing.
+
+One kind of model does not take that road. libroadrunner refuses a model with a
+delayed term (``delay(x, tau)``), so :func:`run_model` hands such a model to
+:mod:`inflect_models_db.delay`. It cannot run as a process-bigraph module.
 """
 
 from __future__ import annotations
@@ -20,6 +24,8 @@ import re
 from process_bigraph import allocate_core
 
 from viva_tellurium import TelluriumUTCStep, register_tellurium_types
+
+from inflect_models_db.delay import has_delay, solve as solve_delay
 
 
 @dataclasses.dataclass(frozen=True)
@@ -76,8 +82,15 @@ def run_model(
     initials: dict[str, float] | None = None,
     core=None,
 ) -> Trajectory:
-    """Run an Antimony model over [start, end] and return the trajectory."""
+    """Run an Antimony model over [start, end] and return the trajectory.
+
+    A model with a delayed term runs in :mod:`inflect_models_db.delay`; ``core``
+    is not used for it.
+    """
     model = apply_initials(antimony, initials or {})
+    if has_delay(model):
+        times, species = solve_delay(model, start, end, n_points)
+        return Trajectory(times=times, species=species)
     core = core or build_core()
     step = TelluriumUTCStep(
         config={
@@ -129,8 +142,18 @@ def as_vivarium_document(
     Returns a document dict (TelluriumProcess + stores + RAM emitter) ready for
     ``process_bigraph.Composite({'state': doc}, core=...)``. Initial-condition
     overrides are passed as native ``species_overrides`` rather than text edits.
+
+    Raises :class:`NotImplementedError` for a model with a delayed term: the
+    process is libroadrunner, which refuses it.
     """
     from viva_tellurium import make_tellurium_document
+
+    if has_delay(antimony):
+        raise NotImplementedError(
+            "a model with delay(...) terms cannot run as a process-bigraph module: "
+            "TelluriumProcess is libroadrunner, which does not support delay "
+            "equations. Use run_model."
+        )
 
     return make_tellurium_document(
         model=antimony,

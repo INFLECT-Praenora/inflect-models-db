@@ -108,3 +108,32 @@ figures:                                # optional; default is one 'outcomes' gr
   deposited in BioModels or similar.
 - **figures** — `reproduce_figures` renders one panel per declared species, one
   line per scenario, to the given file.
+
+## Models with delays
+
+A model whose Antimony has a delayed term, `delay(state, tau)`, is a delay
+differential equation. libroadrunner refuses to load one, so `run_model` runs it
+in `inflect_models_db.delay` instead. The card needs nothing extra: scenarios,
+`timed` targets, the settling guard, `validate`, `grade` and `reproduce` work as
+for any model.
+
+- **How it runs.** The run is cut into pieces no longer than the smallest delay.
+  Inside a piece every delayed value is already known, so scipy integrates an
+  ordinary differential equation (Radau, relative tolerance 1e-9, absolute
+  tolerance 1e-16). Pieces start at the multiples of each delay and at the sums
+  of up to eight delays, where the derivatives of the solution jump.
+- **The past.** Before `time.start` every state has its initial value. Antimony
+  cannot say anything else. Say so, with its source, under `history` in
+  `extraction.yaml`.
+- **What the model may hold.** Species with rate rules, parameters, assignment
+  rules, arithmetic, powers, `exp`, `ln`, `log`, `sqrt`, `abs` and the
+  trigonometric and hyperbolic functions. The runner refuses, with an error,
+  reactions, events, initial assignments, function definitions, boundary species,
+  a compartment of a size other than 1, `piecewise`, comparisons, explicit `time`,
+  a delay of anything but a state, and a delay whose length is not a positive
+  expression of parameters alone.
+- **No composite.** The process-bigraph process is libroadrunner, so a delay model
+  has no composite: `inflect-models composites` says so, `register_all` leaves it
+  out, and `run_as_module` raises `NotImplementedError`.
+- **No oracle.** An `oracle` is simulated by libroadrunner, so it cannot hold a
+  delay.

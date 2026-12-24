@@ -57,6 +57,20 @@ class Auxiliary:
 
 
 @dataclasses.dataclass(frozen=True)
+class Delay:
+    """A delay of the model: its length as ``model.ant`` writes it (normally the
+    id of a parameter) and the states it delays."""
+
+    id: str
+    delayed_states: list[str]
+    source: str = ""
+
+    @property
+    def cited(self) -> bool:
+        return bool(self.source.strip())
+
+
+@dataclasses.dataclass(frozen=True)
 class Parameter:
     id: str
     value: float | None = None
@@ -105,6 +119,8 @@ class Extraction:
     path: Path
     raw: dict[str, Any]
     auxiliaries: list[Auxiliary] = dataclasses.field(default_factory=list)
+    delays: list[Delay] = dataclasses.field(default_factory=list)
+    history: dict[str, Any] = dataclasses.field(default_factory=dict)  # {kind, source}
 
     # --- accessors ---------------------------------------------------------
     @property
@@ -165,6 +181,17 @@ def load_extraction(path: str | Path) -> Extraction:
                   rhs=str(_req(d, "rhs", slug, "auxiliaries")))
         for d in _list("auxiliaries")
     ]
+    delays = []
+    for d in _list("delays"):
+        delayed = _req(d, "delayed_states", slug, "delays")
+        if not isinstance(delayed, list) or not delayed:
+            raise ExtractionError(f"{slug}: extraction.delays.delayed_states must be a non-empty list")
+        delays.append(Delay(id=str(_req(d, "id", slug, "delays")),
+                            delayed_states=[str(s) for s in delayed],
+                            source=str(d.get("source", ""))))
+    history = raw.get("history") or {}
+    if not isinstance(history, dict):
+        raise ExtractionError(f"{slug}: extraction.history must be a mapping")
     parameters = [
         Parameter(id=_req(d, "id", slug, "parameters"),
                   value=_as_float(d.get("value")),
@@ -199,6 +226,8 @@ def load_extraction(path: str | Path) -> Extraction:
         path=path.parent,
         raw=raw,
         auxiliaries=auxiliaries,
+        delays=delays,
+        history=history,
     )
 
 
