@@ -29,7 +29,7 @@ model:
   conversion: TRANSLATED
   source: Journal supplement .ode (XPP)
   taken_from: built by validation/day2021.py
-  sha256: ee1f9072616dad3be0f8c490622fd547abc3c3fba0719329674e4013dad16a46
+  sha256: 75a9523585bf8f7562cb2f6b9397b00f4aa6e8b22af696633ae0b4864b7bff02
   licence:
     basis: supplement file of the article
     stated: https://creativecommons.org/licenses/by/4.0/
@@ -55,6 +55,9 @@ model:
         tolerances: absolute 1e-12, relative 1e-10
       accepted: true
     checked_with: libAntimony 3.3.0, Tellurium 2.2.13.1, libRoadRunner 2.11.0
+    changes:
+    - 5 state variables written as rate rules are declared as species, so that a run returns them; no equation or number is
+      changed
 validation:
   description: 'INFLECT validation: Not reproduced as supplied; reproduced with the paper''s start value. Not reproduced as
     supplied (file V0 = 8: 0 of 7 pass); reproduced with the paper''s stated start value (24 pass, 0 fail, 1 not scored of

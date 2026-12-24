@@ -3,8 +3,8 @@ model *Smith2016_Combination_therapy_to_prevent_bacterial_coinfection_during_inf
 
   // Compartments and Species:
   compartment compartment_;
-  species $T in compartment_, $V in compartment_, $I1 in compartment_, $P in compartment_;
-  species $I2 in compartment_;
+  species T in compartment_, V in compartment_, I1 in compartment_, P in compartment_;
+  species I2 in compartment_;
 
   // Assignment Rules:
   a_hat := a*P^z;

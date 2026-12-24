@@ -44,8 +44,14 @@ model:
   sha256: 4a3b8f79164ee8779216dc6c7dd078d532d95d1141b0b0a01ce45f55b203b19c
   licence:
     basis: model source github_khang4dang_inflect-hpa-models
-    stated: NOASSERTION
-    reuse: NO_LICENCE_STATED
+    stated: Apache-2.0
+    reuse: OPEN_LICENCE
+    url: https://www.apache.org/licenses/LICENSE-2.0
+    stated_since: commit 97916281921c of khang4dang/inflect-hpa-models, 2026-12-18; read at commit c0ab3fcfc26a on 2026-12-18
+    scope: 'README of that commit: "The original model implementations and documentation are licensed under the Apache License,
+      Version 2.0. Referenced publications, data and third-party code retain their respective terms." No NOTICE file.'
+    in_the_archive_held: NOASSERTION
+    check: validation/hpa_update_work/c0ab3fcfc26a/licence_check.json
   antimony:
     basis: 'the source''s own file: khang4dang/inflect-hpa-models 61c685acd471, models/rao_2017_hpa_variability/model.ant'
     reference: reference/model.xml

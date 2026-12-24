@@ -1,6 +1,9 @@
 // Created by libAntimony v3.3.0
 model *day()
 
+  // State variables written as rate rules, declared as species so that a run returns them:
+  species D, I, J, A, V;
+
   // Assignment Rules:
   R := (kid*D + kii*I + J_on*J)/(1 + (xiainv*A)^2);
   A0 := sa0/(mua0 + kai*I);

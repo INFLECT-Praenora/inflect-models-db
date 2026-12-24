@@ -1,6 +1,9 @@
 // Original independent [72] Eqs1-21 transcription; source hypotheses remain explicit.
 // B3 / iv; unresolved hormone/receptor units; not clinical validation.
 model scherholz2020_B3_iv()
+
+  // State variables written as rate rules, declared as species so that a run returns them:
+  species light1, light2, light3, dark1, dark2, dark3, light_effect;
   compartment system = 1;
   species CRH in system;
   species ACTH in system;

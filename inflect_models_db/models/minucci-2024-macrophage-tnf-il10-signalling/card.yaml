@@ -61,7 +61,7 @@ model:
   conversion: TRANSLATED
   source: Supplied MATLAB code
   taken_from: built by validation/minucci2023.py
-  sha256: 2a90dd5f085f600caf9513cdb3fc817a22aba783b3671aa749ad79430c6c5199
+  sha256: cf773e45335f8b8c017ac362eb3823fcd2de0a2421e83da4db93d88b7aa22412
   licence:
     basis: supplement file of the article
     stated: http://creativecommons.org/licenses/by/4.0/
@@ -79,14 +79,17 @@ model:
         largest_relative_difference: 0.0
       curves:
         ran: true
-        largest_relative_difference: 2.670132188384736e-11
-        at: nfkbnuclear
+        largest_relative_difference: 0.0
+        at: il10_il10r
         window:
         - 0
         - 168
         tolerances: absolute 1e-12, relative 1e-10
       accepted: true
     checked_with: libAntimony 3.3.0, Tellurium 2.2.13.1, libRoadRunner 2.11.0
+    changes:
+    - 39 state variables written as rate rules are declared as species, so that a run returns them; no equation or number
+      is changed
 validation:
   description: 'INFLECT validation: Partly reproduced. Partly reproduced: 5 pass (1 of them qualitative), 4 fail of 9 checks'
   time:

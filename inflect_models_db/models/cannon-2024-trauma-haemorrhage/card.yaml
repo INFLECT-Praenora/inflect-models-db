@@ -85,7 +85,7 @@ model:
   conversion: TRANSLATED
   source: Zenodo 10595454 (XPP-like text)
   taken_from: validation/generated/cannon2024_human.xml
-  sha256: c0d8d00c431efdea315b94236fd1f2fd9ab019ef6f59a882c05d10137669647f
+  sha256: f6116757402b5043e622341abaf7ba055711fd2dd914c0c4b9504f546dcc3a62
   licence:
     basis: model source zenodo_10595453
     stated: cc-by-4.0
@@ -106,14 +106,17 @@ model:
         largest_relative_difference: 0.0
       curves:
         ran: true
-        largest_relative_difference: 4.0133737103751545e-09
-        at: inos
+        largest_relative_difference: 0.0
+        at: clot
         window:
         - 0
         - 1440
         tolerances: absolute 1e-12, relative 1e-10
       accepted: true
     checked_with: libAntimony 3.3.0, Tellurium 2.2.13.1, libRoadRunner 2.11.0
+    changes:
+    - 44 state variables written as rate rules are declared as species, so that a run returns them; no equation or number
+      is changed
 validation:
   description: 'INFLECT validation: Not tested against the paper. Runs; patient results cannot be tested. Of 14 checks 8 pass
     (2 printed initial values, 6 directions, qualitatively only), 0 fail, 6 printed effect sizes not scored (means over fitted

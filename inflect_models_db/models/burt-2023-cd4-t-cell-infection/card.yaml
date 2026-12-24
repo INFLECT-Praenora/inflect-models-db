@@ -166,7 +166,7 @@ model:
   conversion: TRANSLATED
   source: Zenodo 8169660 (Python code and stored best fit)
   taken_from: validation/generated/burt2023.xml
-  sha256: a68986e2b8ad19fa9a0bd567186758531dffb85f609ada34b19975c93336f18d
+  sha256: f2b2adc26e0a2d52694d27a7461a4dcaf09f9b4ad45e848d4e0d83ff581cbe49
   licence:
     basis: model source zenodo_8169660
     stated: cc-by-4.0
@@ -185,14 +185,17 @@ model:
         largest_relative_difference: 0.0
       curves:
         ran: true
-        largest_relative_difference: 2.07632552059989e-10
-        at: C27
+        largest_relative_difference: 0.0
+        at: N0
         window:
         - 0
         - 70
         tolerances: absolute 1e-12, relative 1e-10
       accepted: true
     checked_with: libAntimony 3.3.0, Tellurium 2.2.13.1, libRoadRunner 2.11.0
+    changes:
+    - 146 state variables written as rate rules are declared as species, so that a run returns them; no equation or number
+      is changed
 validation:
   description: 'INFLECT validation: Partly reproduced. Stored best-fit run reproduced (exact check, 1e-5); printed Table 2
     not reproduced (9 of 10 values differ); Fig 5B partly (6 of 8 measured values inside the margin, 4 qualitative statements

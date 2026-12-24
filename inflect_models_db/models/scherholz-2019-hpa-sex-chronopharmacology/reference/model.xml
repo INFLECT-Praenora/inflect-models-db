@@ -1,486 +1,582 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ns0:sbml xmlns:ns0="http://www.sbml.org/sbml/level3/version2/core" xmlns:ns1="http://www.w3.org/1998/Math/MathML" level="3" version="2">
-  <ns0:model metaid="scherholz2020_B3_iv" id="scherholz2020_B3_iv" timeUnits="hour">
-    <ns0:listOfUnitDefinitions>
-      <ns0:unitDefinition id="hour">
-        <ns0:listOfUnits>
-          <ns0:unit kind="second" exponent="1" scale="3" multiplier="3.6" />
-        </ns0:listOfUnits>
-      </ns0:unitDefinition>
-    </ns0:listOfUnitDefinitions>
-    <ns0:listOfParameters>
-      <ns0:parameter id="CRH" value="1.8921212635597411" constant="false" />
-      <ns0:parameter id="ACTH" value="1.0698430508945702" constant="false" />
-      <ns0:parameter id="CORT" value="0.72913803426253543" constant="false" />
-      <ns0:parameter id="GRmRNA" value="22.843313945176003" constant="false" />
-      <ns0:parameter id="GR" value="483.49551109524515" constant="false" />
-      <ns0:parameter id="GRbound" value="2.3046492263746057" constant="false" />
-      <ns0:parameter id="GRboundN" value="5.1968676483783449" constant="false" />
-      <ns0:parameter id="light1" value="0.063291607102144098" constant="false" />
-      <ns0:parameter id="light2" value="0.23797436539096584" constant="false" />
-      <ns0:parameter id="light3" value="0.4790203299871123" constant="false" />
-      <ns0:parameter id="dark1" value="0.9367083928978559" constant="false" />
-      <ns0:parameter id="dark2" value="0.76202563460903361" constant="false" />
-      <ns0:parameter id="dark3" value="0.52097967001288692" constant="false" />
-      <ns0:parameter id="light_effect" value="0.080177311492941272" constant="false" />
-      <ns0:parameter id="GC" value="0" constant="false" />
-      <ns0:parameter id="kp1" value="0.3819" constant="true" />
-      <ns0:parameter id="Vd1" value="0.3492" constant="true" />
-      <ns0:parameter id="Kd1" value="4.3875" constant="true" />
-      <ns0:parameter id="kp2" value="0.4561" constant="true" />
-      <ns0:parameter id="Vd2" value="1.0015" constant="true" />
-      <ns0:parameter id="Kd2" value="0.8488" constant="true" />
-      <ns0:parameter id="Vd3" value="0.7245" constant="true" />
-      <ns0:parameter id="Kd3" value="0.1807" constant="true" />
-      <ns0:parameter id="GR0" value="540.7" constant="true" />
-      <ns0:parameter id="GRmRNA0" value="25.8" constant="true" />
-      <ns0:parameter id="ksyn_mrna" value="2.9" constant="true" />
-      <ns0:parameter id="rf" value="0.49" constant="true" />
-      <ns0:parameter id="kre" value="0.57" constant="true" />
-      <ns0:parameter id="kon" value="0.00329" constant="true" />
-      <ns0:parameter id="kdeg_GR" value="0.0572" constant="true" />
-      <ns0:parameter id="kT" value="0.63" constant="true" />
-      <ns0:parameter id="kt" value="0.92" constant="true" />
-      <ns0:parameter id="kus" value="1" constant="true" />
-      <ns0:parameter id="n" value="2" constant="true" />
-      <ns0:parameter id="kdeg_effect" value="0.92" constant="true" />
-      <ns0:parameter id="keff" value="24" constant="true" />
-      <ns0:parameter id="ka" value="0.42" constant="true" />
-      <ns0:parameter id="ke" value="0.33" constant="true" />
-      <ns0:parameter id="kt_drug" value="1" constant="true" />
-      <ns0:parameter id="IC50" value="26.2" constant="true" />
-      <ns0:parameter id="KM" value="0.1" constant="true" />
-      <ns0:parameter id="Kp1" value="1.5" constant="true" />
-      <ns0:parameter id="Kp2" value="5" constant="true" />
-      <ns0:parameter id="kp3" value="0.375" constant="true" />
-      <ns0:parameter id="stress_multiplier" value="1" constant="true" />
-      <ns0:parameter id="light_input" value="0" constant="false" />
-      <ns0:parameter id="next_on" value="7" constant="false" />
-      <ns0:parameter id="next_off" value="21" constant="false" />
-    </ns0:listOfParameters>
-    <ns0:listOfRules>
-      <ns0:rateRule variable="CRH">
-        <ns1:math>
-          <ns1:apply>
-            <ns1:minus />
-            <ns1:apply>
-              <ns1:divide />
-              <ns1:apply>
-                <ns1:times />
-                <ns1:ci> kp1 </ns1:ci>
-                <ns1:ci> stress_multiplier </ns1:ci>
-                <ns1:ci> Kp1 </ns1:ci>
-              </ns1:apply>
-              <ns1:apply>
-                <ns1:plus />
-                <ns1:ci> Kp1 </ns1:ci>
-                <ns1:ci> GRboundN </ns1:ci>
-              </ns1:apply>
-            </ns1:apply>
-            <ns1:apply>
-              <ns1:divide />
-              <ns1:apply>
-                <ns1:times />
-                <ns1:ci> Vd1 </ns1:ci>
-                <ns1:ci> CRH </ns1:ci>
-                <ns1:apply>
-                  <ns1:plus />
-                  <ns1:cn type="integer"> 1 </ns1:cn>
-                  <ns1:apply>
-                    <ns1:divide />
-                    <ns1:ci> light_effect </ns1:ci>
-                    <ns1:apply>
-                      <ns1:plus />
-                      <ns1:cn type="integer"> 1 </ns1:cn>
-                      <ns1:ci> light_effect </ns1:ci>
-                    </ns1:apply>
-                  </ns1:apply>
-                </ns1:apply>
-              </ns1:apply>
-              <ns1:apply>
-                <ns1:plus />
-                <ns1:ci> Kd1 </ns1:ci>
-                <ns1:ci> CRH </ns1:ci>
-              </ns1:apply>
-            </ns1:apply>
-          </ns1:apply>
-        </ns1:math>
-      </ns0:rateRule>
-      <ns0:rateRule variable="ACTH">
-        <ns1:math>
-          <ns1:apply>
-            <ns1:minus />
-            <ns1:apply>
-              <ns1:divide />
-              <ns1:apply>
-                <ns1:times />
-                <ns1:ci> kp2 </ns1:ci>
-                <ns1:ci> Kp2 </ns1:ci>
-                <ns1:ci> CRH </ns1:ci>
-              </ns1:apply>
-              <ns1:apply>
-                <ns1:plus />
-                <ns1:ci> Kp2 </ns1:ci>
-                <ns1:ci> GRboundN </ns1:ci>
-              </ns1:apply>
-            </ns1:apply>
-            <ns1:apply>
-              <ns1:divide />
-              <ns1:apply>
-                <ns1:times />
-                <ns1:ci> Vd2 </ns1:ci>
-                <ns1:ci> ACTH </ns1:ci>
-              </ns1:apply>
-              <ns1:apply>
-                <ns1:plus />
-                <ns1:ci> Kd2 </ns1:ci>
-                <ns1:ci> ACTH </ns1:ci>
-              </ns1:apply>
-            </ns1:apply>
-          </ns1:apply>
-        </ns1:math>
-      </ns0:rateRule>
-      <ns0:rateRule variable="CORT">
-        <ns1:math>
-          <ns1:apply>
-            <ns1:minus />
-            <ns1:apply>
-              <ns1:times />
-              <ns1:ci> kp3 </ns1:ci>
-              <ns1:ci> ACTH </ns1:ci>
-            </ns1:apply>
-            <ns1:apply>
-              <ns1:divide />
-              <ns1:apply>
-                <ns1:times />
-                <ns1:ci> Vd3 </ns1:ci>
-                <ns1:ci> CORT </ns1:ci>
-              </ns1:apply>
-              <ns1:apply>
-                <ns1:plus />
-                <ns1:ci> Kd3 </ns1:ci>
-                <ns1:ci> CORT </ns1:ci>
-              </ns1:apply>
-            </ns1:apply>
-          </ns1:apply>
-        </ns1:math>
-      </ns0:rateRule>
-      <ns0:rateRule variable="GRmRNA">
-        <ns1:math>
-          <ns1:apply>
-            <ns1:minus />
-            <ns1:apply>
-              <ns1:times />
-              <ns1:ci> ksyn_mrna </ns1:ci>
-              <ns1:apply>
-                <ns1:minus />
-                <ns1:cn type="integer"> 1 </ns1:cn>
-                <ns1:apply>
-                  <ns1:divide />
-                  <ns1:ci> GRboundN </ns1:ci>
-                  <ns1:apply>
-                    <ns1:plus />
-                    <ns1:ci> IC50 </ns1:ci>
-                    <ns1:ci> GRboundN </ns1:ci>
-                  </ns1:apply>
-                </ns1:apply>
-              </ns1:apply>
-            </ns1:apply>
-            <ns1:apply>
-              <ns1:times />
-              <ns1:apply>
-                <ns1:divide />
-                <ns1:ci> ksyn_mrna </ns1:ci>
-                <ns1:ci> GRmRNA0 </ns1:ci>
-              </ns1:apply>
-              <ns1:ci> GRmRNA </ns1:ci>
-            </ns1:apply>
-          </ns1:apply>
-        </ns1:math>
-      </ns0:rateRule>
-      <ns0:rateRule variable="GR">
-        <ns1:math>
-          <ns1:apply>
-            <ns1:minus />
-            <ns1:apply>
-              <ns1:minus />
-              <ns1:apply>
-                <ns1:plus />
-                <ns1:apply>
-                  <ns1:times />
-                  <ns1:apply>
-                    <ns1:divide />
-                    <ns1:apply>
-                      <ns1:times />
-                      <ns1:ci> GR0 </ns1:ci>
-                      <ns1:ci> kdeg_GR </ns1:ci>
-                    </ns1:apply>
-                    <ns1:ci> GRmRNA0 </ns1:ci>
-                  </ns1:apply>
-                  <ns1:ci> GRmRNA </ns1:ci>
-                </ns1:apply>
-                <ns1:apply>
-                  <ns1:times />
-                  <ns1:ci> rf </ns1:ci>
-                  <ns1:ci> kre </ns1:ci>
-                  <ns1:ci> GRboundN </ns1:ci>
-                </ns1:apply>
-              </ns1:apply>
-              <ns1:apply>
-                <ns1:times />
-                <ns1:ci> kon </ns1:ci>
-                <ns1:apply>
-                  <ns1:plus />
-                  <ns1:ci> CORT </ns1:ci>
-                  <ns1:ci> GC </ns1:ci>
-                </ns1:apply>
-                <ns1:ci> GR </ns1:ci>
-              </ns1:apply>
-            </ns1:apply>
-            <ns1:apply>
-              <ns1:times />
-              <ns1:ci> kdeg_GR </ns1:ci>
-              <ns1:ci> GR </ns1:ci>
-            </ns1:apply>
-          </ns1:apply>
-        </ns1:math>
-      </ns0:rateRule>
-      <ns0:rateRule variable="GRbound">
-        <ns1:math>
-          <ns1:apply>
-            <ns1:minus />
-            <ns1:apply>
-              <ns1:times />
-              <ns1:ci> kon </ns1:ci>
-              <ns1:apply>
-                <ns1:plus />
-                <ns1:ci> CORT </ns1:ci>
-                <ns1:ci> GC </ns1:ci>
-              </ns1:apply>
-              <ns1:ci> GR </ns1:ci>
-            </ns1:apply>
-            <ns1:apply>
-              <ns1:times />
-              <ns1:ci> kT </ns1:ci>
-              <ns1:ci> GRbound </ns1:ci>
-            </ns1:apply>
-          </ns1:apply>
-        </ns1:math>
-      </ns0:rateRule>
-      <ns0:rateRule variable="GRboundN">
-        <ns1:math>
-          <ns1:apply>
-            <ns1:minus />
-            <ns1:apply>
-              <ns1:times />
-              <ns1:ci> kT </ns1:ci>
-              <ns1:ci> GRbound </ns1:ci>
-            </ns1:apply>
-            <ns1:apply>
-              <ns1:times />
-              <ns1:ci> rf </ns1:ci>
-              <ns1:ci> kre </ns1:ci>
-              <ns1:ci> GRboundN </ns1:ci>
-            </ns1:apply>
-          </ns1:apply>
-        </ns1:math>
-      </ns0:rateRule>
-      <ns0:rateRule variable="light1">
-        <ns1:math>
-          <ns1:apply>
-            <ns1:times />
-            <ns1:ci> kt </ns1:ci>
-            <ns1:apply>
-              <ns1:minus />
-              <ns1:ci> light_input </ns1:ci>
-              <ns1:ci> light1 </ns1:ci>
-            </ns1:apply>
-          </ns1:apply>
-        </ns1:math>
-      </ns0:rateRule>
-      <ns0:rateRule variable="light2">
-        <ns1:math>
-          <ns1:apply>
-            <ns1:times />
-            <ns1:ci> kt </ns1:ci>
-            <ns1:apply>
-              <ns1:minus />
-              <ns1:ci> light1 </ns1:ci>
-              <ns1:ci> light2 </ns1:ci>
-            </ns1:apply>
-          </ns1:apply>
-        </ns1:math>
-      </ns0:rateRule>
-      <ns0:rateRule variable="light3">
-        <ns1:math>
-          <ns1:apply>
-            <ns1:times />
-            <ns1:ci> kt </ns1:ci>
-            <ns1:apply>
-              <ns1:minus />
-              <ns1:ci> light2 </ns1:ci>
-              <ns1:ci> light3 </ns1:ci>
-            </ns1:apply>
-          </ns1:apply>
-        </ns1:math>
-      </ns0:rateRule>
-      <ns0:rateRule variable="dark1">
-        <ns1:math>
-          <ns1:apply>
-            <ns1:times />
-            <ns1:ci> kt </ns1:ci>
-            <ns1:apply>
-              <ns1:minus />
-              <ns1:apply>
-                <ns1:minus />
-                <ns1:cn type="integer"> 1 </ns1:cn>
-                <ns1:ci> light_input </ns1:ci>
-              </ns1:apply>
-              <ns1:ci> dark1 </ns1:ci>
-            </ns1:apply>
-          </ns1:apply>
-        </ns1:math>
-      </ns0:rateRule>
-      <ns0:rateRule variable="dark2">
-        <ns1:math>
-          <ns1:apply>
-            <ns1:times />
-            <ns1:ci> kt </ns1:ci>
-            <ns1:apply>
-              <ns1:minus />
-              <ns1:ci> dark1 </ns1:ci>
-              <ns1:ci> dark2 </ns1:ci>
-            </ns1:apply>
-          </ns1:apply>
-        </ns1:math>
-      </ns0:rateRule>
-      <ns0:rateRule variable="dark3">
-        <ns1:math>
-          <ns1:apply>
-            <ns1:times />
-            <ns1:ci> kt </ns1:ci>
-            <ns1:apply>
-              <ns1:minus />
-              <ns1:ci> dark2 </ns1:ci>
-              <ns1:ci> dark3 </ns1:ci>
-            </ns1:apply>
-          </ns1:apply>
-        </ns1:math>
-      </ns0:rateRule>
-      <ns0:rateRule variable="light_effect">
-        <ns1:math>
-          <ns1:apply>
-            <ns1:minus />
-            <ns1:apply>
-              <ns1:divide />
-              <ns1:apply>
-                <ns1:times />
-                <ns1:ci> kus </ns1:ci>
-                <ns1:apply>
-                  <ns1:power />
-                  <ns1:ci> light3 </ns1:ci>
-                  <ns1:ci> n </ns1:ci>
-                </ns1:apply>
-              </ns1:apply>
-              <ns1:apply>
-                <ns1:plus />
-                <ns1:apply>
-                  <ns1:power />
-                  <ns1:ci> KM </ns1:ci>
-                  <ns1:ci> n </ns1:ci>
-                </ns1:apply>
-                <ns1:apply>
-                  <ns1:power />
-                  <ns1:ci> light3 </ns1:ci>
-                  <ns1:ci> n </ns1:ci>
-                </ns1:apply>
-              </ns1:apply>
-            </ns1:apply>
-            <ns1:apply>
-              <ns1:times />
-              <ns1:ci> kdeg_effect </ns1:ci>
-              <ns1:ci> light_effect </ns1:ci>
-              <ns1:apply>
-                <ns1:plus />
-                <ns1:cn type="integer"> 1 </ns1:cn>
-                <ns1:apply>
-                  <ns1:times />
-                  <ns1:ci> keff </ns1:ci>
-                  <ns1:ci> dark3 </ns1:ci>
-                </ns1:apply>
-              </ns1:apply>
-            </ns1:apply>
-          </ns1:apply>
-        </ns1:math>
-      </ns0:rateRule>
-      <ns0:rateRule variable="GC">
-        <ns1:math>
-          <ns1:apply>
-            <ns1:times />
-            <ns1:apply>
-              <ns1:minus />
-              <ns1:ci> ke </ns1:ci>
-            </ns1:apply>
-            <ns1:ci> GC </ns1:ci>
-          </ns1:apply>
-        </ns1:math>
-      </ns0:rateRule>
-    </ns0:listOfRules>
-    <ns0:listOfEvents>
-      <ns0:event id="light_on" useValuesFromTriggerTime="true">
-        <ns0:trigger initialValue="true" persistent="true">
-          <ns1:math>
-            <ns1:apply>
-              <ns1:geq />
-              <ns1:csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/time"> time </ns1:csymbol>
-              <ns1:ci> next_on </ns1:ci>
-            </ns1:apply>
-          </ns1:math>
-        </ns0:trigger>
-        <ns0:listOfEventAssignments>
-          <ns0:eventAssignment variable="light_input">
-            <ns1:math>
-              <ns1:cn type="integer"> 1 </ns1:cn>
-            </ns1:math>
-          </ns0:eventAssignment>
-          <ns0:eventAssignment variable="next_on">
-            <ns1:math>
-              <ns1:apply>
-                <ns1:plus />
-                <ns1:ci> next_on </ns1:ci>
-                <ns1:cn type="integer"> 24 </ns1:cn>
-              </ns1:apply>
-            </ns1:math>
-          </ns0:eventAssignment>
-        </ns0:listOfEventAssignments>
-      </ns0:event>
-      <ns0:event id="light_off" useValuesFromTriggerTime="true">
-        <ns0:trigger initialValue="true" persistent="true">
-          <ns1:math>
-            <ns1:apply>
-              <ns1:geq />
-              <ns1:csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/time"> time </ns1:csymbol>
-              <ns1:ci> next_off </ns1:ci>
-            </ns1:apply>
-          </ns1:math>
-        </ns0:trigger>
-        <ns0:listOfEventAssignments>
-          <ns0:eventAssignment variable="light_input">
-            <ns1:math>
-              <ns1:cn type="integer"> 0 </ns1:cn>
-            </ns1:math>
-          </ns0:eventAssignment>
-          <ns0:eventAssignment variable="next_off">
-            <ns1:math>
-              <ns1:apply>
-                <ns1:plus />
-                <ns1:ci> next_off </ns1:ci>
-                <ns1:cn type="integer"> 24 </ns1:cn>
-              </ns1:apply>
-            </ns1:math>
-          </ns0:eventAssignment>
-        </ns0:listOfEventAssignments>
-      </ns0:event>
-    </ns0:listOfEvents>
-  </ns0:model>
-</ns0:sbml>
+<!-- Created by libAntimony version v3.3.0 with libSBML version 5.21.2. -->
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" level="3" version="2">
+  <model metaid="scherholz2020_B3_iv" id="scherholz2020_B3_iv" timeUnits="hour">
+    <listOfUnitDefinitions>
+      <unitDefinition id="hour">
+        <listOfUnits>
+          <unit kind="second" exponent="1" scale="3" multiplier="3.6"/>
+        </listOfUnits>
+      </unitDefinition>
+    </listOfUnitDefinitions>
+    <listOfCompartments>
+      <compartment id="system" spatialDimensions="3" size="1" constant="true"/>
+    </listOfCompartments>
+    <listOfSpecies>
+      <species id="CRH" compartment="system" initialConcentration="1.89212126355974" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="ACTH" compartment="system" initialConcentration="1.06984305089457" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="CORT" compartment="system" initialConcentration="0.729138034262535" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="GRmRNA" compartment="system" initialConcentration="22.843313945176" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="GR" compartment="system" initialConcentration="483.495511095245" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="GRbound" compartment="system" initialConcentration="2.30464922637461" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="GRboundN" compartment="system" initialConcentration="5.19686764837834" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="GC" compartment="system" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+    </listOfSpecies>
+    <listOfParameters>
+      <parameter id="light1" value="0.0632916071021441" constant="false"/>
+      <parameter id="light2" value="0.237974365390966" constant="false"/>
+      <parameter id="light3" value="0.479020329987112" constant="false"/>
+      <parameter id="dark1" value="0.936708392897856" constant="false"/>
+      <parameter id="dark2" value="0.762025634609034" constant="false"/>
+      <parameter id="dark3" value="0.520979670012887" constant="false"/>
+      <parameter id="light_effect" value="0.0801773114929413" constant="false"/>
+      <parameter id="kp1" value="0.3819" constant="true"/>
+      <parameter id="Vd1" value="0.3492" constant="true"/>
+      <parameter id="Kd1" value="4.3875" constant="true"/>
+      <parameter id="kp2" value="0.4561" constant="true"/>
+      <parameter id="Vd2" value="1.0015" constant="true"/>
+      <parameter id="Kd2" value="0.8488" constant="true"/>
+      <parameter id="Vd3" value="0.7245" constant="true"/>
+      <parameter id="Kd3" value="0.1807" constant="true"/>
+      <parameter id="GR0" value="540.7" constant="true"/>
+      <parameter id="GRmRNA0" value="25.8" constant="true"/>
+      <parameter id="ksyn_mrna" value="2.9" constant="true"/>
+      <parameter id="rf" value="0.49" constant="true"/>
+      <parameter id="kre" value="0.57" constant="true"/>
+      <parameter id="kon" value="0.00329" constant="true"/>
+      <parameter id="kdeg_GR" value="0.0572" constant="true"/>
+      <parameter id="kT" value="0.63" constant="true"/>
+      <parameter id="kt" value="0.92" constant="true"/>
+      <parameter id="kus" value="1" constant="true"/>
+      <parameter id="n" value="2" constant="true"/>
+      <parameter id="kdeg_effect" value="0.92" constant="true"/>
+      <parameter id="keff" value="24" constant="true"/>
+      <parameter id="ka" value="0.42" constant="true"/>
+      <parameter id="ke" value="0.33" constant="true"/>
+      <parameter id="kt_drug" value="1" constant="true"/>
+      <parameter id="IC50" value="26.2" constant="true"/>
+      <parameter id="KM" value="0.1" constant="true"/>
+      <parameter id="Kp1" value="1.5" constant="true"/>
+      <parameter id="Kp2" value="5" constant="true"/>
+      <parameter id="kp3" value="0.375" constant="true"/>
+      <parameter id="stress_multiplier" value="1" constant="true"/>
+      <parameter id="light_input" value="0" constant="false"/>
+      <parameter id="next_on" value="7" constant="false"/>
+      <parameter id="next_off" value="21" constant="false"/>
+    </listOfParameters>
+    <listOfRules>
+      <rateRule variable="light1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> kt </ci>
+            <apply>
+              <minus/>
+              <ci> light_input </ci>
+              <ci> light1 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="light2">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> kt </ci>
+            <apply>
+              <minus/>
+              <ci> light1 </ci>
+              <ci> light2 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="light3">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> kt </ci>
+            <apply>
+              <minus/>
+              <ci> light2 </ci>
+              <ci> light3 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="dark1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> kt </ci>
+            <apply>
+              <minus/>
+              <apply>
+                <minus/>
+                <cn type="integer"> 1 </cn>
+                <ci> light_input </ci>
+              </apply>
+              <ci> dark1 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="dark2">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> kt </ci>
+            <apply>
+              <minus/>
+              <ci> dark1 </ci>
+              <ci> dark2 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="dark3">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> kt </ci>
+            <apply>
+              <minus/>
+              <ci> dark2 </ci>
+              <ci> dark3 </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="light_effect">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> kus </ci>
+                <apply>
+                  <power/>
+                  <ci> light3 </ci>
+                  <ci> n </ci>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <apply>
+                  <power/>
+                  <ci> KM </ci>
+                  <ci> n </ci>
+                </apply>
+                <apply>
+                  <power/>
+                  <ci> light3 </ci>
+                  <ci> n </ci>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> kdeg_effect </ci>
+              <ci> light_effect </ci>
+              <apply>
+                <plus/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <times/>
+                  <ci> keff </ci>
+                  <ci> dark3 </ci>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+    </listOfRules>
+    <listOfReactions>
+      <reaction id="CRH_production" reversible="false">
+        <listOfProducts>
+          <speciesReference species="CRH" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="GRboundN"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> kp1 </ci>
+                <ci> stress_multiplier </ci>
+                <ci> Kp1 </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> Kp1 </ci>
+                <ci> GRboundN </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="CRH_clearance" reversible="false">
+        <listOfReactants>
+          <speciesReference species="CRH" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> Vd1 </ci>
+                <ci> CRH </ci>
+                <apply>
+                  <plus/>
+                  <cn type="integer"> 1 </cn>
+                  <apply>
+                    <divide/>
+                    <ci> light_effect </ci>
+                    <apply>
+                      <plus/>
+                      <cn type="integer"> 1 </cn>
+                      <ci> light_effect </ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> Kd1 </ci>
+                <ci> CRH </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="ACTH_production" reversible="false">
+        <listOfProducts>
+          <speciesReference species="ACTH" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="CRH"/>
+          <modifierSpeciesReference species="GRboundN"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> kp2 </ci>
+                <ci> Kp2 </ci>
+                <ci> CRH </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> Kp2 </ci>
+                <ci> GRboundN </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="ACTH_clearance" reversible="false">
+        <listOfReactants>
+          <speciesReference species="ACTH" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> Vd2 </ci>
+                <ci> ACTH </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> Kd2 </ci>
+                <ci> ACTH </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="CORT_production" reversible="false">
+        <listOfProducts>
+          <speciesReference species="CORT" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="ACTH"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kp3 </ci>
+              <ci> ACTH </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="CORT_clearance" reversible="false">
+        <listOfReactants>
+          <speciesReference species="CORT" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> Vd3 </ci>
+                <ci> CORT </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> Kd3 </ci>
+                <ci> CORT </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_transcription" reversible="false">
+        <listOfProducts>
+          <speciesReference species="GRmRNA" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="GRboundN"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> ksyn_mrna </ci>
+              <apply>
+                <minus/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <divide/>
+                  <ci> GRboundN </ci>
+                  <apply>
+                    <plus/>
+                    <ci> IC50 </ci>
+                    <ci> GRboundN </ci>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_mRNA_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="GRmRNA" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <apply>
+                <divide/>
+                <ci> ksyn_mrna </ci>
+                <ci> GRmRNA0 </ci>
+              </apply>
+              <ci> GRmRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_translation" reversible="false">
+        <listOfProducts>
+          <speciesReference species="GR" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="GRmRNA"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <apply>
+                <divide/>
+                <apply>
+                  <times/>
+                  <ci> GR0 </ci>
+                  <ci> kdeg_GR </ci>
+                </apply>
+                <ci> GRmRNA0 </ci>
+              </apply>
+              <ci> GRmRNA </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_degradation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="GR" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kdeg_GR </ci>
+              <ci> GR </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_CORT_binding" reversible="false">
+        <listOfReactants>
+          <speciesReference species="GR" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="GRbound" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="CORT"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kon </ci>
+              <ci> CORT </ci>
+              <ci> GR </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_GC_binding" reversible="false">
+        <listOfReactants>
+          <speciesReference species="GR" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="GRbound" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="GC"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kon </ci>
+              <ci> GC </ci>
+              <ci> GR </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_nuclear_translocation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="GRbound" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="GRboundN" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> kT </ci>
+              <ci> GRbound </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GR_recycling" reversible="false">
+        <listOfReactants>
+          <speciesReference species="GRboundN" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="GR" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> rf </ci>
+              <ci> kre </ci>
+              <ci> GRboundN </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="GC_elimination" reversible="false">
+        <listOfReactants>
+          <speciesReference species="GC" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> ke </ci>
+              <ci> GC </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+    </listOfReactions>
+    <listOfEvents>
+      <event id="light_on" useValuesFromTriggerTime="true">
+        <trigger initialValue="true" persistent="true">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <geq/>
+              <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/time"> time </csymbol>
+              <ci> next_on </ci>
+            </apply>
+          </math>
+        </trigger>
+        <listOfEventAssignments>
+          <eventAssignment variable="light_input">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <cn type="integer"> 1 </cn>
+            </math>
+          </eventAssignment>
+          <eventAssignment variable="next_on">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <apply>
+                <plus/>
+                <ci> next_on </ci>
+                <cn type="integer"> 24 </cn>
+              </apply>
+            </math>
+          </eventAssignment>
+        </listOfEventAssignments>
+      </event>
+      <event id="light_off" useValuesFromTriggerTime="true">
+        <trigger initialValue="true" persistent="true">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <geq/>
+              <csymbol encoding="text" definitionURL="http://www.sbml.org/sbml/symbols/time"> time </csymbol>
+              <ci> next_off </ci>
+            </apply>
+          </math>
+        </trigger>
+        <listOfEventAssignments>
+          <eventAssignment variable="light_input">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <cn type="integer"> 0 </cn>
+            </math>
+          </eventAssignment>
+          <eventAssignment variable="next_off">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <apply>
+                <plus/>
+                <ci> next_off </ci>
+                <cn type="integer"> 24 </cn>
+              </apply>
+            </math>
+          </eventAssignment>
+        </listOfEventAssignments>
+      </event>
+    </listOfEvents>
+  </model>
+</sbml>

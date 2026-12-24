@@ -60,26 +60,57 @@ model:
   - DR
   - DRN
   provenance: 'Reconstruction by a third party, not the authors; run as supplied. Source: khang4dang/inflect-hpa-models dc571b4bda14,
-    models/li_2024_gcn2_hpa.'
+    models/li_2024_gcn2_hpa. The file shown is the same model from commit c0ab3fcfc26a of that repository, which carries its
+    licence, built here with the changes stated under source.'
   origin: THIRD_PARTY_RECONSTRUCTION
   conversion: NONE
-  source: khang4dang/inflect-hpa-models dc571b4bda14, models/li_2024_gcn2_hpa
-  taken_from: validation/generated/hpa_li2024_small_inherited_mutual.xml
-  sha256: 9018b4923818f2af826e8485fa79ccdadebbbac6248c3bcc79b60e37ab310cfd
+  source: 'built here from khang4dang/inflect-hpa-models c0ab3fcfc26a, models/li_2024_gcn2_hpa/variants/small_network/inherited_clock_hypothesis_mutual_DD_inactive/model.ant:
+    the 48 h event list and the two fixed inputs (light_input, stress_input) replaced by the protocol block of hpa_li2024.generate;
+    no rate law changed'
+  taken_from: validation/generated_licensed/hpa_li2024_small_inherited_mutual.xml
+  sha256: 04d755aed27b01b9e50b121b0fbb3b7180783414491791919cdf6e94728c96ed
   licence:
     basis: model source github_khang4dang_inflect-hpa-models
-    stated: NOASSERTION
-    reuse: NO_LICENCE_STATED
+    stated: Apache-2.0
+    reuse: OPEN_LICENCE
+    url: https://www.apache.org/licenses/LICENSE-2.0
+    stated_since: commit 97916281921c of khang4dang/inflect-hpa-models, 2026-12-18; read at commit c0ab3fcfc26a on 2026-12-18
+    scope: 'README of that commit: "The original model implementations and documentation are licensed under the Apache License,
+      Version 2.0. Referenced publications, data and third-party code retain their respective terms." No NOTICE file.'
+    in_the_archive_held: NOASSERTION
+    check: validation/hpa_update_work/c0ab3fcfc26a/licence_check.json
+  validated_with:
+    source: khang4dang/inflect-hpa-models dc571b4bda14, models/li_2024_gcn2_hpa
+    file: validation/generated/hpa_li2024_small_inherited_mutual.xml
+    sha256: ef9e63be43ab3877114aa1675b54c1fb27ac3c6e92832de7d736bb234f78070a
+    same_model:
+      state_variables: 40
+      largest_relative_difference_in_rates_of_change: 1.4335539091658645e-14
+      largest_curve_difference: 1.0379475057220588e-12
+      hours: 480
+      limits:
+        rates_of_change: 1.0e-09
+        curves: 1.0e-06
+        random_states: 50
+      check: validation/hpa_update_work/c0ab3fcfc26a/switch_check.json
+      script: validation/hpa_licensed_files.py
+    note: The results of this card were obtained with this earlier revision of the model file, taken before its repository
+      stated a licence. The file the card carries was shown to be the same model before it replaced it.
   full_model:
-    file: collection/materials/10.1210_en.2017-00544_dc05db3952/models/github_khang4dang_inflect-hpa-models/dc571b4bda14/inflect-hpa-models.zip!models/li_2024_gcn2_hpa/model.xml
-    bytes: 16516996
-    sha256: 53e0012e2eae1d618a8ffc373071b8bc4b4e5748cecdeab2f494a61fb165affd
+    file: validation/hpa_update_work/61c685acd471/inflect-hpa-models.zip!models/li_2024_gcn2_hpa/model.xml
+    bytes: 20970326
+    sha256: 2597d83858ecdee3fbf884164a0503f5363cb93658dbc2a320d54860cc95ebd5
     states: 5507
     reason: larger than 5 MB; the card shows the small example network of the same equations
   antimony:
     basis: translated here from reference/model.xml with libAntimony 3.3.0
     reference: reference/model.xml
-    reference_sha256: ef9e63be43ab3877114aa1675b54c1fb27ac3c6e92832de7d736bb234f78070a
+    reference_sha256: 2bcc8e0ab638020b4da2df3ba45ff598d9f7709ebda7c1c89f4552ed933970d1
+    note: 'reference/model.xml was built here from khang4dang/inflect-hpa-models c0ab3fcfc26a, models/li_2024_gcn2_hpa/variants/small_network/inherited_clock_hypothesis_mutual_DD_inactive/model.ant:
+      the 48 h event list and the two fixed inputs (light_input, stress_input) replaced by the protocol block of hpa_li2024.generate;
+      no rate law changed. The results of this card were obtained with the file built in the same way from the earlier revision
+      (commit dc571b4bda14), which is not in this folder; the two were shown to be the same model: rates of change differ
+      by at most 1.4e-14, curves by at most 1.0e-12 of their largest value over 480 h (validation/hpa_licensed_files.py).'
     check:
       states: 40
       same_state_names: true
@@ -90,8 +121,8 @@ model:
         largest_relative_difference: 0.0
       curves:
         ran: true
-        largest_relative_difference: 4.586478897862249e-13
-        at: cell2_eIF2a_P
+        largest_relative_difference: 0.0
+        at: cell0_GCN2_active
         window:
         - 0
         - 480

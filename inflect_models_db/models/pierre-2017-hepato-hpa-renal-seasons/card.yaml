@@ -50,28 +50,80 @@ model:
   - HSD2
   - E
   provenance: 'Reconstruction by a third party, not the authors; run as supplied. Source: khang4dang/inflect-hpa-models dc571b4bda14,
-    models/pierre_2017_hepato_hpa_renal.'
+    models/pierre_2017_hepato_hpa_renal. The file shown is the same model from commit c0ab3fcfc26a of that repository, which
+    carries its licence.'
   origin: THIRD_PARTY_RECONSTRUCTION
   conversion: NONE
-  source: khang4dang/inflect-hpa-models dc571b4bda14, models/pierre_2017_hepato_hpa_renal
-  taken_from: collection/materials/10.1210_en.2017-00544_dc05db3952/models/github_khang4dang_inflect-hpa-models/dc571b4bda14/inflect-hpa-models.zip!models/pierre_2017_hepato_hpa_renal/model.xml
+  source: khang4dang/inflect-hpa-models c0ab3fcfc26a, models/pierre_2017_hepato_hpa_renal/model.xml
+  taken_from: validation/hpa_update_work/61c685acd471/inflect-hpa-models.zip!models/pierre_2017_hepato_hpa_renal/model.xml
   sha256: 454622815c97f821637b37f1ec5ed8592c846efa64a4e660ad85490f9bd8d167
   licence:
     basis: model source github_khang4dang_inflect-hpa-models
-    stated: NOASSERTION
-    reuse: NO_LICENCE_STATED
+    stated: Apache-2.0
+    reuse: OPEN_LICENCE
+    url: https://www.apache.org/licenses/LICENSE-2.0
+    stated_since: commit 97916281921c of khang4dang/inflect-hpa-models, 2026-12-18; read at commit c0ab3fcfc26a on 2026-12-18
+    scope: 'README of that commit: "The original model implementations and documentation are licensed under the Apache License,
+      Version 2.0. Referenced publications, data and third-party code retain their respective terms." No NOTICE file.'
+    in_the_archive_held: NOASSERTION
+    check: validation/hpa_update_work/c0ab3fcfc26a/licence_check.json
+  validated_with:
+    source: khang4dang/inflect-hpa-models dc571b4bda14, models/pierre_2017_hepato_hpa_renal
+    file: collection/materials/10.1210_en.2017-00544_dc05db3952/models/github_khang4dang_inflect-hpa-models/dc571b4bda14/inflect-hpa-models.zip!models/pierre_2017_hepato_hpa_renal/model.xml
+    sha256: 9b0809dfaeee58a3c4421509febdddf12f782d71cafe607c853104090a9779fc
+    same_model:
+      state_variables: 32
+      largest_relative_difference_in_rates_of_change: 3.055208426898677e-15
+      largest_curve_difference: 1.3209512759561373e-11
+      hours: 1440
+      limits:
+        rates_of_change: 1.0e-09
+        curves: 1.0e-06
+        random_states: 50
+      check: validation/hpa_update_work/c0ab3fcfc26a/switch_check.json
+      script: validation/hpa_licensed_files.py
+    note: The results of this card were obtained with this earlier revision of the model file, taken before its repository
+      stated a licence. The file the card carries was shown to be the same model before it replaced it.
   variants:
   - variants/hpa_pierre2017_spring.xml
   - variants/hpa_pierre2017_summer.xml
   - variants/hpa_pierre2017_autumn.xml
   - variants/hpa_pierre2017_winter.xml
   - variants/hpa_pierre2017_spring_hsd1ko.xml
+  variants_basis:
+    variants/hpa_pierre2017_spring.xml: 'built here from khang4dang/inflect-hpa-models c0ab3fcfc26a, models/pierre_2017_hepato_hpa_renal/model.ant:
+      the start values next_light_on, next_light_off and nseason replaced (hpa_pierre2017_paper.season_sbml); shown to be
+      the same model as the variant the results were obtained with (validation/generated/hpa_pierre2017_spring.xml, built
+      from the earlier revision): rates of change differ by at most 3.1e-15, curves by at most 1.3e-11 of their largest value
+      over 1440 h (validation/hpa_update_work/c0ab3fcfc26a/switch_check.json)'
+    variants/hpa_pierre2017_summer.xml: 'built here from khang4dang/inflect-hpa-models c0ab3fcfc26a, models/pierre_2017_hepato_hpa_renal/model.ant:
+      the start values next_light_on, next_light_off and nseason replaced (hpa_pierre2017_paper.season_sbml); shown to be
+      the same model as the variant the results were obtained with (validation/generated/hpa_pierre2017_summer.xml, built
+      from the earlier revision): rates of change differ by at most 3.1e-15, curves by at most 2.4e-11 of their largest value
+      over 1440 h (validation/hpa_update_work/c0ab3fcfc26a/switch_check.json)'
+    variants/hpa_pierre2017_autumn.xml: 'built here from khang4dang/inflect-hpa-models c0ab3fcfc26a, models/pierre_2017_hepato_hpa_renal/model.ant:
+      the start values next_light_on, next_light_off and nseason replaced (hpa_pierre2017_paper.season_sbml); shown to be
+      the same model as the variant the results were obtained with (validation/generated/hpa_pierre2017_autumn.xml, built
+      from the earlier revision): rates of change differ by at most 3.1e-15, curves by at most 1.4e-11 of their largest value
+      over 1440 h (validation/hpa_update_work/c0ab3fcfc26a/switch_check.json)'
+    variants/hpa_pierre2017_winter.xml: 'built here from khang4dang/inflect-hpa-models c0ab3fcfc26a, models/pierre_2017_hepato_hpa_renal/model.ant:
+      the start values next_light_on, next_light_off and nseason replaced (hpa_pierre2017_paper.season_sbml); shown to be
+      the same model as the variant the results were obtained with (validation/generated/hpa_pierre2017_winter.xml, built
+      from the earlier revision): rates of change differ by at most 3.1e-15, curves by at most 1.4e-11 of their largest value
+      over 1440 h (validation/hpa_update_work/c0ab3fcfc26a/switch_check.json)'
+    variants/hpa_pierre2017_spring_hsd1ko.xml: 'built here from khang4dang/inflect-hpa-models c0ab3fcfc26a, models/pierre_2017_hepato_hpa_renal/model.ant:
+      the start values next_light_on, next_light_off and nseason replaced, and k8a set to 0 (hpa_pierre2017_paper.season_sbml);
+      shown to be the same model as the variant the results were obtained with (validation/generated/hpa_pierre2017_spring_hsd1ko.xml,
+      built from the earlier revision): rates of change differ by at most 3.1e-15, curves by at most 1.0e-11 of their largest
+      value over 1440 h (validation/hpa_update_work/c0ab3fcfc26a/switch_check.json)'
   antimony:
     basis: 'the source''s own file: khang4dang/inflect-hpa-models 61c685acd471, models/pierre_2017_hepato_hpa_renal/model.ant'
     reference: reference/model.xml
-    reference_sha256: 9b0809dfaeee58a3c4421509febdddf12f782d71cafe607c853104090a9779fc
-    note: The results of this card were obtained with the SBML file of commit dc571b4bda14, kept as reference/model.xml. The
-      Antimony file is from commit 61c685acd471, the newest on 2026-12-18; the check shows that it is the same model.
+    reference_sha256: 43ebebf3ad59eea1d7723cf68d8f1e8089ff1d7bb342af8d27b4b67b939491e2
+    note: 'Both files are the repository''s own and identical to those of the commit that carries its licence (c0ab3fcfc26a).
+      The results of this card were obtained with the earlier revision of this model (commit dc571b4bda14), which is not in
+      this folder; it was shown to be the same model as reference/model.xml: rates of change differ by at most 3.1e-15, curves
+      by at most 1.3e-11 of their largest value over 1440 h (validation/hpa_licensed_files.py).'
     check:
       states: 32
       same_state_names: true
@@ -79,11 +131,11 @@ model:
       only_in_antimony: []
       rates_of_change:
         random_states: 50
-        largest_relative_difference: 3.055208426898677e-15
+        largest_relative_difference: 0.0
       curves:
         ran: true
-        largest_relative_difference: 1.3209512759561373e-11
-        at: PERCRY
+        largest_relative_difference: 0.0
+        at: CRH
         window:
         - 0
         - 1440
