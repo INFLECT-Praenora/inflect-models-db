@@ -1,0 +1,1139 @@
+# Structured reading of Li et al. 2022, "A multicompartment mathematical model based on host immunity
+# for dissecting COVID-19 heterogeneity", Heliyon 8(5): e09488.
+# Read from the article and its Supplementary Material (mmc1.docx): Section II (the 109 ODEs and their
+# 29 auxiliary definitions, read from the 791 equation objects of the file), Section III (initial
+# values), Table S2 (values changed per patient type), Table S3 (the 223 kinetic parameters), and the
+# vector figures S3-S7 (the drawn curves of the paper's own runs).
+# `parameters` holds the mild/moderate set of Table S3; `alternative_parameters` holds the three other
+# patient types of Table S2 and the variants of Figure 4d-e.
+# No model code is published with the article. The article and its supplement are under CC BY-NC-ND 4.0:
+# no passage of text and no figure is copied here. What is taken are equations, symbols, values, units
+# and the short descriptions of the parameters (Table S3), and measurements made on the figures.
+slug: li-2022-covid-19-multicompartment-immunity
+
+source:
+  authors: "Li, Wu, Zhang, Tang, Mei, Hu, Li"
+  year: 2022
+  doi: 10.1016/j.heliyon.2022.e09488
+
+state_variables:
+  - {id: DCV_1, meaning: "Dendritic cells presenting SARS-CoV-2 antigen, draining lymph nodes", units: "1e9/L"}
+  - {id: DCBac_1, meaning: "Dendritic cells presenting bacterial antigen, draining lymph nodes", units: "1e9/L"}
+  - {id: CD4nT_1, meaning: "SARS-CoV-2-specific naive CD4+ T cells, draining lymph nodes", units: "1e9/L"}
+  - {id: CD8nT_1, meaning: "SARS-CoV-2-specific naive CD8+ T cells, draining lymph nodes", units: "1e9/L"}
+  - {id: nB_1, meaning: "SARS-CoV-2-specific naive B cells, draining lymph nodes", units: "1e9/L"}
+  - {id: nsnT_1, meaning: "Non-SARS-CoV-2-specific naive T cells, draining lymph nodes", units: "1e9/L"}
+  - {id: nsnB_1, meaning: "Non-SARS-CoV-2-specific naive B cells, draining lymph nodes", units: "1e9/L"}
+  - {id: nsT_1, meaning: "Non-SARS-CoV-2-specific effector T cells, draining lymph nodes", units: "1e9/L"}
+  - {id: nsB_1, meaning: "Non-SARS-CoV-2-specific effector B cells, draining lymph nodes", units: "1e9/L"}
+  - {id: NK_1, meaning: "Natural killer cells, draining lymph nodes", units: "1e9/L"}
+  - {id: Th1_1, meaning: "Th1 cells, draining lymph nodes", units: "1e9/L"}
+  - {id: Th2_1, meaning: "Th2 cells, draining lymph nodes", units: "1e9/L"}
+  - {id: Th17_1, meaning: "Th17 cells, draining lymph nodes", units: "1e9/L"}
+  - {id: iTreg_1, meaning: "Inducible regulatory T cells, draining lymph nodes", units: "1e9/L"}
+  - {id: CTL_1, meaning: "Cytotoxic T cells, draining lymph nodes", units: "1e9/L"}
+  - {id: ASC_1, meaning: "Antibody-secreting cells, draining lymph nodes", units: "1e9/L"}
+  - {id: Ig_1, meaning: "SARS-CoV-2-specific immunoglobulin, draining lymph nodes", units: "ug/mL"}
+  - {id: IFNg_1, meaning: "Interferon-gamma, draining lymph nodes", units: "pg/mL"}
+  - {id: IL2_1, meaning: "Interleukin-2, draining lymph nodes", units: "pg/mL"}
+  - {id: IL4_1, meaning: "Interleukin-4, draining lymph nodes", units: "pg/mL"}
+  - {id: IL6_1, meaning: "Interleukin-6, draining lymph nodes", units: "pg/mL"}
+  - {id: IL10_1, meaning: "Interleukin-10, draining lymph nodes", units: "pg/mL"}
+  - {id: TGFb_1, meaning: "Transforming growth factor-beta, draining lymph nodes", units: "pg/mL"}
+  - {id: TNFa_1, meaning: "Tumour necrosis factor-alpha, draining lymph nodes", units: "pg/mL"}
+  - {id: IFNI_1, meaning: "Type I interferon, draining lymph nodes", units: "pg/mL"}
+  - {id: DCV_4, meaning: "Dendritic cells presenting SARS-CoV-2 antigen, distant lymph nodes and spleen", units: "1e9/L"}
+  - {id: DCBac_4, meaning: "Dendritic cells presenting bacterial antigen, distant lymph nodes and spleen", units: "1e9/L"}
+  - {id: CD4nT_4, meaning: "SARS-CoV-2-specific naive CD4+ T cells, distant lymph nodes and spleen", units: "1e9/L"}
+  - {id: CD8nT_4, meaning: "SARS-CoV-2-specific naive CD8+ T cells, distant lymph nodes and spleen", units: "1e9/L"}
+  - {id: nB_4, meaning: "SARS-CoV-2-specific naive B cells, distant lymph nodes and spleen", units: "1e9/L"}
+  - {id: nsnT_4, meaning: "Non-SARS-CoV-2-specific naive T cells, distant lymph nodes and spleen", units: "1e9/L"}
+  - {id: nsnB_4, meaning: "Non-SARS-CoV-2-specific naive B cells, distant lymph nodes and spleen", units: "1e9/L"}
+  - {id: nsT_4, meaning: "Non-SARS-CoV-2-specific effector T cells, distant lymph nodes and spleen", units: "1e9/L"}
+  - {id: nsB_4, meaning: "Non-SARS-CoV-2-specific effector B cells, distant lymph nodes and spleen", units: "1e9/L"}
+  - {id: NK_4, meaning: "Natural killer cells, distant lymph nodes and spleen", units: "1e9/L"}
+  - {id: Th1_4, meaning: "Th1 cells, distant lymph nodes and spleen", units: "1e9/L"}
+  - {id: Th2_4, meaning: "Th2 cells, distant lymph nodes and spleen", units: "1e9/L"}
+  - {id: Th17_4, meaning: "Th17 cells, distant lymph nodes and spleen", units: "1e9/L"}
+  - {id: iTreg_4, meaning: "Inducible regulatory T cells, distant lymph nodes and spleen", units: "1e9/L"}
+  - {id: CTL_4, meaning: "Cytotoxic T cells, distant lymph nodes and spleen", units: "1e9/L"}
+  - {id: ASC_4, meaning: "Antibody-secreting cells, distant lymph nodes and spleen", units: "1e9/L"}
+  - {id: Ig_4, meaning: "SARS-CoV-2-specific immunoglobulin, distant lymph nodes and spleen", units: "ug/mL"}
+  - {id: IFNg_4, meaning: "Interferon-gamma, distant lymph nodes and spleen", units: "pg/mL"}
+  - {id: IL2_4, meaning: "Interleukin-2, distant lymph nodes and spleen", units: "pg/mL"}
+  - {id: IL4_4, meaning: "Interleukin-4, distant lymph nodes and spleen", units: "pg/mL"}
+  - {id: IL6_4, meaning: "Interleukin-6, distant lymph nodes and spleen", units: "pg/mL"}
+  - {id: IL10_4, meaning: "Interleukin-10, distant lymph nodes and spleen", units: "pg/mL"}
+  - {id: TGFb_4, meaning: "Transforming growth factor-beta, distant lymph nodes and spleen", units: "pg/mL"}
+  - {id: TNFa_4, meaning: "Tumour necrosis factor-alpha, distant lymph nodes and spleen", units: "pg/mL"}
+  - {id: IFNI_4, meaning: "Type I interferon, distant lymph nodes and spleen", units: "pg/mL"}
+  - {id: CD4nT_2, meaning: "SARS-CoV-2-specific naive CD4+ T cells, peripheral blood", units: "1e9/L"}
+  - {id: CD8nT_2, meaning: "SARS-CoV-2-specific naive CD8+ T cells, peripheral blood", units: "1e9/L"}
+  - {id: nB_2, meaning: "SARS-CoV-2-specific naive B cells, peripheral blood", units: "1e9/L"}
+  - {id: nsnT_2, meaning: "Non-SARS-CoV-2-specific naive T cells, peripheral blood", units: "1e9/L"}
+  - {id: nsnB_2, meaning: "Non-SARS-CoV-2-specific naive B cells, peripheral blood", units: "1e9/L"}
+  - {id: nsT_2, meaning: "Non-SARS-CoV-2-specific effector T cells, peripheral blood", units: "1e9/L"}
+  - {id: nsB_2, meaning: "Non-SARS-CoV-2-specific effector B cells, peripheral blood", units: "1e9/L"}
+  - {id: Th1_2, meaning: "Th1 cells, peripheral blood", units: "1e9/L"}
+  - {id: Th2_2, meaning: "Th2 cells, peripheral blood", units: "1e9/L"}
+  - {id: Th17_2, meaning: "Th17 cells, peripheral blood", units: "1e9/L"}
+  - {id: iTreg_2, meaning: "Inducible regulatory T cells, peripheral blood", units: "1e9/L"}
+  - {id: CTL_2, meaning: "Cytotoxic T cells, peripheral blood", units: "1e9/L"}
+  - {id: ASC_2, meaning: "Antibody-secreting cells, peripheral blood", units: "1e9/L"}
+  - {id: Neut_2, meaning: "Neutrophils, peripheral blood", units: "1e9/L"}
+  - {id: Mono_2, meaning: "Monocytes, peripheral blood", units: "1e9/L"}
+  - {id: DCV_2, meaning: "Dendritic cells presenting SARS-CoV-2 antigen, peripheral blood", units: "1e9/L"}
+  - {id: DCBac_2, meaning: "Dendritic cells presenting bacterial antigen, peripheral blood", units: "1e9/L"}
+  - {id: NK_2, meaning: "Natural killer cells, peripheral blood", units: "1e9/L"}
+  - {id: MMDSC_2, meaning: "Monocytic myeloid-derived suppressor cells, peripheral blood", units: "1e9/L"}
+  - {id: GMDSC_2, meaning: "Granulocytic myeloid-derived suppressor cells, peripheral blood", units: "1e9/L"}
+  - {id: Ig_2, meaning: "SARS-CoV-2-specific immunoglobulin, peripheral blood", units: "ug/mL"}
+  - {id: IFNg_2, meaning: "Interferon-gamma, peripheral blood", units: "pg/mL"}
+  - {id: IL2_2, meaning: "Interleukin-2, peripheral blood", units: "pg/mL"}
+  - {id: IL4_2, meaning: "Interleukin-4, peripheral blood", units: "pg/mL"}
+  - {id: IL6_2, meaning: "Interleukin-6, peripheral blood", units: "pg/mL"}
+  - {id: IL10_2, meaning: "Interleukin-10, peripheral blood", units: "pg/mL"}
+  - {id: TGFb_2, meaning: "Transforming growth factor-beta, peripheral blood", units: "pg/mL"}
+  - {id: TNFa_2, meaning: "Tumour necrosis factor-alpha, peripheral blood", units: "pg/mL"}
+  - {id: IFNI_2, meaning: "Type I interferon, peripheral blood", units: "pg/mL"}
+  - {id: V, meaning: "SARS-CoV-2, lungs", units: "1e9/L"}
+  - {id: Bac, meaning: "Bacteria, lungs", units: "1e9/L"}
+  - {id: I, meaning: "Epithelial cells infected by SARS-CoV-2, lungs", units: "1e9/L"}
+  - {id: H, meaning: "Epithelial cells not infected by SARS-CoV-2, lungs", units: "1e9/L"}
+  - {id: D, meaning: "Dead epithelial cells, lungs", units: "1e9/L"}
+  - {id: nsT_3, meaning: "Non-SARS-CoV-2-specific effector T cells, lungs", units: "1e9/L"}
+  - {id: nsB_3, meaning: "Non-SARS-CoV-2-specific effector B cells, lungs", units: "1e9/L"}
+  - {id: Th1_3, meaning: "Th1 cells, lungs", units: "1e9/L"}
+  - {id: Th2_3, meaning: "Th2 cells, lungs", units: "1e9/L"}
+  - {id: Th17_3, meaning: "Th17 cells, lungs", units: "1e9/L"}
+  - {id: iTreg_3, meaning: "Inducible regulatory T cells, lungs", units: "1e9/L"}
+  - {id: CTL_3, meaning: "Cytotoxic T cells, lungs", units: "1e9/L"}
+  - {id: ASC_3, meaning: "Antibody-secreting cells, lungs", units: "1e9/L"}
+  - {id: Neut_3, meaning: "Neutrophils, lungs", units: "1e9/L"}
+  - {id: Mono_3, meaning: "Monocytes, lungs", units: "1e9/L"}
+  - {id: DCV_3, meaning: "Dendritic cells presenting SARS-CoV-2 antigen, lungs", units: "1e9/L"}
+  - {id: DCBac_3, meaning: "Dendritic cells presenting bacterial antigen, lungs", units: "1e9/L"}
+  - {id: Mphi_3, meaning: "Macrophages, lungs", units: "1e9/L"}
+  - {id: NK_3, meaning: "Natural killer cells, lungs", units: "1e9/L"}
+  - {id: MMDSC_3, meaning: "Monocytic myeloid-derived suppressor cells, lungs", units: "1e9/L"}
+  - {id: GMDSC_3, meaning: "Granulocytic myeloid-derived suppressor cells, lungs", units: "1e9/L"}
+  - {id: Ig_3, meaning: "SARS-CoV-2-specific immunoglobulin, lungs", units: "ug/mL"}
+  - {id: IFNg_3, meaning: "Interferon-gamma, lungs", units: "pg/mL"}
+  - {id: IL2_3, meaning: "Interleukin-2, lungs", units: "pg/mL"}
+  - {id: IL4_3, meaning: "Interleukin-4, lungs", units: "pg/mL"}
+  - {id: IL6_3, meaning: "Interleukin-6, lungs", units: "pg/mL"}
+  - {id: IL10_3, meaning: "Interleukin-10, lungs", units: "pg/mL"}
+  - {id: TGFb_3, meaning: "Transforming growth factor-beta, lungs", units: "pg/mL"}
+  - {id: TNFa_3, meaning: "Tumour necrosis factor-alpha, lungs", units: "pg/mL"}
+  - {id: IFNI_3, meaning: "Type I interferon, lungs", units: "pg/mL"}
+
+equations:
+  - state: DCV_1
+    rhs: "k_2_21*V_2/V_1*DCV_2 + k_2_31*V_3/V_1*DCV_3 - k_2_12*DCV_1 - d_DC*DCV_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: DCBac_1
+    rhs: "k_2_21*V_2/V_1*DCBac_2 + k_2_31*V_3/V_1*DCBac_3 - k_2_12*DCBac_1 - d_DC*DCBac_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: CD4nT_1
+    rhs: "k_3CD4_21*V_2/V_1*CD4nT_2 - k_3CD4_12*CD4nT_1 - (a_Th1*K_d1/(K_d1 + IL4_1)*(1 + m_1*IFNg_1/(K_m1 + IFNg_1)) + a_Th2*K_d2/(K_d2 + IFNg_1)*(1 + m_2*IL4_1/(K_m2 + IL4_1)) + a_Th17*K_d3/(K_d3 + IL10_1)*(1 + m_3*IL6_1*TGFb_1/(K_m3 + IL6_1*TGFb_1)) + a_iTreg*K_d4/(K_d4 + IL6_1)*(1 + m_4*TGFb_1/(K_m4 + TGFb_1) + m_5*IL10_1/(K_m5 + IL10_1)))*DCV_1^n1/(K_CD4^n1 + DCV_1^n1)*CD4nT_1 + r_CD4nT*CD4nT_1*(1 - CD4nT_1/K_CD4nT_1) - d_CD4nT*CD4nT_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: CD8nT_1
+    rhs: "k_3CD8_21*V_2/V_1*CD8nT_2 - k_3CD8_12*CD8nT_1 - a_CTL*(1 + m_6*IL2_1/(K_m6 + IL2_1))*DCV_1^n1/(K_CD8^n1 + DCV_1^n1)*CD8nT_1 + r_CD8nT*CD8nT_1*(1 - CD8nT_1/K_CD8nT_1) - d_CD8nT*CD8nT_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: nB_1
+    rhs: "k_3B_21*V_2/V_1*nB_2 - k_3B_12*nB_1 - a_ASC*(1 + m_7*IL4_1/(K_m7 + IL4_1) + m_8*IL6_1/(K_m8 + IL6_1))*DCV_1^n1/(K_B^n1 + DCV_1^n1)*nB_1 + r_nB*nB_1*(1 - nB_1/K_nB_1) - d_nB*nB_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: nsnT_1
+    rhs: "k_3nsnT_21*V_2/V_1*nsnT_2 - k_3nsnT_12*nsnT_1 + r_nsnT - d_nsnT*nsnT_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: nsnB_1
+    rhs: "k_3nsnB_21*V_2/V_1*nsnB_2 - k_3nsnB_12*nsnB_1 + r_nsnB - d_nsnB*nsnB_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: nsT_1
+    rhs: "k_4_21*V_2/V_1*nsT_2 + k_4_31*K_knsT/(K_knsT + k_nsT_23)*V_3/V_1*nsT_3 - k_4_12*nsT_1 + r_nsT - d_nsT*(1 + m_TGF*TGFb_1^n2/(K_TGF^n2 + TGFb_1^n2))*nsT_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: nsB_1
+    rhs: "k_4_21*V_2/V_1*nsB_2 + k_4_31*K_knsB/(K_knsB + k_nsB_23)*V_3/V_1*nsB_3 - k_4_12*nsB_1 + r_nsB - d_nsB*(1 + m_TGF*TGFb_1^n2/(K_TGF^n2 + TGFb_1^n2))*nsB_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: NK_1
+    rhs: "k_5_21*V_2/V_1*NK_2 + k_5_31*K_kNK/(K_kNK + k_NK_23)*V_3/V_1*NK_3 - k_5_12*NK_1 + r_NK - d_NK*(1 + m_TGF*TGFb_1^n2/(K_TGF^n2 + TGFb_1^n2))*NK_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: Th1_1
+    rhs: "-k_4_12*Th1_1 + k_4_21*V_2/V_1*Th1_2 + k_4_31*K_kTh1/(K_kTh1 + k_Th1_23)*V_3/V_1*Th1_3 + a_Th1*N_CD4*K_d1/(K_d1 + IL4_1)*(1 + m_1*IFNg_1/(K_m1 + IFNg_1))*DCV_1^n1/(K_CD4^n1 + DCV_1^n1)*CD4nT_1 - d_Th1*(1 + m_TGF*TGFb_1^n2/(K_TGF^n2 + TGFb_1^n2))*Th1_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: Th2_1
+    rhs: "-k_4_12*Th2_1 + k_4_21*V_2/V_1*Th2_2 + k_4_31*K_kTh2/(K_kTh2 + k_Th2_23)*V_3/V_1*Th2_3 + a_Th2*N_CD4*K_d2/(K_d2 + IFNg_1)*(1 + m_2*IL4_1/(K_m2 + IL4_1))*DCV_1^n1/(K_CD4^n1 + DCV_1^n1)*CD4nT_1 - d_Th2*(1 + m_TGF*TGFb_1^n2/(K_TGF^n2 + TGFb_1^n2))*Th2_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: Th17_1
+    rhs: "-k_4_12*Th17_1 + k_4_21*V_2/V_1*Th17_2 + k_4_31*K_kTh17/(K_kTh17 + k_Th17_23)*V_3/V_1*Th17_3 + a_Th17*N_CD4*K_d3/(K_d3 + IL10_1)*(1 + m_3*IL6_1*TGFb_1/(K_m3 + IL6_1*TGFb_1))*DCV_1^n1/(K_CD4^n1 + DCV_1^n1)*CD4nT_1 - d_Th17*(1 + m_TGF*TGFb_1^n2/(K_TGF^n2 + TGFb_1^n2))*Th17_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: iTreg_1
+    rhs: "-k_4_12*iTreg_1 + k_4_21*V_2/V_1*iTreg_2 + k_4_31*K_kiTreg/(K_kiTreg + k_iTreg_23)*V_3/V_1*iTreg_3 + a_iTreg*N_CD4*K_d4/(K_d4 + IL6_1)*(1 + m_4*TGFb_1/(K_m4 + TGFb_1) + m_5*IL10_1/(K_m5 + IL10_1))*DCV_1^n1/(K_CD4^n1 + DCV_1^n1)*CD4nT_1 - d_iTreg*(1 + m_TGF*TGFb_1^n2/(K_TGF^n2 + TGFb_1^n2))*iTreg_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: CTL_1
+    rhs: "-k_4_12*CTL_1 + k_4_21*V_2/V_1*CTL_2 + k_4_31*K_kCTL/(K_kCTL + k_CTL_23)*V_3/V_1*CTL_3 + a_CTL*N_CD8*(1 + m_6*IL2_1/(K_m6 + IL2_1))*DCV_1^n1/(K_CD8^n1 + DCV_1^n1)*CD8nT_1 - d_CTL*(1 + m_TGF*TGFb_1^n2/(K_TGF^n2 + TGFb_1^n2))*CTL_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: ASC_1
+    rhs: "-k_4_12*ASC_1 + k_4_21*V_2/V_1*ASC_2 + k_4_31*K_kASC/(K_kASC + k_ASC_23)*V_3/V_1*ASC_3 + a_ASC*N_B*(1 + m_7*IL4_1/(K_m7 + IL4_1) + m_8*IL6_1/(K_m8 + IL6_1))*DCV_1^n1/(K_B^n1 + DCV_1^n1)*nB_1 - d_ASC*(1 + m_TGF*TGFb_1^n2/(K_TGF^n2 + TGFb_1^n2))*ASC_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: Ig_1
+    rhs: "k_6_21*gamma_1*V_2/(gamma_2*V_1)*Ig_2 + k_6_31*gamma_1*V_3/(gamma_3*V_1)*Ig_3 - k_6_12*Ig_1 + gamma_1*p_ASC_Ig*ASC_1 - d_Ig*Ig_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: IFNg_1
+    rhs: "k_6_21*gamma_1*V_2/(gamma_2*V_1)*IFNg_2 + k_6_31*gamma_1*V_3/(gamma_3*V_1)*IFNg_3 - k_6_12*IFNg_1 + gamma_1*(p_IFN_NK*NK_1 + p_IFN_Th1*Th1_1 + p_IFN_CTL*CTL_1) - d_IFN*IFNg_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: IL2_1
+    rhs: "k_6_21*gamma_1*V_2/(gamma_2*V_1)*IL2_2 + k_6_31*gamma_1*V_3/(gamma_3*V_1)*IL2_3 - k_6_12*IL2_1 + gamma_1*p_IL2_Th1*Th1_1 - d_IL2*IL2_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: IL4_1
+    rhs: "k_6_21*gamma_1*V_2/(gamma_2*V_1)*IL4_2 + k_6_31*gamma_1*V_3/(gamma_3*V_1)*IL4_3 - k_6_12*IL4_1 + gamma_1*p_IL4_Th2*Th2_1 - d_IL4*IL4_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: IL6_1
+    rhs: "k_6_21*gamma_1*V_2/(gamma_2*V_1)*IL6_2 + k_6_31*gamma_1*V_3/(gamma_3*V_1)*IL6_3 - k_6_12*IL6_1 + gamma_1*p_IL6_Th17*Th17_1 - d_IL6*IL6_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: IL10_1
+    rhs: "k_6_21*gamma_1*V_2/(gamma_2*V_1)*IL10_2 + k_6_31*gamma_1*V_3/(gamma_3*V_1)*IL10_3 - k_6_12*IL10_1 + gamma_1*p_IL10_iTreg*iTreg_1 - d_IL10*IL10_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: TGFb_1
+    rhs: "k_6_21*gamma_1*V_2/(gamma_2*V_1)*TGFb_2 + k_6_31*gamma_1*V_3/(gamma_3*V_1)*TGFb_3 - k_6_12*TGFb_1 + gamma_1*p_TGF_iTreg*iTreg_1 - d_TGF*TGFb_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: TNFa_1
+    rhs: "k_6_21*gamma_1*V_2/(gamma_2*V_1)*TNFa_2 + k_6_31*gamma_1*V_3/(gamma_3*V_1)*TNFa_3 - k_6_12*TNFa_1 + gamma_1*(p_TNF_Th1*Th1_1 + p_TNF_CTL*CTL_1) - d_TNF*TNFa_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes)."
+  - state: IFNI_1
+    rhs: "k_6_21*gamma_1*V_2/(gamma_2*V_1)*IFNI_2 + k_6_31*gamma_1*V_3/(gamma_3*V_1)*IFNI_3 - k_6_12*IFNI_1 - d_IIFN*IFNI_1"
+    source: "Supplementary Material, Section II, compartment 1 (draining lymph nodes). Differs from the print: Degradation of type I interferon printed with d_IFN (the rate of IFN-gamma); d_IIFN of Table S3 is used. Both are 10/day."
+  - state: DCV_4
+    rhs: "k_2_24*V_2/V_4*DCV_2 + k_2_34*V_3/V_4*DCV_3 - k_2_42*DCV_4 - d_DC*DCV_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen)."
+  - state: DCBac_4
+    rhs: "k_2_24*V_2/V_4*DCBac_2 + k_2_34*V_3/V_4*DCBac_3 - k_2_42*DCBac_4 - d_DC*DCBac_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen)."
+  - state: CD4nT_4
+    rhs: "k_3CD4_24*V_2/V_4*CD4nT_2 - k_3CD4_42*CD4nT_4 - (a_Th1*K_d1/(K_d1 + IL4_4)*(1 + m_1*IFNg_4/(K_m1 + IFNg_4)) + a_Th2*K_d2/(K_d2 + IFNg_4)*(1 + m_2*IL4_4/(K_m2 + IL4_4)) + a_Th17*K_d3/(K_d3 + IL10_4)*(1 + m_3*IL6_4*TGFb_4/(K_m3 + IL6_4*TGFb_4)) + a_iTreg*K_d4/(K_d4 + IL6_4)*(1 + m_4*TGFb_4/(K_m4 + TGFb_4) + m_5*IL10_4/(K_m5 + IL10_4)))*DCV_4^n1/(K_CD4^n1 + DCV_4^n1)*CD4nT_4 + r_CD4nT*CD4nT_4*(1 - CD4nT_4/K_CD4nT_4) - d_CD4nT*CD4nT_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen)."
+  - state: CD8nT_4
+    rhs: "k_3CD8_24*V_2/V_4*CD8nT_2 - k_3CD8_42*CD8nT_4 - a_CTL*(1 + m_6*IL2_4/(K_m6 + IL2_4))*DCV_4^n1/(K_CD8^n1 + DCV_4^n1)*CD8nT_4 + r_CD8nT*CD8nT_4*(1 - CD8nT_4/K_CD8nT_4) - d_CD8nT*CD8nT_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen)."
+  - state: nB_4
+    rhs: "k_3B_24*V_2/V_4*nB_2 - k_3B_42*nB_4 - a_ASC*(1 + m_7*IL4_4/(K_m7 + IL4_4) + m_8*IL6_4/(K_m8 + IL6_4))*DCV_4^n1/(K_B^n1 + DCV_4^n1)*nB_4 + r_nB*nB_4*(1 - nB_4/K_nB_4) - d_nB*nB_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen)."
+  - state: nsnT_4
+    rhs: "k_3nsnT_24*V_2/V_4*nsnT_2 - k_3nsnT_42*nsnT_4 + r_nsnT - d_nsnT*nsnT_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen). Differs from the print: The second equation of compartment 4 that is headed d[ns-T4]/dt is the equation of ns-nT4: every term is that of ns-nT (k3nsnT, r_nsnT, d_nsnT, [ns-nT4]), as in compartment 1."
+  - state: nsnB_4
+    rhs: "k_3nsnB_24*V_2/V_4*nsnB_2 - k_3nsnB_42*nsnB_4 + r_nsnB - d_nsnB*nsnB_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen). Differs from the print: Outflow of ns-nB4 printed with the rate of ns-nT; the rate of ns-nB is used, as in compartment 1 (both are 20/day)."
+  - state: nsT_4
+    rhs: "k_4_24*V_2/V_4*nsT_2 + k_4_34*K_knsT/(K_knsT + k_nsT_23)*V_3/V_4*nsT_3 - k_4_42*nsT_4 + r_nsT - d_nsT*(1 + m_TGF*TGFb_4^n2/(K_TGF^n2 + TGFb_4^n2))*nsT_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen)."
+  - state: nsB_4
+    rhs: "k_4_24*V_2/V_4*nsB_2 + k_4_34*K_knsB/(K_knsB + k_nsB_23)*V_3/V_4*nsB_3 - k_4_42*nsB_4 + r_nsB - d_nsB*(1 + m_TGF*TGFb_4^n2/(K_TGF^n2 + TGFb_4^n2))*nsB_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen)."
+  - state: NK_4
+    rhs: "k_5_24*V_2/V_4*NK_2 + k_5_34*K_kNK/(K_kNK + k_NK_23)*V_3/V_4*NK_3 - k_5_42*NK_4 + r_NK - d_NK*(1 + m_TGF*TGFb_4^n2/(K_TGF^n2 + TGFb_4^n2))*NK_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen)."
+  - state: Th1_4
+    rhs: "-k_4_42*Th1_4 + k_4_24*V_2/V_4*Th1_2 + k_4_34*K_kTh1/(K_kTh1 + k_Th1_23)*V_3/V_4*Th1_3 + a_Th1*N_CD4*K_d1/(K_d1 + IL4_4)*(1 + m_1*IFNg_4/(K_m1 + IFNg_4))*DCV_4^n1/(K_CD4^n1 + DCV_4^n1)*CD4nT_4 - d_Th1*(1 + m_TGF*TGFb_4^n2/(K_TGF^n2 + TGFb_4^n2))*Th1_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen)."
+  - state: Th2_4
+    rhs: "-k_4_42*Th2_4 + k_4_24*V_2/V_4*Th2_2 + k_4_34*K_kTh2/(K_kTh2 + k_Th2_23)*V_3/V_4*Th2_3 + a_Th2*N_CD4*K_d2/(K_d2 + IFNg_4)*(1 + m_2*IL4_4/(K_m2 + IL4_4))*DCV_4^n1/(K_CD4^n1 + DCV_4^n1)*CD4nT_4 - d_Th2*(1 + m_TGF*TGFb_4^n2/(K_TGF^n2 + TGFb_4^n2))*Th2_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen)."
+  - state: Th17_4
+    rhs: "-k_4_42*Th17_4 + k_4_24*V_2/V_4*Th17_2 + k_4_34*K_kTh17/(K_kTh17 + k_Th17_23)*V_3/V_4*Th17_3 + a_Th17*N_CD4*K_d3/(K_d3 + IL10_4)*(1 + m_3*IL6_4*TGFb_4/(K_m3 + IL6_4*TGFb_4))*DCV_4^n1/(K_CD4^n1 + DCV_4^n1)*CD4nT_4 - d_Th17*(1 + m_TGF*TGFb_4^n2/(K_TGF^n2 + TGFb_4^n2))*Th17_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen)."
+  - state: iTreg_4
+    rhs: "-k_4_42*iTreg_4 + k_4_24*V_2/V_4*iTreg_2 + k_4_34*K_kiTreg/(K_kiTreg + k_iTreg_23)*V_3/V_4*iTreg_3 + a_iTreg*N_CD4*K_d4/(K_d4 + IL6_4)*(1 + m_4*TGFb_4/(K_m4 + TGFb_4) + m_5*IL10_4/(K_m5 + IL10_4))*DCV_4^n1/(K_CD4^n1 + DCV_4^n1)*CD4nT_4 - d_iTreg*(1 + m_TGF*TGFb_4^n2/(K_TGF^n2 + TGFb_4^n2))*iTreg_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen)."
+  - state: CTL_4
+    rhs: "-k_4_42*CTL_4 + k_4_24*V_2/V_4*CTL_2 + k_4_34*K_kCTL/(K_kCTL + k_CTL_23)*V_3/V_4*CTL_3 + a_CTL*N_CD8*(1 + m_6*IL2_4/(K_m6 + IL2_4))*DCV_4^n1/(K_CD8^n1 + DCV_4^n1)*CD8nT_4 - d_CTL*(1 + m_TGF*TGFb_4^n2/(K_TGF^n2 + TGFb_4^n2))*CTL_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen)."
+  - state: ASC_4
+    rhs: "-k_4_42*ASC_4 + k_4_24*V_2/V_4*ASC_2 + k_4_34*K_kASC/(K_kASC + k_ASC_23)*V_3/V_4*ASC_3 + a_ASC*N_B*(1 + m_7*IL4_4/(K_m7 + IL4_4) + m_8*IL6_4/(K_m8 + IL6_4))*DCV_4^n1/(K_B^n1 + DCV_4^n1)*nB_4 - d_ASC*(1 + m_TGF*TGFb_4^n2/(K_TGF^n2 + TGFb_4^n2))*ASC_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen). Differs from the print: K_B printed with exponent 5; n1 is used, as in the numerator and in compartment 1."
+  - state: Ig_4
+    rhs: "k_6_24*gamma_4*V_2/(gamma_2*V_4)*Ig_2 + k_6_34*gamma_4*V_3/(gamma_3*V_4)*Ig_3 - k_6_42*Ig_4 + gamma_4*p_ASC_Ig*ASC_4 - d_Ig*Ig_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen)."
+  - state: IFNg_4
+    rhs: "k_6_24*gamma_4*V_2/(gamma_2*V_4)*IFNg_2 + k_6_34*gamma_4*V_3/(gamma_3*V_4)*IFNg_3 - k_6_42*IFNg_4 + gamma_4*(p_IFN_NK*NK_4 + p_IFN_Th1*Th1_4 + p_IFN_CTL*CTL_4) - d_IFN*IFNg_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen)."
+  - state: IL2_4
+    rhs: "k_6_24*gamma_4*V_2/(gamma_2*V_4)*IL2_2 + k_6_34*gamma_4*V_3/(gamma_3*V_4)*IL2_3 - k_6_42*IL2_4 + gamma_4*p_IL2_Th1*Th1_4 - d_IL2*IL2_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen)."
+  - state: IL4_4
+    rhs: "k_6_24*gamma_4*V_2/(gamma_2*V_4)*IL4_2 + k_6_34*gamma_4*V_3/(gamma_3*V_4)*IL4_3 - k_6_42*IL4_4 + gamma_4*p_IL4_Th2*Th2_4 - d_IL4*IL4_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen). Differs from the print: Secretion rate printed as p_IL2^Th2, which Table S3 does not hold; p_IL4^Th2 is used, as in compartment 1."
+  - state: IL6_4
+    rhs: "k_6_24*gamma_4*V_2/(gamma_2*V_4)*IL6_2 + k_6_34*gamma_4*V_3/(gamma_3*V_4)*IL6_3 - k_6_42*IL6_4 + gamma_4*p_IL6_Th17*Th17_4 - d_IL6*IL6_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen)."
+  - state: IL10_4
+    rhs: "k_6_24*gamma_4*V_2/(gamma_2*V_4)*IL10_2 + k_6_34*gamma_4*V_3/(gamma_3*V_4)*IL10_3 - k_6_42*IL10_4 + gamma_4*p_IL10_iTreg*iTreg_4 - d_IL10*IL10_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen)."
+  - state: TGFb_4
+    rhs: "k_6_24*gamma_4*V_2/(gamma_2*V_4)*TGFb_2 + k_6_34*gamma_4*V_3/(gamma_3*V_4)*TGFb_3 - k_6_42*TGFb_4 + gamma_4*p_TGF_iTreg*iTreg_4 - d_TGF*TGFb_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen)."
+  - state: TNFa_4
+    rhs: "k_6_24*gamma_4*V_2/(gamma_2*V_4)*TNFa_2 + k_6_34*gamma_4*V_3/(gamma_3*V_4)*TNFa_3 - k_6_42*TNFa_4 + gamma_4*(p_TNF_Th1*Th1_4 + p_TNF_CTL*CTL_4) - d_TNF*TNFa_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen)."
+  - state: IFNI_4
+    rhs: "k_6_24*gamma_4*V_2/(gamma_2*V_4)*IFNI_2 + k_6_34*gamma_4*V_3/(gamma_3*V_4)*IFNI_3 - k_6_42*IFNI_4 - d_IIFN*IFNI_4"
+    source: "Supplementary Material, Section II, compartment 4 (distant lymph nodes and spleen). Differs from the print: Degradation of type I interferon printed with d_IFN (the rate of IFN-gamma); d_IIFN of Table S3 is used. Both are 10/day."
+  - state: CD4nT_2
+    rhs: "k_3CD4_12*V_1/V_2*CD4nT_1 + k_3CD4_42*V_4/V_2*CD4nT_4 - (k_3CD4_21 + k_3CD4_24)*CD4nT_2 - d_CD4nT*CD4nT_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: CD8nT_2
+    rhs: "k_3CD8_12*V_1/V_2*CD8nT_1 + k_3CD8_42*V_4/V_2*CD8nT_4 - (k_3CD8_21 + k_3CD8_24)*CD8nT_2 - d_CD8nT*CD8nT_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood). Differs from the print: Inflow from compartment 4 printed with V4/V1; V4/V2 is used, which conserves the cells that leave compartment 4 and is what the CD4+ and B cell equations print."
+  - state: nB_2
+    rhs: "k_3B_12*V_1/V_2*nB_1 + k_3B_42*V_4/V_2*nB_4 - (k_3B_21 + k_3B_24)*nB_2 - d_nB*nB_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: nsnT_2
+    rhs: "k_3nsnT_12*V_1/V_2*nsnT_1 + k_3nsnT_42*V_4/V_2*nsnT_4 - (k_3nsnT_21 + k_3nsnT_24)*nsnT_2 - d_nsnT*nsnT_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: nsnB_2
+    rhs: "k_3nsnB_12*V_1/V_2*nsnB_1 + k_3nsnB_42*V_4/V_2*nsnB_4 - (k_3nsnB_21 + k_3nsnB_24)*nsnB_2 - d_nsnB*nsnB_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: nsT_2
+    rhs: "k_4_12*V_1/V_2*nsT_1 + k_4_42*V_4/V_2*nsT_4 - (k_4_21 + k_4_24 + k_4_23 + k_nsT_23)*nsT_2 - d_nsT*nsT_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: nsB_2
+    rhs: "k_4_12*V_1/V_2*nsB_1 + k_4_42*V_4/V_2*nsB_4 - (k_4_21 + k_4_24 + k_4_23 + k_nsB_23)*nsB_2 - d_nsB*nsB_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: Th1_2
+    rhs: "k_4_12*V_1/V_2*Th1_1 + k_4_42*V_4/V_2*Th1_4 - (k_4_21 + k_4_24 + k_4_23 + k_Th1_23)*Th1_2 - d_Th1*Th1_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: Th2_2
+    rhs: "k_4_12*V_1/V_2*Th2_1 + k_4_42*V_4/V_2*Th2_4 - (k_4_21 + k_4_24 + k_4_23 + k_Th2_23)*Th2_2 - d_Th2*Th2_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: Th17_2
+    rhs: "k_4_12*V_1/V_2*Th17_1 + k_4_42*V_4/V_2*Th17_4 - (k_4_21 + k_4_24 + k_4_23 + k_Th17_23)*Th17_2 - d_Th17*Th17_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: iTreg_2
+    rhs: "k_4_12*V_1/V_2*iTreg_1 + k_4_42*V_4/V_2*iTreg_4 - (k_4_21 + k_4_24 + k_4_23 + k_iTreg_23)*iTreg_2 - d_iTreg*iTreg_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: CTL_2
+    rhs: "k_4_12*V_1/V_2*CTL_1 + k_4_42*V_4/V_2*CTL_4 - (k_4_21 + k_4_24 + k_4_23 + k_CTL_23)*CTL_2 - d_CTL*CTL_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: ASC_2
+    rhs: "k_4_12*V_1/V_2*ASC_1 + k_4_42*V_4/V_2*ASC_4 - (k_4_21 + k_4_24 + k_4_23 + k_ASC_23)*ASC_2 - d_ASC*ASC_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: Neut_2
+    rhs: "(sigma_Neut + sigma_Neut_CSF)*(1 - sigma_MDSC*IL6_2^n3/(K_MDSC^n3 + IL6_2^n3)) - (k_1_23 + k_Neut_23)*Neut_2 - d_Neut*Neut_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: Mono_2
+    rhs: "(sigma_Mono + sigma_Mono_CSFCCL2)*(1 - sigma_MDSC*IL6_2^n3/(K_MDSC^n3 + IL6_2^n3)) - (k_1_23 + k_Mono_23)*Mono_2 - d_Mono*Mono_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: DCV_2
+    rhs: "k_2_12*V_1/V_2*DCV_1 + k_2_42*V_4/V_2*DCV_4 - (k_2_21 + k_2_24 + k_2_23)*DCV_2 - d_DC*DCV_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: DCBac_2
+    rhs: "k_2_12*V_1/V_2*DCBac_1 + k_2_42*V_4/V_2*DCBac_4 - (k_2_21 + k_2_24 + k_2_23)*DCBac_2 - d_DC*DCBac_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: NK_2
+    rhs: "sigma_NK + k_5_12*V_1/V_2*NK_1 + k_5_42*V_4/V_2*NK_4 - (k_5_21 + k_5_24 + k_5_23 + k_NK_23)*NK_2 - d_NK*NK_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: MMDSC_2
+    rhs: "(sigma_Mono + sigma_Mono_CSFCCL2)*sigma_MDSC*IL6_2^n3/(K_MDSC^n3 + IL6_2^n3) - (k_1_23 + k_MMDSC_23)*MMDSC_2 - d_MDSC*MMDSC_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood). Differs from the print: The share of released cells that become MDSCs is printed with [IL-6_3] (lungs); [IL-6_2] (blood) is used, as in the neutrophil and monocyte equations, which subtract the same share. With [IL-6_3] the MDSC curves of Figures S3 and S5 come out several times too high (5.4 times for mild/moderate patients in blood); with [IL-6_2] they are reproduced."
+  - state: GMDSC_2
+    rhs: "(sigma_Neut + sigma_Neut_CSF)*sigma_MDSC*IL6_2^n3/(K_MDSC^n3 + IL6_2^n3) - (k_1_23 + k_GMDSC_23)*GMDSC_2 - d_MDSC*GMDSC_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood). Differs from the print: The share of released cells that become MDSCs is printed with [IL-6_3] (lungs); [IL-6_2] (blood) is used, as in the neutrophil and monocyte equations, which subtract the same share. With [IL-6_3] the MDSC curves of Figures S3 and S5 come out several times too high (5.4 times for mild/moderate patients in blood); with [IL-6_2] they are reproduced."
+  - state: Ig_2
+    rhs: "k_6_12*gamma_2*V_1/(gamma_1*V_2)*Ig_1 + k_6_42*gamma_2*V_4/(gamma_4*V_2)*Ig_4 + k_6_32*gamma_2*V_3/(gamma_3*V_2)*Ig_3 - (k_6_21 + k_6_24 + k_6_23)*Ig_2 - d_Ig*Ig_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: IFNg_2
+    rhs: "k_6_12*gamma_2*V_1/(gamma_1*V_2)*IFNg_1 + k_6_42*gamma_2*V_4/(gamma_4*V_2)*IFNg_4 + k_6_32*gamma_2*V_3/(gamma_3*V_2)*IFNg_3 - (k_6_21 + k_6_24 + k_6_23)*IFNg_2 - d_IFN*IFNg_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: IL2_2
+    rhs: "k_6_12*gamma_2*V_1/(gamma_1*V_2)*IL2_1 + k_6_42*gamma_2*V_4/(gamma_4*V_2)*IL2_4 + k_6_32*gamma_2*V_3/(gamma_3*V_2)*IL2_3 - (k_6_21 + k_6_24 + k_6_23)*IL2_2 - d_IL2*IL2_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: IL4_2
+    rhs: "k_6_12*gamma_2*V_1/(gamma_1*V_2)*IL4_1 + k_6_42*gamma_2*V_4/(gamma_4*V_2)*IL4_4 + k_6_32*gamma_2*V_3/(gamma_3*V_2)*IL4_3 - (k_6_21 + k_6_24 + k_6_23)*IL4_2 - d_IL4*IL4_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: IL6_2
+    rhs: "k_6_12*gamma_2*V_1/(gamma_1*V_2)*IL6_1 + k_6_42*gamma_2*V_4/(gamma_4*V_2)*IL6_4 + k_6_32*gamma_2*V_3/(gamma_3*V_2)*IL6_3 - (k_6_21 + k_6_24 + k_6_23)*IL6_2 - d_IL6*IL6_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: IL10_2
+    rhs: "k_6_12*gamma_2*V_1/(gamma_1*V_2)*IL10_1 + k_6_42*gamma_2*V_4/(gamma_4*V_2)*IL10_4 + k_6_32*gamma_2*V_3/(gamma_3*V_2)*IL10_3 - (k_6_21 + k_6_24 + k_6_23)*IL10_2 - d_IL10*IL10_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: TGFb_2
+    rhs: "k_6_12*gamma_2*V_1/(gamma_1*V_2)*TGFb_1 + k_6_42*gamma_2*V_4/(gamma_4*V_2)*TGFb_4 + k_6_32*gamma_2*V_3/(gamma_3*V_2)*TGFb_3 - (k_6_21 + k_6_24 + k_6_23)*TGFb_2 - d_TGF*TGFb_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: TNFa_2
+    rhs: "k_6_12*gamma_2*V_1/(gamma_1*V_2)*TNFa_1 + k_6_42*gamma_2*V_4/(gamma_4*V_2)*TNFa_4 + k_6_32*gamma_2*V_3/(gamma_3*V_2)*TNFa_3 - (k_6_21 + k_6_24 + k_6_23)*TNFa_2 - d_TNF*TNFa_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood)."
+  - state: IFNI_2
+    rhs: "k_6_12*gamma_2*V_1/(gamma_1*V_2)*IFNI_1 + k_6_42*gamma_2*V_4/(gamma_4*V_2)*IFNI_4 + k_6_32*gamma_2*V_3/(gamma_3*V_2)*IFNI_3 - (k_6_21 + k_6_24 + k_6_23)*IFNI_2 - d_IIFN*IFNI_2"
+    source: "Supplementary Material, Section II, compartment 2 (peripheral blood). Differs from the print: Degradation of type I interferon printed with d_IFN (the rate of IFN-gamma); d_IIFN of Table S3 is used. Both are 10/day."
+  - state: V
+    rhs: "gamma_3*N_V*K_d7/(K_d7 + IFNI_3)*d_I*I - (b_Neut_V*Neut_3 + b_Ig_V*Ig_3 + b_M_V*Mphi_3)*V - d_virus*V"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: Bac
+    rhs: "h_1*piecewise((h_2*H_0 - H)^n1/((h_2*H_0 - H)^n1 + K_Bac2^n1), H < h_2*H_0, 0) - (b_Neut_Bac*Neut_3 + b_M_Bac*Mphi_3)*Bac - d_Bac*Bac"
+    source: "Supplementary Material, Section II, compartment 3 (lungs). The first term applies only while [H] < h_2*H_0, the condition printed beside the equation. Differs from the print: The killing term is printed without [Bac]; it is multiplied by [Bac], which its units (1e-9 L/day times cells) require and without which bacteria would be removed where there are none."
+  - state: I
+    rhs: "h_V*V*H - (b_M_I*Mphi_3 + b_NK_I*NK_3 + b_CTL_I*CTL_3)*I - d_I*I"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: H
+    rhs: "r_H*H^n2/(K_H^n2 + H^n2) - h_V*V*H - h_Bac*Bac*H - d_H*H"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: D
+    rhs: "(b_NK_I*NK_3 + b_CTL_I*CTL_3)*I + d_I*I + h_Bac*Bac*H - b_M_D*Mphi_3*D"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: nsT_3
+    rhs: "(k_4_23 + k_nsT_23)*V_2/V_3*nsT_2 - (k_4_31 + k_4_34)*K_knsT/(K_knsT + k_nsT_23)*nsT_3 - d_nsT*(1 + m_TGF*TGFb_3^n2/(K_TGF^n2 + TGFb_3^n2))*nsT_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: nsB_3
+    rhs: "(k_4_23 + k_nsB_23)*V_2/V_3*nsB_2 - (k_4_31 + k_4_34)*K_knsB/(K_knsB + k_nsB_23)*nsB_3 - d_nsB*(1 + m_TGF*TGFb_3^n2/(K_TGF^n2 + TGFb_3^n2))*nsB_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: Th1_3
+    rhs: "(k_4_23 + k_Th1_23)*V_2/V_3*Th1_2 - (k_4_31 + k_4_34)*K_kTh1/(K_kTh1 + k_Th1_23)*Th1_3 - d_Th1*(1 + m_TGF*TGFb_3^n2/(K_TGF^n2 + TGFb_3^n2))*Th1_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: Th2_3
+    rhs: "(k_4_23 + k_Th2_23)*V_2/V_3*Th2_2 - (k_4_31 + k_4_34)*K_kTh2/(K_kTh2 + k_Th2_23)*Th2_3 - d_Th2*(1 + m_TGF*TGFb_3^n2/(K_TGF^n2 + TGFb_3^n2))*Th2_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: Th17_3
+    rhs: "(k_4_23 + k_Th17_23)*V_2/V_3*Th17_2 - (k_4_31 + k_4_34)*K_kTh17/(K_kTh17 + k_Th17_23)*Th17_3 - d_Th17*(1 + m_TGF*TGFb_3^n2/(K_TGF^n2 + TGFb_3^n2))*Th17_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: iTreg_3
+    rhs: "(k_4_23 + k_iTreg_23)*V_2/V_3*iTreg_2 - (k_4_31 + k_4_34)*K_kiTreg/(K_kiTreg + k_iTreg_23)*iTreg_3 - d_iTreg*(1 + m_TGF*TGFb_3^n2/(K_TGF^n2 + TGFb_3^n2))*iTreg_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: CTL_3
+    rhs: "(k_4_23 + k_CTL_23)*V_2/V_3*CTL_2 - (k_4_31 + k_4_34)*K_kCTL/(K_kCTL + k_CTL_23)*CTL_3 - d_CTL*(1 + m_TGF*TGFb_3^n2/(K_TGF^n2 + TGFb_3^n2))*CTL_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: ASC_3
+    rhs: "(k_4_23 + k_ASC_23)*V_2/V_3*ASC_2 - (k_4_31 + k_4_34)*K_kASC/(K_kASC + k_ASC_23)*ASC_3 - d_ASC*(1 + m_TGF*TGFb_3^n2/(K_TGF^n2 + TGFb_3^n2))*ASC_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: Neut_3
+    rhs: "(k_1_23 + k_Neut_23)*V_2/V_3*Neut_2 - d_Neut*Neut_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: Mono_3
+    rhs: "(k_1_23 + k_Mono_23)*V_2/V_3*Mono_2 - (1 + m_9*IFNg_3/(K_m9 + IFNg_3) + m_10*IFNI_3/(K_m10 + IFNI_3))*K_d5/(K_d5 + IL10_3)*K_d6/(K_d6 + TGFb_3)*((a_DC_V + a_M_V)*I^n2/(K_I^n2 + I^n2) + (a_DC_Bac + a_M_Bac)*Bac^n2/(K_Bac^n2 + Bac^n2))*Mono_3 - d_Mono*Mono_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs). Differs from the print: The bacterial differentiation term is printed with a minus sign inside the braces, which would add monocytes; a plus is used, so that monocytes lose what the DC3^Bac and macrophage equations gain."
+  - state: DCV_3
+    rhs: "k_2_23*V_2/V_3*DCV_2 - (k_2_31 + k_2_34)*DCV_3 + a_DC_V*(1 + m_9*IFNg_3/(K_m9 + IFNg_3) + m_10*IFNI_3/(K_m10 + IFNI_3))*K_d5/(K_d5 + IL10_3)*K_d6/(K_d6 + TGFb_3)*I^n2/(K_I^n2 + I^n2)*Mono_3 - d_DC*DCV_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: DCBac_3
+    rhs: "k_2_23*V_2/V_3*DCBac_2 - (k_2_31 + k_2_34)*DCBac_3 + a_DC_Bac*(1 + m_9*IFNg_3/(K_m9 + IFNg_3) + m_10*IFNI_3/(K_m10 + IFNI_3))*K_d5/(K_d5 + IL10_3)*K_d6/(K_d6 + TGFb_3)*Bac^n2/(K_Bac^n2 + Bac^n2)*Mono_3 - d_DC*DCBac_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: Mphi_3
+    rhs: "a_M_V*(1 + m_9*IFNg_3/(K_m9 + IFNg_3) + m_10*IFNI_3/(K_m10 + IFNI_3))*K_d5/(K_d5 + IL10_3)*K_d6/(K_d6 + TGFb_3)*I^n2/(K_I^n2 + I^n2)*Mono_3 + a_M_Bac*(1 + m_9*IFNg_3/(K_m9 + IFNg_3) + m_10*IFNI_3/(K_m10 + IFNI_3))*K_d5/(K_d5 + IL10_3)*K_d6/(K_d6 + TGFb_3)*Bac^n2/(K_Bac^n2 + Bac^n2)*Mono_3 - d_M*Mphi_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs). Differs from the print: Denominators printed with K_d11 and K_d12, which Table S3 does not hold; K_d5 and K_d6 are used, as in the second term of the same equation and in the DC equations."
+  - state: NK_3
+    rhs: "(k_5_23 + k_NK_23)*V_2/V_3*NK_2 - (k_5_31 + k_5_34)*K_kNK/(K_kNK + k_NK_23)*NK_3 - d_NK*(1 + m_TGF*TGFb_3^n2/(K_TGF^n2 + TGFb_3^n2))*NK_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: MMDSC_3
+    rhs: "(k_1_23 + k_MMDSC_23)*V_2/V_3*MMDSC_2 - d_MDSC*MMDSC_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: GMDSC_3
+    rhs: "(k_1_23 + k_GMDSC_23)*V_2/V_3*GMDSC_2 - d_MDSC*GMDSC_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: Ig_3
+    rhs: "k_6_23*gamma_3*V_2/(gamma_2*V_3)*Ig_2 - (k_6_32 + k_6_31 + k_6_34)*Ig_3 + gamma_3*p_ASC_Ig*ASC_3 - (d_Ig + gamma_3*b_Ig_V*V/N_Ig)*Ig_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: IFNg_3
+    rhs: "k_6_23*gamma_3*V_2/(gamma_2*V_3)*IFNg_2 - (k_6_32 + k_6_31 + k_6_34)*IFNg_3 + gamma_3*(p_IFN_NK*NK_3 + p_IFN_Th1*Th1_3 + p_IFN_CTL*CTL_3) - d_IFN*IFNg_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: IL2_3
+    rhs: "k_6_23*gamma_3*V_2/(gamma_2*V_3)*IL2_2 - (k_6_32 + k_6_31 + k_6_34)*IL2_3 + gamma_3*p_IL2_Th1*Th1_3 - d_IL2*IL2_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: IL4_3
+    rhs: "k_6_23*gamma_3*V_2/(gamma_2*V_3)*IL4_2 - (k_6_32 + k_6_31 + k_6_34)*IL4_3 + gamma_3*p_IL4_Th2*Th2_3 - d_IL4*IL4_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: IL6_3
+    rhs: "k_6_23*gamma_3*V_2/(gamma_2*V_3)*IL6_2 - (k_6_32 + k_6_31 + k_6_34)*IL6_3 + gamma_3*(p_IL6_M*Mphi_3 + p_IL6_I*I + p_IL6_NK*NK_3 + p_IL6_Neut*Neut_3 + p_IL6_Th17*Th17_3) - d_IL6*IL6_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: IL10_3
+    rhs: "k_6_23*gamma_3*V_2/(gamma_2*V_3)*IL10_2 - (k_6_32 + k_6_31 + k_6_34)*IL10_3 + gamma_3*(p_IL10_iTreg*iTreg_3 + p_IL10_MDSC*(MMDSC_3 + GMDSC_3)) - d_IL10*IL10_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: TGFb_3
+    rhs: "k_6_23*gamma_3*V_2/(gamma_2*V_3)*TGFb_2 - (k_6_32 + k_6_31 + k_6_34)*TGFb_3 + gamma_3*(p_TGF_iTreg*iTreg_3 + p_TGF_MDSC*(MMDSC_3 + GMDSC_3)) - d_TGF*TGFb_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: TNFa_3
+    rhs: "k_6_23*gamma_3*V_2/(gamma_2*V_3)*TNFa_2 - (k_6_32 + k_6_31 + k_6_34)*TNFa_3 + gamma_3*(p_TNF_M*Mphi_3 + p_TNF_Th1*Th1_3 + p_TNF_CTL*CTL_3) - d_TNF*TNFa_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs)."
+  - state: IFNI_3
+    rhs: "k_6_23*gamma_3*V_2/(gamma_2*V_3)*IFNI_2 - (k_6_32 + k_6_31 + k_6_34)*IFNI_3 + gamma_3*(p_IFNI_M*Mphi_3 + p_IFNI_I*I) - d_IIFN*IFNI_3"
+    source: "Supplementary Material, Section II, compartment 3 (lungs). Differs from the print: Degradation of type I interferon printed with d_IFN (the rate of IFN-gamma); d_IIFN of Table S3 is used. Both are 10/day."
+
+auxiliaries:
+  - {id: k_nsT_23, rhs: "s_nsT*(c_M_CXCL9CXCL10*Mphi_3 + c_DC_CCL17*(DCV_3 + DCBac_3) + c_I*I)", source: "Section II, compartment 3: chemotaxis rate from blood to lungs, driven by chemokines from macrophages, dendritic cells and infected epithelial cells (Table S4)."}
+  - {id: k_nsB_23, rhs: "s_nsB*(c_M_CCL20*Mphi_3 + c_I*I)", source: "Section II, compartment 3: chemotaxis rate from blood to lungs, driven by chemokines from macrophages, dendritic cells and infected epithelial cells (Table S4)."}
+  - {id: k_Th1_23, rhs: "s_Th1*(c_M_CXCL9CXCL10*Mphi_3 + c_I*I)", source: "Section II, compartment 3: chemotaxis rate from blood to lungs, driven by chemokines from macrophages, dendritic cells and infected epithelial cells (Table S4)."}
+  - {id: k_Th2_23, rhs: "s_Th2*(c_DC_CCL17*(DCV_3 + DCBac_3) + c_I*I)", source: "Section II, compartment 3: chemotaxis rate from blood to lungs, driven by chemokines from macrophages, dendritic cells and infected epithelial cells (Table S4)."}
+  - {id: k_Th17_23, rhs: "s_Th17*(c_M_CCL20*Mphi_3 + c_I*I)", source: "Section II, compartment 3: chemotaxis rate from blood to lungs, driven by chemokines from macrophages, dendritic cells and infected epithelial cells (Table S4)."}
+  - {id: k_iTreg_23, rhs: "s_iTreg*(c_M_CXCL9CXCL10*Mphi_3 + c_I*I)", source: "Section II, compartment 3: chemotaxis rate from blood to lungs, driven by chemokines from macrophages, dendritic cells and infected epithelial cells (Table S4)."}
+  - {id: k_CTL_23, rhs: "s_CTL*(c_M_CXCL9CXCL10*Mphi_3 + c_I*I)", source: "Section II, compartment 3: chemotaxis rate from blood to lungs, driven by chemokines from macrophages, dendritic cells and infected epithelial cells (Table S4)."}
+  - {id: k_ASC_23, rhs: "s_ASC*(c_M_CCL20*Mphi_3 + c_I*I)", source: "Section II, compartment 3: chemotaxis rate from blood to lungs, driven by chemokines from macrophages, dendritic cells and infected epithelial cells (Table S4)."}
+  - {id: k_NK_23, rhs: "s_NK*(c_M_CX3CL1*Mphi_3 + c_I*I)", source: "Section II, compartment 3: chemotaxis rate from blood to lungs, driven by chemokines from macrophages, dendritic cells and infected epithelial cells (Table S4)."}
+  - {id: k_Neut_23, rhs: "s_Neut*(c_M_CXCL*Mphi_3 + c_I*I)", source: "Section II, compartment 3: chemotaxis rate from blood to lungs, driven by chemokines from macrophages, dendritic cells and infected epithelial cells (Table S4)."}
+  - {id: k_Mono_23, rhs: "s_Mono*(c_M_CCL2*Mphi_3 + c_I*I)", source: "Section II, compartment 3: chemotaxis rate from blood to lungs, driven by chemokines from macrophages, dendritic cells and infected epithelial cells (Table S4)."}
+  - {id: k_MMDSC_23, rhs: "s_MMDSC*(c_M_CCL2*Mphi_3 + c_I*I)", source: "Section II, compartment 3: chemotaxis rate from blood to lungs, driven by chemokines from macrophages, dendritic cells and infected epithelial cells (Table S4)."}
+  - {id: k_GMDSC_23, rhs: "s_GMDSC*(c_M_CXCL*Mphi_3 + c_I*I)", source: "Section II, compartment 3: chemotaxis rate from blood to lungs, driven by chemokines from macrophages, dendritic cells and infected epithelial cells (Table S4)."}
+  - {id: sigma_Neut_CSF, rhs: "f_M_Neut*Mphi_3 + f_I_Neut*I", source: "Section II, compartment 2: release from the bone marrow driven by macrophages and infected epithelial cells."}
+  - {id: sigma_Mono_CSFCCL2, rhs: "f_M_Mono*Mphi_3 + f_I_Mono*I", source: "Section II, compartment 2: release from the bone marrow driven by macrophages and infected epithelial cells."}
+  - {id: M_1, rhs: "DCV_1 + DCBac_1", source: "Section II, total of the monocyte-lineage cells of the compartment used in gamma."}
+  - {id: L_1, rhs: "CD4nT_1 + CD8nT_1 + nB_1 + nsnT_1 + nsnB_1 + nsT_1 + nsB_1 + Th1_1 + Th2_1 + Th17_1 + iTreg_1 + CTL_1 + ASC_1 + NK_1", source: "Section II, total of the lymphocytes of the compartment used in gamma."}
+  - {id: gamma_1, rhs: "V_1/(V_1 - V_1*(M_1*V_Mono + L_1*V_Lymph))", source: "Section II, correction factor of the compartment (cytokines and Ig are counted per volume of fluid: compartment volume minus the volume of its cells)."}
+  - {id: M_4, rhs: "DCV_4 + DCBac_4", source: "Section II, total of the monocyte-lineage cells of the compartment used in gamma."}
+  - {id: L_4, rhs: "CD4nT_4 + CD8nT_4 + nB_4 + nsnT_4 + nsnB_4 + nsT_4 + nsB_4 + Th1_4 + Th2_4 + Th17_4 + iTreg_4 + CTL_4 + ASC_4 + NK_4", source: "Section II, total of the lymphocytes of the compartment used in gamma."}
+  - {id: gamma_4, rhs: "V_4/(V_4 - V_4*(M_4*V_Mono + L_4*V_Lymph))", source: "Section II, correction factor of the compartment (cytokines and Ig are counted per volume of fluid: compartment volume minus the volume of its cells)."}
+  - {id: M_2, rhs: "Mono_2 + DCV_2 + DCBac_2 + MMDSC_2 + GMDSC_2", source: "Section II, total of the monocyte-lineage cells of the compartment used in gamma."}
+  - {id: L_2, rhs: "nsnT_2 + nsnB_2 + nsT_2 + nsB_2 + CD4nT_2 + CD8nT_2 + nB_2 + Th1_2 + Th2_2 + Th17_2 + iTreg_2 + CTL_2 + ASC_2 + NK_2", source: "Section II, total of the lymphocytes of the compartment used in gamma."}
+  - {id: N_2, rhs: "Neut_2", source: "Section II, neutrophils of the compartment used in gamma."}
+  - {id: gamma_2, rhs: "V_2/(V_2 - V_2*(M_2*V_Mono + L_2*V_Lymph + N_2*V_Neut))", source: "Section II, correction factor of the compartment (cytokines and Ig are counted per volume of fluid: compartment volume minus the volume of its cells)."}
+  - {id: M_3, rhs: "Mono_3 + DCV_3 + DCBac_3 + Mphi_3 + MMDSC_3 + GMDSC_3", source: "Section II, total of the monocyte-lineage cells of the compartment used in gamma."}
+  - {id: L_3, rhs: "nsT_3 + nsB_3 + Th1_3 + Th2_3 + Th17_3 + iTreg_3 + CTL_3 + ASC_3 + NK_3", source: "Section II, total of the lymphocytes of the compartment used in gamma."}
+  - {id: N_3, rhs: "Neut_3", source: "Section II, neutrophils of the compartment used in gamma."}
+  - {id: gamma_3, rhs: "V_3/(V_3 - V_3*(M_3*V_Mono + L_3*V_Lymph + N_3*V_Neut + (H + I)*V_epi))", source: "Section II, correction factor of the compartment (cytokines and Ig are counted per volume of fluid: compartment volume minus the volume of its cells)."}
+  - {id: e_kill, rhs: "b_M_I*Mphi_3 + b_NK_I*NK_3 + b_CTL_I*CTL_3", source: "Main text Eq. 6 and Supplementary Section V: rate at which infected epithelial cells are killed. Output only; enters no equation."}
+  - {id: e_clear, rhs: "b_Neut_V*Neut_3 + b_Ig_V*Ig_3 + b_M_V*Mphi_3", source: "Main text Eq. 6 and Supplementary Section V: rate at which virus is cleared. Output only; enters no equation."}
+  - {id: e_total, rhs: "e_kill*e_clear", source: "Main text Eq. 6: immune strength e = e_kill*e_clear (named e_total here). Output only; enters no equation."}
+  - {id: e_innate, rhs: "(b_M_I*Mphi_3 + b_NK_I*NK_3)*(b_Neut_V*Neut_3 + b_M_V*Mphi_3)", source: "Main text, section 2.3: innate immune strength, plotted in Figure 4a and Figure S10. Output only; enters no equation."}
+  - {id: e_adaptive, rhs: "b_CTL_I*CTL_3*b_Ig_V*Ig_3", source: "Main text, section 2.3: adaptive immune strength, plotted in Figure 4a and Figure S10. Output only; enters no equation."}
+
+parameters:
+  - {id: k_1_23, value: 1.0, units: "1/day", meaning: "Migration rate of cells from compartment 2 to compartment 3 in group 1 (Table S6)", source: "Table S3, row 1 (printed 1); reference given there: Estimated in this work."}
+  - {id: k_2_12, value: 10.0, units: "1/day", meaning: "Migration rate of cells from compartment 1 to compartment 2 in group 2 (Table S6)", source: "Table S3, row 2 (printed 10); reference given there: Estimated in this work."}
+  - {id: k_2_21, value: 1.29, units: "1/day", meaning: "Migration rate of cells from compartment 2 to compartment 1 in group 2 (Table S6)", source: "Table S3, row 3 (printed 1.29); reference given there: Estimated in this work."}
+  - {id: k_2_23, value: 10.0, units: "1/day", meaning: "Migration rate of cells from compartment 2 to compartment 3 in group 2 (Table S6)", source: "Table S3, row 4 (printed 10); reference given there: Estimated in this work."}
+  - {id: k_2_42, value: 10.0, units: "1/day", meaning: "Migration rate of cells from compartment 4 to compartment 2 in group 2 (Table S6)", source: "Table S3, row 5 (printed 10); reference given there: Estimated in this work."}
+  - {id: k_2_24, value: 38.71, units: "1/day", meaning: "Migration rate of cells from compartment 2 to compartment 4 in group 2 (Table S6)", source: "Table S3, row 6 (printed 38.71); reference given there: Estimated in this work."}
+  - {id: k_2_31, value: 0.65, units: "1/day", meaning: "Migration rate of cells from compartment 3 to compartment 1 in group 2 (Table S6)", source: "Table S3, row 7 (printed 0.65); reference given there: Estimated in this work."}
+  - {id: k_2_34, value: 9.68, units: "1/day", meaning: "Migration rate of cells from compartment 3 to compartment 4 in group 2 (Table S6)", source: "Table S3, row 8 (printed 9.68); reference given there: Estimated in this work."}
+  - {id: k_3CD4_12, value: 20.0, units: "1/day", meaning: "Migration rate of SARS-CoV-2-specific CD4+ naïve T cells from compartment 1 to compartment 2", source: "Table S3, row 9 (printed 20); reference given there: Estimated in this work."}
+  - {id: k_3CD4_21, value: 1.29, units: "1/day", meaning: "Migration rate of SARS-CoV-2-specific CD4+ naïve T cells from compartment 2 to compartment 1", source: "Table S3, row 10 (printed 1.29); reference given there: Estimated in this work."}
+  - {id: k_3CD4_42, value: 20.0, units: "1/day", meaning: "Migration rate of SARS-CoV-2-specific CD4+ naïve T cells from compartment 4 to compartment 2", source: "Table S3, row 11 (printed 20); reference given there: Estimated in this work."}
+  - {id: k_3CD4_24, value: 38.71, units: "1/day", meaning: "Migration rate of SARS-CoV-2-specific CD4+ naïve T cells from compartment 2 to compartment 4", source: "Table S3, row 12 (printed 38.71); reference given there: Estimated in this work."}
+  - {id: k_3CD8_12, value: 20.0, units: "1/day", meaning: "Migration rate of SARS-CoV-2-specific CD8+ naïve T cells from compartment 1 to compartment 2", source: "Table S3, row 13 (printed 20); reference given there: Estimated in this work."}
+  - {id: k_3CD8_21, value: 1.29, units: "1/day", meaning: "Migration rate of SARS-CoV-2-specific CD8+ naïve T cells from compartment 2 to compartment 1", source: "Table S3, row 14 (printed 1.29); reference given there: Estimated in this work."}
+  - {id: k_3CD8_42, value: 20.0, units: "1/day", meaning: "Migration rate of SARS-CoV-2-specific CD8+ naïve T cells from compartment 4 to compartment 2", source: "Table S3, row 15 (printed 20); reference given there: Estimated in this work."}
+  - {id: k_3CD8_24, value: 38.71, units: "1/day", meaning: "Migration rate of SARS-CoV-2-specific CD8+ naïve T cells from compartment 2 to compartment 4", source: "Table S3, row 16 (printed 38.71); reference given there: Estimated in this work."}
+  - {id: k_3B_12, value: 20.0, units: "1/day", meaning: "Migration rate of SARS-CoV-2-specific naïve B cells from compartment 1 to compartment 2", source: "Table S3, row 17 (printed 20); reference given there: Estimated in this work."}
+  - {id: k_3B_21, value: 1.29, units: "1/day", meaning: "Migration rate of SARS-CoV-2-specific naïve B cells from compartment 2 to compartment 1", source: "Table S3, row 18 (printed 1.29); reference given there: Estimated in this work."}
+  - {id: k_3B_42, value: 20.0, units: "1/day", meaning: "Migration rate of SARS-CoV-2-specific naïve B cells from compartment 4 to compartment 2", source: "Table S3, row 19 (printed 20); reference given there: Estimated in this work."}
+  - {id: k_3B_24, value: 38.71, units: "1/day", meaning: "Migration rate of SARS-CoV-2-specific naïve B cells from compartment 2 to compartment 4", source: "Table S3, row 20 (printed 38.71); reference given there: Estimated in this work."}
+  - {id: k_3nsnT_12, value: 20.0, units: "1/day", meaning: "Migration rate of non-SARS-CoV-2-specific naïve T cells from compartment 1 to compartment 2", source: "Table S3, row 21 (printed 20); reference given there: Estimated in this work."}
+  - {id: k_3nsnT_21, value: 1.29, units: "1/day", meaning: "Migration rate of non-SARS-CoV-2-specific naïve T cells from compartment 2 to compartment 1", source: "Table S3, row 22 (printed 1.29); reference given there: Estimated in this work."}
+  - {id: k_3nsnT_42, value: 20.0, units: "1/day", meaning: "Migration rate of non-SARS-CoV-2-specific naïve T cells from compartment 4 to compartment 2", source: "Table S3, row 23 (printed 20); reference given there: Estimated in this work."}
+  - {id: k_3nsnT_24, value: 38.71, units: "1/day", meaning: "Migration rate of non-SARS-CoV-2-specific naïve T cells from compartment 2 to compartment 4", source: "Table S3, row 24 (printed 38.71); reference given there: Estimated in this work."}
+  - {id: k_3nsnB_12, value: 20.0, units: "1/day", meaning: "Migration rate of non-SARS-CoV-2-specific naïve B cells from compartment 1 to compartment 2", source: "Table S3, row 25 (printed 20); reference given there: Estimated in this work."}
+  - {id: k_3nsnB_21, value: 1.29, units: "1/day", meaning: "Migration rate of non-SARS-CoV-2-specific naïve B cells from compartment 2 to compartment 1", source: "Table S3, row 26 (printed 1.29); reference given there: Estimated in this work."}
+  - {id: k_3nsnB_42, value: 20.0, units: "1/day", meaning: "Migration rate of non-SARS-CoV-2-specific naïve B cells from compartment 4 to compartment 2", source: "Table S3, row 27 (printed 20); reference given there: Estimated in this work."}
+  - {id: k_3nsnB_24, value: 38.71, units: "1/day", meaning: "Migration rate of non-SARS-CoV-2-specific naïve B cells from compartment 2 to compartment 4", source: "Table S3, row 28 (printed 38.71); reference given there: Estimated in this work."}
+  - {id: k_4_12, value: 40.0, units: "1/day", meaning: "Migration rate from compartment 1 to compartment 2 for cells in group 4 (Table S6)", source: "Table S3, row 29 (printed 40); reference given there: Estimated in this work."}
+  - {id: k_4_21, value: 1.29, units: "1/day", meaning: "Migration rate from compartment 2 to compartment 1 for cells in group 4 (Table S6)", source: "Table S3, row 30 (printed 1.29); reference given there: Estimated in this work."}
+  - {id: k_4_23, value: 40.0, units: "1/day", meaning: "Migration rate from compartment 2 to compartment 3 for cells in group 4 (Table S6)", source: "Table S3, row 31 (printed 40); reference given there: Estimated in this work."}
+  - {id: k_4_42, value: 40.0, units: "1/day", meaning: "Migration rate from compartment 4 to compartment 2 for cells in group 4 (Table S6)", source: "Table S3, row 32 (printed 40); reference given there: Estimated in this work."}
+  - {id: k_4_24, value: 38.71, units: "1/day", meaning: "Migration rate from compartment 2 to compartment 4 for cells in group 4 (Table S6)", source: "Table S3, row 33 (printed 38.71); reference given there: Estimated in this work."}
+  - {id: k_4_31, value: 1.61, units: "1/day", meaning: "Migration rate from compartment 3 to compartment 1 for cells in group 4 (Table S6)", source: "Table S3, row 34 (printed 1.61); reference given there: Estimated in this work."}
+  - {id: k_4_34, value: 38.71, units: "1/day", meaning: "Migration rate from compartment 3 to compartment 4 for cells in group 4 (Table S6)", source: "Table S3, row 35 (printed 38.71); reference given there: Estimated in this work."}
+  - {id: k_5_12, value: 40.0, units: "1/day", meaning: "Migration rate from compartment 1 to compartment 2 for cells in group 5 (Table S6)", source: "Table S3, row 36 (printed 40); reference given there: Estimated in this work."}
+  - {id: k_5_21, value: 1.29, units: "1/day", meaning: "Migration rate from compartment 2 to compartment 1 for cells in group 5 (Table S6)", source: "Table S3, row 37 (printed 1.29); reference given there: Estimated in this work."}
+  - {id: k_5_23, value: 40.0, units: "1/day", meaning: "Migration rate from compartment 2 to compartment 3 for cells in group 5 (Table S6)", source: "Table S3, row 38 (printed 40); reference given there: Estimated in this work."}
+  - {id: k_5_42, value: 40.0, units: "1/day", meaning: "Migration rate from compartment 4 to compartment 2 for cells in group 5 (Table S6)", source: "Table S3, row 39 (printed 40); reference given there: Estimated in this work."}
+  - {id: k_5_24, value: 38.71, units: "1/day", meaning: "Migration rate from compartment 2 to compartment 4 for cells in group 5 (Table S6)", source: "Table S3, row 40 (printed 38.71); reference given there: Estimated in this work."}
+  - {id: k_5_31, value: 1.61, units: "1/day", meaning: "Migration rate from compartment 3 to compartment 1 for cells in group 5 (Table S6)", source: "Table S3, row 41 (printed 1.61); reference given there: Estimated in this work."}
+  - {id: k_5_34, value: 38.71, units: "1/day", meaning: "Migration rate from compartment 3 to compartment 4 for cells in group 5 (Table S6)", source: "Table S3, row 42 (printed 38.71); reference given there: Estimated in this work."}
+  - {id: k_6_12, value: 200.0, units: "1/day", meaning: "Migration rate from compartment 1 to compartment 2 for cells in group 6 (Table S6)", source: "Table S3, row 43 (printed 200); reference given there: Estimated in this work."}
+  - {id: k_6_21, value: 6.45, units: "1/day", meaning: "Migration rate from compartment 2 to compartment 1 for cells in group 6 (Table S6)", source: "Table S3, row 44 (printed 6.45); reference given there: Estimated in this work."}
+  - {id: k_6_23, value: 200.0, units: "1/day", meaning: "Migration rate from compartment 2 to compartment 3 for cells in group 6 (Table S6)", source: "Table S3, row 45 (printed 200); reference given there: Estimated in this work."}
+  - {id: k_6_32, value: 200.0, units: "1/day", meaning: "Migration rate from compartment 3 to compartment 2 for cells in group 6 (Table S6)", source: "Table S3, row 46 (printed 200); reference given there: Estimated in this work."}
+  - {id: k_6_42, value: 200.0, units: "1/day", meaning: "Migration rate from compartment 4 to compartment 2 for cells in group 6 (Table S6)", source: "Table S3, row 47 (printed 200); reference given there: Estimated in this work."}
+  - {id: k_6_24, value: 193.55, units: "1/day", meaning: "Migration rate from compartment 2 to compartment 4 for cells in group 6 (Table S6)", source: "Table S3, row 48 (printed 193.55); reference given there: Estimated in this work."}
+  - {id: k_6_31, value: 8.06, units: "1/day", meaning: "Migration rate from compartment 3 to compartment 1 for cells in group 6 (Table S6)", source: "Table S3, row 49 (printed 8.06); reference given there: Estimated in this work."}
+  - {id: k_6_34, value: 193.55, units: "1/day", meaning: "Migration rate from compartment 3 to compartment 4 for cells in group 6 (Table S6)", source: "Table S3, row 50 (printed 193.55); reference given there: Estimated in this work."}
+  - {id: c_M_CXCL9CXCL10, value: 0.1, units: "1e-9 L/day", meaning: "Secretion rate of CXCL9/CXCL10 by MΦ (Table S1)", source: "Table S3, row 51 (printed 0.1); reference given there: Estimated in this work."}
+  - {id: c_DC_CCL17, value: 20.0, units: "1e-9 L/day", meaning: "Secretion rate of CCL17 by DCs (Table S5)", source: "Table S3, row 52 (printed 20); reference given there: Estimated in this work."}
+  - {id: c_M_CCL20, value: 5.0, units: "1e-9 L/day", meaning: "Secretion rate of CCL20 by MΦ (Table S5)", source: "Table S3, row 53 (printed 5); reference given there: Estimated in this work."}
+  - {id: c_M_CX3CL1, value: 6.0, units: "1e-9 L/day", meaning: "Secretion rate of CX3CL1 by MΦ (Table S5)", source: "Table S3, row 54 (printed 6); reference given there: Estimated in this work."}
+  - {id: c_M_CXCL, value: 0.5, units: "1e-9 L/day", meaning: "Secretion rate of CXCL8/CXCL1/ CXCL3 by MΦ (Table S5)", source: "Table S3, row 55 (printed 0.5); reference given there: Estimated in this work."}
+  - {id: c_M_CCL2, value: 0.2, units: "1e-9 L/day", meaning: "Secretion rate of CCL2 by MΦ (Table S5)", source: "Table S3, row 56 (printed 0.2); reference given there: Estimated in this work."}
+  - {id: c_I, value: 2.0, units: "1e-9 L/day", meaning: "Secretion rate of chemokines by infected epithelial cells", source: "Table S3, row 57 (printed 2); reference given there: Estimated in this work."}
+  - {id: f_I_Neut, value: 0.1, units: "1/day", meaning: "Secretion rate of CSF by infected epithelial cells", source: "Table S3, row 58 (printed 0.1); reference given there: Estimated in this work."}
+  - {id: f_M_Neut, value: 1.5, units: "1/day", meaning: "Secretion rate of CSF by MΦ (Table S5)", source: "Table S3, row 59 (printed 1.5); reference given there: Estimated in this work."}
+  - {id: f_I_Mono, value: 0.02, units: "1/day", meaning: "Secretion rate of CSF by infected epithelial cells", source: "Table S3, row 60 (printed 0.02); reference given there: Estimated in this work."}
+  - {id: f_M_Mono, value: 0.1, units: "1/day", meaning: "Secretion rate of CSF by MΦ (Table S5)", source: "Table S3, row 61 (printed 0.1); reference given there: Estimated in this work."}
+  - {id: K_knsT, value: 500.0, units: "1/day", meaning: "Hill coefficient of homing inhibition for nsT (Table S5)", source: "Table S3, row 62 (printed 500); reference given there: Estimated in this work."}
+  - {id: K_knsB, value: 500.0, units: "1/day", meaning: "Hill coefficient of homing inhibition for nsB (Table S5)", source: "Table S3, row 63 (printed 500); reference given there: Estimated in this work."}
+  - {id: K_kNK, value: 500.0, units: "1/day", meaning: "Hill coefficient of homing inhibition for NK (Table S5)", source: "Table S3, row 64 (printed 500); reference given there: Estimated in this work."}
+  - {id: K_kTh1, value: 500.0, units: "1/day", meaning: "Hill coefficient of homing inhibition for Th1 (Table S5)", source: "Table S3, row 65 (printed 500); reference given there: Estimated in this work."}
+  - {id: K_kTh2, value: 500.0, units: "1/day", meaning: "Hill coefficient of homing inhibition for Th2 (Table S5)", source: "Table S3, row 66 (printed 500); reference given there: Estimated in this work."}
+  - {id: K_kTh17, value: 500.0, units: "1/day", meaning: "Hill coefficient of homing inhibition for Th17 (Table S5)", source: "Table S3, row 67 (printed 500); reference given there: Estimated in this work."}
+  - {id: K_kiTreg, value: 500.0, units: "1/day", meaning: "Hill coefficient of homing inhibition for iTreg (Table S5)", source: "Table S3, row 68 (printed 500); reference given there: Estimated in this work."}
+  - {id: K_kCTL, value: 500.0, units: "1/day", meaning: "Hill coefficient of homing inhibition for CTL (Table S5)", source: "Table S3, row 69 (printed 500); reference given there: Estimated in this work."}
+  - {id: K_kASC, value: 500.0, units: "1/day", meaning: "Hill coefficient of homing inhibition for ASC (Table S5)", source: "Table S3, row 70 (printed 500); reference given there: Estimated in this work."}
+  - {id: s_nsT, value: 10.0, units: "dimensionless", meaning: "Rate of CXCL9/CXCL10/CCL17 binding to nsT (Table S5)", source: "Table S3, row 71 (printed 10); reference given there: Estimated in this work."}
+  - {id: s_nsB, value: 10.0, units: "dimensionless", meaning: "Rate of CCL20 binding to nsB (Table S5)", source: "Table S3, row 72 (printed 10); reference given there: Estimated in this work."}
+  - {id: s_Th1, value: 0.05, units: "dimensionless", meaning: "Rate of CXCL9/CXCL10 binding to Th1 (Table S5)", source: "Table S3, row 73 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: s_Th2, value: 0.05, units: "dimensionless", meaning: "Rate of CCL17 binding to Th2 (Table S5)", source: "Table S3, row 74 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: s_Th17, value: 0.05, units: "dimensionless", meaning: "Rate of CCL20 binding to Th17 (Table S5)", source: "Table S3, row 75 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: s_iTreg, value: 0.05, units: "dimensionless", meaning: "Rate of CXCL9/CXCL10 binding to iTreg (Table S5)", source: "Table S3, row 76 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: s_CTL, value: 0.05, units: "dimensionless", meaning: "Rate of CXCL9/CXCL10 binding to CTL (Table S5)", source: "Table S3, row 77 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: s_ASC, value: 0.05, units: "dimensionless", meaning: "Rate of CCL20 binding to ASCs (Table S5)", source: "Table S3, row 78 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: s_NK, value: 5.0, units: "dimensionless", meaning: "Rate of CX3CL1 binding to NK (Table S5)", source: "Table S3, row 79 (printed 5); reference given there: Estimated in this work."}
+  - {id: s_Neut, value: 0.05, units: "dimensionless", meaning: "Rate of CXCL8/CXCL1/CXCL3 binding to neutrophils (Table S5)", source: "Table S3, row 80 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: s_Mono, value: 0.2, units: "dimensionless", meaning: "Rate of CCL2 binding to monocyte (Table S5)", source: "Table S3, row 81 (printed 0.2); reference given there: Estimated in this work."}
+  - {id: s_MMDSC, value: 0.2, units: "dimensionless", meaning: "Rate of CCL2 binding to M-MDSC (Table S5)", source: "Table S3, row 82 (printed 0.2); reference given there: Estimated in this work."}
+  - {id: s_GMDSC, value: 0.05, units: "dimensionless", meaning: "Rate of CXCL8/CXCL1/CXCL3 binding to G-MDSC (Table S5)", source: "Table S3, row 83 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: sigma_Neut, value: 20.0, units: "1e9/(L*day)", meaning: "Release rate of neutrophils (Table S5) from bone marrow to peripheral blood", source: "Table S3, row 84 (printed 20); reference given there: Estimated in this work."}
+  - {id: sigma_Mono, value: 1.0, units: "1e9/(L*day)", meaning: "Release rate of monocyte (Table S5) from bone marrow to peripheral blood", source: "Table S3, row 85 (printed 1); reference given there: Estimated in this work."}
+  - {id: sigma_NK, value: 0.5, units: "1e9/(L*day)", meaning: "Release rate of NK (Table S5) from bone marrow to peripheral blood", source: "Table S3, row 86 (printed 0.5); reference given there: Estimated in this work."}
+  - {id: sigma_MDSC, value: 0.2, units: "dimensionless", meaning: "Releasing ratio of M-MDSCs/G-MDSCs", source: "Table S3, row 87 (printed 0.2); reference given there: Estimated in this work."}
+  - {id: K_MDSC, value: 400.0, units: "pg/mL", meaning: "Hill coefficient of IL-6 enhancing the releasing of MDSCs", source: "Table S3, row 88 (printed 400); reference given there: Estimated in this work."}
+  - {id: d_I, value: 0.8, units: "1/day", meaning: "Apoptosis rate of I (Table S5)", source: "Table S3, row 89 (printed 0.8); reference given there: (Hancioglu et al., 2007)."}
+  - {id: d_H, value: 0.02, units: "1/day", meaning: "Apoptosis rate of H (Table S5)", source: "Table S3, row 90 (printed 0.02); reference given there: Estimated in this work."}
+  - {id: d_virus, value: 1.0, units: "1/day", meaning: "Apoptosis rate of V (Table S5)", source: "Table S3, row 91 (printed 1); reference given there: Estimated in this work."}
+  - {id: d_Bac, value: 0.1, units: "1/day", meaning: "Apoptosis rate of Bac (Table S5)", source: "Table S3, row 92 (printed 0.1); reference given there: Estimated in this work."}
+  - {id: d_CD4nT, value: 0.05, units: "1/day", meaning: "Apoptosis rate of CD4nT (Table S5)", source: "Table S3, row 93 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: d_CD8nT, value: 0.05, units: "1/day", meaning: "Apoptosis rate of CD8nT (Table S5)", source: "Table S3, row 94 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: d_nB, value: 0.05, units: "1/day", meaning: "Apoptosis rate of nB (Table S5)", source: "Table S3, row 95 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: d_nsnT, value: 0.05, units: "1/day", meaning: "Apoptosis rate of nsnT (Table S5)", source: "Table S3, row 96 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: d_nsnB, value: 0.05, units: "1/day", meaning: "Apoptosis rate of nsnB (Table S5)", source: "Table S3, row 97 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: d_nsT, value: 0.2, units: "1/day", meaning: "Apoptosis rate of nsT (Table S5)", source: "Table S3, row 98 (printed 0.2); reference given there: Estimated in this work."}
+  - {id: d_nsB, value: 0.2, units: "1/day", meaning: "Apoptosis rate of nsB (Table S5)", source: "Table S3, row 99 (printed 0.2); reference given there: Estimated in this work."}
+  - {id: d_Th1, value: 0.2, units: "1/day", meaning: "Apoptosis rate of Th1 (Table S5)", source: "Table S3, row 100 (printed 0.2); reference given there: (Price et al., 2015)."}
+  - {id: d_Th2, value: 0.2, units: "1/day", meaning: "Apoptosis rate of Th2 (Table S5)", source: "Table S3, row 101 (printed 0.2); reference given there: (Price et al., 2015)."}
+  - {id: d_Th17, value: 0.2, units: "1/day", meaning: "Apoptosis rate of Th17 (Table S5)", source: "Table S3, row 102 (printed 0.2); reference given there: (Price et al., 2015)."}
+  - {id: d_iTreg, value: 0.2, units: "1/day", meaning: "Apoptosis rate of iTreg (Table S5)", source: "Table S3, row 103 (printed 0.2); reference given there: (Price et al., 2015)."}
+  - {id: d_CTL, value: 0.3, units: "1/day", meaning: "Apoptosis rate of CTLs (Table S5)", source: "Table S3, row 104 (printed 0.3); reference given there: (Price et al., 2015)."}
+  - {id: d_ASC, value: 0.3, units: "1/day", meaning: "Apoptosis rate of ASCs (Table S5)", source: "Table S3, row 105 (printed 0.3); reference given there: (Hancioglu et al., 2007)."}
+  - {id: d_Neut, value: 4.0, units: "1/day", meaning: "Apoptosis rate of neutrophil (Table S5)", source: "Table S3, row 106 (printed 4); reference given there: Estimated in this work."}
+  - {id: d_Mono, value: 0.3, units: "1/day", meaning: "Apoptosis rate of Monocyte (Table S5)", source: "Table S3, row 107 (printed 0.3); reference given there: Estimated in this work."}
+  - {id: d_DC, value: 0.3, units: "1/day", meaning: "Apoptosis rate of DCs (Table S5)", source: "Table S3, row 108 (printed 0.3); reference given there: (Price et al., 2015)."}
+  - {id: d_M, value: 0.3, units: "1/day", meaning: "Apoptosis rate of MΦ (Table S5)", source: "Table S3, row 109 (printed 0.3); reference given there: (Price et al., 2015)."}
+  - {id: d_MDSC, value: 0.3, units: "1/day", meaning: "Apoptosis rate of M-MDSC/G-MDSC (Table S5)", source: "Table S3, row 110 (printed 0.3); reference given there: Estimated in this work."}
+  - {id: d_NK, value: 0.3, units: "1/day", meaning: "Apoptosis rate of NK (Table S5)", source: "Table S3, row 111 (printed 0.3); reference given there: Estimated in this work."}
+  - {id: d_Ig, value: 0.03, units: "1/day", meaning: "Degradation rate of Ig (Table S5)", source: "Table S3, row 112 (printed 0.03); reference given there: (Andraud et al., 2012)."}
+  - {id: N_Ig, value: 10.0, units: "dimensionless", meaning: "Average number of Ig binding to single SARS-CoV-2", source: "Table S3, row 113 (printed 10); reference given there: Estimated in this work."}
+  - {id: d_IFN, value: 10.0, units: "1/day", meaning: "Degradation rate of IFN-γ (Table S5)", source: "Table S3, row 114 (printed 10); reference given there: (Price et al., 2015)."}
+  - {id: d_IL2, value: 10.0, units: "1/day", meaning: "Degradation rate of IL-2 (Table S5)", source: "Table S3, row 115 (printed 10); reference given there: Estimated in this work."}
+  - {id: d_IL4, value: 10.0, units: "1/day", meaning: "Degradation rate of IL-4 (Table S5)", source: "Table S3, row 116 (printed 10); reference given there: Estimated in this work."}
+  - {id: d_IL6, value: 10.0, units: "1/day", meaning: "Degradation rate of IL-6 (Table S5)", source: "Table S3, row 117 (printed 10); reference given there: Estimated in this work."}
+  - {id: d_IL10, value: 10.0, units: "1/day", meaning: "Degradation rate of IL-10 (Table S5)", source: "Table S3, row 118 (printed 10); reference given there: (Price et al., 2015)."}
+  - {id: d_TGF, value: 10.0, units: "1/day", meaning: "Degradation rate of TGF-β (Table S5)", source: "Table S3, row 119 (printed 10); reference given there: Estimated in this work."}
+  - {id: d_TNF, value: 10.0, units: "1/day", meaning: "Degradation rate of TNF-α (Table S5)", source: "Table S3, row 120 (printed 10); reference given there: Estimated in this work."}
+  - {id: d_IIFN, value: 10.0, units: "1/day", meaning: "Degradation rate of IFN-Ⅰ (Table S5)", source: "Table S3, row 121 (printed 10); reference given there: Estimated in this work."}
+  - {id: a_Th1, value: 0.2, units: "1/day", meaning: "Differentiation rate from CD4+ naive T cell to Th1 (Table S5)", source: "Table S3, row 122 (printed 0.2); reference given there: Estimated in this work."}
+  - {id: a_Th2, value: 0.06, units: "1/day", meaning: "Differentiation rate from CD4+ naive T cell to Th2 (Table S5)", source: "Table S3, row 123 (printed 0.06); reference given there: Estimated in this work."}
+  - {id: a_Th17, value: 0.02, units: "1/day", meaning: "Differentiation rate from CD4+ naive T cell to Th17 (Table S5)", source: "Table S3, row 124 (printed 0.02); reference given there: Estimated in this work."}
+  - {id: a_iTreg, value: 0.05, units: "1/day", meaning: "Differentiation rate from CD4+ naive T cell to iTreg (Table S5)", source: "Table S3, row 125 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: a_CTL, value: 0.1, units: "1/day", meaning: "Differentiation rate from CD8+ naive T cell to CTLs (Table S5)", source: "Table S3, row 126 (printed 0.1); reference given there: Estimated in this work."}
+  - {id: a_ASC, value: 0.06, units: "1/day", meaning: "Differentiation rate from naive B cell to ASCs (Table S5)", source: "Table S3, row 127 (printed 0.06); reference given there: Estimated in this work."}
+  - {id: a_DC_V, value: 0.6, units: "1/day", meaning: "Differentiation rate of SARS-CoV-2- priming DCs", source: "Table S3, row 128 (printed 0.6); reference given there: Estimated in this work."}
+  - {id: a_M_V, value: 0.6, units: "1/day", meaning: "Differentiation rate of SARS-CoV-2-priming macrophages", source: "Table S3, row 129 (printed 0.6); reference given there: Estimated in this work."}
+  - {id: a_M_Bac, value: 1.8, units: "1/day", meaning: "Differentiation rate of bacteria-priming macrophages", source: "Table S3, row 130 (printed 1.8); reference given there: Estimated in this work."}
+  - {id: a_DC_Bac, value: 1.8, units: "1/day", meaning: "Differentiation rate of bacteria-priming DCs", source: "Table S3, row 131 (printed 1.8); reference given there: Estimated in this work."}
+  - {id: K_CD4, value: 10.0, units: "1e9/L", meaning: "Hill coefficient of SARS-CoV-2-specific CD4+ effector T cells differentiation", source: "Table S3, row 132 (printed 10); reference given there: Estimated in this work."}
+  - {id: K_CD8, value: 10.0, units: "1e9/L", meaning: "Hill coefficient of SARS-CoV-2-specific CD8+ effector T cells differentiation", source: "Table S3, row 133 (printed 10); reference given there: Estimated in this work."}
+  - {id: K_B, value: 10.0, units: "1e9/L", meaning: "Hill coefficient of SARS-CoV-2-specific effector B cells differentiation", source: "Table S3, row 134 (printed 10); reference given there: Estimated in this work."}
+  - {id: K_I, value: 0.8, units: "1e9/L", meaning: "Hill coefficient of SARS-CoV-2-priming DCs and macrophages differentiation", source: "Table S3, row 135 (printed 0.8); reference given there: Estimated in this work."}
+  - {id: K_Bac, value: 1.0, units: "1e9/L", meaning: "Hill coefficient of bacteria-priming DCs and macrophages differentiation", source: "Table S3, row 136 (printed 1); reference given there: Estimated in this work."}
+  - {id: K_Bac2, value: 60.0, units: "1e9/L", meaning: "Hill coefficient of bacterial infection", source: "Table S3, row 137 (printed 60); reference given there: Estimated in this work."}
+  - {id: N_CD4, value: 1000.0, units: "dimensionless", meaning: "Proliferation of CD4+ T effector cells", source: "Table S3, row 138 (printed 1000); reference given there: (Kaech et al., 2002)."}
+  - {id: N_CD8, value: 1000.0, units: "dimensionless", meaning: "Proliferation of CD8+ T effector cells", source: "Table S3, row 139 (printed 1000); reference given there: (Kaech et al., 2002)."}
+  - {id: N_B, value: 1000.0, units: "dimensionless", meaning: "Proliferation of B effector cells", source: "Table S3, row 140 (printed 1000); reference given there: (Kaech et al., 2002)."}
+  - {id: m_1, value: 0.6, units: "dimensionless", meaning: "IFN-γ enhancement coefficient on Th1 differentiation", source: "Table S3, row 141 (printed 0.6); reference given there: Estimated in this work."}
+  - {id: K_m1, value: 100.0, units: "pg/mL", meaning: "First-order hill coefficient", source: "Table S3, row 142 (printed 100); reference given there: Estimated in this work."}
+  - {id: m_2, value: 0.5, units: "dimensionless", meaning: "IL-4 enhancement coefficient on Th2 differentiation", source: "Table S3, row 143 (printed 0.5); reference given there: Estimated in this work."}
+  - {id: K_m2, value: 90.0, units: "pg/mL", meaning: "First-order hill coefficient", source: "Table S3, row 144 (printed 90); reference given there: Estimated in this work."}
+  - {id: m_3, value: 0.05, units: "dimensionless", meaning: "IL-6 and TGF-β enhancement coefficient on Th17 differentiation", source: "Table S3, row 145 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: K_m3, value: 1000.0, units: "(pg/mL)^2", meaning: "First-order hill coefficient", source: "Table S3, row 146 (printed 1000); reference given there: Estimated in this work."}
+  - {id: m_4, value: 0.05, units: "dimensionless", meaning: "TGF-β enhancement coefficient on iTreg differentiation", source: "Table S3, row 147 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: K_m4, value: 10.0, units: "pg/mL", meaning: "First-order hill coefficient", source: "Table S3, row 148 (printed 10); reference given there: Estimated in this work."}
+  - {id: m_5, value: 0.05, units: "dimensionless", meaning: "IL-10 enhancement coefficient on iTreg differentiation", source: "Table S3, row 149 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: K_m5, value: 300.0, units: "pg/mL", meaning: "First-order hill coefficient", source: "Table S3, row 150 (printed 300); reference given there: Estimated in this work."}
+  - {id: m_6, value: 0.6, units: "dimensionless", meaning: "IL-2 enhancement coefficient on CD8+ naive T cell proliferation", source: "Table S3, row 151 (printed 0.6); reference given there: Estimated in this work."}
+  - {id: K_m6, value: 50.0, units: "pg/mL", meaning: "First-order hill coefficient", source: "Table S3, row 152 (printed 50); reference given there: Estimated in this work."}
+  - {id: m_7, value: 0.2, units: "dimensionless", meaning: "IL-4 enhancement coefficient on B cell differentiation", source: "Table S3, row 153 (printed 0.2); reference given there: Estimated in this work."}
+  - {id: K_m7, value: 50.0, units: "pg/mL", meaning: "First-order hill coefficient", source: "Table S3, row 154 (printed 50); reference given there: Estimated in this work."}
+  - {id: m_8, value: 0.2, units: "dimensionless", meaning: "IL-6 enhancement coefficient on B cell differentiation", source: "Table S3, row 155 (printed 0.2); reference given there: Estimated in this work."}
+  - {id: K_m8, value: 50.0, units: "pg/mL", meaning: "First-order hill coefficient", source: "Table S3, row 156 (printed 50); reference given there: Estimated in this work."}
+  - {id: m_9, value: 0.2, units: "dimensionless", meaning: "IFN-γ enhancement coefficient on antigen presenting", source: "Table S3, row 157 (printed 0.2); reference given there: Estimated in this work."}
+  - {id: K_m9, value: 500.0, units: "pg/mL", meaning: "First-order hill coefficient", source: "Table S3, row 158 (printed 500); reference given there: Estimated in this work."}
+  - {id: m_10, value: 0.2, units: "dimensionless", meaning: "IFN-Ⅰ enhancement coefficient on antigen presenting", source: "Table S3, row 159 (printed 0.2); reference given there: Estimated in this work."}
+  - {id: K_m10, value: 500.0, units: "pg/mL", meaning: "First-order hill coefficient", source: "Table S3, row 160 (printed 500); reference given there: Estimated in this work."}
+  - {id: m_TGF, value: 2.0, units: "dimensionless", meaning: "Immunosuppressive factors (such as TGF-β) enhancement coefficient on the apoptosis of lymphocytes", source: "Table S3, row 161 (printed 2); reference given there: Estimated in this work."}
+  - {id: K_TGF, value: 100.0, units: "pg/mL", meaning: "Second-order hill function coefficient", source: "Table S3, row 162 (printed 100); reference given there: Estimated in this work."}
+  - {id: K_d1, value: 200.0, units: "pg/mL", meaning: "First-order hill coefficient of IL-4 inhibition on Th1 differentiation", source: "Table S3, row 163 (printed 200); reference given there: Estimated in this work."}
+  - {id: K_d2, value: 150.0, units: "pg/mL", meaning: "First-order hill coefficient of IFN-γ inhibition on Th2 differentiation", source: "Table S3, row 164 (printed 150); reference given there: Estimated in this work."}
+  - {id: K_d3, value: 300.0, units: "pg/mL", meaning: "First-order hill coefficient of IL-10 inhibition on Th17 differentiation", source: "Table S3, row 165 (printed 300); reference given there: Estimated in this work."}
+  - {id: K_d4, value: 1000.0, units: "pg/mL", meaning: "First-order hill coefficient of IL-6 inhibition on iTreg differentiation", source: "Table S3, row 166 (printed 1000); reference given there: Estimated in this work."}
+  - {id: K_d5, value: 500.0, units: "pg/mL", meaning: "First-order hill coefficient of IL-10 inhibition on antigen presenting", source: "Table S3, row 167 (printed 500); reference given there: Estimated in this work."}
+  - {id: K_d6, value: 500.0, units: "pg/mL", meaning: "First-order hill coefficient of TGF-β inhibition on antigen presenting", source: "Table S3, row 168 (printed 500); reference given there: Estimated in this work."}
+  - {id: K_d7, value: 50.0, units: "pg/mL", meaning: "First-order hill coefficient of IFN-Ⅰ inhibition on the release of SAR-CoV-2 by infected epithelial cells", source: "Table S3, row 169 (printed 50); reference given there: Estimated in this work."}
+  - {id: b_Neut_V, value: 0.02, units: "1e-9 L/day", meaning: "Rate of virus clearance by neutrophil", source: "Table S3, row 170 (printed 0.02); reference given there: Estimated in this work."}
+  - {id: b_Ig_V, value: 0.005, units: "mL/(ug*day)", meaning: "Rate of viral neutralization by Ig", source: "Table S3, row 171 (printed 0.005); reference given there: Estimated in this work."}
+  - {id: b_M_V, value: 0.03, units: "1e-9 L/day", meaning: "Rate of virus clearance by MΦ (Table S5", source: "Table S3, row 172 (printed 0.03); reference given there: Estimated in this work."}
+  - {id: b_M_I, value: 0.05, units: "1e-9 L/day", meaning: "Rate of killing infected epithelial cells by MΦ (Table S5)", source: "Table S3, row 173 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: b_NK_I, value: 0.05, units: "1e-9 L/day", meaning: "Rate of killing infected epithelial cells by NK (Table S5)", source: "Table S3, row 174 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: b_CTL_I, value: 90.0, units: "1e-9 L/day", meaning: "Rate of killing infected epithelial cells by CTL (Table S5)", source: "Table S3, row 175 (printed 90); reference given there: Estimated in this work."}
+  - {id: b_Neut_Bac, value: 0.325, units: "1e-9 L/day", meaning: "Rate of killing bacteria by Neut (Table S5)", source: "Table S3, row 176 (printed 0.325); reference given there: Estimated in this work."}
+  - {id: b_M_Bac, value: 0.52, units: "1e-9 L/day", meaning: "Rate of killing bacteria by MΦ (Table S5)", source: "Table S3, row 177 (printed 0.52); reference given there: Estimated in this work."}
+  - {id: b_M_D, value: 0.2, units: "1e-9 L/day", meaning: "Rate of dead cells clearance by MΦ (Table S5)", source: "Table S3, row 178 (printed 0.2); reference given there: Estimated in this work."}
+  - {id: h_V, value: 5e-05, units: "1e-9 L/day", meaning: "Infection rate of SARS-CoV-2", source: "Table S3, row 179 (printed 5e-5); reference given there: (Hancioglu et al., 2007)."}
+  - {id: h_1, value: 80.0, units: "1/day", meaning: "Infection rate of bacteria", source: "Table S3, row 180 (printed 80); reference given there: Estimated in this work."}
+  - {id: h_2, value: 0.3, units: "dimensionless", meaning: "Threshold of bacterial infection", source: "Table S3, row 181 (printed 0.3); reference given there: Estimated in this work."}
+  - {id: h_Bac, value: 0.1, units: "dimensionless", meaning: "Rate of epithelial cells killed by bacteria", source: "Table S3, row 182 (printed 0.1); reference given there: Estimated in this work."}
+  - {id: N_V, value: 1200.0, units: "dimensionless", meaning: "Burst size of SARS-CoV-2", source: "Table S3, row 183 (printed 1200); reference given there: (Bar-On et al., 2020)."}
+  - {id: r_H, value: 2.5, units: "1e9/(L*day)", meaning: "Proliferation rate of healthy epithelial cells", source: "Table S3, row 184 (printed 2.5); reference given there: (Hancioglu et al., 2007)."}
+  - {id: K_H, value: 10.0, units: "1e-9 L/day", meaning: "Second-order hill coefficient", source: "Table S3, row 185 (printed 10); reference given there: Estimated in this work."}
+  - {id: r_CD4nT, value: 0.5, units: "1e9/(L*day)", meaning: "Proliferation rate of CD4nT (Table S5)", source: "Table S3, row 186 (printed 0.5); reference given there: Estimated in this work."}
+  - {id: r_CD8nT, value: 0.5, units: "1e9/(L*day)", meaning: "Proliferation rate of CD8nT (Table S5)", source: "Table S3, row 187 (printed 0.5); reference given there: Estimated in this work."}
+  - {id: r_nB, value: 0.5, units: "1e9/(L*day)", meaning: "Proliferation rate of nB (Table S5)", source: "Table S3, row 188 (printed 0.5); reference given there: Estimated in this work."}
+  - {id: r_nsnT, value: 0.2, units: "1e9/(L*day)", meaning: "Proliferation rate of nsnT (Table S5)", source: "Table S3, row 189 (printed 0.2); reference given there: Estimated in this work."}
+  - {id: r_nsnB, value: 0.2, units: "1e9/(L*day)", meaning: "Proliferation rate of nsnB (Table S5)", source: "Table S3, row 190 (printed 0.2); reference given there: Estimated in this work."}
+  - {id: r_nsT, value: 8.0, units: "1e9/(L*day)", meaning: "Proliferation rate of nsT (Table S5)", source: "Table S3, row 191 (printed 8); reference given there: Estimated in this work."}
+  - {id: r_nsB, value: 8.0, units: "1e9/(L*day)", meaning: "Proliferation rate of nsB (Table S5)", source: "Table S3, row 192 (printed 8); reference given there: Estimated in this work."}
+  - {id: r_NK, value: 0.1, units: "1e9/(L*day)", meaning: "Proliferation rate of NK (Table S5)", source: "Table S3, row 193 (printed 0.1); reference given there: Estimated in this work."}
+  - {id: K_CD4nT_1, value: 0.05, units: "1e9/L", meaning: "The environmental carrying capacity of CD4nT (Table S5) cells in compartment 1", source: "Table S3, row 194 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: K_CD8nT_1, value: 0.05, units: "1e9/L", meaning: "The environmental carrying capacity of CD8nT (Table S5) cells in compartment 1", source: "Table S3, row 195 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: K_nB_1, value: 0.05, units: "1e9/L", meaning: "The environmental carrying capacity of nB (Table S5) cells in compartment 1", source: "Table S3, row 196 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: K_CD4nT_4, value: 0.05, units: "1e9/L", meaning: "The environmental carrying capacity of CD4nT (Table S5) cells in compartment 4", source: "Table S3, row 197 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: K_CD8nT_4, value: 0.05, units: "1e9/L", meaning: "The environmental carrying capacity of CD8nT (Table S5) cells in compartment 4", source: "Table S3, row 198 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: K_nB_4, value: 0.05, units: "1e9/L", meaning: "The environmental carrying capacity of nB (Table S5) cells in compartment 4", source: "Table S3, row 199 (printed 0.05); reference given there: Estimated in this work."}
+  - {id: p_ASC_Ig, value: 300.0, units: "pg/day", meaning: "Secretion rate of antibody by ASC (Table S5)", source: "Table S3, row 200 (printed 300); reference given there: (Bromage et al., 2009)."}
+  - {id: p_IFN_NK, value: 5.0, units: "pg/(1e6 cells*day)", meaning: "Secretion rate of IFN-γ by NK (Table S5)", source: "Table S3, row 201 (printed 5); reference given there: Estimated in this work."}
+  - {id: p_IFN_Th1, value: 200.0, units: "pg/(1e6 cells*day)", meaning: "Secretion rate of IFN-γ by Th1 (Table S5)", source: "Table S3, row 202 (printed 200); reference given there: Estimated in this work."}
+  - {id: p_IFN_CTL, value: 100.0, units: "pg/(1e6 cells*day)", meaning: "Secretion rate of IFN-γ by CTL (Table S5)", source: "Table S3, row 203 (printed 100); reference given there: Estimated in this work."}
+  - {id: p_IL2_Th1, value: 500.0, units: "pg/(1e6 cells*day)", meaning: "Secretion rate of IL-2 by Th1 (Table S5)", source: "Table S3, row 204 (printed 500); reference given there: Estimated in this work."}
+  - {id: p_IL4_Th2, value: 1000.0, units: "pg/(1e6 cells*day)", meaning: "Secretion rate of IL-4 by Th2 (Table S5)", source: "Table S3, row 205 (printed 1000); reference given there: Estimated in this work."}
+  - {id: p_IL6_M, value: 4000.0, units: "pg/(1e6 cells*day)", meaning: "Secretion rate of IL-6 by MΦ (Table S5)", source: "Table S3, row 206 (printed 4000); reference given there: Estimated in this work."}
+  - {id: p_IL6_I, value: 10.0, units: "pg/(1e6 cells*day)", meaning: "Secretion rate of IL-6 by I (Table S5)", source: "Table S3, row 207 (printed 10); reference given there: Estimated in this work."}
+  - {id: p_IL6_Neut, value: 10.0, units: "pg/(1e6 cells*day)", meaning: "Secretion rate of IL-6 by neutrophil (Table S5", source: "Table S3, row 208 (printed 10); reference given there: Estimated in this work."}
+  - {id: p_IL6_Th17, value: 100.0, units: "pg/(1e6 cells*day)", meaning: "Secretion rate of IL-6 by Th17 (Table S5)", source: "Table S3, row 209 (printed 100); reference given there: Estimated in this work."}
+  - {id: p_IL10_iTreg, value: 500.0, units: "pg/(1e6 cells*day)", meaning: "Secretion rate of IL-10 by iTreg (Table S5)", source: "Table S3, row 210 (printed 500); reference given there: Estimated in this work."}
+  - {id: p_IL10_MDSC, value: 20.0, units: "pg/(1e6 cells*day)", meaning: "Secretion rate of IL-10 by M-MDSC/G-MDSC (Table S5)", source: "Table S3, row 211 (printed 20); reference given there: Estimated in this work."}
+  - {id: p_TGF_iTreg, value: 500.0, units: "pg/(1e6 cells*day)", meaning: "Secretion rate of TGF-β by iTreg (Table S5)", source: "Table S3, row 212 (printed 500); reference given there: Estimated in this work."}
+  - {id: p_TGF_MDSC, value: 20.0, units: "pg/(1e6 cells*day)", meaning: "Secretion rate of TGF-β by M-MDSC/G-MDSC (Table S5)", source: "Table S3, row 213 (printed 20); reference given there: Estimated in this work."}
+  - {id: p_TNF_M, value: 1.0, units: "pg/(1e6 cells*day)", meaning: "Secretion rate of TNF-α byＭΦ (Table S5)", source: "Table S3, row 214 (printed 1); reference given there: Estimated in this work."}
+  - {id: p_TNF_Th1, value: 500.0, units: "pg/(1e6 cells*day)", meaning: "Secretion rate of TNF-α by Th1 (Table S5)", source: "Table S3, row 215 (printed 500); reference given there: Estimated in this work."}
+  - {id: p_TNF_CTL, value: 200.0, units: "pg/(1e6 cells*day)", meaning: "Secretion rate of TNF-α by CTL (Table S5)", source: "Table S3, row 216 (printed 200); reference given there: Estimated in this work."}
+  - {id: p_IFNI_I, value: 10.0, units: "pg/(1e6 cells*day)", meaning: "Secretion rate of IFN-Ⅰ by I (Table S5)", source: "Table S3, row 217 (printed 10); reference given there: Estimated in this work."}
+  - {id: p_IFNI_M, value: 20.0, units: "pg/(1e6 cells*day)", meaning: "Secretion rate of IFN-Ⅰ by ＭΦ (Table S5)", source: "Table S3, row 218 (printed 20); reference given there: Estimated in this work."}
+  - {id: V_1, value: 0.01, units: "L", meaning: "Volume of draining lymph nodes", source: "Table S3, row 219 (printed 0.01); reference given there: Estimated in this work."}
+  - {id: V_2, value: 4.5, units: "L", meaning: "Volume of peripheral blood", source: "Table S3, row 220 (printed 4.5); reference given there: Estimated in this work."}
+  - {id: V_3, value: 0.8, units: "L", meaning: "Volume of lungs", source: "Table S3, row 221 (printed 0.8); reference given there: Estimated in this work."}
+  - {id: V_4, value: 0.3, units: "L", meaning: "Volume of distant lymph nodes and spleen", source: "Table S3, row 222 (printed 0.3); reference given there: Estimated in this work."}
+  - {id: H_0, value: 124.19481339626533, units: "1e9/L", meaning: "Initial level of healthy epithelial cells", source: "Table S3 gives no number: value '(fixed point)', reference 'Calculated'. Computed here as the upper root of r_H*H^2/(K_H^2 + H^2) - d_H*H, i.e. (r_H/d_H + sqrt((r_H/d_H)^2 - 4*K_H^2))/2 with the Table S3 values of r_H, d_H and K_H. The H curve of Figure S7 starts at 124.195."}
+  - {id: n1, value: 2.0, units: "dimensionless", meaning: "Hill exponent n1", source: "Section II, 'Hill coefficients in model': n1 = 2."}
+  - {id: n2, value: 2.0, units: "dimensionless", meaning: "Hill exponent n2", source: "Section II, 'Hill coefficients in model': n2 = 2."}
+  - {id: n3, value: 2.0, units: "dimensionless", meaning: "Hill exponent n3", source: "Section II, 'Hill coefficients in model': n3 = 2."}
+  - {id: V_Mono, value: 0.0030536, units: "L per 1e9 cells", meaning: "Volume of a monocyte-lineage cell in the volume correction gamma", source: "Not printed in the article or its supplement (the correction factor gamma of Section II uses it). Recovered in this project from the paper's own vector curves: a least-squares fit of the four cell volumes to the curves of Figures S3-S7 gives 3.050e-3, the volume of a sphere of diameter 17.99 um; the volume of a sphere of diameter 18 um is used (4/3*pi*(9 um)^3 = 3053.6 um^3 per cell). One micrometre more or less in this diameter moves the model off the drawn curves (reference/README.md)."}
+  - {id: V_Lymph, value: 0.0017671, units: "L per 1e9 cells", meaning: "Volume of a lymphocyte in the volume correction gamma", source: "Not printed in the article or its supplement (the correction factor gamma of Section II uses it). Recovered in this project from the paper's own vector curves: a least-squares fit of the four cell volumes to the curves of Figures S3-S7 gives 1.771e-3, the volume of a sphere of diameter 15.01 um; the volume of a sphere of diameter 15 um is used (4/3*pi*(7.5 um)^3 = 1767.1 um^3 per cell). One micrometre more or less in this diameter moves the model off the drawn curves (reference/README.md)."}
+  - {id: V_Neut, value: 0.00090478, units: "L per 1e9 cells", meaning: "Volume of a neutrophil in the volume correction gamma", source: "Not printed in the article or its supplement (the correction factor gamma of Section II uses it). Recovered in this project from the paper's own vector curves: a least-squares fit of the four cell volumes to the curves of Figures S3-S7 gives 9.15e-4, the volume of a sphere of diameter 12.04 um; the volume of a sphere of diameter 12 um is used (4/3*pi*(6 um)^3 = 904.8 um^3 per cell). One micrometre more or less in this diameter moves the model off the drawn curves (reference/README.md)."}
+  - {id: V_epi, value: 0.0011503, units: "L per 1e9 cells", meaning: "Volume of an epithelial cell in the volume correction gamma", source: "Not printed in the article or its supplement (the correction factor gamma of Section II uses it). Recovered in this project from the paper's own vector curves: a least-squares fit of the four cell volumes to the curves of Figures S3-S7 gives 1.149e-3, the volume of a sphere of diameter 12.99 um; the volume of a sphere of diameter 13 um is used (4/3*pi*(6.5 um)^3 = 1150.3 um^3 per cell). One micrometre more or less in this diameter moves the model off the drawn curves (reference/README.md)."}
+  - {id: p_IL6_NK, value: 0.0, units: "pg/(1e6 cells*day)", meaning: "Secretion rate of IL-6 by NK cells in the lungs", source: "Not printed: the IL-6 equation of the lungs contains p_IL6^NK*[NK_3], Table S3 has no such row. A least-squares fit to the curves of Figures S3-S7 gives 1.5e-5, i.e. no contribution; 0 is used."}
+
+initial_conditions:
+  - {state: DCV_1, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S4, panel 'DCvirus': the curve starts at -0.00013."}
+  - {state: DCBac_1, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero."}
+  - {state: CD4nT_1, value: 0.045, source: "Figure S4, panel 'CD4+nT', first vertex of the mild/moderate curve: 0.0450001 (reading precision 3e-07). This equals K*(1 - d/r) = 0.9*K with the Table S3 values, the value used. It is not the steady state of the equations (0.0424927): the drawn curve relaxes towards that during the first week."}
+  - {state: CD8nT_1, value: 0.045, source: "Figure S4, panel 'CD8+nT', first vertex of the mild/moderate curve: 0.045 (reading precision 3e-07). This equals K*(1 - d/r) = 0.9*K with the Table S3 values, the value used. It is not the steady state of the equations (0.0424927): the drawn curve relaxes towards that during the first week."}
+  - {state: nB_1, value: 0.045, source: "Figure S4, panel 'nB', first vertex of the mild/moderate curve: 0.045 (reading precision 3e-07). This equals K*(1 - d/r) = 0.9*K with the Table S3 values, the value used. It is not the steady state of the equations (0.0424927): the drawn curve relaxes towards that during the first week."}
+  - {state: nsnT_1, value: 2.667112402, source: "Section III: steady state before infection, computed here from the equations of the non-specific T and B cells (they depend on no other variable before infection). Drawn only as the sum 'ns' of 4 variables (Figure S4): the sum of the computed values is 50.2271, the drawn curve starts at 50.2769."}
+  - {state: nsnB_1, value: 2.667112402, source: "Section III: steady state before infection, computed here from the equations of the non-specific T and B cells (they depend on no other variable before infection). Drawn only as the sum 'ns' of 4 variables (Figure S4): the sum of the computed values is 50.2271, the drawn curve starts at 50.2769."}
+  - {state: nsT_1, value: 22.44642679, source: "Section III: steady state before infection, computed here from the equations of the non-specific T and B cells (they depend on no other variable before infection). Drawn only as the sum 'ns' of 4 variables (Figure S4): the sum of the computed values is 50.2271, the drawn curve starts at 50.2769."}
+  - {state: nsB_1, value: 22.44642679, source: "Section III: steady state before infection, computed here from the equations of the non-specific T and B cells (they depend on no other variable before infection). Drawn only as the sum 'ns' of 4 variables (Figure S4): the sum of the computed values is 50.2271, the drawn curve starts at 50.2769."}
+  - {state: NK_1, value: 13.7068, source: "Figure S4, panel 'NK', first vertex of the mild/moderate curve: 13.7068 (reading precision 0.0001)."}
+  - {state: Th1_1, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S4, panel 'Th1': the curve starts at 3.6e-15."}
+  - {state: Th2_1, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S4, panel 'Th2': the curve starts at -2.1e-06."}
+  - {state: Th17_1, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S4, panel 'Th17': the curve starts at 0."}
+  - {state: iTreg_1, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S4, panel 'iTreg': the curve starts at 3.3e-16."}
+  - {state: CTL_1, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S4, panel 'CTL': the curve starts at -2.5e-05."}
+  - {state: ASC_1, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S4, panel 'ASC': the curve starts at -1.7e-05."}
+  - {state: Ig_1, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S4, panel 'Ig': the curve starts at -4.5e-13, zero within the reading precision of 0.02."}
+  - {state: IFNg_1, value: 4.87756, source: "Figure S4, panel 'IFN-γ', first vertex of the mild/moderate curve: 4.87756 (reading precision 0.001). It is not the steady state of the equations (5.01437 with the cell volumes at zero): the drawn curve relaxes within the first day."}
+  - {state: IL2_1, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S4, panel 'IL-2': the curve starts at 0, zero within the reading precision of 0.002."}
+  - {state: IL4_1, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S4, panel 'IL-4': the curve starts at 0, zero within the reading precision of 0.001."}
+  - {state: IL6_1, value: 6.78211, source: "Figure S4, panel 'IL-6', first vertex of the mild/moderate curve: 6.78211 (reading precision 0.1). It is not the steady state of the equations (7.70274 with the cell volumes at zero): the drawn curve relaxes within the first day."}
+  - {state: IL10_1, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S4, panel 'IL-10': the curve starts at 3.4e-13, zero within the reading precision of 0.003."}
+  - {state: TGFb_1, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S4, panel 'TGF-β': the curve starts at -0.0025, zero within the reading precision of 0.003."}
+  - {state: TNFa_1, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S4, panel 'TNF-α': the curve starts at -0.0021, zero within the reading precision of 0.003."}
+  - {state: IFNI_1, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S4, panel 'IFN-I': the curve starts at -0.0006, zero within the reading precision of 0.0007."}
+  - {state: DCV_4, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S6, panel 'DCvirus': the curve starts at -0.00011."}
+  - {state: DCBac_4, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero."}
+  - {state: CD4nT_4, value: 0.045, source: "Figure S6, panel 'CD4+nT', first vertex of the mild/moderate curve: 0.045 (reading precision 3e-07). This equals K*(1 - d/r) = 0.9*K with the Table S3 values, the value used. It is not the steady state of the equations (0.0425035): the drawn curve relaxes towards that during the first week."}
+  - {state: CD8nT_4, value: 0.045, source: "Figure S6, panel 'CD8+nT', first vertex of the mild/moderate curve: 0.045 (reading precision 3e-07). This equals K*(1 - d/r) = 0.9*K with the Table S3 values, the value used. It is not the steady state of the equations (0.0425035): the drawn curve relaxes towards that during the first week."}
+  - {state: nB_4, value: 0.045, source: "Figure S6, panel 'nB', first vertex of the mild/moderate curve: 0.045 (reading precision 3e-07). This equals K*(1 - d/r) = 0.9*K with the Table S3 values, the value used. It is not the steady state of the equations (0.0425035): the drawn curve relaxes towards that during the first week."}
+  - {state: nsnT_4, value: 2.667799001, source: "Section III: steady state before infection, computed here from the equations of the non-specific T and B cells (they depend on no other variable before infection). Drawn only as the sum 'ns' of 4 variables (Figure S6): the sum of the computed values is 45.3571, the drawn curve starts at 45.3562."}
+  - {state: nsnB_4, value: 2.667799001, source: "Section III: steady state before infection, computed here from the equations of the non-specific T and B cells (they depend on no other variable before infection). Drawn only as the sum 'ns' of 4 variables (Figure S6): the sum of the computed values is 45.3571, the drawn curve starts at 45.3562."}
+  - {state: nsT_4, value: 20.01077127, source: "Section III: steady state before infection, computed here from the equations of the non-specific T and B cells (they depend on no other variable before infection). Drawn only as the sum 'ns' of 4 variables (Figure S6): the sum of the computed values is 45.3571, the drawn curve starts at 45.3562."}
+  - {state: nsB_4, value: 20.01077127, source: "Section III: steady state before infection, computed here from the equations of the non-specific T and B cells (they depend on no other variable before infection). Drawn only as the sum 'ns' of 4 variables (Figure S6): the sum of the computed values is 45.3571, the drawn curve starts at 45.3562."}
+  - {state: NK_4, value: 12.1946, source: "Figure S6, panel 'NK', first vertex of the mild/moderate curve: 12.1946 (reading precision 9e-05)."}
+  - {state: Th1_4, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S6, panel 'Th1': the curve starts at -1.8e-15."}
+  - {state: Th2_4, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S6, panel 'Th2': the curve starts at -4.4e-16."}
+  - {state: Th17_4, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S6, panel 'Th17': the curve starts at 0."}
+  - {state: iTreg_4, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S6, panel 'iTreg': the curve starts at -5.4e-07."}
+  - {state: CTL_4, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S6, panel 'CTL': the curve starts at -2.6e-05."}
+  - {state: ASC_4, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S6, panel 'ASC': the curve starts at -1.5e-05."}
+  - {state: Ig_4, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S6, panel 'Ig': the curve starts at -4.5e-13, zero within the reading precision of 0.02."}
+  - {state: IFNg_4, value: 4.43553, source: "Figure S6, panel 'IFN-γ', first vertex of the mild/moderate curve: 4.43553 (reading precision 0.001). It is not the steady state of the equations (4.61508 with the cell volumes at zero): the drawn curve relaxes within the first day."}
+  - {state: IL2_4, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S6, panel 'IL-2': the curve starts at -8.5e-14, zero within the reading precision of 0.002."}
+  - {state: IL4_4, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S6, panel 'IL-4': the curve starts at -5.7e-14, zero within the reading precision of 0.001."}
+  - {state: IL6_4, value: 6.11953, source: "Figure S6, panel 'IL-6', first vertex of the mild/moderate curve: 6.11953 (reading precision 0.1). It is not the steady state of the equations (7.07113 with the cell volumes at zero): the drawn curve relaxes within the first day."}
+  - {state: IL10_4, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S6, panel 'IL-10': the curve starts at -0.00044, zero within the reading precision of 0.003."}
+  - {state: TGFb_4, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S6, panel 'TGF-β': the curve starts at -0.0026, zero within the reading precision of 0.003."}
+  - {state: TNFa_4, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S6, panel 'TNF-α': the curve starts at -0.0022, zero within the reading precision of 0.002."}
+  - {state: IFNI_4, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S6, panel 'IFN-I': the curve starts at -0.00064, zero within the reading precision of 0.0006."}
+  - {state: CD4nT_2, value: 0.00155, source: "Figure S5, panel 'CD4+nT', first vertex of the mild/moderate curve: 0.00155 (reading precision 1e-08). This equals 0.9*K*k_3^12*(V_1 + V_4)/((k_3^21 + k_3^24)*V_2), the level at which the flows between blood and lymph nodes balance when the lymph nodes hold 0.9*K, the value used. It is not the steady state of the equations (0.00146217): the drawn curve relaxes towards that during the first week."}
+  - {state: CD8nT_2, value: 0.00155, source: "Figure S5, panel 'CD8+nT', first vertex of the mild/moderate curve: 0.00155 (reading precision 9e-09). This equals 0.9*K*k_3^12*(V_1 + V_4)/((k_3^21 + k_3^24)*V_2), the level at which the flows between blood and lymph nodes balance when the lymph nodes hold 0.9*K, the value used. It is not the steady state of the equations (0.00146217): the drawn curve relaxes towards that during the first week."}
+  - {state: nB_2, value: 0.00155, source: "Figure S5, panel 'nB', first vertex of the mild/moderate curve: 0.00155 (reading precision 9e-09). This equals 0.9*K*k_3^12*(V_1 + V_4)/((k_3^21 + k_3^24)*V_2), the level at which the flows between blood and lymph nodes balance when the lymph nodes hold 0.9*K, the value used. It is not the steady state of the equations (0.00146217): the drawn curve relaxes towards that during the first week."}
+  - {state: nsnT_2, value: 0.09177537237, source: "Section III: steady state before infection, computed here from the equations of the non-specific T and B cells (they depend on no other variable before infection). Drawn only as the sum 'ns' of 4 variables (Figure S5): the sum of the computed values is 1.56403, the drawn curve starts at 1.56405."}
+  - {state: nsnB_2, value: 0.09177537237, source: "Section III: steady state before infection, computed here from the equations of the non-specific T and B cells (they depend on no other variable before infection). Drawn only as the sum 'ns' of 4 variables (Figure S5): the sum of the computed values is 1.56403, the drawn curve starts at 1.56405."}
+  - {state: nsT_2, value: 0.6902405816, source: "Section III: steady state before infection, computed here from the equations of the non-specific T and B cells (they depend on no other variable before infection). Drawn only as the sum 'ns' of 4 variables (Figure S5): the sum of the computed values is 1.56403, the drawn curve starts at 1.56405."}
+  - {state: nsB_2, value: 0.6902405816, source: "Section III: steady state before infection, computed here from the equations of the non-specific T and B cells (they depend on no other variable before infection). Drawn only as the sum 'ns' of 4 variables (Figure S5): the sum of the computed values is 1.56403, the drawn curve starts at 1.56405."}
+  - {state: Th1_2, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S5, panel 'Th1': the curve starts at -1.1e-16."}
+  - {state: Th2_2, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S5, panel 'Th2': the curve starts at -8.3e-17."}
+  - {state: Th17_2, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S5, panel 'Th17': the curve starts at -4.2e-17."}
+  - {state: iTreg_2, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S5, panel 'iTreg': the curve starts at -2.1e-17."}
+  - {state: CTL_2, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S5, panel 'CTL': the curve starts at -9e-07."}
+  - {state: ASC_2, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S5, panel 'ASC': the curve starts at -5.2e-07."}
+  - {state: Neut_2, value: 4.00001, source: "Figure S5, panel 'Neut', first vertex of the mild/moderate curve: 4.00001 (reading precision 5e-05). The panel shows this variable together with the MDSCs of the same lineage, which start at zero (reference/README.md)."}
+  - {state: Mono_2, value: 0.769229, source: "Figure S5, panel 'Mono', first vertex of the mild/moderate curve: 0.769229 (reading precision 9e-06). The panel shows this variable together with the MDSCs of the same lineage, which start at zero (reference/README.md)."}
+  - {state: DCV_2, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S5, panel 'DCvirus': the curve starts at -1.8e-06."}
+  - {state: DCBac_2, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero."}
+  - {state: NK_2, value: 0.426368, source: "Figure S5, panel 'NK', first vertex of the mild/moderate curve: 0.426368 (reading precision 3e-06)."}
+  - {state: MMDSC_2, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S5, panel 'MDSC': the curve starts at -3.3e-06."}
+  - {state: GMDSC_2, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero."}
+  - {state: Ig_2, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S5, panel 'Ig': the curve starts at 2.8e-05, zero within the reading precision of 0.0008."}
+  - {state: IFNg_2, value: 0.180181, source: "Figure S5, panel 'IFN-γ', first vertex of the mild/moderate curve: 0.180181 (reading precision 4e-05). It is not the steady state of the equations (0.207093 with the cell volumes at zero): the drawn curve relaxes within the first day."}
+  - {state: IL2_2, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S5, panel 'IL-2': the curve starts at -1.3e-05, zero within the reading precision of 7e-05."}
+  - {state: IL4_2, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S5, panel 'IL-4': the curve starts at 1.8e-15, zero within the reading precision of 4e-05."}
+  - {state: IL6_2, value: 0.261704, source: "Figure S5, panel 'IL-6', first vertex of the mild/moderate curve: 0.261704 (reading precision 0.005). It is not the steady state of the equations (0.327869 with the cell volumes at zero): the drawn curve relaxes within the first day."}
+  - {state: IL10_2, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S5, panel 'IL-10': the curve starts at -7.1e-15, zero within the reading precision of 0.0001."}
+  - {state: TGFb_2, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S5, panel 'TGF-β': the curve starts at -0.00011, zero within the reading precision of 0.0001."}
+  - {state: TNFa_2, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S5, panel 'TNF-α': the curve starts at -8.9e-05, zero within the reading precision of 9e-05."}
+  - {state: IFNI_2, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S5, panel 'IFN-I': the curve starts at -2.6e-05, zero within the reading precision of 3e-05."}
+  - {state: V, value: 0.01, source: "Section III: the initial value of the virus is 0.01 for all types of patients."}
+  - {state: Bac, value: 0.0, source: "Section III: the start is the state before infection; no infected or dead epithelial cells and no bacteria. Figure S7, panel 'Bac': the curve starts at 1.9e-05."}
+  - {state: I, value: 0.0, source: "Section III: the start is the state before infection; no infected or dead epithelial cells and no bacteria. Figure S7, panel 'I': the curve starts at 0."}
+  - {state: H, value: 124.19481339626533, source: "Main text, section 2.1: H0 denotes the initial value of H; Table S3: H0 is the fixed point of the H equation (see parameter H_0). Figure S7, first vertex of the H curve: 124.195."}
+  - {state: D, value: 0.0, source: "Section III: the start is the state before infection; no infected or dead epithelial cells and no bacteria. Not drawn in the figures."}
+  - {state: nsT_3, value: 3.832777169, source: "Section III: steady state before infection, computed here from the equations of the non-specific T and B cells (they depend on no other variable before infection). Drawn only as the sum 'ns' of 2 variables (Figure S3): the sum of the computed values is 7.66555, the drawn curve starts at 7.66509."}
+  - {state: nsB_3, value: 3.832777169, source: "Section III: steady state before infection, computed here from the equations of the non-specific T and B cells (they depend on no other variable before infection). Drawn only as the sum 'ns' of 2 variables (Figure S3): the sum of the computed values is 7.66555, the drawn curve starts at 7.66509."}
+  - {state: Th1_3, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S3, panel 'Th1': the curve starts at -8e-07."}
+  - {state: Th2_3, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S3, panel 'Th2': the curve starts at 1.1e-16."}
+  - {state: Th17_3, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero."}
+  - {state: iTreg_3, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero."}
+  - {state: CTL_3, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S3, panel 'CTL': the curve starts at 2.2e-16."}
+  - {state: ASC_3, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S3, panel 'ASC': the curve starts at -4.9e-07."}
+  - {state: Neut_3, value: 5.62454, source: "Figure S3, panel 'Neut', first vertex of the mild/moderate curve: 5.62454 (reading precision 0.001). The panel shows this variable together with the MDSCs of the same lineage, which start at zero (reference/README.md)."}
+  - {state: Mono_3, value: 14.4231, source: "Figure S3, panel 'Mono', first vertex of the mild/moderate curve: 14.4231 (reading precision 0.0002). The panel shows this variable together with the MDSCs of the same lineage, which start at zero (reference/README.md)."}
+  - {state: DCV_3, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S3, panel 'DCvirus': the curve starts at -1.1e-05."}
+  - {state: DCBac_3, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S3, panel 'DCBac': the curve starts at -3.5e-05."}
+  - {state: Mphi_3, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S3, panel 'Mϕ': the curve starts at -0.00022."}
+  - {state: NK_3, value: 2.36153, source: "Figure S3, panel 'NK', first vertex of the mild/moderate curve: 2.36153 (reading precision 4e-05)."}
+  - {state: MMDSC_3, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero. Figure S3, panel 'MDSC': the curve starts at -0.00081."}
+  - {state: GMDSC_3, value: 0.0, source: "Section III: the initial values of SARS-CoV-2-specific effector T/B cells, activated macrophages, activated dendritic cells and MDSCs are set to zero."}
+  - {state: Ig_3, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S3, panel 'Ig': the curve starts at -0.00014, zero within the reading precision of 0.003."}
+  - {state: IFNg_3, value: 0.645922, source: "Figure S3, panel 'IFN-γ', first vertex of the mild/moderate curve: 0.645922 (reading precision 0.0001). It is not the steady state of the equations (0.59471 with the cell volumes at zero): the drawn curve relaxes within the first day."}
+  - {state: IL2_3, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S3, panel 'IL-2': the curve starts at 7.1e-15, zero within the reading precision of 0.0002."}
+  - {state: IL4_3, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S3, panel 'IL-4': the curve starts at 0, zero within the reading precision of 0.0001."}
+  - {state: IL6_3, value: 1.0316, source: "Figure S3, panel 'IL-6', first vertex of the mild/moderate curve: 1.0316 (reading precision 0.02). It is not the steady state of the equations (1.03278 with the cell volumes at zero): the drawn curve relaxes within the first day."}
+  - {state: IL10_3, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S3, panel 'IL-10': the curve starts at -2.8e-14, zero within the reading precision of 0.0005."}
+  - {state: TGFb_3, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S3, panel 'TGF-β': the curve starts at -0.00049, zero within the reading precision of 0.0005."}
+  - {state: TNFa_3, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S3, panel 'TNF-α': the curve starts at -0.00025, zero within the reading precision of 0.0003."}
+  - {state: IFNI_3, value: 0.0, source: "Section III (steady state before infection): none of the cells that secrete it is present at the start, so the steady state is zero. Figure S3, panel 'IFN-I': the curve starts at -0.00012, zero within the reading precision of 0.0001."}
+
+alternative_parameters:
+  - label: "Severe (Table S2)"
+    scenario: severe
+    parameters:
+      - {id: K_I, value: 8.0, source: "Table S2, type 'Severe' (printed 8)."}
+      - {id: K_CD4nT_1, value: 0.045, source: "Table S2, type 'Severe' (printed 0.045)."}
+      - {id: K_CD8nT_1, value: 0.045, source: "Table S2, type 'Severe' (printed 0.045)."}
+      - {id: K_nB_1, value: 0.045, source: "Table S2, type 'Severe' (printed 0.045)."}
+      - {id: K_CD4nT_4, value: 0.045, source: "Table S2, type 'Severe' (printed 0.045)."}
+      - {id: K_CD8nT_4, value: 0.045, source: "Table S2, type 'Severe' (printed 0.045)."}
+      - {id: K_nB_4, value: 0.045, source: "Table S2, type 'Severe' (printed 0.045)."}
+      - {id: b_CTL_I, value: 30.0, source: "Table S2, type 'Severe' (printed 30)."}
+    initial_conditions:
+      - {state: CD4nT_1, value: 0.0405, source: "Figure S4, first vertex of the curve of this type: 0.0405; the same rule as for mild/moderate patients with K = 0.045."}
+      - {state: CD8nT_1, value: 0.0405, source: "Figure S4, first vertex of the curve of this type: 0.0405; the same rule as for mild/moderate patients with K = 0.045."}
+      - {state: nB_1, value: 0.0405, source: "Figure S4, first vertex of the curve of this type: 0.0405; the same rule as for mild/moderate patients with K = 0.045."}
+      - {state: CD4nT_4, value: 0.0405, source: "Figure S6, first vertex of the curve of this type: 0.0405; the same rule as for mild/moderate patients with K = 0.045."}
+      - {state: CD8nT_4, value: 0.0405, source: "Figure S6, first vertex of the curve of this type: 0.0405; the same rule as for mild/moderate patients with K = 0.045."}
+      - {state: nB_4, value: 0.0405, source: "Figure S6, first vertex of the curve of this type: 0.0405; the same rule as for mild/moderate patients with K = 0.045."}
+      - {state: CD4nT_2, value: 0.001395, source: "Figure S5, first vertex of the curve of this type: 0.001395; the same rule as for mild/moderate patients with K = 0.045."}
+      - {state: CD8nT_2, value: 0.001395, source: "Figure S5, first vertex of the curve of this type: 0.001395; the same rule as for mild/moderate patients with K = 0.045."}
+      - {state: nB_2, value: 0.001395, source: "Figure S5, first vertex of the curve of this type: 0.001395; the same rule as for mild/moderate patients with K = 0.045."}
+  - label: "Critical (survivors) (Table S2)"
+    scenario: critical-survivor
+    parameters:
+      - {id: K_I, value: 24.0, source: "Table S2, type 'Critical (survivors)' (printed 24)."}
+      - {id: K_CD4nT_1, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_CD8nT_1, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_nB_1, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_CD4nT_4, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_CD8nT_4, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_nB_4, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: b_CTL_I, value: 30.0, source: "Table S2, type 'Critical (survivors)' (printed 30)."}
+    initial_conditions:
+      - {state: CD4nT_1, value: 0.0315, source: "Figure S4, first vertex of the curve of this type: 0.0314999; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD8nT_1, value: 0.0315, source: "Figure S4, first vertex of the curve of this type: 0.0315001; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: nB_1, value: 0.0315, source: "Figure S4, first vertex of the curve of this type: 0.0315; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD4nT_4, value: 0.0315, source: "Figure S6, first vertex of the curve of this type: 0.0314998; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD8nT_4, value: 0.0315, source: "Figure S6, first vertex of the curve of this type: 0.0314998; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: nB_4, value: 0.0315, source: "Figure S6, first vertex of the curve of this type: 0.0315001; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD4nT_2, value: 0.001085, source: "Figure S5, first vertex of the curve of this type: 0.00108501; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD8nT_2, value: 0.001085, source: "Figure S5, first vertex of the curve of this type: 0.00108499; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: nB_2, value: 0.001085, source: "Figure S5, first vertex of the curve of this type: 0.001085; the same rule as for mild/moderate patients with K = 0.035."}
+  - label: "Critical (non-survivors) (Table S2)"
+    scenario: critical-non-survivor
+    parameters:
+      - {id: K_I, value: 32.0, source: "Table S2, type 'Critical (non-survivors)' (printed 32)."}
+      - {id: K_CD4nT_1, value: 0.03, source: "Table S2, type 'Critical (non-survivors)' (printed 0.03)."}
+      - {id: K_CD8nT_1, value: 0.03, source: "Table S2, type 'Critical (non-survivors)' (printed 0.03)."}
+      - {id: K_nB_1, value: 0.03, source: "Table S2, type 'Critical (non-survivors)' (printed 0.03)."}
+      - {id: K_CD4nT_4, value: 0.03, source: "Table S2, type 'Critical (non-survivors)' (printed 0.03)."}
+      - {id: K_CD8nT_4, value: 0.03, source: "Table S2, type 'Critical (non-survivors)' (printed 0.03)."}
+      - {id: K_nB_4, value: 0.03, source: "Table S2, type 'Critical (non-survivors)' (printed 0.03)."}
+      - {id: b_CTL_I, value: 30.0, source: "Table S2, type 'Critical (non-survivors)' (printed 30)."}
+      - {id: b_Neut_Bac, value: 0.05, source: "Table S2, type 'Critical (non-survivors)' (printed 0.05)."}
+      - {id: b_M_Bac, value: 0.08, source: "Table S2, type 'Critical (non-survivors)' (printed 0.08)."}
+    initial_conditions:
+      - {state: CD4nT_1, value: 0.027, source: "Figure S4, first vertex of the curve of this type: 0.027; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: CD8nT_1, value: 0.027, source: "Figure S4, first vertex of the curve of this type: 0.027; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: nB_1, value: 0.027, source: "Figure S4, first vertex of the curve of this type: 0.027; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: CD4nT_4, value: 0.027, source: "Figure S6, first vertex of the curve of this type: 0.027; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: CD8nT_4, value: 0.027, source: "Figure S6, first vertex of the curve of this type: 0.0269999; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: nB_4, value: 0.027, source: "Figure S6, first vertex of the curve of this type: 0.027; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: CD4nT_2, value: 0.00093, source: "Figure S5, first vertex of the curve of this type: 0.000930001; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: CD8nT_2, value: 0.00093, source: "Figure S5, first vertex of the curve of this type: 0.000929999; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: nB_2, value: 0.00093, source: "Figure S5, first vertex of the curve of this type: 0.000929998; the same rule as for mild/moderate patients with K = 0.03."}
+  - label: "Figure 4d, no bacterial load (h_1 = 0), on the critically ill survivor set, as the caption describes it"
+    scenario: fig4d-no-bacteria
+    parameters:
+      - {id: h_1, value: 0.0, source: "Figure 4 caption: h1 set as 0, 5 and 80 (1/day) for no, low and high bacterial loads."}
+      - {id: K_I, value: 24.0, source: "Table S2, type 'Critical (survivors)' (printed 24)."}
+      - {id: K_CD4nT_1, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_CD8nT_1, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_nB_1, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_CD4nT_4, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_CD8nT_4, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_nB_4, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: b_CTL_I, value: 30.0, source: "Table S2, type 'Critical (survivors)' (printed 30)."}
+    initial_conditions:
+      - {state: CD4nT_1, value: 0.0315, source: "Figure S4, first vertex of the curve of this type: 0.0314999; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD8nT_1, value: 0.0315, source: "Figure S4, first vertex of the curve of this type: 0.0315001; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: nB_1, value: 0.0315, source: "Figure S4, first vertex of the curve of this type: 0.0315; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD4nT_4, value: 0.0315, source: "Figure S6, first vertex of the curve of this type: 0.0314998; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD8nT_4, value: 0.0315, source: "Figure S6, first vertex of the curve of this type: 0.0314998; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: nB_4, value: 0.0315, source: "Figure S6, first vertex of the curve of this type: 0.0315001; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD4nT_2, value: 0.001085, source: "Figure S5, first vertex of the curve of this type: 0.00108501; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD8nT_2, value: 0.001085, source: "Figure S5, first vertex of the curve of this type: 0.00108499; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: nB_2, value: 0.001085, source: "Figure S5, first vertex of the curve of this type: 0.001085; the same rule as for mild/moderate patients with K = 0.035."}
+  - label: "Figure 4d, low bacterial load (h_1 = 5), on the critically ill survivor set, as the caption describes it"
+    scenario: fig4d-low-bacteria
+    parameters:
+      - {id: h_1, value: 5.0, source: "Figure 4 caption: h1 set as 0, 5 and 80 (1/day) for no, low and high bacterial loads."}
+      - {id: K_I, value: 24.0, source: "Table S2, type 'Critical (survivors)' (printed 24)."}
+      - {id: K_CD4nT_1, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_CD8nT_1, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_nB_1, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_CD4nT_4, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_CD8nT_4, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_nB_4, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: b_CTL_I, value: 30.0, source: "Table S2, type 'Critical (survivors)' (printed 30)."}
+    initial_conditions:
+      - {state: CD4nT_1, value: 0.0315, source: "Figure S4, first vertex of the curve of this type: 0.0314999; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD8nT_1, value: 0.0315, source: "Figure S4, first vertex of the curve of this type: 0.0315001; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: nB_1, value: 0.0315, source: "Figure S4, first vertex of the curve of this type: 0.0315; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD4nT_4, value: 0.0315, source: "Figure S6, first vertex of the curve of this type: 0.0314998; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD8nT_4, value: 0.0315, source: "Figure S6, first vertex of the curve of this type: 0.0314998; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: nB_4, value: 0.0315, source: "Figure S6, first vertex of the curve of this type: 0.0315001; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD4nT_2, value: 0.001085, source: "Figure S5, first vertex of the curve of this type: 0.00108501; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD8nT_2, value: 0.001085, source: "Figure S5, first vertex of the curve of this type: 0.00108499; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: nB_2, value: 0.001085, source: "Figure S5, first vertex of the curve of this type: 0.001085; the same rule as for mild/moderate patients with K = 0.035."}
+  - label: "Figure 4d, no bacterial load (h_1 = 0), on the critically ill non-survivor set, with which the panel was drawn"
+    scenario: fig4d-no-bacteria-non-survivor-set
+    parameters:
+      - {id: h_1, value: 0.0, source: "Figure 4 caption: h1 set as 0, 5 and 80 (1/day) for no, low and high bacterial loads."}
+      - {id: K_I, value: 32.0, source: "Table S2, type 'Critical (non-survivors)' (printed 32)."}
+      - {id: K_CD4nT_1, value: 0.03, source: "Table S2, type 'Critical (non-survivors)' (printed 0.03)."}
+      - {id: K_CD8nT_1, value: 0.03, source: "Table S2, type 'Critical (non-survivors)' (printed 0.03)."}
+      - {id: K_nB_1, value: 0.03, source: "Table S2, type 'Critical (non-survivors)' (printed 0.03)."}
+      - {id: K_CD4nT_4, value: 0.03, source: "Table S2, type 'Critical (non-survivors)' (printed 0.03)."}
+      - {id: K_CD8nT_4, value: 0.03, source: "Table S2, type 'Critical (non-survivors)' (printed 0.03)."}
+      - {id: K_nB_4, value: 0.03, source: "Table S2, type 'Critical (non-survivors)' (printed 0.03)."}
+      - {id: b_CTL_I, value: 30.0, source: "Table S2, type 'Critical (non-survivors)' (printed 30)."}
+      - {id: b_Neut_Bac, value: 0.05, source: "Table S2, type 'Critical (non-survivors)' (printed 0.05)."}
+      - {id: b_M_Bac, value: 0.08, source: "Table S2, type 'Critical (non-survivors)' (printed 0.08)."}
+    initial_conditions:
+      - {state: CD4nT_1, value: 0.027, source: "Figure S4, first vertex of the curve of this type: 0.027; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: CD8nT_1, value: 0.027, source: "Figure S4, first vertex of the curve of this type: 0.027; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: nB_1, value: 0.027, source: "Figure S4, first vertex of the curve of this type: 0.027; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: CD4nT_4, value: 0.027, source: "Figure S6, first vertex of the curve of this type: 0.027; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: CD8nT_4, value: 0.027, source: "Figure S6, first vertex of the curve of this type: 0.0269999; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: nB_4, value: 0.027, source: "Figure S6, first vertex of the curve of this type: 0.027; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: CD4nT_2, value: 0.00093, source: "Figure S5, first vertex of the curve of this type: 0.000930001; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: CD8nT_2, value: 0.00093, source: "Figure S5, first vertex of the curve of this type: 0.000929999; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: nB_2, value: 0.00093, source: "Figure S5, first vertex of the curve of this type: 0.000929998; the same rule as for mild/moderate patients with K = 0.03."}
+  - label: "Figure 4d, low bacterial load (h_1 = 5), on the critically ill non-survivor set, with which the panel was drawn"
+    scenario: fig4d-low-bacteria-non-survivor-set
+    parameters:
+      - {id: h_1, value: 5.0, source: "Figure 4 caption: h1 set as 0, 5 and 80 (1/day) for no, low and high bacterial loads."}
+      - {id: K_I, value: 32.0, source: "Table S2, type 'Critical (non-survivors)' (printed 32)."}
+      - {id: K_CD4nT_1, value: 0.03, source: "Table S2, type 'Critical (non-survivors)' (printed 0.03)."}
+      - {id: K_CD8nT_1, value: 0.03, source: "Table S2, type 'Critical (non-survivors)' (printed 0.03)."}
+      - {id: K_nB_1, value: 0.03, source: "Table S2, type 'Critical (non-survivors)' (printed 0.03)."}
+      - {id: K_CD4nT_4, value: 0.03, source: "Table S2, type 'Critical (non-survivors)' (printed 0.03)."}
+      - {id: K_CD8nT_4, value: 0.03, source: "Table S2, type 'Critical (non-survivors)' (printed 0.03)."}
+      - {id: K_nB_4, value: 0.03, source: "Table S2, type 'Critical (non-survivors)' (printed 0.03)."}
+      - {id: b_CTL_I, value: 30.0, source: "Table S2, type 'Critical (non-survivors)' (printed 30)."}
+      - {id: b_Neut_Bac, value: 0.05, source: "Table S2, type 'Critical (non-survivors)' (printed 0.05)."}
+      - {id: b_M_Bac, value: 0.08, source: "Table S2, type 'Critical (non-survivors)' (printed 0.08)."}
+    initial_conditions:
+      - {state: CD4nT_1, value: 0.027, source: "Figure S4, first vertex of the curve of this type: 0.027; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: CD8nT_1, value: 0.027, source: "Figure S4, first vertex of the curve of this type: 0.027; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: nB_1, value: 0.027, source: "Figure S4, first vertex of the curve of this type: 0.027; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: CD4nT_4, value: 0.027, source: "Figure S6, first vertex of the curve of this type: 0.027; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: CD8nT_4, value: 0.027, source: "Figure S6, first vertex of the curve of this type: 0.0269999; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: nB_4, value: 0.027, source: "Figure S6, first vertex of the curve of this type: 0.027; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: CD4nT_2, value: 0.00093, source: "Figure S5, first vertex of the curve of this type: 0.000930001; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: CD8nT_2, value: 0.00093, source: "Figure S5, first vertex of the curve of this type: 0.000929999; the same rule as for mild/moderate patients with K = 0.03."}
+      - {state: nB_2, value: 0.00093, source: "Figure S5, first vertex of the curve of this type: 0.000929998; the same rule as for mild/moderate patients with K = 0.03."}
+  - label: "Figure 4e, low MDSC level (K_MDSC = 1000), on the critically ill survivor set"
+    scenario: fig4e-low-mdsc
+    parameters:
+      - {id: K_MDSC, value: 1000.0, source: "Figure 4 caption: K_MDSC set to 1000, 400 and 100 pg/mL for low, median and high MDSC levels."}
+      - {id: K_I, value: 24.0, source: "Table S2, type 'Critical (survivors)' (printed 24)."}
+      - {id: K_CD4nT_1, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_CD8nT_1, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_nB_1, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_CD4nT_4, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_CD8nT_4, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_nB_4, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: b_CTL_I, value: 30.0, source: "Table S2, type 'Critical (survivors)' (printed 30)."}
+    initial_conditions:
+      - {state: CD4nT_1, value: 0.0315, source: "Figure S4, first vertex of the curve of this type: 0.0314999; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD8nT_1, value: 0.0315, source: "Figure S4, first vertex of the curve of this type: 0.0315001; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: nB_1, value: 0.0315, source: "Figure S4, first vertex of the curve of this type: 0.0315; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD4nT_4, value: 0.0315, source: "Figure S6, first vertex of the curve of this type: 0.0314998; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD8nT_4, value: 0.0315, source: "Figure S6, first vertex of the curve of this type: 0.0314998; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: nB_4, value: 0.0315, source: "Figure S6, first vertex of the curve of this type: 0.0315001; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD4nT_2, value: 0.001085, source: "Figure S5, first vertex of the curve of this type: 0.00108501; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD8nT_2, value: 0.001085, source: "Figure S5, first vertex of the curve of this type: 0.00108499; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: nB_2, value: 0.001085, source: "Figure S5, first vertex of the curve of this type: 0.001085; the same rule as for mild/moderate patients with K = 0.035."}
+  - label: "Figure 4e, high MDSC level (K_MDSC = 100), on the critically ill survivor set"
+    scenario: fig4e-high-mdsc
+    parameters:
+      - {id: K_MDSC, value: 100.0, source: "Figure 4 caption: K_MDSC set to 1000, 400 and 100 pg/mL for low, median and high MDSC levels."}
+      - {id: K_I, value: 24.0, source: "Table S2, type 'Critical (survivors)' (printed 24)."}
+      - {id: K_CD4nT_1, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_CD8nT_1, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_nB_1, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_CD4nT_4, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_CD8nT_4, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: K_nB_4, value: 0.035, source: "Table S2, type 'Critical (survivors)' (printed 0.035)."}
+      - {id: b_CTL_I, value: 30.0, source: "Table S2, type 'Critical (survivors)' (printed 30)."}
+    initial_conditions:
+      - {state: CD4nT_1, value: 0.0315, source: "Figure S4, first vertex of the curve of this type: 0.0314999; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD8nT_1, value: 0.0315, source: "Figure S4, first vertex of the curve of this type: 0.0315001; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: nB_1, value: 0.0315, source: "Figure S4, first vertex of the curve of this type: 0.0315; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD4nT_4, value: 0.0315, source: "Figure S6, first vertex of the curve of this type: 0.0314998; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD8nT_4, value: 0.0315, source: "Figure S6, first vertex of the curve of this type: 0.0314998; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: nB_4, value: 0.0315, source: "Figure S6, first vertex of the curve of this type: 0.0315001; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD4nT_2, value: 0.001085, source: "Figure S5, first vertex of the curve of this type: 0.00108501; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: CD8nT_2, value: 0.001085, source: "Figure S5, first vertex of the curve of this type: 0.00108499; the same rule as for mild/moderate patients with K = 0.035."}
+      - {state: nB_2, value: 0.001085, source: "Figure S5, first vertex of the curve of this type: 0.001085; the same rule as for mild/moderate patients with K = 0.035."}
+
+targets:
+  - {id: mild-virus-peak, describes: "Mild/moderate: viral load in the lungs on the day of the highest drawn vertex (day 7.4) (771.33, margin 172.2).", source: "Supplementary Figure S7, panel 'Virus'; The highest vertex of the drawn curve, model variable V on the same day."}
+  - {id: mild-blood-il6-peak, describes: "Mild/moderate: iL-6 in peripheral blood on the day of the highest drawn vertex (day 7.8) (96.5983, margin 5.217).", source: "Supplementary Figure S5, panel 'IL-6'; The highest vertex of the drawn curve, model variable IL6_2 on the same day."}
+  - {id: mild-lung-ctl-peak, describes: "Mild/moderate: cytotoxic T cells in the lungs on the day of the highest drawn vertex (day 9.9) (0.276352, margin 0.005015).", source: "Supplementary Figure S3, panel 'CTL'; The highest vertex of the drawn curve, model variable CTL_3 on the same day."}
+  - {id: mild-blood-ig-end, describes: "Mild/moderate: immunoglobulin in peripheral blood at the last drawn vertex (day 27.9) (39.6508, margin 0.8342).", source: "Supplementary Figure S5, panel 'Ig'; The last vertex of the drawn curve, model variable Ig_2 on the same day."}
+  - {id: mild-epithelium-lowest, describes: "Mild/moderate: healthy epithelial cells on the day of the lowest drawn vertex (day 10.2) (115.025, margin 1.129).", source: "Supplementary Figure S7, panel 'H'; The lowest vertex of the drawn curve, model variable H on the same day."}
+  - {id: severe-blood-il6-peak, describes: "Severe: iL-6 in peripheral blood on the day of the highest drawn vertex (day 9.4) (133.371, margin 5.217).", source: "Supplementary Figure S5, panel 'IL-6'; The highest vertex of the drawn curve, model variable IL6_2 on the same day."}
+  - {id: severe-lung-ctl-peak, describes: "Severe: cytotoxic T cells in the lungs on the day of the highest drawn vertex (day 11.6) (0.392397, margin 0.005015).", source: "Supplementary Figure S3, panel 'CTL'; The highest vertex of the drawn curve, model variable CTL_3 on the same day."}
+  - {id: severe-blood-ig-end, describes: "Severe: immunoglobulin in peripheral blood at the last drawn vertex (day 27.9) (56.8817, margin 0.8342).", source: "Supplementary Figure S5, panel 'Ig'; The last vertex of the drawn curve, model variable Ig_2 on the same day."}
+  - {id: severe-epithelium-lowest, describes: "Severe: healthy epithelial cells on the day of the lowest drawn vertex (day 11.9) (55.4113, margin 1.129).", source: "Supplementary Figure S7, panel 'H'; The lowest vertex of the drawn curve, model variable H on the same day."}
+  - {id: critical-survivor-blood-il6-peak, describes: "Critically ill (survivor): iL-6 in peripheral blood on the day of the highest drawn vertex (day 16) (202.085, margin 5.217).", source: "Supplementary Figure S5, panel 'IL-6'; The highest vertex of the drawn curve, model variable IL6_2 on the same day."}
+  - {id: critical-survivor-lung-ctl-peak, describes: "Critically ill (survivor): cytotoxic T cells in the lungs on the day of the highest drawn vertex (day 12) (0.233635, margin 0.005015).", source: "Supplementary Figure S3, panel 'CTL'; The highest vertex of the drawn curve, model variable CTL_3 on the same day."}
+  - {id: critical-survivor-blood-ig-end, describes: "Critically ill (survivor): immunoglobulin in peripheral blood at the last drawn vertex (day 27.9) (31.0096, margin 0.8342).", source: "Supplementary Figure S5, panel 'Ig'; The last vertex of the drawn curve, model variable Ig_2 on the same day."}
+  - {id: critical-survivor-epithelium-lowest, describes: "Critically ill (survivor): healthy epithelial cells on the day of the lowest drawn vertex (day 13) (22.744, margin 1.129).", source: "Supplementary Figure S7, panel 'H'; The lowest vertex of the drawn curve, model variable H on the same day."}
+  - {id: critical-non-survivor-blood-il6-peak, describes: "Critically ill (non-survivor): iL-6 in peripheral blood on the day of the highest drawn vertex (day 27.9) (408.447, margin 5.217).", source: "Supplementary Figure S5, panel 'IL-6'; The highest vertex of the drawn curve, model variable IL6_2 on the same day."}
+  - {id: critical-non-survivor-lung-ctl-peak, describes: "Critically ill (non-survivor): cytotoxic T cells in the lungs on the day of the highest drawn vertex (day 12.2) (0.17471, margin 0.005015).", source: "Supplementary Figure S3, panel 'CTL'; The highest vertex of the drawn curve, model variable CTL_3 on the same day."}
+  - {id: critical-non-survivor-blood-ig-end, describes: "Critically ill (non-survivor): immunoglobulin in peripheral blood at the last drawn vertex (day 27.9) (19.5754, margin 0.8342).", source: "Supplementary Figure S5, panel 'Ig'; The last vertex of the drawn curve, model variable Ig_2 on the same day."}
+  - {id: critical-non-survivor-epithelium-lowest, describes: "Critically ill (non-survivor): healthy epithelial cells on the day of the lowest drawn vertex (day 27.9) (-0.000112941, margin 1.129).", source: "Supplementary Figure S7, panel 'H'; The lowest vertex of the drawn curve, model variable H on the same day."}
+  - {id: fig4d-no-bacteria-il6-late, describes: "Fig 4d, no bacteria (h_1 = 0), as the paper describes it (critically ill survivor set): IL-6 in peripheral blood on day 21.29 (6.832, margin 9.61).", source: "Fig 4d; The last measured point of the blue curve, at pixel (284.0, 677.81)."}
+
+notes: |
+  Symbols. Subscripts 1 to 4 are the compartments: 1 draining lymph nodes, 2 peripheral blood, 3 lungs, 4
+  distant lymph nodes and spleen. V, Bac, I, H and D (virus, bacteria, infected, healthy and dead epithelial
+  cells) exist only in the lungs. Mphi is the macrophage, DCV and DCBac the dendritic cells that present viral
+  and bacterial antigen, nsnT/nsnB and nsT/nsB the naive and effector lymphocytes that are not specific for
+  SARS-CoV-2, MMDSC and GMDSC the monocytic and granulocytic myeloid-derived suppressor cells, IFNI type I
+  interferon. Units: cells and virus 1e9/L, cytokines pg/mL, immunoglobulin ug/mL, time days.
+  
+  Auxiliaries. The first 29 are the paper's own: the chemotaxis rates k_X_23, the bone marrow release terms
+  sigma_*, the cell totals M_c, L_c, N_c and the correction factors gamma_c. e_kill, e_clear, e_total, e_innate
+  and e_adaptive are outputs (immune strengths of the main text, section 2.3) and enter no equation.
+  
+  Equations that differ from the print (14 right-hand sides; every other term was compared with the print by
+  machine, 109 right-hand sides and 29 auxiliaries at 300 random points, largest relative difference 2e-13): (1)
+  nsnT_4: The second equation of compartment 4 that is headed d[ns-T4]/dt is the equation of ns-nT4: every term
+  is that of ns-nT (k3nsnT, r_nsnT, d_nsnT, [ns-nT4]), as in compartment 1. (2) nsnB_4: Outflow of ns-nB4
+  printed with the rate of ns-nT; the rate of ns-nB is used, as in compartment 1 (both are 20/day). (3) ASC_4:
+  K_B printed with exponent 5; n1 is used, as in the numerator and in compartment 1. (4) IL4_4: Secretion rate
+  printed as p_IL2^Th2, which Table S3 does not hold; p_IL4^Th2 is used, as in compartment 1. (5) CD8nT_2:
+  Inflow from compartment 4 printed with V4/V1; V4/V2 is used, which conserves the cells that leave compartment
+  4 and is what the CD4+ and B cell equations print. (6) Bac: The killing term is printed without [Bac]; it is
+  multiplied by [Bac], which its units (1e-9 L/day times cells) require and without which bacteria would be
+  removed where there are none. (7) Mono_3: The bacterial differentiation term is printed with a minus sign
+  inside the braces, which would add monocytes; a plus is used, so that monocytes lose what the DC3^Bac and
+  macrophage equations gain. (8) Mphi_3: Denominators printed with K_d11 and K_d12, which Table S3 does not
+  hold; K_d5 and K_d6 are used, as in the second term of the same equation and in the DC equations. (9) MMDSC_2,
+  GMDSC_2: The share of released cells that become MDSCs is printed with [IL-6_3] (lungs); [IL-6_2] (blood) is
+  used, as in the neutrophil and monocyte equations, which subtract the same share. With [IL-6_3] the MDSC
+  curves of Figures S3 and S5 come out several times too high (5.4 times for mild/moderate patients in blood);
+  with [IL-6_2] they are reproduced. (10) IFNI_1, IFNI_4, IFNI_2, IFNI_3: Degradation of type I interferon
+  printed with d_IFN (the rate of IFN-gamma); d_IIFN of Table S3 is used. Both are 10/day.
+  
+  Values the paper does not print. (a) The correction factor gamma_c uses the volumes of single cells (monocyte
+  lineage, lymphocyte, neutrophil, epithelial cell); neither the article nor the supplement gives them. They
+  were recovered in this project from the paper's own vector curves: a least-squares fit to the 368 curves of
+  Figures S3 to S7 gives the volumes of spheres of diameter 17.99, 15.01, 12.04 and 12.99 um; the volumes of
+  spheres of 18, 15, 12 and 13 um are used. One micrometre more or less in any of them moves the model off the
+  curves (curves within the margin: 362 of 368 with these diameters; with one diameter changed, 302 and 294 for
+  a monocyte of 17 and 19 um, 285 and 274 for a lymphocyte of 14 and 16 um, 341 and 340 for a neutrophil of 11
+  and 13 um, 76 and 57 for an epithelial cell of 12 and 14 um). (b) The IL-6 equation of the lungs has a term
+  p_IL6^NK*[NK_3] and Table S3 no such rate; the same fit gives 1.5e-5, and 0 is used. (c) H_0 is given in Table
+  S3 only as '(fixed point)'; the upper fixed point of the H equation, 124.1948, is used, and Figure S7 starts
+  there. The checks of this entry therefore test the 109 equations and the 225 printed values (222 of Table S3
+  and the three Hill exponents n1 = n2 = n3 = 2 of Section II); the five recovered constants were chosen to
+  agree with the curves and are not tested by them.
+  
+  Starting values. Section III says the run starts from the steady state before infection, with the specific
+  effector cells, activated macrophages and dendritic cells and MDSCs at zero and the virus at 0.01. The
+  supplement prints no starting value. The first points of the paper's curves show what was used: naive specific
+  cells at 0.9 times their carrying capacity K in both lymph node compartments (and the matching level in
+  blood), and IL-6 and IFN-gamma at levels the equations do not hold: both move within the first day. This entry
+  starts every variable that is drawn on its own at the first point of its curve (25 values), the 14 non-
+  specific T and B cell variables (drawn only as sums) at the steady state of their equations, and the rest at
+  zero as Section III says. All four patient types share these values except the nine naive specific cell
+  values, which follow K (Table S2).
+  
+  What the panels show. The 'ns' panels are the sum of the non-specific naive and effector T and B cells of the
+  compartment (four variables; two in the lungs), the 'MDSC' panels the sum of M-MDSC and G-MDSC. The 'Neut' and
+  'Mono' panels of Figures S3 and S5 follow neutrophils plus G-MDSC and monocytes plus M-MDSC; the paper does
+  not say so, and with neutrophils or monocytes alone the model is off those curves.
+  
+  Rounded flows. Several migration rates of Table S3 are printed rounded (1.29, 1.61, 38.71, 6.45, 193.55, 8.06,
+  0.65, 9.68 are 40/31, 50/31, 1200/31, 200/31, 6000/31, 250/31, 20/31, 300/31). The printed values are used;
+  with the exact fractions no curve moves by more than 0.2 px and the same 362 curves are within the margin.
+  
+  Figure S7 against Figure S10. For severe and critically ill patients the viral load and the infected cells of
+  Figure S7 are drawn 6 to 12% above the model at the peak (up to 15.5 px). Figure S10 shows the same viral load
+  divided by the largest value of the four types, and there the model agrees within 0.13 px, while the Figure S7
+  curves scaled the same way are 2.3 to 3.2 px off. The two figures were not drawn from the same run. The model
+  follows Figure S10 and Figures S3 to S6. No change of a single printed value reproduces Figure S7.
+  
+  Figure 4d. Caption and text say that h_1 was set to 0, 5 and 80 on the parameters of critically ill survivors.
+  The drawn curves are those of the critically ill non-survivor set with h_1 = 0, 5 and 80 (model within 0.8,
+  0.2 and 0.2 px); with the survivor set the low and high curves are 45 and 93 px away. The caption calls the
+  three runs no, low and high bacterial load, the text low, median and high; the caption's names are used here.
+  
+  Output step. The vertices of the drawn curves lie on a grid of 0.1 day from day 0 to day 27.9 (within 0.0002
+  day), which is the output of the authors' run; the model is compared at the same steps over the same days.
